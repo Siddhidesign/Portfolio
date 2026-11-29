@@ -3214,6 +3214,8 @@ a.project-visual{cursor:none}
 /* devices */
 .k-device{position:relative;margin:0}
 .k-phone{width:min(100%,290px);padding:12px;background:var(--ink);border-radius:42px;box-shadow:0 30px 60px rgba(0,0,0,.22)}
+.k-anno > .k-phone{width:290px;max-width:100%}
+.k-anno > .k-cap{order:3}
 .k-phone::before{content:"";position:absolute;left:50%;top:20px;width:76px;height:18px;margin-left:-38px;border-radius:99px;background:var(--ink);z-index:2}
 .k-phone .k-screen{display:block;border-radius:32px;overflow:hidden;background:#fff}
 .k-phone img{width:100%}
@@ -3338,6 +3340,7 @@ a.project-visual{cursor:none}
   .k-note,.k-anno.flip .k-note{padding:0;justify-self:stretch}
   .k-note::after,.k-note::before{display:none}
   .k-anno .k-browser{width:100%}
+  .k-anno > .k-phone{width:min(100%,300px)}
   .k-flow li{width:100%;margin-right:0}
   .k-flow li:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-36px;width:1.5px;height:36px}
   .k-flow li:not(:last-child)::before{right:auto;left:calc(50% - 5px);top:auto;bottom:-36px;border:5px solid transparent;border-top:7px solid var(--ink);border-bottom:0}
