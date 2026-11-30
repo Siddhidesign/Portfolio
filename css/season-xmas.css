@@ -1,0 +1,63 @@
+/* Christmas season layer. Only applies when <html> has the "xmas" class,
+   which js/season.js adds in December (to Jan 1) or with ?season=xmas.
+   The cube mark becomes a wrapped gift, coral shifts to holiday red,
+   one string of lights marks the work and the footer, light snow in the hero. */
+
+html.xmas {
+  --x-red: #F26D63;      /* red on dark backgrounds */
+  --x-red-deep: #B3261E; /* red on cream */
+  --x-pine: #1F6B47;     /* green on cream */
+  --x-gold: #F2C14E;
+  --x-blue: #5AA9E6;
+  --x-mint: #7ED47E;
+}
+
+/* Accent swap: coral to holiday red, the "AI in this project" label to pine */
+html.xmas [style*="color: #F0A08A"] { color: var(--x-red) !important; }
+html.xmas [style*="color: #A8331B"] { color: var(--x-pine) !important; }
+html.xmas .reel .cap-lab { color: var(--x-pine); }
+html.xmas a:focus-visible, html.xmas button:focus-visible { outline-color: var(--x-gold); }
+
+/* Wordmark: the four-square cube, wrapped as a gift */
+html.xmas #top header > a[href="#top"] { display: inline-flex; align-items: center; gap: 10px; }
+html.xmas #top header > a[href="#top"]::before {
+  content: ""; width: 16px; height: 16px; flex: none; border-radius: 3px;
+  background:
+    linear-gradient(var(--x-gold), var(--x-gold)) center / 3px 100% no-repeat,
+    linear-gradient(var(--x-gold), var(--x-gold)) center / 100% 3px no-repeat,
+    conic-gradient(var(--x-red) 0 25%, #2E8B5E 0 50%, var(--x-red) 0 75%, #2E8B5E 0);
+}
+
+/* Snow in the hero: sits under the text, above the photo */
+.x-snow { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+/* One string of lights */
+.x-lights {
+  position: relative; z-index: 2; height: 22px; margin: 0;
+  background:
+    radial-gradient(circle at 9px 13px,  #E4483B 4px, transparent 5px) 0 0 / 72px 22px repeat-x,
+    radial-gradient(circle at 27px 13px, #F2C14E 4px, transparent 5px) 0 0 / 72px 22px repeat-x,
+    radial-gradient(circle at 45px 13px, #5AA9E6 4px, transparent 5px) 0 0 / 72px 22px repeat-x,
+    radial-gradient(circle at 63px 13px, #7ED47E 4px, transparent 5px) 0 0 / 72px 22px repeat-x,
+    linear-gradient(rgba(20,18,16,.55), rgba(20,18,16,.55)) 0 8px / 100% 1.5px no-repeat;
+  animation: x-twinkle 2.6s ease-in-out infinite alternate;
+}
+.x-lights.on-dark { background-color: transparent; filter: drop-shadow(0 0 4px rgba(242,193,78,.45)); }
+@keyframes x-twinkle { from { opacity: .72; } to { opacity: 1; } }
+
+/* Footer note */
+.x-note {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px;
+  padding: 20px 40px; border-bottom: 1px solid rgba(242,238,231,.14);
+  font: 500 14px/1.5 'Bricolage Grotesque', system-ui, sans-serif; color: #F2EEE7;
+}
+.x-note b { color: var(--x-gold); font-weight: 600; }
+.x-note button {
+  font: 600 13px/1 'Bricolage Grotesque', system-ui, sans-serif; color: #F2EEE7; background: transparent;
+  border: 1px solid rgba(242,238,231,.5); border-radius: 999px; padding: 10px 16px; cursor: pointer;
+}
+@media (max-width: 860px) { .x-note { padding: 18px 16px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .x-lights { animation: none; }
+}
