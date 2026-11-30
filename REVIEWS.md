@@ -6,6 +6,107 @@ Tags: [Certain] checked directly, [Likely] strong evidence, [Guessing] judgment 
 
 ---
 
+## 2026-11-30 (week 3)
+
+Note: no review ran on 2026-11-23, so this one covers two weeks of changes (2026-11-16 to 2026-11-30, 48 commits on `main`, PRs #5 to #25).
+
+### The uncomfortable truth first
+
+The site now looks more like an AI product designer and proves it less. Every AI project on the home page is untested: Rewards says "Working prototype, not tested yet", Fit Check says "CONCEPT", and Research Lens still says "Building, deploying next". [Certain] The one AI project that had been tested with people, Money Anchor ("6 of 8 testers fully trusted", per the 11-13 and 11-16 reviews), was taken off the site in `9b815ee` (11-28); `work/anchor.html` is still in the repo, unlinked. [Certain] And two of the four featured "frames" lead with numbers that are not results: "8 of 8 pain points ... answered" (her own check of her own design) and "4 → 1 retailers, one component set". They sit under a promise that "each one starts with the number it moved, or the one it is built to move". [Certain] They are labelled honestly (PROTOTYPE, CONCEPT), but a skimming hiring manager reads the big number first. [Likely] Lena Kul, a design hiring manager writing on 2026-11-12, says portfolios with "case studies ... without business impact" get rejected in the first 10 seconds and tells candidates to "show real metrics" ([checklist](https://lenakul.substack.com/p/the-senior-staff-product-design-portfolio)).
+
+Second truth: the resume is still missing, now for the third review in a row. The new home page has no Resume link at all, and every other page still fires a 404 for `resume.pdf`. [Certain]
+
+### What changed since last review (2026-11-16)
+
+A lot. Live site matches `main` byte for byte on the home page. [Certain]
+
+- Fit Check rewritten for a "v6 task-first redesign", shorter case with a 30-second summary, before/after slider, retailer-matched screens (`f1a3a08`, `29028a5`, `c8e3c14` and others, 11-17 to 11-23).
+- New research-first home page `research.html` for UX Researcher roles (`b3055d6`, 11-17).
+- Experience shown as a resume-style list; experience case studies unlinked, files kept (`cbc2810`, 11-23).
+- New Rewards case (AI shopping agent "Roney", Figma prototype, not tested); Money Anchor removed from the site (`9b815ee`, `fc0d99d`, `d1925b9`, 11-28).
+- New home page, twice: photography theme (`68fce01`), AI-first hero with rotating words "dashboards, B2B tools, workflows, AI chat" (`2d72168`), feature-zoom cover loops (`0b95599`, `cb90063`), then the "Frames" home with number-led cards, path, four lenses, impact numbers and "Behind the lens"; old home kept as `story.html` (`f190eca`, 11-30).
+- Case pages: click-to-enlarge, step jump links, calmer type (`92ea99b`, 11-29). Vercel config added (`10179c7`).
+- Housekeeping risk: since 11-23 the live HTML is edited by hand. `site-src/v5/build.py` still builds only 6 case pages and an old home; running it today would drop Rewards, JaiHind and the new home. [Certain] (tested: build output lacks `work/jaihind.html` and `work/rewards.html`, and `index.html` differs). The repo README describes yet another structure (`cases/*.html`, `css/store.css`). [Certain] This review's own instructions point at `build.py`, so they are out of date too.
+
+### Status of earlier suggestions
+
+| # | Suggestion (first raised) | Status | Evidence |
+|---|---|---|---|
+| 1 | Add resume.pdf (11-13) | Still open, week 3, ESCALATED | Not in repo; live URL 404 today; home page no longer links a resume at all; About and all case pages still request it |
+| 2+4 | Real AI-checking moment plus checkable Research Lens (11-13) | Partly done, week 3, ESCALATED | Home "Lens 02" now says "Let AI read everything. Check every theme against real quotes" with an animation (`f190eca`), but it is a generic illustration, not a real case. Rewards "Plot twist: I checked what the agent could really see" is real AI judgment about feasibility (good), but not checking AI output. Research Lens still "Building, deploying next", no repo or demo. |
+| 3 | Reorder home or rebuild curriculum case (11-13) | Done (by demotion) | Curriculum is now in the "+6 archive", not featured. Page itself still thin, but it no longer costs first impressions. |
+| 5 | Proof line in hero; deliberate lead card (11-13) | Mostly done | JaiHind (shipped, "2–3 → 7–8" orders a day, 27% fewer errors) is now the first card and the first number a visitor sees after the hero. Hero names "B2B tools" and "AI chat". Remaining gap: hero image (see item 4 below). |
+| A | Make process images honest (11-16) | Still open, week 2 | `work/jaihind.html` still says "with dot-vote stickers on the team favourites" on the rendered sketches; Money Anchor, EV and IRS2Go sketches still "redrawn for this page" |
+| B | Design Quality label contrast; Fit Check image sizes (11-16) | Contrast done; images changed | axe-core 4.10.2 finds 0 violations on 14 pages today. Fit Check images were replaced by v6 screens (largest 175 KB cover); page is about 5.2 MB after a full scroll at 1440 px because it now has 69 images, only 21 lazy-loaded. |
+| s1 | FindMe 28% method (11-13) | Still open | "28% more engagement on brand pages" still has no source, period or method |
+| s2, s3 | Money Anchor "6 of 8"; Magic Apron empty section | Done earlier | Note: Money Anchor itself has since been removed (see truth above) |
+| x | Delete stale `obm-review-fixes` branch | Still open | Branch still on the remote |
+
+### Site check (2026-11-30)
+
+- Speed: 14 pages served locally from `main` (identical to live) all load in 0.3 to 1.2 s. Home is light (about 300 KB after scroll). Heaviest: Fit Check 5.2 MB at 1440 px, EV 1.7 MB, JaiHind 1.3 MB. [Certain]
+- Accessibility: axe-core 4.10.2 (WCAG 2 A/AA + best practice) found 0 violations on all 14 pages at 1440 px and on home at 390 px, run with reduced motion. [Certain] Not checked: the Sound and Motion toggles with a screen reader. 
+- Mobile: no horizontal scroll at 390 px on any page. [Certain]
+- Links: only broken request is `resume.pdf` (404 on 13 pages). [Certain]
+- First 5 seconds (1440 px): headline "Siddhi Manche designs [dashboards / B2B tools / workflows / AI chat] teams actually use." Next to it, the first visual is the Rewards consumer phone app, an untested concept. [Certain] So the words say B2B dashboards and the picture says consumer fintech concept. Camera chrome (f/1.8 · 1/250s · ISO 400, AF LOCKED, REC FRAME 01/36, a Sound toggle) sits around it. [Certain] Whether a hiring manager finds the photography theme charming or noisy is a judgment call. [Guessing]
+- Rewards case: real strengths. Clear agent rule ("never buys, pays, adds offers, moves points or sends anything as you"), four dropped ideas with reasons, a genuine feasibility check that changed the design, sourced market stats (CFPB, LendingTree). [Certain] Weak spot: research is "conversations with friends" with no count of people. [Certain]
+
+### Top improvements, ranked by impact on getting interviews
+
+**1. Put tested AI work back on the home page. (Medium. Needs her.)**
+What: either (a) bring Money Anchor back as one of the four frames if its user study was real, or (b) run a quick test of the Rewards prototype with 5 people this week (it is already clickable from Home). Record task success for the 4 tasks and one moment where someone trusted or distrusted Roney. Then replace "8 of 8 pain points" on the card with what you observed, even if it is mixed ("4 of 5 found their net price; 3 of 5 didn't trust the claim draft"). Replace "4 → 1 retailers" on the Fit Check card with the design decision instead of a number, or add Fit Check's own test plan line.
+Why: see the truth above. For AI roles, a small honest test beats a polished untested concept. [Likely] Figma's open "Product Designer, AI Models" role (updated 2026-10-27) asks the designer to "oversee evaluation quality" ([posting](https://boards-api.greenhouse.io/v1/boards/figma/jobs/5711913004)): testing and judging AI output is the job.
+Ask her: Why was Money Anchor removed? Was the 6-of-8 trust study real, and can it come back? Can you get 5 people through the Rewards prototype this week? How many friends did you talk to for Rewards?
+
+**2. Add the resume. (Small. Needs her: the PDF.) Week 3, escalated.**
+What: commit `resume.pdf` to the repo root on `main`, and add a visible "Resume" link to the new home nav (it was dropped in the Frames redesign).
+Why: three reviews running. Recruiters screening for US roles usually want the resume before any case study, and right now there is no way to get it without emailing you. [Certain] that it is missing, [Likely] that it costs screens. If there is a reason not to publish it (privacy, still editing), say so and this item becomes "remove the dead resume check from every page" instead.
+
+**3. Make "I check every theme" provable with one real example, then decide Research Lens. (Medium. Needs her.) Week 3, escalated.**
+What: replace the generic "Lens 02" animation's content with one real EV moment: the theme the AI proposed, 2 or 3 of the actual quotes, what you found when you read them, and what changed. For Research Lens: either ship a 3 to 5 minute recording of one real query (synthetic or consented data) showing a citation it got wrong or a NOT SUPPORTED answer, or take it out of the archive until it runs. Three weeks of "Building, deploying next" reads as abandoned. [Likely]
+Why: it is still the core promise of the site ("Fast is AI's job. True is mine.") and still has no concrete instance. [Certain] Evaluation work is what AI design roles now list (Figma posting above).
+Ask her: One time the Colab clustering on the 16,767 EV reviews produced a theme that did not hold up when you read the quotes. What was it? Is Research Lens running end to end?
+
+**4. Match the hero picture to the words, lead with shipped work. (Small. No new info needed.)**
+What: when the rotating word is "dashboards" or "B2B tools", show the JaiHind portal (shipped, measured); show Rewards only on "AI chat". Or simply start the cover loop on JaiHind. Consider trimming the camera chrome (AF LOCKED, ISO, REC) so the work is the loudest thing in the first screen.
+Why: the first visual today is an untested consumer concept under a B2B headline. [Certain] Kul: "Your work and who you are show up in the first scroll... treat the site itself as your first design deliverable" ([checklist](https://lenakul.substack.com/p/the-senior-staff-product-design-portfolio)). The theme itself is a taste call. [Guessing]
+
+**5. Fix the sticker caption and the source of truth. (Small. No new info needed for the code part.) Process images: week 2.**
+What: (a) delete "with dot-vote stickers on the team favourites" from the JaiHind sketch caption unless a dot vote really happened on those layouts. (b) Either update `build.py` and the README to match the hand-edited site, or delete the stale build files and say in the README that the HTML is the source. Then update this review's instructions to match.
+Why: (a) a reconstructed image that implies a team event is the fastest way to lose an interviewer's trust in every number. [Likely] (b) Anyone (including an AI assistant) who runs `build.py` today will silently wipe Rewards, JaiHind and the new home. [Certain]
+Ask her: Did the JaiHind team dot-vote on paper layouts? Any real photo or Figma file from 2023 to 2024?
+
+### Smaller fixes (when touching these files)
+
+- Rewards: say how many people you talked to ("conversations with 6 friends"). [Certain] the count is missing.
+- FindMe: "28% more engagement on brand pages" still needs a source, period and method. [Certain]
+- Fit Check: add `loading="lazy"` to the 48 images below the fold; page is 5.2 MB after scroll. [Certain]
+- Delete the `obm-review-fixes` branch or say why it stays. [Certain] it still exists.
+
+### Trends that apply to her
+
+1. Ten-second screens and real metrics. Lena Kul's Senior/Staff Product Design Portfolio Checklist (2026-11-12): recruiters and hiring managers "give it 10 seconds", reject case studies "without business impact", and want "your work and who you are" in the first scroll; "cut your studies down to 2 or 3, show real metrics". Supports items 1 and 4: lead with JaiHind's shipped numbers, turn concept numbers into tested ones. [The Senior/Staff Product Design Portfolio Checklist](https://lenakul.substack.com/p/the-senior-staff-product-design-portfolio)
+2. AI design roles now include evaluation. Figma's "Product Designer, AI Models" posting (updated 2026-10-27) describes the role as bridging AI research and design and to "oversee evaluation quality". Her Research Lens and EV synthesis are the right raw material, but only if one real evaluation is shown (item 3). [Figma posting](https://boards-api.greenhouse.io/v1/boards/figma/jobs/5711913004)
+
+### Status tracker
+
+| # | Suggestion | First raised | Status |
+|---|---|---|---|
+| C | Put tested AI work back on home (restore Money Anchor or test Rewards; fix concept-card numbers) | 2026-11-30 | Open (new) |
+| 1 | Add resume.pdf and a Resume link on home | 2026-11-13 | Open, week 3, escalated |
+| 2+4 | Real AI-checking example; ship or shelve Research Lens | 2026-11-13 | Partly done, week 3, escalated |
+| A | Honest process images (dot-vote caption) | 2026-11-16 | Open, week 2 |
+| D | Hero picture matches the words; lead with shipped work | 2026-11-30 | Open (new) |
+| E | Fix stale build.py / README source of truth | 2026-11-30 | Open (new) |
+| 3 | Reorder home or rebuild curriculum case | 2026-11-13 | Done (curriculum demoted to archive) |
+| 5 | Proof line in hero; deliberate lead card | 2026-11-13 | Mostly done (JaiHind first) |
+| B | Design Quality contrast; Fit Check image sizes | 2026-11-16 | Contrast done; Fit Check lazy-loading open |
+| s1 | FindMe 28% method | 2026-11-13 | Open |
+| s2 | Money Anchor "6 of 8" | 2026-11-13 | Done, then case removed (see C) |
+| s3 | Magic Apron empty section | 2026-11-13 | Done |
+
+---
+
 ## 2026-11-16 (week 2)
 
 ### The uncomfortable truth first
