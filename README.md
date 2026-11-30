@@ -9,7 +9,8 @@ Designed by Siddhi Manche and coded with Claude Code, an AI coding assistant. Sh
 ## Structure
 
 ```
-index.html            Home: intro, about me, six case studies, journey, skills, contact
+index.html            Home: photography theme. Hero, about, journey, three featured case studies,
+                      more work, how I work, camera roll, contact. Images in assets/home/
 cases/*.html          One case study per project: the whole process step by step, with the
                       key decisions highlighted, results, "what I'd do now with AI", and feedback
 cases/full/*.html     Long versions of each case study, with the interactive coded prototypes
