@@ -36,6 +36,25 @@ a:focus-visible,button:focus-visible{outline:2px solid #F0A08A;outline-offset:4p
   .roll{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* feature zoom covers */
+.reel{position:relative;aspect-ratio:16/10;overflow:hidden;background:#E4DDD2}
+.reel .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.reel .wide{transform-origin:var(--fx) var(--fy);animation:reelWide 11s infinite}
+.reel .close{opacity:0;transform-origin:var(--cx) var(--cy);animation:reelClose 11s infinite}
+.reel .ring{position:absolute;border:3px solid #A8331B;border-radius:20px;box-shadow:0 0 0 8px rgba(168,51,27,0.14);opacity:0;animation:reelMark 11s infinite;pointer-events:none}
+.reel .cap{position:absolute;left:5%;top:50%;max-width:28%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;opacity:0;animation:reelCap 11s infinite}
+.reel .cap-lab{font-size:12px;letter-spacing:0.1em;color:#A8331B}
+.reel .cap-txt{font-size:20px;line-height:1.35;font-weight:600;color:#141210;text-wrap:balance}
+.reel-hud{position:absolute;left:16px;top:16px;font-size:12px;letter-spacing:0.1em;color:#5A524B;background:rgba(242,238,231,0.85);padding:4px 10px;border-radius:999px}
+.reel-hud .rec{color:#A8331B}
+@keyframes reelWide{0%{opacity:1;transform:scale(1);animation-timing-function:cubic-bezier(.45,0,.55,1)}30%{opacity:1;transform:scale(1.18);animation-timing-function:cubic-bezier(.22,1,.36,1)}38%{opacity:0;transform:scale(1.5)}88%{opacity:0;transform:scale(1)}96%,100%{opacity:1;transform:scale(1)}}
+@keyframes reelClose{0%,28%{opacity:0;transform:scale(1.12)}40%{opacity:1;transform:scale(1)}86%{opacity:1;transform:scale(1)}94%,100%{opacity:0;transform:scale(1)}}
+@keyframes reelMark{0%,44%{opacity:0;transform:scale(.97)}52%,84%{opacity:1;transform:scale(1)}90%,100%{opacity:0;transform:scale(1)}}
+@keyframes reelCap{0%,46%{opacity:0;transform:translateY(calc(-50% + 12px))}56%,84%{opacity:1;transform:translateY(-50%)}90%,100%{opacity:0;transform:translateY(-50%)}}
+.photo:hover .reel .shot{transition:none}
+@media (max-width:860px){.reel .cap{display:none}.reel-hud{left:8px;top:8px}}
+@media (prefers-reduced-motion:reduce){.reel .wide{animation:none;opacity:1;transform:none}.reel .close,.reel .ring,.reel .cap{animation:none;opacity:0}}
 </style>
 </head>
 <body>
@@ -166,7 +185,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #F0A08A;outline-offset:4p
 
     <div style="display: flex; flex-direction: column; gap: 120px; margin-top: 72px">
       <article>
-        <a class="photo" href="work/rewards.html" aria-label="Know your real price, keep every reward, view case study" style="display: block; overflow: hidden; border-radius: 4px; background: #E4DDD2"><img loading="lazy" decoding="async" src="assets/home/cover-rewards.jpg" alt="Three Rewards app screens: monthly spend, net price results for AirPods Pro 3, and a purchase timeline" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover"></a>
+        <a class="photo" href="work/rewards.html" aria-label="Know your real price, keep every reward, view case study" style="display: block; overflow: hidden; border-radius: 4px; background: #E4DDD2"><div class="reel" style="--fx: 51%; --fy: 53%; --cx: 62.6%; --cy: 49.2%"><img class="shot wide" loading="lazy" decoding="async" src="assets/home/cover-rewards.jpg" alt="Three Rewards app screens: monthly spend, net price results for AirPods Pro 3, and a purchase timeline"><img class="shot close" loading="lazy" decoding="async" src="assets/home/zoom-rewards.jpg" alt=""><span class="ring" aria-hidden="true" style="left: 35.4%; top: 21.5%; width: 54.5%; height: 55.5%"></span><span class="cap" aria-hidden="true"><span class="mono cap-lab">FEATURE · NET PRICE</span><span class="cap-txt">Your real price after every card and offer, before you pay.</span></span><span class="reel-hud mono" aria-hidden="true"><span class="rec">●</span> FEATURE ZOOM · 01</span></div></a>
         <div class="mono" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 14px; font-size: 12px; letter-spacing: 0.1em; color: #5A524B"><span>NO. 01 · AI EXPERIENCE DESIGN · FINTECH</span><span>PROTOTYPE · 2026</span></div>
         <p class="label" style="margin: 14px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; letter-spacing: 0.1em; color: #5A524B"><span style="color: #A8331B; font-weight: 600">AI IN THIS PROJECT</span><span style="border: 1px solid #CFC6BA; border-radius: 999px; padding: 4px 10px">Designed with Claude + Figma MCP</span><span style="border: 1px solid #CFC6BA; border-radius: 999px; padding: 4px 10px">Own design system</span><span style="border: 1px solid #CFC6BA; border-radius: 999px; padding: 4px 10px">AI agent people can trust</span></p>
         <div class="row" style="margin-top: 36px">
@@ -176,7 +195,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #F0A08A;outline-offset:4p
       </article>
 
       <article>
-        <a class="photo" href="work/fitcheck.html" aria-label="Fit Check: retail AI that checks before it answers, view case study" style="display: block; overflow: hidden; border-radius: 4px; background: #E4DDD2"><img loading="lazy" decoding="async" src="assets/home/cover-fitcheck.jpg" alt="Best Buy page with the redesigned Ask Blue assistant open beside it" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover"></a>
+        <a class="photo" href="work/fitcheck.html" aria-label="Fit Check: retail AI that checks before it answers, view case study" style="display: block; overflow: hidden; border-radius: 4px; background: #E4DDD2"><div class="reel" style="--fx: 75%; --fy: 59%; --cx: 64.5%; --cy: 57.3%"><img class="shot wide" loading="lazy" decoding="async" src="assets/home/cover-fitcheck.jpg" alt="Best Buy page with the redesigned Ask Blue assistant open beside it"><img class="shot close" loading="lazy" decoding="async" src="assets/home/zoom-fitcheck.jpg" alt=""><span class="ring" aria-hidden="true" style="left: 37.3%; top: 29.1%; width: 54.4%; height: 56.4%"></span><span class="cap" aria-hidden="true"><span class="mono cap-lab">FEATURE · CHECKED PICKS</span><span class="cap-txt">Only the picks that fit your TV, with the reasons shown.</span></span><span class="reel-hud mono" aria-hidden="true"><span class="rec">●</span> FEATURE ZOOM · 02</span></div></a>
         <div class="mono" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 14px; font-size: 12px; letter-spacing: 0.1em; color: #5A524B"><span>NO. 02 · AI ASSISTANT · RETAIL CONCEPT</span><span>CONCEPT · 2026</span></div>
         <p class="label" style="margin: 14px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; letter-spacing: 0.1em; color: #5A524B"><span style="color: #A8331B; font-weight: 600">AI IN THIS PROJECT</span><span style="border: 1px solid #CFC6BA; border-radius: 999px; padding: 4px 10px">Designed with Claude + Figma MCP</span><span style="border: 1px solid #CFC6BA; border-radius: 999px; padding: 4px 10px">One design system, 4 retail brands</span><span style="border: 1px solid #CFC6BA; border-radius: 999px; padding: 4px 10px">AI that checks before it answers</span></p>
         <div class="row" style="margin-top: 36px">
@@ -186,7 +205,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #F0A08A;outline-offset:4p
       </article>
 
       <article>
-        <a class="photo" href="work/ir2go.html" aria-label="Taking the IRS app's usability from 31 to 78, view case study" style="display: block; overflow: hidden; border-radius: 4px; background: #E4DDD2"><img loading="lazy" decoding="async" src="assets/home/cover-ir2go.jpg" alt="Three redesigned IRS2Go screens: welcome, refund status form and return received" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover"></a>
+        <a class="photo" href="work/ir2go.html" aria-label="Taking the IRS app's usability from 31 to 78, view case study" style="display: block; overflow: hidden; border-radius: 4px; background: #E4DDD2"><div class="reel" style="--fx: 75%; --fy: 31%; --cx: 66.9%; --cy: 33.8%"><img class="shot wide" loading="lazy" decoding="async" src="assets/home/cover-ir2go.jpg" alt="Three redesigned IRS2Go screens: welcome, refund status form and return received"><img class="shot close" loading="lazy" decoding="async" src="assets/home/zoom-ir2go.jpg" alt=""><span class="ring" aria-hidden="true" style="left: 47.4%; top: 29.6%; width: 39.0%; height: 8.4%"></span><span class="cap" aria-hidden="true"><span class="mono cap-lab">FEATURE · REFUND TIMELINE</span><span class="cap-txt">Refund status as a three step timeline. No dead ends.</span></span><span class="reel-hud mono" aria-hidden="true"><span class="rec">●</span> FEATURE ZOOM · 03</span></div></a>
         <div class="mono" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 14px; font-size: 12px; letter-spacing: 0.1em; color: #5A524B"><span>NO. 03 · GOV TECH · ACCESSIBILITY</span><span>HCI COURSE · 2025</span></div>
         <p class="label" style="margin: 14px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; letter-spacing: 0.1em; color: #5A524B"><span style="color: #A8331B; font-weight: 600">AI IN THIS PROJECT</span><span style="border: 1px solid #CFC6BA; border-radius: 999px; padding: 4px 10px">Research papers synthesized with AI</span><span style="border: 1px solid #CFC6BA; border-radius: 999px; padding: 4px 10px">350+ reviews and posts analysed</span></p>
         <div class="row" style="margin-top: 36px">
@@ -231,7 +250,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #F0A08A;outline-offset:4p
 <section id="roll" style="background: #141210; padding: 128px 0 0">
   <div style="max-width: 1200px; margin: 0 auto; padding: 0 40px 48px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px">
     <div>
-      <p class="label" style="margin: 0; font-size: 12px; letter-spacing: 0.1em; color: #F0A08A">CAMERA ROLL</p>
+      <p class="label" style="margin: 0; font-size: 12px; letter-spacing: 0.1em; color: #F0A08A">SIDE QUEST · CAMERA ROLL</p>
       <h2 style="margin: 16px 0 0; font-size: 56px; line-height: 1; letter-spacing: -0.03em; font-weight: 700">The other side of the lens.</h2>
     </div>
     <p style="margin: 0; max-width: 380px; font-size: 16px; line-height: 1.6; color: #CFC7BC">When I'm not designing, I'm behind a camera, noticing light, cities and the small details screens forget to show.</p>
