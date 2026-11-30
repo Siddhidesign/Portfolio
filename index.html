@@ -37,7 +37,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:0}
 .skip{position:absolute;left:-9999px;top:12px;z-index:70;background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:999px}.skip:focus{left:16px}
 body{margin:0}
 /* Nav */
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid transparent}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 97%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid transparent}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
 header .in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
 .logo{font-weight:700;text-decoration:none;font-size:17px;letter-spacing:-.01em}
@@ -107,12 +107,21 @@ h2{margin:0;font-weight:700;font-size:clamp(40px,5vw,64px);line-height:1;letter-
 
 /* Frames: number-led case cards */
 .cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.case{--c:#1B1816;--t:#F2EEE7;--s:rgba(242,238,231,.72);background:var(--c);color:var(--t);border-radius:24px;padding:28px;display:flex;flex-direction:column;min-height:440px;position:relative;overflow:hidden;border:1px solid transparent}
+.case{--c:#1B1816;--t:#F2EEE7;--s:rgba(242,238,231,.72);background:var(--c);color:var(--t);border-radius:24px;padding:28px;display:flex;flex-direction:column;min-height:0;position:relative;overflow:hidden;border:1px solid transparent}
 .case.light{--c:var(--surface);--t:var(--fg);--s:var(--muted);border-color:var(--line)}
 .case .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .case .brand{font-weight:700;font-size:20px;letter-spacing:-.01em;line-height:1.1}
 .case .brand small{display:block;font-weight:400;font-size:14px;color:var(--s);margin-top:4px}
 .case .n{color:var(--s)}
+.case .screen{position:relative;display:block;margin:20px 0 4px;border-radius:14px;overflow:hidden;aspect-ratio:16/10;max-width:100%;background:rgba(0,0,0,.25);box-shadow:0 18px 40px -24px rgba(0,0,0,.6)}
+.case.light .screen{background:var(--soft);border:1px solid var(--line)}
+.case .screen img,.case .screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.case .screen video{object-position:50% 50%}
+.case .screen:hover img,.case .screen:hover video{transform:scale(1.03)}
+.case .screen .go{position:absolute;right:12px;bottom:12px;font:500 13px/1 var(--sans);padding:9px 13px;border-radius:999px;background:rgba(242,238,231,.95);color:#15120F;opacity:0;translate:0 6px;transition:opacity .25s,translate .25s}
+.case .screen:hover .go,.case .screen:focus-visible .go{opacity:1;translate:0 0}
+@media (hover:none){.case .screen .go{opacity:1;translate:0 0}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .big{margin-top:auto;padding-top:28px;font-weight:500;font-size:clamp(56px,7vw,92px);line-height:.95;letter-spacing:-.045em;white-space:nowrap}
 .big .ar{font-weight:400;opacity:.85}
 .case h3{margin:14px 0 0;font-weight:500;font-size:clamp(19px,1.8vw,23px);line-height:1.25;letter-spacing:-.01em;max-width:30ch}
@@ -251,7 +260,7 @@ dialog button{font:500 14px var(--sans);background:#F2EEE7;color:#121010;border:
   .vf{aspect-ratio:16/10}.vf video{object-position:50% 50%}
   .sh{grid-template-columns:minmax(0,1fr)}
   .cases{grid-template-columns:minmax(0,1fr)}
-  .case{min-height:380px}
+  .case{min-height:0}
   .archive{grid-template-columns:minmax(0,1fr)}
   .row{grid-template-columns:minmax(0,1fr) auto}
   .row .ti{grid-column:1}.row p{grid-column:1 / -1}.row .yr{grid-row:1;grid-column:2}
@@ -308,6 +317,7 @@ dialog button{font:500 14px var(--sans);background:#F2EEE7;color:#121010;border:
   <div class="cases">
     <article class="case rv" style="--c:#5A1820">
       <div class="top"><div class="brand">JaiHind-India<small>Internal portal · 10 stores</small></div><span class="tagok">● SHIPPED</span></div>
+      <a class="screen" href="work/jaihind.html" data-cur="Open" aria-label="Open the case: JaiHind staff dashboard with order and sales trends"><img src="assets/home/jaihind-dash.jpg" alt="JaiHind staff dashboard with order and sales trends" loading="lazy"><span class="go">Open the case →</span></a>
       <div class="big">2–3<span class="ar"> → </span>7–8</div>
       <h3>Supplier orders a day, once ordering moved from phone calls into one portal.</h3>
       <div class="meta">Product UX Designer · 2023 to 2024 · 27% fewer employee errors</div>
@@ -315,6 +325,7 @@ dialog button{font:500 14px var(--sans);background:#F2EEE7;color:#121010;border:
     </article>
     <article class="case rv light">
       <div class="top"><div class="brand">IRS2Go<small>Gov tech · accessibility</small></div><span class="n mono">02 / 04</span></div>
+      <a class="screen" href="work/ir2go.html" data-cur="Open" aria-label="Open the case: IRS2Go redesign running: refund form to status timeline"><video class="cv" src="assets/home/loop-ir2go.mp4" poster="assets/home/loop-ir2go.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="sr">IRS2Go redesign running: refund form to status timeline</span><span class="go">Open the case →</span></a>
       <div class="big">31<span class="ar"> → </span>78</div>
       <h3>Usability score after rebuilding refund, payment and tax-help flows.</h3>
       <div class="meta">HCI course · 2025 · a 2.8-star app where 45% quit mid-task</div>
@@ -322,6 +333,7 @@ dialog button{font:500 14px var(--sans);background:#F2EEE7;color:#121010;border:
     </article>
     <article class="case rv" style="--c:#183A2D">
       <div class="top"><div class="brand">Rewards<small>AI agent · fintech</small></div><span class="tagtry">PROTOTYPE</span></div>
+      <a class="screen" href="work/rewards.html" data-cur="Open" aria-label="Open the case: Rewards prototype running: search to real price"><video class="cv" src="assets/home/loop-rewards.mp4" poster="assets/home/loop-rewards.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="sr">Rewards prototype running: search to real price</span><span class="go">Open the case →</span></a>
       <div class="big">8 of 8</div>
       <h3>Pain points from my research, each one answered by the agent before you pay.</h3>
       <div class="meta">Designed with Claude + Figma MCP · 2026 · not tested yet</div>
@@ -329,6 +341,7 @@ dialog button{font:500 14px var(--sans);background:#F2EEE7;color:#121010;border:
     </article>
     <article class="case rv" style="--c:#16296A">
       <div class="top"><div class="brand">Fit Check<small>Retail AI · concept</small></div><span class="tagtry">CONCEPT</span></div>
+      <a class="screen" href="work/fitcheck.html" data-cur="Open" aria-label="Open the case: Fit Check redesign running on Best Buy"><video class="cv" src="assets/home/loop-fitcheck.mp4" poster="assets/home/loop-fitcheck.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="sr">Fit Check redesign running on Best Buy</span><span class="go">Open the case →</span></a>
       <div class="big">4<span class="ar"> → </span>1</div>
       <h3>Retailers, one component set: Best Buy, Walmart, Home Depot and Target.</h3>
       <div class="meta">2026 · AI that asks only what changes the answer</div>
@@ -531,6 +544,13 @@ if(fine){
   document.addEventListener('mousedown',function(){vfc.classList.add('down')});document.addEventListener('mouseup',function(){vfc.classList.remove('down')});
   (function loop(){cx+=(tx-cx)*.22;cy+=(ty-cy)*.22;vfc.style.transform='translate('+cx.toFixed(1)+'px,'+cy.toFixed(1)+'px)';if(!motionOn)vfc.classList.remove('on');requestAnimationFrame(loop)})();
 }
+
+/* Case screens: play on hover (mouse) or while on screen (touch); still when motion is off */
+(function(){var cvs=[].slice.call(document.querySelectorAll('video.cv'));var fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  function go(v){if(root.classList.contains('anim'))v.play().catch(function(){})}
+  cvs.forEach(function(v){var a=v.closest('.case');if(fine){a.addEventListener('mouseenter',function(){go(v)});a.addEventListener('mouseleave',function(){v.pause()});a.addEventListener('focusin',function(){go(v)});a.addEventListener('focusout',function(){v.pause()})}});
+  if(!fine&&'IntersectionObserver'in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?go(e.target):e.target.pause()})},{threshold:.6});cvs.forEach(function(v){io.observe(v)})}
+})();
 /* Shutter on anything that opens, plays or copies */
 document.addEventListener('click',function(e){var t=e.target.closest('[data-cur="Open"],[data-cur="Play"],[data-cur="View"],[data-cur="Copy"]');if(t)sfx('shutter')},true);
 
