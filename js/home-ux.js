@@ -139,7 +139,9 @@
     if (lb || typeof HTMLDialogElement === 'undefined') return;
     lb = el('dialog', 'lb'); lb.setAttribute('aria-label', 'Enlarged image');
     var fig = el('figure'), img = el('img'), cap = el('figcaption');
-    fig.appendChild(img); fig.appendChild(cap); lb.appendChild(fig);
+    var vid = el('video'); vid.controls = true; vid.loop = true; vid.muted = true; vid.playsInline = true; vid.hidden = true;
+    fig.appendChild(img); fig.appendChild(vid); fig.appendChild(cap); lb.appendChild(fig);
+    lb._vid = vid;
     var close = el('button', 'lb-btn lb-close', 'Close'); close.type = 'button';
     var prev = el('button', 'lb-btn lb-prev', '←'); prev.type = 'button'; prev.setAttribute('aria-label', 'Previous photo');
     var next = el('button', 'lb-btn lb-next', '→'); next.type = 'button'; next.setAttribute('aria-label', 'Next photo');
@@ -155,12 +157,20 @@
       if (e.key === 'ArrowLeft') show(lbIndex - 1);
       if (e.key === 'ArrowRight') show(lbIndex + 1);
     });
-    lb.addEventListener('close', function () { if (lbReturn) lbReturn.focus({ preventScroll: true }); });
+    lb.addEventListener('close', function () { lb._vid.pause(); if (lbReturn) lbReturn.focus({ preventScroll: true }); });
   }
   function show(i) {
     lbIndex = (i + lbList.length) % lbList.length;
     var item = lbList[lbIndex];
-    lb._img.src = item.src; lb._img.alt = item.alt; lb._cap.textContent = item.caption;
+    var isVid = !!item.video;
+    lb._img.hidden = isVid; lb._vid.hidden = !isVid;
+    if (isVid) {
+      lb._vid.poster = item.poster || ''; lb._vid.src = item.video; lb._vid.setAttribute('aria-label', item.alt);
+      if (!reduced) { var p = lb._vid.play(); if (p && p.catch) p.catch(function () {}); }
+    } else {
+      lb._vid.pause(); lb._img.src = item.src; lb._img.alt = item.alt;
+    }
+    lb._cap.textContent = item.caption;
   }
   function openLightbox(list, i, from) {
     buildLightbox();
@@ -172,29 +182,33 @@
     lb.querySelector('.lb-close').focus();
   }
 
-  // ---------- Work covers: expand button, play on screen for touch ----------
+  // ---------- Work covers: real prototype loops ----------
+  // Desktop: play while hovered or focused. Touch: play while on screen. Reduced motion: poster only.
   document.querySelectorAll('#work article').forEach(function (art) {
-    var reel = art.querySelector('.reel');
+    var reel = art.querySelector('.reel'), link = art.querySelector('.photo');
     if (!reel) return;
-    var close = reel.querySelector('.close'), wide = reel.querySelector('.wide');
-    var lab = reel.querySelector('.cap-lab'), txt = reel.querySelector('.cap-txt');
-    var caption = (lab ? lab.textContent + ' · ' : '') + (txt ? txt.textContent : '');
+    var video = reel.querySelector('video.loop');
+    var title = art.querySelector('h3') ? art.querySelector('h3').textContent : 'Feature walkthrough';
+    if (video && !reduced) {
+      var play = function () { var p = video.play(); if (p && p.catch) p.catch(function () {}); };
+      var stop = function () { video.pause(); };
+      if (finePointer && link) {
+        link.addEventListener('mouseenter', play); link.addEventListener('mouseleave', stop);
+        link.addEventListener('focus', play); link.addEventListener('blur', stop);
+      } else if (hasIO) {
+        new IntersectionObserver(function (es) { es[0].isIntersecting ? play() : stop(); }, { threshold: 0.5 }).observe(reel);
+      }
+    }
     var b = el('button', 'reel-expand', 'Expand ⤢'); b.type = 'button';
-    b.setAttribute('aria-label', 'Expand feature close-up: ' + (txt ? txt.textContent : ''));
+    b.setAttribute('aria-label', 'Watch the walkthrough full screen: ' + title);
     b.addEventListener('click', function () {
-      openLightbox([
-        { src: close.currentSrc || close.src, alt: txt ? txt.textContent : 'Feature close-up', caption: caption },
-        { src: wide.currentSrc || wide.src, alt: wide.alt, caption: wide.alt }
-      ], 0, b);
+      if (video) {
+        video.pause();
+        openLightbox([{ video: video.currentSrc || video.src, poster: video.poster, alt: title, caption: title + ' · real screens from my Figma prototype' }], 0, b);
+      }
     });
     art.appendChild(b);
   });
-  if (hasIO) {
-    var reelObs = new IntersectionObserver(function (es) {
-      es.forEach(function (en) { en.target.classList.toggle('inview', en.isIntersecting); });
-    }, { threshold: 0.35 });
-    document.querySelectorAll('.reel').forEach(function (r) { reelObs.observe(r); });
-  }
 
   // ---------- Camera roll: open any photo ----------
   var rollFigs = Array.prototype.slice.call(document.querySelectorAll('#roll .roll figure'));
