@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siddhi's City · Play · Siddhi Manche</title>
+<meta name="description" content="A small playable city. Walk to a building to open a project.">
+<style>
+:root { --cream:#F2EEE7; --ink:#141210; --coral:#F0A08A; --lime:#C8F169; }
+* { box-sizing: border-box; }
+html, body { margin:0; height:100%; background:var(--ink); color:var(--cream); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; overflow:hidden; }
+canvas { display:block; width:100vw; height:100vh; touch-action:none; cursor:pointer; }
+.hud { position:fixed; left:16px; right:16px; top:16px; display:flex; justify-content:space-between; align-items:flex-start; gap:12px; pointer-events:none; }
+.hud > * { pointer-events:auto; }
+.panel { background:rgba(20,18,16,.86); border:1px solid rgba(242,238,231,.22); border-radius:12px; padding:12px 16px; font-size:15px; line-height:1.4; max-width:360px; }
+.panel b { display:block; color:var(--lime); font-size:11px; letter-spacing:.1em; text-transform:uppercase; margin-bottom:4px; }
+.panel small { display:block; color:#CFC7BC; font-size:12px; margin-top:6px; }
+.btn { display:inline-block; background:var(--cream); color:var(--ink); border:0; border-radius:999px; padding:11px 18px; font:600 14px/1 system-ui, sans-serif; text-decoration:none; cursor:pointer; }
+.btn.ghost { background:transparent; color:var(--cream); border:1.5px solid var(--cream); }
+.btn:focus-visible, a:focus-visible { outline:3px solid var(--coral); outline-offset:3px; }
+#prompt { position:fixed; left:50%; bottom:110px; transform:translateX(-50%); background:var(--lime); color:var(--ink); border:0; border-radius:999px; padding:14px 22px; font:700 15px/1 system-ui, sans-serif; cursor:pointer; box-shadow:0 8px 24px rgba(0,0,0,.35); }
+#prompt[hidden] { display:none; }
+#card { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); width:min(460px, calc(100vw - 32px)); background:var(--cream); color:var(--ink); border-radius:16px; padding:22px; box-shadow:0 24px 60px rgba(0,0,0,.45); display:none; }
+#card.on { display:block; }
+#card .k { font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#6b5e52; }
+#card h2 { margin:8px 0 8px; font-size:26px; line-height:1.1; }
+#card p { margin:0 0 16px; font-size:16px; line-height:1.5; }
+.row { display:flex; gap:10px; flex-wrap:wrap; }
+#card .btn { background:var(--ink); color:var(--cream); }
+#card .btn.ghost { background:transparent; color:var(--ink); border-color:var(--ink); }
+#list { position:fixed; right:16px; bottom:16px; width:min(320px, calc(100vw - 32px)); background:rgba(20,18,16,.94); border:1px solid rgba(242,238,231,.22); border-radius:14px; padding:16px; display:none; }
+#list.on { display:block; }
+#list ul { list-style:none; margin:10px 0 0; padding:0; display:grid; gap:8px; }
+#list a { color:var(--cream); font-weight:600; }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+@media (max-width: 600px) {
+  .hud { flex-direction:column; align-items:stretch; }
+  .panel { max-width:none; font-size:14px; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="c" role="img" aria-label="A small top-down city. Walk to a building to open a project. Use the project list if you prefer."></canvas>
+
+<div class="hud">
+  <div class="panel" id="mission" aria-live="polite">
+    <b>Mission</b>
+    <span>Loading</span>
+    <small>Arrow keys or WASD to walk. Click or tap to move. E to enter or talk.</small>
+  </div>
+  <div class="row">
+    <button class="btn ghost" id="listBtn" aria-expanded="false" aria-controls="list">All projects</button>
+    <a class="btn ghost" href="../index.html">Back to portfolio</a>
+  </div>
+</div>
+
+<button id="prompt" hidden>Enter</button>
+
+<div id="card" role="dialog" aria-modal="false" aria-labelledby="cardTitle"></div>
+
+<nav id="list" aria-label="All projects">
+  <p class="k" style="margin:0;color:var(--lime)">Projects</p>
+  <ul>
+    <li><a href="../work/rewards.html">Rewards · AI shopping agent</a></li>
+    <li><a href="../work/fitcheck.html">Fit Check · Retail AI</a></li>
+    <li><a href="../work/ir2go.html">IRS2Go · Accessibility</a></li>
+    <li><a href="../work/jaihind.html">JaiHind · Internal CRM</a></li>
+  </ul>
+</nav>
+
+<script>
+(function () {
+  'use strict';
+
+  var WORLD = { w: 1600, h: 1000 };
+  var PROJECTS = [
+    { id:'rewards',  name:'Rewards',  sub:'AI shopping agent · Fintech concept', result:'All 8 research pain points covered in a working prototype. Not tested with users yet.', url:'../work/rewards.html',  x:160,  y:170, w:260, h:190, color:'#F0A08A' },
+    { id:'fitcheck', name:'Fit Check', sub:'Retail AI · Four retailers',          result:'One component set for four retail brands, one mode each.',                              url:'../work/fitcheck.html', x:1180, y:170, w:260, h:190, color:'#C8F169' },
+    { id:'ir2go',    name:'IRS2Go',   sub:'Government tech · Accessibility',     result:'Usability score went from 31.3 to 78.25 (SUS) after the redesign.',                     url:'../work/ir2go.html',    x:160,  y:620, w:260, h:190, color:'#9CC9E8' },
+    { id:'jaihind',  name:'JaiHind',  sub:'Internal CRM and inventory',          result:'Supplier orders rose from 2 to 3 a day to 7 to 8 a day.',                                url:'../work/jaihind.html',  x:1180, y:620, w:260, h:190, color:'#E9C46A' }
+  ];
+  var ROney = { x: 800, y: 300 };
+  var START = { x: 800, y: 700 };
+
+  var cv = document.getElementById('c');
+  var ctx = cv.getContext('2d');
+  var W = 0, H = 0, DPR = 1;
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var card = document.getElementById('card');
+  var prompt = document.getElementById('prompt');
+  var mission = document.querySelector('#mission span');
+  var list = document.getElementById('list');
+  var listBtn = document.getElementById('listBtn');
+
+  var P = { x: START.x, y: START.y, face: 1, target: null };
+  var camX = 0, camY = 0;
+  var keys = {};
+  var visited = {};
+
+  // Traffic and pedestrians: decoration that follows GTA's street life
+  var cars = [
+    { x: 100,  y: 470, v: 120,  c: '#C8F169' },
+    { x: 900,  y: 530, v: -140, c: '#9CC9E8' },
+    { x: 1400, y: 470, v: 95,   c: '#E9C46A' }
+  ];
+  var peds = [
+    { x: 300,  y: 590, v: 40,  c: '#F0A08A' },
+    { x: 1000, y: 410, v: -36, c: '#C8F169' },
+    { x: 560,  y: 410, v: 52,  c: '#F2EEE7' },
+    { x: 1250, y: 590, v: -44, c: '#9CC9E8' }
+  ];
+
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = W * DPR; cv.height = H * DPR;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
+  function doorOf(b) { return { x: b.x + b.w / 2 - 34, y: b.y + b.h + 4, w: 68, h: 18 }; }
+  function inRect(px, py, r) { return px >= r.x && px <= r.x + r.w && py >= r.y && py <= r.y + r.h; }
+
+  function nearDoor() {
+    for (var i = 0; i < PROJECTS.length; i++) {
+      var d = doorOf(PROJECTS[i]);
+      if (dist({ x: P.x, y: P.y + 6 }, { x: d.x + d.w / 2, y: d.y + d.h / 2 }) < 42) return PROJECTS[i];
+    }
+    return null;
+  }
+
+  // Collisions: the player's box can't enter a building body.
+  function hits(px, py) {
+    var bx = { x: px - 11, y: py - 4, w: 22, h: 20 };
+    for (var i = 0; i < PROJECTS.length; i++) {
+      var b = PROJECTS[i];
+      if (bx.x < b.x + b.w && bx.x + bx.w > b.x && bx.y < b.y + b.h && bx.y + bx.h > b.y) return true;
+    }
+    return false;
+  }
+  function moveAxis(dx, dy) {
+    var nx = P.x + dx, ny = P.y + dy;
+    if (nx < 20 || nx > WORLD.w - 20 || ny < 20 || ny > WORLD.h - 20) return;
+    if (!hits(nx, ny)) { P.x = nx; P.y = ny; }
+  }
+
+  // Cards
+  function showCard(html, focusSel) {
+    card.innerHTML = html;
+    card.classList.add('on');
+    var f = card.querySelector(focusSel || 'a, button');
+    if (f) f.focus();
+  }
+  function closeCard() {
+    if (!card.classList.contains('on')) return;
+    card.classList.remove('on');
+    card.innerHTML = '';
+  }
+  function openProject(b) {
+    visited[b.id] = true;
+    updateMission();
+    showCard(
+      '<span class="k">' + b.sub + '</span>' +
+      '<h2 id="cardTitle">' + b.name + '</h2>' +
+      '<p>' + b.result + '</p>' +
+      '<div class="row">' +
+        '<a class="btn" href="' + b.url + '">Open case study</a>' +
+        '<button class="btn ghost" type="button" data-close>Keep walking</button>' +
+      '</div>'
+    );
+  }
+  function talkRoney() {
+    showCard(
+      '<span class="k">Roney · your guide</span>' +
+      '<h2 id="cardTitle">Walk to a building.</h2>' +
+      '<p>Each door opens one project. I check the facts before I answer, so the numbers on each card come from the case study.</p>' +
+      '<div class="row"><button class="btn" type="button" data-close>Got it</button></div>',
+      'button'
+    );
+  }
+
+  card.addEventListener('click', function (e) {
+    if (e.target.hasAttribute('data-close')) closeCard();
+  });
+  listBtn.addEventListener('click', function () {
+    var open = list.classList.toggle('on');
+    listBtn.setAttribute('aria-expanded', String(open));
+  });
+  prompt.addEventListener('click', interact);
+
+  function interact() {
+    if (card.classList.contains('on')) return;
+    var d = nearDoor();
+    if (d) { openProject(d); return; }
+    if (dist(P, ROney) < 110) talkRoney();
+  }
+
+  function updateMission() {
+    var left = PROJECTS.filter(function (p) { return !visited[p.id]; });
+    mission.textContent = left.length
+      ? 'Visit ' + left.length + ' more: ' + left.map(function (p) { return p.name; }).join(', ')
+      : 'All four projects visited. Ask Roney anything, or use the list.';
+  }
+  updateMission();
+
+  function updatePrompt() {
+    if (card.classList.contains('on')) { prompt.hidden = true; return; }
+    var d = nearDoor();
+    if (d) { prompt.hidden = false; prompt.textContent = 'Enter ' + d.name + ' (E)'; return; }
+    if (dist(P, ROney) < 110) { prompt.hidden = false; prompt.textContent = 'Talk to Roney (E)'; return; }
+    prompt.hidden = true;
+  }
+
+  // Input
+  window.addEventListener('keydown', function (e) {
+    var k = e.key.toLowerCase();
+    keys[k] = true;
+    if (k === 'escape') closeCard();
+    if (k === 'e' || k === 'enter') { if (!e.target.matches || !e.target.matches('button, a')) interact(); }
+    if (k.indexOf('arrow') === 0 || k === ' ') e.preventDefault();
+  });
+  window.addEventListener('keyup', function (e) { keys[e.key.toLowerCase()] = false; });
+
+  cv.addEventListener('pointerdown', function (e) {
+    var wx = e.clientX + camX, wy = e.clientY + camY;
+    closeCard();
+    P.target = { x: wx, y: wy };
+  });
+
+  function update(dt) {
+    var ix = 0, iy = 0;
+    if (keys['arrowleft'] || keys['a']) ix -= 1;
+    if (keys['arrowright'] || keys['d']) ix += 1;
+    if (keys['arrowup'] || keys['w']) iy -= 1;
+    if (keys['arrowdown'] || keys['s']) iy += 1;
+
+    if (ix || iy) P.target = null;
+    if (!ix && !iy && P.target) {
+      var dx = P.target.x - P.x, dy = P.target.y - P.y, d = Math.hypot(dx, dy);
+      if (d < 6) P.target = null;
+      else { ix = dx / d; iy = dy / d; }
+    }
+
+    var len = Math.hypot(ix, iy) || 1;
+    var sp = 230 * dt;
+    var mx = ix / len * sp, my = iy / len * sp;
+    if (mx) P.face = mx > 0 ? 1 : -1;
+    P.moving = !!(ix || iy);
+    moveAxis(mx, 0);
+    moveAxis(0, my);
+  }
+
+  function updateTraffic(dt) {
+    cars.forEach(function (c) {
+      c.x += c.v * dt;
+      if (c.x > WORLD.w + 40) c.x = -40;
+      if (c.x < -40) c.x = WORLD.w + 40;
+    });
+    peds.forEach(function (p) {
+      p.x += p.v * dt;
+      if (p.x > WORLD.w - 40 || p.x < 40) p.v = -p.v;
+    });
+  }
+
+  // Drawing
+  function rr(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function drawWorld() {
+    ctx.fillStyle = '#5E7F5A';
+    ctx.fillRect(0, 0, WORLD.w, WORLD.h);
+    ctx.fillStyle = '#8E8A82';
+    ctx.fillRect(0, 420, WORLD.w, 160);
+    ctx.fillRect(720, 0, 160, WORLD.h);
+    ctx.fillStyle = '#3B3A38';
+    ctx.fillRect(0, 440, WORLD.w, 120);
+    ctx.fillRect(740, 0, 120, WORLD.h);
+    ctx.strokeStyle = '#F2EEE7';
+    ctx.lineWidth = 3;
+    ctx.setLineDash([22, 18]);
+    ctx.beginPath();
+    ctx.moveTo(0, 500); ctx.lineTo(WORLD.w, 500);
+    ctx.moveTo(800, 0); ctx.lineTo(800, WORLD.h);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  function drawBuildings() {
+    PROJECTS.forEach(function (b) {
+      ctx.fillStyle = 'rgba(0,0,0,.28)';
+      rr(b.x + 8, b.y + 10, b.w, b.h, 14); ctx.fill();
+      ctx.fillStyle = b.color;
+      rr(b.x, b.y, b.w, b.h, 14); ctx.fill();
+      ctx.strokeStyle = '#141210'; ctx.lineWidth = 4; ctx.stroke();
+      ctx.fillStyle = 'rgba(20,18,16,.12)';
+      rr(b.x + 18, b.y + 18, b.w - 36, b.h - 36, 10); ctx.fill();
+      ctx.fillStyle = '#141210';
+      ctx.font = '700 22px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(b.name, b.x + b.w / 2, b.y + b.h / 2 + 8);
+      var d = doorOf(b);
+      ctx.fillStyle = visited[b.id] ? '#C8F169' : '#F2EEE7';
+      rr(d.x, d.y, d.w, d.h, 6); ctx.fill();
+      ctx.lineWidth = 2; ctx.stroke();
+    });
+  }
+
+  // Roney: the price tag from the Rewards bot, cream body, lime fill
+  function drawRoney(t) {
+    var bob = reduced ? 0 : Math.sin(t / 420) * 3;
+    var x = ROney.x, y = ROney.y + bob;
+    ctx.fillStyle = 'rgba(0,0,0,.28)';
+    ctx.beginPath(); ctx.ellipse(x, ROney.y + 52, 34, 10, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.save();
+    rr(x - 34, y - 46, 68, 92, 30);
+    ctx.fillStyle = '#F2EEE7'; ctx.fill();
+    ctx.clip();
+    ctx.fillStyle = '#C8F169';
+    ctx.fillRect(x - 40, y + 4, 80, 60);
+    ctx.restore();
+    ctx.fillStyle = '#0F2A22';
+    rr(x - 16, y - 16, 6, 12, 3); ctx.fill();
+    rr(x + 10, y - 16, 6, 12, 3); ctx.fill();
+    ctx.strokeStyle = '#0F2A22'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(x, y + 2, 10, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+  }
+
+  function drawCars() {
+    cars.forEach(function (c) {
+      ctx.fillStyle = 'rgba(0,0,0,.3)';
+      rr(c.x - 22, 470 - 10 + (c.y - 470) + 6, 46, 24, 6); ctx.fill();
+      ctx.fillStyle = c.c;
+      rr(c.x - 22, c.y - 12, 44, 24, 6); ctx.fill();
+      ctx.fillStyle = 'rgba(20,18,16,.6)';
+      rr(c.x - 8, c.y - 8, 16, 16, 3); ctx.fill();
+    });
+  }
+
+  function drawPeds() {
+    peds.forEach(function (p) {
+      ctx.fillStyle = p.c;
+      rr(p.x - 6, p.y - 2, 12, 16, 5); ctx.fill();
+      ctx.fillStyle = '#E0B08A';
+      ctx.beginPath(); ctx.arc(p.x, p.y - 8, 6, 0, Math.PI * 2); ctx.fill();
+    });
+  }
+
+  // The character: a woman in a coral dress, drawn from shapes
+  function drawPlayer(t) {
+    var walk = P.moving && !reduced ? Math.sin(t / 90) : 0;
+    var x = P.x, y = P.y, f = P.face;
+    ctx.fillStyle = 'rgba(0,0,0,.32)';
+    ctx.beginPath(); ctx.ellipse(x, y + 18, 15, 6, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#2B2A38';
+    ctx.fillRect(x - 7 + walk * 2, y + 6, 5, 12);
+    ctx.fillRect(x + 2 - walk * 2, y + 6, 5, 12);
+    ctx.fillStyle = '#F0A08A';
+    ctx.beginPath();
+    ctx.moveTo(x - 8, y - 8); ctx.lineTo(x + 8, y - 8);
+    ctx.lineTo(x + 15, y + 10); ctx.lineTo(x - 15, y + 10);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#E0B08A';
+    ctx.beginPath(); ctx.arc(x, y - 16, 9, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#2A1D16';
+    ctx.beginPath(); ctx.arc(x, y - 18, 10, Math.PI, 0); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(x - 9 * f, y - 12, 4, 9, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#141210';
+    ctx.beginPath(); ctx.arc(x + 3 * f, y - 16, 1.4, 0, Math.PI * 2); ctx.fill();
+  }
+
+  function draw(t) {
+    var maxX = WORLD.w - W, maxY = WORLD.h - H;
+    camX = maxX > 0 ? Math.min(Math.max(P.x - W / 2, 0), maxX) : maxX / 2;
+    camY = maxY > 0 ? Math.min(Math.max(P.y - H / 2, 0), maxY) : maxY / 2;
+    ctx.setTransform(DPR, 0, 0, DPR, -camX * DPR, -camY * DPR);
+    ctx.textBaseline = 'middle';
+    drawWorld();
+    drawBuildings();
+    drawRoney(t);
+    drawCars();
+    drawPeds();
+    drawPlayer(t);
+    updatePrompt();
+  }
+
+  var last = performance.now();
+  function frame(t) {
+    var dt = Math.min((t - last) / 1000, 0.05);
+    last = t;
+    update(dt);
+    updateTraffic(dt);
+    draw(t);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
