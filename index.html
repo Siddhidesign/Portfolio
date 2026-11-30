@@ -3,275 +3,531 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Siddhi Manche · UX Researcher and AI Experience Designer</title>
-<meta name="description" content="UX researcher and designer. I turn manual, messy workflows into clear products, and now I design AI products and features. Photography taught me to notice first, then frame.">
-<meta property="og:title" content="Siddhi Manche · UX Researcher and AI Experience Designer">
-<meta property="og:description" content="UX researcher and designer. I turn manual, messy workflows into clear products, and now I design AI products and features. Photography taught me to notice first, then frame.">
-<meta property="og:image" content="assets/home/hero.jpg">
-<meta name="theme-color" content="#141210">
+<title>Siddhi Manche · UX Researcher and Designer for Workflow and AI Products</title>
+<meta name="description" content="UX researcher and designer for teams building workflow tools and AI products. IRS app usability raised from 31.3 to 78.25. Open to US roles.">
+<link rel="canonical" href="https://siddhidesign.github.io/Portfolio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Siddhi Manche · UX Researcher and Designer">
+<meta property="og:description" content="I turn messy workflows into products people actually finish.">
+<meta property="og:image" content="https://siddhidesign.github.io/Portfolio/assets/home/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#131209">
 <link rel="icon" href="assets/favicon.svg">
+<script>document.documentElement.classList.add("js")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-.skip{position:absolute;left:-9999px;top:12px;z-index:50;background:#F2EEE7;color:#141210;padding:12px 18px;border-radius:999px;font-weight:700}.skip:focus{left:16px}
-main:focus{outline:none}
-body{margin:0;background:#141210}
-a{color:inherit}a:hover{opacity:.85}
-a:focus-visible,button:focus-visible{outline:2px solid #F0A08A;outline-offset:4px;border-radius:2px}
-.grain{position:relative}.grain::after{content:"";position:absolute;inset:0;background:url(assets/home/grain.svg);opacity:.22;mix-blend-mode:overlay;pointer-events:none}
-.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
-@keyframes blink{50%{opacity:.15}}.rec{animation:blink 1.4s steps(1) infinite}
-.row{display:flex;gap:56px;align-items:flex-start}
-
-.photo img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}.photo:hover{opacity:1}.photo:hover img{transform:scale(1.025)}
-.more:hover{opacity:1}.more:hover span:nth-child(2){text-decoration:underline;text-underline-offset:6px}
-
-@keyframes roll{to{transform:translateX(-50%)}}.marquee{animation:roll 40s linear infinite}
-
-@media (max-width:860px){
-  .exif{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-  .row{flex-direction:column;gap:24px}.hud,.corner{display:none}.h1{font-size:52px!important}
-  .roll{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+:root{
+  --ink:#131209;--black:#000000;--paper:#F2EEE7;--paper-2:#E8E2D8;--text-on-dark:#F2EEE7;--muted-on-dark:#CFC7BC;--quiet-on-dark:#A39A8F;
+  --text-on-light:#131209;--muted-on-light:#4A443E;--quiet-on-light:#5E564E;--line-light:#CFC6BA;--line-dark:#313131;--accent:#F0A08A;--accent-ink:#A8331B;
+  --ease:cubic-bezier(0.22,1,0.36,1);
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--text-on-dark);font-family:'Manrope',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+strong,b{font-weight:600}
+button{font:inherit;line-height:24px}
+a{color:inherit}
+h1,h2,h3,h4,p,dl,dd,ol,ul,figure{margin:0}
+h1,h2,h3,h4{text-wrap:balance}
+p,dd,li{text-wrap:pretty}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.skip{position:absolute;left:-9999px;top:16px;z-index:60;background:var(--paper);color:var(--ink);padding:8px 12px;border-radius:9999px}
+.skip:focus{left:16px}
+main:focus{outline:none}
+
+/* ---------- text styles (B1) ---------- */
+.heading-1{font-size:60px;line-height:60px;font-weight:600;letter-spacing:-0.03em}
+.heading-2{font-size:48px;line-height:48px;font-weight:600;letter-spacing:-0.025em}
+.heading-3{font-size:36px;line-height:40px;font-weight:600;letter-spacing:-0.02em}
+.heading-4{font-size:30px;line-height:36px;font-weight:600;letter-spacing:-0.015em}
+.heading-5{font-size:24px;line-height:32px;font-weight:600;letter-spacing:-0.01em}
+.heading-6{font-size:20px;line-height:28px;font-weight:600}
+.title-1{font-size:20px;line-height:28px;font-weight:500}
+.title-2{font-size:18px;line-height:28px;font-weight:500}
+.title-3{font-size:16px;line-height:24px;font-weight:500}
+.title-4{font-size:14px;line-height:20px;font-weight:500}
+.body-1{font-size:16px;line-height:24px;font-weight:600}
+.body-3{font-size:16px;line-height:24px;font-weight:400}
+.body-5{font-size:14px;line-height:20px;font-weight:500}
+.body-6{font-size:14px;line-height:20px;font-weight:400}
+.button-md{font-size:16px;line-height:24px;font-weight:600}
+.button-sm{font-size:14px;line-height:20px;font-weight:600}
+.caption-3{font-size:12px;line-height:16px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase}
+.caption-4{font-size:12px;line-height:16px;font-weight:500}
+.caption-5{font-size:12px;line-height:16px;font-weight:400}
+.mono{font-family:'Geist Mono',ui-monospace,monospace;letter-spacing:0.04em}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+.section{padding:96px 0}
+.on-light{background:var(--paper);color:var(--text-on-light)}
+.on-black{background:var(--black)}
+.grain{position:relative}
+.grain::after{content:"";position:absolute;inset:0;background:url(assets/home/grain.svg);opacity:.18;mix-blend-mode:overlay;pointer-events:none}
+.kicker{color:var(--accent)}
+.on-light .kicker{color:var(--accent-ink)}
+.photo-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scrim{position:absolute;inset:0;background:rgba(19,18,9,0.62)}
+.split{display:flex;gap:64px;align-items:flex-start}
+.split>*{flex:1 1 0;min-width:0}
+
+/* ---------- buttons (B2, B9) ---------- */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:9999px;text-decoration:none;transition:transform .3s var(--ease),background-color .3s var(--ease),opacity .3s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(0.98)}
+.btn-light{background:var(--paper);color:var(--ink)}
+.btn-light:hover{background:#FFFFFF}
+.btn-ghost{border:1px solid rgba(242,238,231,0.5);color:var(--text-on-dark)}
+.btn-ghost:hover{background:rgba(242,238,231,0.12)}
+.icon{width:16px;height:16px;flex:none;fill:currentColor}
+.link{display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:8px 0;border-bottom:1px solid currentColor;transition:opacity .3s var(--ease)}
+.link:hover{opacity:.7}
+.link:active{transform:translateY(1px)}
+
+/* ---------- floating nav (B7) ---------- */
+.nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:24px;padding:8px 8px 8px 24px;border-radius:9999px;background:rgba(19,18,9,0.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(242,238,231,0.14);white-space:nowrap}
+.nav a{text-decoration:none}
+.nav-links{display:flex;gap:24px}
+.nav-links a{color:var(--muted-on-dark);transition:color .3s var(--ease)}
+.nav-links a:hover{color:var(--text-on-dark)}
+.menu-btn{display:none;width:40px;height:40px;border-radius:9999px;border:1px solid rgba(242,238,231,0.3);background:transparent;color:var(--text-on-dark);cursor:pointer;position:relative}
+.menu-btn span{position:absolute;left:12px;right:12px;height:2px;background:currentColor;border-radius:2px;transition:transform .5s var(--ease)}
+.menu-btn span:nth-child(1){top:15px}.menu-btn span:nth-child(2){top:23px}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(4px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){transform:translateY(-4px) rotate(-45deg)}
+.menu-panel{position:fixed;inset:0;z-index:35;background:rgba(19,18,9,0.94);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);padding:96px 24px 40px;display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .5s var(--ease)}
+.menu-panel.open{opacity:1;pointer-events:auto}
+.menu-panel ol{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px}
+.menu-panel li{opacity:0;transform:translateY(24px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.menu-panel.open li{opacity:1;transform:none}
+.menu-panel li:nth-child(2){transition-delay:60ms}.menu-panel li:nth-child(3){transition-delay:120ms}.menu-panel li:nth-child(4){transition-delay:180ms}.menu-panel li:nth-child(5){transition-delay:240ms}
+.menu-panel a{display:block;padding:12px 0;text-decoration:none}
+
+/* ---------- hero (B5) ---------- */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.hero-inner{position:relative;z-index:1;width:100%;max-width:1200px;margin:0 auto;padding:128px 40px 48px}
+.hero-frame{position:absolute;inset:80px 40px 24px;pointer-events:none}
+.hero-frame i{position:absolute;width:40px;height:40px;border-color:rgba(242,238,231,0.85);border-style:solid;border-width:0}
+.hero-frame .tl{left:0;top:0;border-left-width:2px;border-top-width:2px}.hero-frame .tr{right:0;top:0;border-right-width:2px;border-top-width:2px}
+.hero-frame .bl{left:0;bottom:0;border-left-width:2px;border-bottom-width:2px}.hero-frame .br{right:0;bottom:0;border-right-width:2px;border-bottom-width:2px}
+.hud{position:absolute;left:24px;right:24px;top:16px;display:flex;justify-content:space-between;color:var(--muted-on-dark)}
+.hero h1{max-width:680px;background:linear-gradient(90deg,#FFFFFF,#9B9B9B);-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:16px}
+.hero .sub{max-width:680px;margin-top:24px;color:#E6DFD5}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:32px}
+.proof{display:flex;align-items:center;gap:12px;color:var(--muted-on-dark)}
+.proof b{color:var(--text-on-dark);font-weight:600}
+.rec{color:#FF6A4D;animation:blink 1.6s var(--ease) infinite alternate}
+@keyframes blink{to{opacity:.2}}
+
+/* ---------- tagline reveal (B11) ---------- */
+.tagline{max-width:680px;text-wrap:balance}
+.js .tagline .w{color:rgba(242,238,231,0.3);transition:color .5s var(--ease)}
+.js .tagline .w.on{color:var(--text-on-dark)}
+
+/* ---------- benefits ---------- */
+.benefits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:64px;list-style:none;padding:0}
+.benefits li{display:flex;flex-direction:column;gap:12px}
+.benefits .num{color:var(--text-on-light)}
+
+/* ---------- journey ---------- */
+.stops{list-style:none;padding:0;margin-top:64px;display:grid;grid-template-columns:repeat(auto-fit,minmax(192px,1fr));gap:48px 24px}
+.stops li{padding-top:24px;border-top:1px solid rgba(242,238,231,0.3)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{border:1px solid rgba(242,238,231,0.4);border-radius:9999px;padding:4px 12px;color:#E3DCD2}
+.chip.next{border-color:var(--accent);color:var(--accent)}
+
+/* ---------- work ---------- */
+.cases{display:flex;flex-direction:column;gap:96px;margin-top:64px}
+.cover{display:block;overflow:hidden;border-radius:8px;background:var(--paper-2)}
+.cover img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .5s var(--ease)}
+.cover:hover img{transform:scale(1.02)}
+.cover:active img{transform:scale(0.99)}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:12px;color:var(--quiet-on-light)}
+.case-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:32px}
+.case-head h3{max-width:680px}
+.impact{text-align:right}
+.beats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:32px}
+.beats div{padding:16px;border:1px solid var(--line-light);border-radius:8px}
+.beats dt{color:var(--accent-ink)}
+.beats dd{margin-top:8px;color:var(--muted-on-light)}
+.status{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:9999px;border:1px solid var(--line-light);color:var(--quiet-on-light)}
+.more{list-style:none;padding:0;margin-top:16px}
+.more li{border-bottom:1px solid var(--line-light)}
+.more a{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:24px 0;text-decoration:none;transition:opacity .3s var(--ease)}
+.more a:hover{opacity:.7}
+.more .t{flex:1 1 320px}
+
+/* ---------- steps, roll, faq ---------- */
+.steps{list-style:none;padding:0;margin-top:64px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.steps li{padding-top:24px;border-top:1px solid var(--line-dark)}
+.roll{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:320px;gap:4px;margin-top:48px}
+.roll figure{position:relative}
+.roll img{width:100%;height:100%;object-fit:cover;display:block}
+.roll figcaption{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,0.6);color:#FFFFFF;padding:2px 8px;border-radius:4px}
+.faq{margin-top:48px;border-top:1px solid var(--line-light)}
+.faq details{border-bottom:1px solid var(--line-light)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .icon{width:20px;height:20px;transition:transform .5s var(--ease)}
+.faq details[open] summary .icon{transform:rotate(45deg)}
+.faq .a{padding:0 0 24px;max-width:680px;color:var(--muted-on-light)}
+
+/* ---------- contact + footer ---------- */
+.contact{position:relative;overflow:hidden;text-align:center}
+.contact .wrap{position:relative;z-index:1;padding-top:96px;padding-bottom:96px}
+.contact h2{max-width:680px;margin:16px auto 0}
+.contact p.body-3{max-width:560px;margin:24px auto 0;color:#E6DFD5}
+.exif{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 32px}
+.exif div{padding:24px 0;border-bottom:1px solid #272727}
+.exif dt{color:var(--quiet-on-dark)}
+.exif dd{margin-top:8px}
+.exif dd span{color:var(--muted-on-dark)}
+.foot-links a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:4px 0;transition:opacity .3s var(--ease)}
+.foot-links a:hover{opacity:.7}
+.wordmark{display:block;width:100%;height:auto;margin-top:32px}
+
+/* ---------- scroll reveal (B7) ---------- */
+.js .reveal{opacity:0;transform:translateY(32px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .wrap{padding:0 16px}
+  .section{padding:80px 0}
+  .heading-1{font-size:36px;line-height:40px}
+  .heading-2{font-size:30px;line-height:36px}
+  .heading-3{font-size:24px;line-height:32px}
+  .split{flex-direction:column;gap:32px}
+  .benefits,.exif{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .beats{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .roll{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:200px}
+  .hero-inner{padding:112px 16px 40px}
+  .hero-frame{inset:72px 8px 16px}
+  .hud{display:none}
+  .lb{display:none}
+  .impact{text-align:left}
+  .js .nav-links{display:none}
+  .js .menu-btn{display:block}
+  .nav{gap:16px;padding:4px 4px 4px 16px;left:16px;right:16px;transform:none;justify-content:space-between}
+  .nav-cta{display:none}
+}
+@media (max-width:900px){html:not(.js) .nav{position:absolute;flex-wrap:wrap;white-space:normal;border-radius:16px}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important}
+  .js .reveal{transform:none;transition:opacity .4s linear}
+  .menu-panel li{transform:none}
+  .btn:hover,.cover:hover img{transform:none}
+  .js .tagline .w{color:var(--text-on-dark)}
+}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<div style="background: #141210; color: #F2EEE7; font-family: 'Bricolage Grotesque', system-ui, sans-serif">
+<a class="skip button-sm" href="#main">Skip to content</a>
+
+<nav class="nav" aria-label="Main">
+  <a class="body-1" href="index.html" aria-current="page">Siddhi Manche</a>
+  <div class="nav-links title-4">
+    <a href="#work">Work</a>
+    <a href="#journey">Journey</a>
+    <a href="#roll">Camera roll</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <a class="btn btn-light button-sm nav-cta" href="mailto:manche.siddhi@gmail.com">Let's talk</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-panel" aria-label="Open menu"><span></span><span></span></button>
+</nav>
+<div class="menu-panel" id="menu-panel" aria-hidden="true">
+  <ol class="heading-3">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#journey">Journey</a></li>
+    <li><a href="#roll">Camera roll</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="mailto:manche.siddhi@gmail.com">Let's talk</a></li>
+  </ol>
+</div>
 
 <main id="main" tabindex="-1">
-<!-- ================= HERO: VIEWFINDER ================= -->
-<section id="top" class="grain" style="position: relative; min-height: 900px; overflow: hidden; display: flex; flex-direction: column">
-  <img src="assets/home/hero.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
-  <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12,10,9,0.55) 0%, rgba(12,10,9,0.25) 35%, rgba(12,10,9,0.82) 100%)"></div>
 
-  <header style="position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; align-items: center; padding: 22px 40px" class="mono">
-    <a href="#top" style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-decoration: none; padding: 12px 0">SIDDHI MANCHE</a>
-    <nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 13px; letter-spacing: 0.06em">
-      <a href="#work" style="text-decoration: none; padding: 12px 0">WORK</a>
-      <a href="#journey" style="text-decoration: none; padding: 12px 0">JOURNEY</a>
-      <a href="#roll" style="text-decoration: none; padding: 12px 0">CAMERA ROLL</a>
-      <a href="#contact" style="text-decoration: none; padding: 12px 0">CONTACT</a>
-    </nav>
-    <a href="mailto:manche.siddhi@gmail.com" style="font-size: 13px; letter-spacing: 0.06em; text-decoration: none; padding: 12px 18px; border: 1px solid rgba(242,238,231,0.6); border-radius: 999px">LET'S TALK ↗</a>
-  </header>
-
-  <div style="position: relative; z-index: 1; flex: 1; margin: 8px 40px 40px; display: flex; flex-direction: column; justify-content: space-between; padding: 28px 32px">
-    <span class="corner" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 44px; height: 44px; border-left: 2px solid #F2EEE7; border-top: 2px solid #F2EEE7"></span>
-    <span class="corner" aria-hidden="true" style="position: absolute; right: 0; top: 0; width: 44px; height: 44px; border-right: 2px solid #F2EEE7; border-top: 2px solid #F2EEE7"></span>
-    <span class="corner" aria-hidden="true" style="position: absolute; left: 0; bottom: 0; width: 44px; height: 44px; border-left: 2px solid #F2EEE7; border-bottom: 2px solid #F2EEE7"></span>
-    <span class="corner" aria-hidden="true" style="position: absolute; right: 0; bottom: 0; width: 44px; height: 44px; border-right: 2px solid #F2EEE7; border-bottom: 2px solid #F2EEE7"></span>
-    <span class="corner" aria-hidden="true" style="position: absolute; left: 50%; top: 42%; width: 64px; height: 44px; margin-left: -32px; border: 1.5px solid rgba(242,238,231,0.7)"></span>
-
-    <div class="hud mono" aria-hidden="true" style="display: flex; justify-content: space-between; font-size: 12px; letter-spacing: 0.1em">
-      <span><span class="rec" style="color: #FF6A4D">●</span> REC 00:24</span>
-      <span>f/1.8 · 1/250s · ISO 400</span>
-      <span>▮▮▮▯ 76%</span>
-    </div>
-
-    <div>
-      <p class="mono" style="margin: 0; font-size: 13px; letter-spacing: 0.12em; color: #E6DFD5">UX RESEARCHER · AI EXPERIENCE DESIGNER · OPEN TO US ROLES</p>
-      <h1 class="h1" style="margin: 18px 0 0; max-width: 1000px; font-size: 92px; line-height: 0.98; letter-spacing: -0.035em; font-weight: 700">I design the way I shoot. <span style="color: #F0A08A">Notice first,</span> then frame.</h1>
-      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px; margin-top: 32px">
-        <p style="margin: 0; max-width: 520px; font-size: 19px; line-height: 1.55; color: #EDE7DE">I go where users actually are, see what others walk past, and turn messy journeys into clear products, with a focus on <strong style="font-weight: 700; color: #FFFFFF">AI people can trust.</strong></p>
-        <div style="display: flex; flex-wrap: wrap; gap: 12px">
-          <a href="#work" style="background: #F2EEE7; color: #141210; text-decoration: none; padding: 15px 26px; border-radius: 999px; font-weight: 700; font-size: 16px">See the work</a>
-          <a href="#contact" style="border: 1.5px solid #F2EEE7; text-decoration: none; padding: 13.5px 24px; border-radius: 999px; font-weight: 600; font-size: 16px">Get in touch</a>
-        </div>
-      </div>
-      <div class="hud mono" aria-hidden="true" style="display: flex; justify-content: space-between; margin-top: 28px; font-size: 12px; letter-spacing: 0.1em; color: #D9D1C6"><span>FRAME 01 / 36</span><span>AF · ●</span><span>WB AUTO</span></div>
+<!-- HERO -->
+<section class="hero grain" id="top" aria-labelledby="hero-title">
+  <img class="photo-bg" src="assets/home/hero.jpg" alt="">
+  <div class="scrim" aria-hidden="true"></div>
+  <div class="hero-frame" aria-hidden="true">
+    <i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
+    <div class="hud mono caption-5"><span><span class="rec">●</span> REC 00:24</span><span>f/1.8 · 1/250s · ISO 400</span><span>FRAME 01 / 36</span></div>
+  </div>
+  <div class="hero-inner">
+    <p class="caption-3" style="color:#E6DFD5">UX researcher and designer · Open to US roles</p>
+    <h1 id="hero-title" class="heading-1">I turn messy workflows<br class="lb"> into products people<br class="lb"> actually finish.</h1>
+    <p class="sub body-3">UX researcher and designer for teams building workflow tools and AI products. I watch the real work, let AI read at scale, and check every finding myself.</p>
+    <div class="hero-actions">
+      <a class="btn btn-light button-md" href="mailto:manche.siddhi@gmail.com">Email me about your role <svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a>
+      <p class="proof body-6"><span>IRS app usability</span> <b class="mono">31.3 → 78.25</b> <span>team of 5</span></p>
     </div>
   </div>
 </section>
 
-<!-- ================= ABOUT ================= -->
-<section class="grain" style="background: #F2EEE7; color: #141210">
-  <div style="max-width: 1200px; margin: 0 auto; padding: 120px 40px">
-    <div class="row" style="align-items: flex-end">
-      <h2 style="flex: 1.4 1 0; margin: 0; font-size: 104px; line-height: 0.92; letter-spacing: -0.045em; font-weight: 800">Siddhi<br>Manche.</h2>
-      <p style="flex: 1 1 0; margin: 0; font-size: 19px; line-height: 1.6; color: #3E3832">UX researcher and designer moving into AI experience design. I've built front-ends, designed B2B products and run research at scale. I bring both the curiosity and the rigour.</p>
+<!-- ABOUT -->
+<section class="section on-light grain" aria-labelledby="about-title">
+  <div class="wrap">
+    <div class="split reveal" style="align-items:flex-end">
+      <h2 id="about-title" class="heading-1">Siddhi Manche.</h2>
+      <p class="title-2" style="color:var(--muted-on-light)">UX researcher and designer moving into AI experience design. I've built front ends, designed B2B products and run research at scale.</p>
     </div>
-    <div class="row" style="margin-top: 64px">
-      <figure style="flex: 1 1 0; margin: 0">
-        <img loading="lazy" decoding="async" src="assets/home/about.jpg" alt="Siddhi standing by a river, looking out at a city of skyscrapers" style="display: block; width: 100%; aspect-ratio: 4 / 4.4; object-fit: cover; border-radius: 6px">
-        <figcaption class="mono" style="margin-top: 12px; font-size: 12px; letter-spacing: 0.08em; color: #5A524B">FRAME 00 · ME, SOMEWHERE NEW</figcaption>
+    <div class="split reveal" style="margin-top:64px">
+      <figure>
+        <img src="assets/home/about.jpg" alt="Siddhi standing by a river, looking out at a city of skyscrapers" loading="lazy" decoding="async" style="display:block;width:100%;aspect-ratio:4/4.4;object-fit:cover;border-radius:8px">
+        <figcaption class="mono caption-5" style="margin-top:12px;color:var(--quiet-on-light)">FRAME 00 · ME, SOMEWHERE NEW</figcaption>
       </figure>
-      <div style="flex: 1.2 1 0; font-size: 18px; line-height: 1.7; color: #2A2622">
-        <p style="margin: 0">Photography taught me the most useful habit I have as a designer: <strong>look twice.</strong> The first look shows you what's there. The second shows you what's actually happening.</p>
-        <p style="margin: 22px 0 0">It's the same in research. I watch the real task on store floors, phone calls and screens before I redraw anything. I let AI read thousands of reviews and transcripts, then I check every theme against the raw quotes myself.</p>
-        <p style="margin: 22px 0 0">Today I'm focused on designing <strong>AI that explains itself, cites its sources and earns trust</strong>, in finance, retail and research tools.</p>
-        <p class="mono" style="margin: 32px 0 0; font-size: 12px; letter-spacing: 0.08em; color: #5A524B">SIDDHI MANCHE · UX RESEARCHER &amp; AI EXPERIENCE DESIGNER</p>
+      <div class="body-3" style="color:var(--muted-on-light);display:flex;flex-direction:column;gap:24px">
+        <p>Photography taught me the most useful habit I have as a designer: <strong style="color:var(--text-on-light)">look twice.</strong> The first look shows you what's there. The second shows you what's actually happening.</p>
+        <p>It's the same in research. I watch the real task on store floors, phone calls and screens before I redraw anything. I let AI read thousands of reviews and transcripts, then I check every theme against the raw quotes myself.</p>
+        <p>Today I'm focused on designing <strong style="color:var(--text-on-light)">AI that explains itself, cites its sources and earns trust</strong>, in finance, retail and research tools.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================= JOURNEY ================= -->
-<section id="journey" class="grain" style="position: relative; overflow: hidden">
-  <img loading="lazy" decoding="async" src="assets/home/journey.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
-  <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12,10,9,0.88) 0%, rgba(12,10,9,0.76) 50%, rgba(12,10,9,0.92) 100%)"></div>
-  <div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 130px 40px">
-    <p class="mono" style="margin: 0; font-size: 13px; letter-spacing: 0.12em; color: #F0A08A">THE JOURNEY · 4 STOPS · 4 INDUSTRIES · 2 COUNTRIES</p>
-    <h2 style="margin: 16px 0 0; font-size: 64px; line-height: 1; letter-spacing: -0.035em; font-weight: 700">Every stop, a new frame.</h2>
-    <p style="margin: 20px 0 0; max-width: 620px; font-size: 18px; line-height: 1.6; color: #E3DCD2">Marketing, operations, SaaS and research. At every stop I looked closely at how the business ran, then designed the version that runs better.</p>
-    <p class="mono" style="margin: 28px 0 0; display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 12px; letter-spacing: 0.1em; color: #CFC7BC"><span>MARKETING WEBSITE</span><span aria-hidden="true" style="color: #F0A08A">→</span><span>INTERNAL PLATFORM</span><span aria-hidden="true" style="color: #F0A08A">→</span><span>SaaS PRODUCT</span><span aria-hidden="true" style="color: #F0A08A">→</span><span>EDTECH RESEARCH</span><span aria-hidden="true" style="color: #F0A08A">→</span><span style="color: #F0A08A">AI PRODUCTS</span></p>
-    <ol style="list-style: none; margin: 64px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 48px 28px; border-top: 1px solid rgba(242,238,231,0.35)">
-      <li style="padding-top: 24px">
-        <div class="mono" style="font-size: 11px; letter-spacing: 0.1em; color: #CFC7BC">STOP 01 · 2022 to 2023</div>
-        <div class="mono" style="margin-top: 6px; font-size: 11px; letter-spacing: 0.1em; color: #F0A08A">B2B MANUFACTURING</div>
-        <div style="margin-top: 14px; font-size: 20px; font-weight: 700; line-height: 1.25">Junior Front-End Developer</div>
-        <div style="margin-top: 4px; font-size: 15px; color: #E3DCD2">Omkar Labels</div>
-        <div class="mono" style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; font-size: 11px; letter-spacing: 0.06em; color: #E3DCD2"><span style="border: 1px solid rgba(242,238,231,0.4); border-radius: 999px; padding: 6px 12px">Marketing website</span><span style="border: 1px solid rgba(242,238,231,0.4); border-radius: 999px; padding: 6px 12px">Product catalog</span><span style="border: 1px solid rgba(242,238,231,0.4); border-radius: 999px; padding: 6px 12px">Design system contribution</span></div>
+<!-- TAGLINE REVEAL -->
+<section class="section grain" aria-label="Tagline" style="background:var(--ink)">
+  <div class="wrap">
+    <p class="caption-3 kicker">How I see</p>
+    <p class="tagline heading-2" style="margin-top:24px">Look twice.<br>The first look shows what's there. The second shows what's really happening.</p>
+  </div>
+</section>
+
+<!-- WHAT I BRING -->
+<section class="section on-light grain" aria-labelledby="bring-title">
+  <div class="wrap">
+    <p class="caption-3 kicker">What I bring</p>
+    <h2 id="bring-title" class="heading-2" style="margin-top:16px;max-width:680px">Evidence first, then design that moves a number.</h2>
+    <ul class="benefits reveal">
+      <li><span class="num heading-3 mono">~200</span><p class="body-3" style="color:var(--muted-on-light)"><strong style="color:var(--text-on-light)">I find the real problem.</strong> With my team, about 200 employees interviewed across 10 stores, and 16,767 EV driver reviews analysed with AI.</p></li>
+      <li><span class="num heading-3 mono">7 to 8 a day</span><p class="body-3" style="color:var(--muted-on-light)"><strong style="color:var(--text-on-light)">I make workflows faster.</strong> Supplier orders at JaiHind-India went from 2 to 3 a day to 7 to 8, and employee errors fell 27%.</p></li>
+      <li><span class="num heading-3 mono">31.3 → 78.25</span><p class="body-3" style="color:var(--muted-on-light)"><strong style="color:var(--text-on-light)">I make products people finish.</strong> The IRS app redesign raised usability on the SUS scale, as a team of 5.</p></li>
+      <li><span class="num heading-3 mono">0</span><p class="body-3" style="color:var(--muted-on-light)"><strong style="color:var(--text-on-light)">I design AI that shows its work.</strong> Zero actions taken without you: my assistants check, explain, and let people decide. Concepts, not yet tested.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section id="journey" class="section grain" aria-labelledby="journey-title" style="position:relative;overflow:hidden">
+  <img class="photo-bg" src="assets/home/journey.jpg" alt="" loading="lazy" decoding="async">
+  <div class="scrim" aria-hidden="true" style="background:rgba(19,18,9,0.82)"></div>
+  <div class="wrap" style="position:relative">
+    <p class="caption-3 kicker">The journey · 4 stops · 4 industries · 2 countries</p>
+    <h2 id="journey-title" class="heading-2" style="margin-top:16px">Every stop, a new frame.</h2>
+    <p class="body-3" style="margin-top:24px;max-width:680px;color:#E3DCD2">Marketing, operations, SaaS and research. At every stop I looked closely at how the business ran, then designed the version that runs better.</p>
+    <ol class="stops reveal">
+      <li>
+        <p class="mono caption-5" style="color:var(--muted-on-dark)">STOP 01 · 2022 TO 2023</p>
+        <p class="caption-3 kicker" style="margin-top:8px">B2B manufacturing</p>
+        <h3 class="heading-6" style="margin-top:12px">Junior Front End Developer</h3>
+        <p class="body-6" style="margin-top:4px;color:#E3DCD2">Omkar Labels</p>
+        <div class="chips caption-4"><span class="chip">Marketing website</span><span class="chip">Product catalog</span><span class="chip">Design system contribution</span></div>
       </li>
-      <li style="padding-top: 24px">
-        <div class="mono" style="font-size: 11px; letter-spacing: 0.1em; color: #CFC7BC">STOP 02 · 2023 to 2024</div>
-        <div class="mono" style="margin-top: 6px; font-size: 11px; letter-spacing: 0.1em; color: #F0A08A">B2B RETAIL</div>
-        <div style="margin-top: 14px; font-size: 20px; font-weight: 700; line-height: 1.25">Product UX Designer</div>
-        <div style="margin-top: 4px; font-size: 15px; color: #E3DCD2">JaiHind-India</div>
-        <div class="mono" style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; font-size: 11px; letter-spacing: 0.06em; color: #E3DCD2"><span style="border: 1px solid rgba(242,238,231,0.4); border-radius: 999px; padding: 6px 12px">CRM</span><span style="border: 1px solid rgba(242,238,231,0.4); border-radius: 999px; padding: 6px 12px">Inventory platform</span><span style="border: 1px solid rgba(242,238,231,0.4); border-radius: 999px; padding: 6px 12px">Internal dashboard</span><span style="border: 1px solid rgba(242,238,231,0.4); border-radius: 999px; padding: 6px 12px">Design system contribution</span></div>
+      <li>
+        <p class="mono caption-5" style="color:var(--muted-on-dark)">STOP 02 · 2023 TO 2024</p>
+        <p class="caption-3 kicker" style="margin-top:8px">B2B retail</p>
+        <h3 class="heading-6" style="margin-top:12px">Product UX Designer</h3>
+        <p class="body-6" style="margin-top:4px;color:#E3DCD2">JaiHind-India</p>
+        <div class="chips caption-4"><span class="chip">CRM</span><span class="chip">Inventory platform</span><span class="chip">Internal dashboard</span><span class="chip">Design system contribution</span></div>
       </li>
-      <li style="padding-top: 24px">
-        <div class="mono" style="font-size: 11px; letter-spacing: 0.1em; color: #CFC7BC">STOP 03 · 2025</div>
-        <div class="mono" style="margin-top: 6px; font-size: 11px; letter-spacing: 0.1em; color: #F0A08A">STARTUP · CAREER SOCIAL PLATFORM</div>
-        <div style="margin-top: 14px; font-size: 20px; font-weight: 700; line-height: 1.25">UX/UI Designer</div>
-        <div style="margin-top: 4px; font-size: 15px; color: #E3DCD2">FindMe</div>
-        <div class="mono" style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; font-size: 11px; letter-spacing: 0.06em; color: #E3DCD2"><span style="border: 1px solid rgba(242,238,231,0.4); border-radius: 999px; padding: 6px 12px">SaaS product</span><span style="border: 1px solid rgba(242,238,231,0.4); border-radius: 999px; padding: 6px 12px">Design system contribution</span></div>
+      <li>
+        <p class="mono caption-5" style="color:var(--muted-on-dark)">STOP 03 · 2025</p>
+        <p class="caption-3 kicker" style="margin-top:8px">Startup · Career social platform</p>
+        <h3 class="heading-6" style="margin-top:12px">UX/UI Designer</h3>
+        <p class="body-6" style="margin-top:4px;color:#E3DCD2">FindMe</p>
+        <div class="chips caption-4"><span class="chip">SaaS product</span><span class="chip">Design system contribution</span></div>
       </li>
-      <li style="padding-top: 24px">
-        <div class="mono" style="font-size: 11px; letter-spacing: 0.1em; color: #CFC7BC">STOP 04 · 2025 to 2026</div>
-        <div class="mono" style="margin-top: 6px; font-size: 11px; letter-spacing: 0.1em; color: #F0A08A">EDTECH · HIGHER EDUCATION</div>
-        <div style="margin-top: 14px; font-size: 20px; font-weight: 700; line-height: 1.25">Human-Centered Design Researcher</div>
-        <div style="margin-top: 4px; font-size: 15px; color: #E3DCD2">University of Michigan-Dearborn</div>
-        <div class="mono" style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; font-size: 11px; letter-spacing: 0.06em; color: #E3DCD2"><span style="border: 1px solid rgba(242,238,231,0.4); border-radius: 999px; padding: 6px 12px">AI research</span><span style="border: 1px solid rgba(242,238,231,0.4); border-radius: 999px; padding: 6px 12px">EdTech</span><span style="border: 1px solid rgba(242,238,231,0.4); border-radius: 999px; padding: 6px 12px">AI in curriculum</span></div>
+      <li>
+        <p class="mono caption-5" style="color:var(--muted-on-dark)">STOP 04 · 2025 TO 2026</p>
+        <p class="caption-3 kicker" style="margin-top:8px">EdTech · Higher education</p>
+        <h3 class="heading-6" style="margin-top:12px">Human Centered Design Researcher</h3>
+        <p class="body-6" style="margin-top:4px;color:#E3DCD2">University of Michigan, Dearborn</p>
+        <div class="chips caption-4"><span class="chip">AI research</span><span class="chip">EdTech</span><span class="chip">AI in curriculum</span></div>
       </li>
-      <li style="padding-top: 24px">
-        <div class="mono" style="font-size: 11px; letter-spacing: 0.1em; color: #F0A08A">NEXT DESTINATION</div>
-        <div aria-label="To be decided" style="margin-top: 4px; font-size: 96px; line-height: 1; font-weight: 800; color: #F0A08A">?</div>
-        <div class="mono" style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; font-size: 11px; letter-spacing: 0.06em; color: #F0A08A"><span style="border: 1px solid #F0A08A; border-radius: 999px; padding: 6px 12px">AI products</span><span style="border: 1px solid #F0A08A; border-radius: 999px; padding: 6px 12px">AI features</span><span style="border: 1px solid #F0A08A; border-radius: 999px; padding: 6px 12px">Open to any role</span></div>
+      <li>
+        <p class="caption-3 kicker">Next destination</p>
+        <p class="heading-1" aria-label="To be decided" style="margin-top:8px;color:var(--accent)">?</p>
+        <div class="chips caption-4"><span class="chip next">AI products</span><span class="chip next">AI features</span><span class="chip next">Open to any role</span></div>
       </li>
     </ol>
   </div>
 </section>
 
-<!-- ================= WORK ================= -->
-<section id="work" class="grain" style="background: #F2EEE7; color: #141210">
-  <div style="max-width: 1200px; margin: 0 auto; padding: 130px 40px 110px">
-    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px">
-      <h2 style="margin: 0; font-size: 64px; line-height: 1; letter-spacing: -0.035em; font-weight: 700">Selected work</h2>
-      <p class="mono" style="margin: 0; font-size: 13px; letter-spacing: 0.1em; color: #5A524B">03 FRAMES · 2025 TO 2026</p>
+<!-- WORK -->
+<section id="work" class="section on-light grain" aria-labelledby="work-title">
+  <div class="wrap">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px">
+      <h2 id="work-title" class="heading-2">Selected work</h2>
+      <p class="mono caption-5" style="color:var(--quiet-on-light)">03 FRAMES · 2025 TO 2026</p>
     </div>
 
-    <div style="display: flex; flex-direction: column; gap: 120px; margin-top: 72px">
-      <article>
-        <a class="photo" href="work/rewards.html" aria-label="Know your real price, keep every reward, view case study" style="display: block; overflow: hidden; border-radius: 4px; background: #E4DDD2"><img loading="lazy" decoding="async" src="assets/home/cover-rewards.jpg" alt="Three Rewards app screens: monthly spend, net price results for AirPods Pro 3, and a purchase timeline" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover"></a>
-        <div class="mono" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 14px; font-size: 11px; letter-spacing: 0.12em; color: #5A524B"><span>NO. 01 · AI EXPERIENCE DESIGN · FINTECH</span><span>PROTOTYPE · 2026</span></div>
-        <div class="row" style="margin-top: 36px">
-          <div style="flex: 1.4 1 0"><h3 style="margin: 0; font-size: 44px; line-height: 1.04; letter-spacing: -0.03em; font-weight: 700">Know your real price, keep every reward</h3><p style="margin: 16px 0 0; max-width: 560px; font-size: 18px; line-height: 1.6; color: #3E3832">One AirPods Pro 3 story, four tasks, all 8 pain points from my research: real price, offers, claims, returns and missed value. Working prototype, not tested yet.</p></div>
-          <div style="flex: 1 1 0; border-left: 1px solid #CFC6BA; padding-left: 28px"><div style="font-size: 52px; font-weight: 800; line-height: 1; letter-spacing: -0.03em">8 of 8</div><div style="margin-top: 8px; font-size: 15px; color: #3E3832">pain points covered, built</div><a href="work/rewards.html" style="display: inline-block; margin-top: 22px; font-weight: 700; font-size: 16px; text-decoration: none; border-bottom: 1.5px solid #141210; padding: 10px 0 2px">View case study ↗</a></div>
+    <div class="cases">
+      <article class="reveal" aria-labelledby="c1">
+        <a class="cover" href="work/rewards.html" aria-label="Rewards case study"><img src="assets/home/cover-rewards.jpg" alt="Three Rewards app screens: monthly spend, net price results for AirPods Pro 3, and a purchase timeline" loading="lazy" decoding="async"></a>
+        <p class="meta mono caption-5"><span>NO. 01 · AI EXPERIENCE DESIGN · FINTECH</span><span>SOLO · 2026</span></p>
+        <div class="case-head">
+          <h3 id="c1" class="heading-3">Know your real price, keep every reward</h3>
+          <div class="impact"><p class="heading-2 mono">8 of 8</p><p class="body-6" style="margin-top:4px;color:var(--muted-on-light)">pain points covered</p><p class="status caption-4" style="margin-top:8px">Built · not tested yet</p></div>
         </div>
+        <dl class="beats">
+          <div><dt class="caption-3">Problem</dt><dd class="body-6">People buy because a reward was promised, then the money never arrives.</dd></div>
+          <div><dt class="caption-3">Insight</dt><dd class="body-6">The reward isn't lost at checkout. It's lost afterwards: fine print, a missed link, a return window nobody watches.</dd></div>
+          <div><dt class="caption-3">Solution</dt><dd class="body-6">Roney shows your real price after your cards and offers, then tracks each reward until it lands. It never moves money for you.</dd></div>
+          <div><dt class="caption-3">Impact</dt><dd class="body-6">A working prototype covering all 8 pain points from my research. User testing is next.</dd></div>
+        </dl>
+        <a class="link button-md" style="margin-top:24px;color:var(--text-on-light)" href="work/rewards.html">Read the Rewards case study <svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a>
       </article>
 
-      <article>
-        <a class="photo" href="work/fitcheck.html" aria-label="Fit Check: retail AI that checks before it answers, view case study" style="display: block; overflow: hidden; border-radius: 4px; background: #E4DDD2"><img loading="lazy" decoding="async" src="assets/home/cover-fitcheck.jpg" alt="Best Buy page with the redesigned Ask Blue assistant open beside it" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover"></a>
-        <div class="mono" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 14px; font-size: 11px; letter-spacing: 0.12em; color: #5A524B"><span>NO. 02 · AI ASSISTANT · RETAIL CONCEPT</span><span>CONCEPT · 2026</span></div>
-        <div class="row" style="margin-top: 36px">
-          <div style="flex: 1.4 1 0"><h3 style="margin: 0; font-size: 44px; line-height: 1.04; letter-spacing: -0.03em; font-weight: 700">Fit Check: retail AI that checks before it answers</h3><p style="margin: 16px 0 0; max-width: 560px; font-size: 18px; line-height: 1.6; color: #3E3832">Turning the AI assistants on Best Buy, Walmart, Home Depot and Target from a chat into a finished task: ask only what changes the answer, show the work, and let the shopper commit.</p></div>
-          <div style="flex: 1 1 0; border-left: 1px solid #CFC6BA; padding-left: 28px"><div style="font-size: 52px; font-weight: 800; line-height: 1; letter-spacing: -0.03em">4</div><div style="margin-top: 8px; font-size: 15px; color: #3E3832">retailers from one component set, one mode each</div><a href="work/fitcheck.html" style="display: inline-block; margin-top: 22px; font-weight: 700; font-size: 16px; text-decoration: none; border-bottom: 1.5px solid #141210; padding: 10px 0 2px">View case study ↗</a></div>
+      <article class="reveal" aria-labelledby="c2">
+        <a class="cover" href="work/fitcheck.html" aria-label="Fit Check case study"><img src="assets/home/cover-fitcheck.jpg" alt="Best Buy page with the redesigned Ask Blue assistant open beside it" loading="lazy" decoding="async"></a>
+        <p class="meta mono caption-5"><span>NO. 02 · AI ASSISTANT · RETAIL CONCEPT</span><span>SOLO · 2026</span></p>
+        <div class="case-head">
+          <h3 id="c2" class="heading-3">Fit Check: retail AI that checks before it answers</h3>
+          <div class="impact"><p class="heading-2 mono">4</p><p class="body-6" style="margin-top:4px;color:var(--muted-on-light)">retailers from one component set</p><p class="status caption-4" style="margin-top:8px">Concept · not tested yet</p></div>
         </div>
+        <dl class="beats">
+          <div><dt class="caption-3">Problem</dt><dd class="body-6">Retail AI assistants chat instead of help: deals come before questions, and ads sit inside the picks.</dd></div>
+          <div><dt class="caption-3">Insight</dt><dd class="body-6">Shoppers don't want a conversation. They want a finished task they can trust.</dd></div>
+          <div><dt class="caption-3">Solution</dt><dd class="body-6">The assistant asks only what changes the answer, checks each pick in view, and ends in a checked cart the shopper commits to.</dd></div>
+          <div><dt class="caption-3">Impact</dt><dd class="body-6">A clickable prototype with 12 steps and 5 edge cases for each of Best Buy, Walmart, Home Depot and Target.</dd></div>
+        </dl>
+        <a class="link button-md" style="margin-top:24px;color:var(--text-on-light)" href="work/fitcheck.html">Read the Fit Check case study <svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a>
       </article>
 
-      <article>
-        <a class="photo" href="work/ir2go.html" aria-label="Taking the IRS app's usability from 31 to 78, view case study" style="display: block; overflow: hidden; border-radius: 4px; background: #E4DDD2"><img loading="lazy" decoding="async" src="assets/home/cover-ir2go.jpg" alt="Three redesigned IRS2Go screens: welcome, refund status form and return received" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover"></a>
-        <div class="mono" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 14px; font-size: 11px; letter-spacing: 0.12em; color: #5A524B"><span>NO. 03 · GOV TECH · ACCESSIBILITY</span><span>HCI COURSE · 2025</span></div>
-        <div class="row" style="margin-top: 36px">
-          <div style="flex: 1.4 1 0"><h3 style="margin: 0; font-size: 44px; line-height: 1.04; letter-spacing: -0.03em; font-weight: 700">Taking the IRS app's usability from 31 to 78</h3><p style="margin: 16px 0 0; max-width: 560px; font-size: 18px; line-height: 1.6; color: #3E3832">Rebuilt refund, payment and tax-help flows for a 2.8-star app where 45% quit mid-task.</p></div>
-          <div style="flex: 1 1 0; border-left: 1px solid #CFC6BA; padding-left: 28px"><div style="font-size: 52px; font-weight: 800; line-height: 1; letter-spacing: -0.03em">31.3 → 78.25</div><div style="margin-top: 8px; font-size: 15px; color: #3E3832">usability score (SUS)</div><a href="work/ir2go.html" style="display: inline-block; margin-top: 22px; font-weight: 700; font-size: 16px; text-decoration: none; border-bottom: 1.5px solid #141210; padding: 10px 0 2px">View case study ↗</a></div>
+      <article class="reveal" aria-labelledby="c3">
+        <a class="cover" href="work/ir2go.html" aria-label="IRS2Go case study"><img src="assets/home/cover-ir2go.jpg" alt="Three redesigned IRS2Go screens: welcome, refund status form and return received" loading="lazy" decoding="async"></a>
+        <p class="meta mono caption-5"><span>NO. 03 · GOV TECH · ACCESSIBILITY</span><span>TEAM OF 5 · HCI COURSE · 2025</span></p>
+        <div class="case-head">
+          <h3 id="c3" class="heading-3">Taking the IRS app's usability from 31 to 78</h3>
+          <div class="impact"><p class="heading-2 mono">31.3 → 78.25</p><p class="body-6" style="margin-top:4px;color:var(--muted-on-light)">usability score (SUS)</p><p class="status caption-4" style="margin-top:8px">Measured</p></div>
         </div>
+        <dl class="beats">
+          <div><dt class="caption-3">Problem</dt><dd class="body-6">A 2.8 star app where 45% of people quit partway through a task.</dd></div>
+          <div><dt class="caption-3">Insight</dt><dd class="body-6">People weren't failing. Dead ends were: forms rejected correct details and payments bounced out to the website.</dd></div>
+          <div><dt class="caption-3">Solution</dt><dd class="body-6">Help before the error, refund status as a timeline, and paying without ever leaving the app.</dd></div>
+          <div><dt class="caption-3">Impact</dt><dd class="body-6">Usability rose from 31.3 to 78.25, and every redesigned screen passes WCAG 2.1 AA.</dd></div>
+        </dl>
+        <a class="link button-md" style="margin-top:24px;color:var(--text-on-light)" href="work/ir2go.html">Read the IRS2Go case study <svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a>
       </article>
     </div>
 
-    <div style="margin-top: 120px">
-      <div class="mono" style="display: flex; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid #141210; font-size: 12px; letter-spacing: 0.1em; color: #5A524B"><span>MORE WORK</span><span>RESEARCH AND SIDE PROJECTS</span></div>
-      <ol style="list-style: none; margin: 0; padding: 0">
-        <li style="border-bottom: 1px solid #CFC6BA"><a class="more" href="work/ev.html" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 28px; padding: 26px 0; text-decoration: none"><span class="mono" style="font-size: 12px; letter-spacing: 0.1em; color: #5A524B">04</span><span style="flex: 1 1 360px; font-size: 24px; font-weight: 700; letter-spacing: -0.02em">Finding what breaks EV charging, in 16,767 reviews</span><span class="mono" style="font-size: 12px; letter-spacing: 0.08em; color: #5A524B">RESEARCH · HUMAN FACTORS COURSE · 2024</span><span aria-hidden="true">↗</span></a></li>
-        <li style="border-bottom: 1px solid #CFC6BA"><a class="more" href="work/research-lens.html" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 28px; padding: 26px 0; text-decoration: none"><span class="mono" style="font-size: 12px; letter-spacing: 0.1em; color: #5A524B">05</span><span style="flex: 1 1 360px; font-size: 24px; font-weight: 700; letter-spacing: -0.02em">Research Lens: AI answers that cite participants</span><span class="mono" style="font-size: 12px; letter-spacing: 0.08em; color: #5A524B">MCP SERVER · BUILDING · 2026</span><span aria-hidden="true">↗</span></a></li>
-        <li style="border-bottom: 1px solid #CFC6BA"><a class="more" href="work/magic-apron.html" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 28px; padding: 26px 0; text-decoration: none"><span class="mono" style="font-size: 12px; letter-spacing: 0.1em; color: #5A524B">06</span><span style="flex: 1 1 360px; font-size: 24px; font-weight: 700; letter-spacing: -0.02em">Magic Apron: fixing an AI shopping assistant</span><span class="mono" style="font-size: 12px; letter-spacing: 0.08em; color: #5A524B">RETAIL CONCEPT · 2026</span><span aria-hidden="true">↗</span></a></li>
+    <div style="margin-top:96px">
+      <div class="mono caption-5" style="display:flex;justify-content:space-between;gap:16px;padding-bottom:12px;border-bottom:1px solid var(--text-on-light);color:var(--quiet-on-light)"><span>MORE WORK</span><span>RESEARCH AND SIDE PROJECTS</span></div>
+      <ol class="more">
+        <li><a href="work/ev.html"><span class="mono caption-5" style="color:var(--quiet-on-light)">04</span><span class="t heading-5">Finding what breaks EV charging, in 16,767 reviews</span><span class="mono caption-5" style="color:var(--quiet-on-light)">RESEARCH · 2024</span><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a></li>
+        <li><a href="work/research-lens.html"><span class="mono caption-5" style="color:var(--quiet-on-light)">05</span><span class="t heading-5">Research Lens: AI answers that cite participants</span><span class="mono caption-5" style="color:var(--quiet-on-light)">BUILDING · 2026</span><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a></li>
+        <li><a href="work/magic-apron.html"><span class="mono caption-5" style="color:var(--quiet-on-light)">06</span><span class="t heading-5">Magic Apron: fixing an AI shopping assistant</span><span class="mono caption-5" style="color:var(--quiet-on-light)">CONCEPT · 2026</span><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a></li>
       </ol>
     </div>
   </div>
 </section>
 
-<!-- ================= CAMERA SETTINGS (how I work) ================= -->
-<section class="grain" style="background: #141210">
-  <div style="max-width: 1200px; margin: 0 auto; padding: 130px 40px">
-    <p class="mono" style="margin: 0; font-size: 13px; letter-spacing: 0.12em; color: #F0A08A">HOW I WORK</p>
-    <h2 style="margin: 16px 0 0; font-size: 64px; line-height: 1; letter-spacing: -0.035em; font-weight: 700">My settings for every project.</h2>
-    <ol style="list-style: none; margin: 72px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 48px 32px">
-      <li style="border-top: 1px solid #4A443E; padding-top: 24px"><div class="mono" style="font-size: 12px; letter-spacing: 0.1em; color: #F0A08A">FOCUS · AF-ON</div><div style="margin-top: 14px; font-size: 22px; font-weight: 700">Go where the work happens</div><p style="margin: 10px 0 0; font-size: 16px; line-height: 1.6; color: #CFC7BC">Store floors, phone calls, real screens. I watch the task before I redraw it.</p></li>
-      <li style="border-top: 1px solid #4A443E; padding-top: 24px"><div class="mono" style="font-size: 12px; letter-spacing: 0.1em; color: #F0A08A">SHUTTER · 1/4000s</div><div style="margin-top: 14px; font-size: 22px; font-weight: 700">Let AI do the heavy reading</div><p style="margin: 10px 0 0; font-size: 16px; line-height: 1.6; color: #CFC7BC">Thousands of reviews, transcripts and papers, sorted into themes in hours.</p></li>
-      <li style="border-top: 1px solid #4A443E; padding-top: 24px"><div class="mono" style="font-size: 12px; letter-spacing: 0.1em; color: #F0A08A">REVIEW · 100% ZOOM</div><div style="margin-top: 14px; font-size: 22px; font-weight: 700">Check every finding myself</div><p style="margin: 10px 0 0; font-size: 16px; line-height: 1.6; color: #CFC7BC">Every AI theme goes back to the raw quotes before it becomes a decision.</p></li>
-      <li style="border-top: 1px solid #4A443E; padding-top: 24px"><div class="mono" style="font-size: 12px; letter-spacing: 0.1em; color: #F0A08A">METER · SPOT</div><div style="margin-top: 14px; font-size: 22px; font-weight: 700">Measure what the team feels</div><p style="margin: 10px 0 0; font-size: 16px; line-height: 1.6; color: #CFC7BC">Orders a day, errors, task success. Numbers people already care about.</p></li>
+<!-- HOW I WORK -->
+<section class="section grain" aria-labelledby="how-title" style="background:var(--ink)">
+  <div class="wrap">
+    <p class="caption-3 kicker">How I work</p>
+    <h2 id="how-title" class="heading-2" style="margin-top:16px">Three settings for every project.</h2>
+    <ol class="steps reveal">
+      <li><p class="mono caption-5" style="color:var(--accent)">01 · FOCUS</p><h3 class="heading-6" style="margin-top:12px">Go where the work happens</h3><p class="body-3" style="margin-top:8px;color:var(--muted-on-dark)">Store floors, phone calls, real screens. I watch the task before I redraw it.</p></li>
+      <li><p class="mono caption-5" style="color:var(--accent)">02 · EXPOSURE</p><h3 class="heading-6" style="margin-top:12px">Let AI read, then check every finding</h3><p class="body-3" style="margin-top:8px;color:var(--muted-on-dark)">AI sorts thousands of reviews and transcripts into themes in hours. Every theme goes back to the raw quotes before it becomes a decision.</p></li>
+      <li><p class="mono caption-5" style="color:var(--accent)">03 · METER</p><h3 class="heading-6" style="margin-top:12px">Measure what the team feels</h3><p class="body-3" style="margin-top:8px;color:var(--muted-on-dark)">Orders a day, errors, task success. Numbers people already care about.</p></li>
     </ol>
   </div>
 </section>
 
-<!-- ================= CAMERA ROLL (full-bleed) ================= -->
-<section id="roll" style="background: #0B0A09; padding: 110px 0 0">
-  <div style="max-width: 1200px; margin: 0 auto; padding: 0 40px 48px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px">
-    <div>
-      <p class="mono" style="margin: 0; font-size: 13px; letter-spacing: 0.12em; color: #F0A08A">CAMERA ROLL</p>
-      <h2 style="margin: 16px 0 0; font-size: 64px; line-height: 1; letter-spacing: -0.035em; font-weight: 700">The other side of the lens.</h2>
-    </div>
-    <p style="margin: 0; max-width: 380px; font-size: 16px; line-height: 1.6; color: #CFC7BC">When I'm not designing, I'm behind a camera, noticing light, cities and the small details screens forget to show.</p>
+<!-- CAMERA ROLL -->
+<section id="roll" class="on-black" aria-labelledby="roll-title" style="padding-top:96px">
+  <div class="wrap split" style="align-items:flex-end">
+    <div><p class="caption-3 kicker">Camera roll</p><h2 id="roll-title" class="heading-2" style="margin-top:16px">The other side of the lens.</h2></div>
+    <p class="body-3" style="color:var(--muted-on-dark);max-width:400px">When I'm not designing, I'm behind a camera, noticing light, cities and the small details screens forget to show.</p>
   </div>
-  <div class="roll" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 300px; gap: 4px">
-    <figure style="margin: 0; grid-row: span 2; position: relative"><img loading="lazy" decoding="async" src="assets/home/roll-01.jpg" alt="Sunset over the sea with light rays through clouds" style="width: 100%; height: 100%; object-fit: cover; display: block"><figcaption class="mono" style="position: absolute; left: 14px; bottom: 12px; font-size: 11px; letter-spacing: 0.1em; color: #FFFFFF; background: rgba(0,0,0,0.55); padding: 4px 8px">01A</figcaption></figure>
-    <figure style="margin: 0; grid-column: span 2; position: relative"><img loading="lazy" decoding="async" src="assets/home/roll-02.jpg" alt="A historic railway station lit up at night" style="width: 100%; height: 100%; object-fit: cover; display: block"><figcaption class="mono" style="position: absolute; left: 14px; bottom: 12px; font-size: 11px; letter-spacing: 0.1em; color: #FFFFFF; background: rgba(0,0,0,0.55); padding: 4px 8px">02A</figcaption></figure>
-    <figure style="margin: 0; grid-row: span 2; position: relative"><img loading="lazy" decoding="async" src="assets/home/roll-03.jpg" alt="Canal with a gondola under an arched arcade" style="width: 100%; height: 100%; object-fit: cover; display: block"><figcaption class="mono" style="position: absolute; left: 14px; bottom: 12px; font-size: 11px; letter-spacing: 0.1em; color: #FFFFFF; background: rgba(0,0,0,0.55); padding: 4px 8px">03A</figcaption></figure>
-    <figure style="margin: 0; position: relative"><img loading="lazy" decoding="async" src="assets/home/roll-04.jpg" alt="A lit overpass curving through the night" style="width: 100%; height: 100%; object-fit: cover; display: block"><figcaption class="mono" style="position: absolute; left: 14px; bottom: 12px; font-size: 11px; letter-spacing: 0.1em; color: #FFFFFF; background: rgba(0,0,0,0.55); padding: 4px 8px">04A</figcaption></figure>
-    <figure style="margin: 0; position: relative"><img loading="lazy" decoding="async" src="assets/home/roll-05.jpg" alt="Aircraft wing on the tarmac under a cloudy sky" style="width: 100%; height: 100%; object-fit: cover; display: block"><figcaption class="mono" style="position: absolute; left: 14px; bottom: 12px; font-size: 11px; letter-spacing: 0.1em; color: #FFFFFF; background: rgba(0,0,0,0.55); padding: 4px 8px">05A</figcaption></figure>
+  <div class="roll">
+    <figure style="grid-row:span 2"><img src="assets/home/roll-01.jpg" alt="Sunset over the sea with light rays through clouds" loading="lazy" decoding="async"><figcaption class="mono caption-5">01A</figcaption></figure>
+    <figure style="grid-column:span 2"><img src="assets/home/roll-02.jpg" alt="A historic railway station lit up at night" loading="lazy" decoding="async"><figcaption class="mono caption-5">02A</figcaption></figure>
+    <figure style="grid-row:span 2"><img src="assets/home/roll-03.jpg" alt="Canal with a gondola under an arched arcade" loading="lazy" decoding="async"><figcaption class="mono caption-5">03A</figcaption></figure>
+    <figure><img src="assets/home/roll-04.jpg" alt="A lit overpass curving through the night" loading="lazy" decoding="async"><figcaption class="mono caption-5">04A</figcaption></figure>
+    <figure><img src="assets/home/roll-05.jpg" alt="Aircraft wing on the tarmac under a cloudy sky" loading="lazy" decoding="async"><figcaption class="mono caption-5">05A</figcaption></figure>
   </div>
 </section>
 
-<!-- ================= CONTACT + FOOTER ================= -->
-<section id="contact" class="grain" style="position: relative; overflow: hidden">
-  <img loading="lazy" decoding="async" src="assets/home/contact.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
-  <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12,10,9,0.5) 0%, rgba(12,10,9,0.8) 100%)"></div>
-  <div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 150px 40px 130px; text-align: center">
-    <p class="mono" style="margin: 0; font-size: 13px; letter-spacing: 0.12em; color: #F6C2B2">FRAME 36 / 36</p>
-    <h2 style="margin: 20px auto 0; max-width: 900px; font-size: 88px; line-height: 0.98; letter-spacing: -0.04em; font-weight: 800">Let's frame the next one together.</h2>
-    <p style="margin: 24px auto 0; max-width: 560px; font-size: 18px; line-height: 1.6; color: #EDE7DE">Hiring for AI products, AI features or research-led design? I'd love to hear what you're building.</p>
-    <a href="mailto:manche.siddhi@gmail.com" style="display: inline-block; margin-top: 36px; background: #F2EEE7; color: #141210; text-decoration: none; padding: 17px 30px; border-radius: 999px; font-weight: 700; font-size: 17px">manche.siddhi@gmail.com ↗</a>
+<!-- FAQ -->
+<section id="faq" class="section on-light grain" aria-labelledby="faq-title">
+  <div class="wrap">
+    <p class="caption-3 kicker">Questions recruiters ask</p>
+    <h2 id="faq-title" class="heading-2" style="margin-top:16px">Before you reach out</h2>
+    <div class="faq">
+      <details><summary class="title-1">What roles are you looking for?<svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></summary><p class="a body-3">UX research and product design roles in the US, especially on AI products and AI features. I'm open to any role where research shapes the product.</p></details>
+      <details><summary class="title-1">Are you available now?<svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></summary><p class="a body-3">Yes. I'm open to UX research and product design roles in the US, starting now.</p></details>
+      <details><summary class="title-1">Were these projects tested with real people?<svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></summary><p class="a body-3">Some were. The IRS2Go redesign was tested and scored 78.25 on the SUS, and the EV app was tested with 10 drivers. Rewards and Fit Check are concepts that haven't been tested yet, and every case study labels its status.</p></details>
+      <details><summary class="title-1">How do you use AI in research?<svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></summary><p class="a body-3">AI does the heavy reading: 16,767 EV driver reviews, 350+ App Store reviews and Quora posts, and research papers. I check every theme against the raw quotes before it turns into a design decision.</p></details>
+      <details><summary class="title-1">Do you work well on teams?<svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></summary><p class="a body-3">Yes. IRS2Go was a team of 5, and at JaiHind-India our design team interviewed about 200 employees across 10 stores. Each case study says what I owned.</p></details>
+      <details><summary class="title-1">Can you build what you design?<svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></summary><p class="a body-3">I started as a front end developer and built 50+ catalog pages at Omkar Labels. Today I build working prototypes for my case studies, so engineers can click through the real flow.</p></details>
+      <details><summary class="title-1">Which industries have you worked in?<svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></summary><p class="a body-3">B2B manufacturing, retail operations, a career platform startup and EdTech research, plus fintech, retail and government concepts in my case studies.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section id="contact" class="contact grain" aria-labelledby="contact-title">
+  <img class="photo-bg" src="assets/home/contact.jpg" alt="" loading="lazy" decoding="async">
+  <div class="scrim" aria-hidden="true" style="background:rgba(19,18,9,0.68)"></div>
+  <div class="wrap">
+    <p class="mono caption-5" style="color:#F6C2B2">FRAME 36 / 36</p>
+    <h2 id="contact-title" class="heading-1">Let's frame the next one together.</h2>
+    <p class="body-3">Hiring for AI products, AI features or design that's led by research? I'd love to hear what you're building.</p>
+    <a class="btn btn-light button-md" style="margin-top:32px" href="mailto:manche.siddhi@gmail.com">Email me about your role <svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a>
   </div>
 </section>
 
 </main>
 
-<footer style="background: #0B0A09; color: #F2EEE7; overflow: hidden">
-  <div style="max-width: 1200px; margin: 0 auto; padding: 72px 40px 0">
-    <div class="mono" style="display: flex; justify-content: space-between; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid #3A332E; font-size: 12px; letter-spacing: 0.12em; color: #E39A80"><span>PHOTO INFO</span><span style="color: #9E958A">IMG_SIDDHI.RAW</span></div>
-    <dl class="exif" style="margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 32px">
-      <div style="padding: 26px 0; border-bottom: 1px solid #2A2522"><dt class="mono" style="font-size: 11px; letter-spacing: 0.12em; color: #9E958A">PHOTOGRAPHER</dt><dd style="margin: 10px 0 0; font-size: 17px; line-height: 1.45">Siddhi Manche<br><span style="color: #CFC7BC">UX Researcher and Designer</span></dd></div>
-      <div style="padding: 26px 0; border-bottom: 1px solid #2A2522"><dt class="mono" style="font-size: 11px; letter-spacing: 0.12em; color: #9E958A">FOCUS</dt><dd style="margin: 10px 0 0; font-size: 17px; line-height: 1.45">AI products<br><span style="color: #CFC7BC">B2B workflows · UX research</span></dd></div>
-      <div style="padding: 26px 0; border-bottom: 1px solid #2A2522"><dt class="mono" style="font-size: 11px; letter-spacing: 0.12em; color: #9E958A">STATUS</dt><dd style="margin: 10px 0 0; font-size: 17px; line-height: 1.45"><span class="rec" aria-hidden="true" style="color: #5BD08A">●</span> Available now<br><span style="color: #CFC7BC">Open to US roles</span></dd></div>
-      <div style="padding: 26px 0; border-bottom: 1px solid #2A2522"><dt class="mono" style="font-size: 11px; letter-spacing: 0.12em; color: #9E958A">CONNECT</dt><dd style="margin: 10px 0 0; font-size: 17px; line-height: 1.45; display: flex; flex-direction: column; align-items: flex-start"><a href="https://www.linkedin.com/in/siddhi-manche" target="_blank" rel="noopener" style="text-decoration: none; padding: 2px 0">LinkedIn ↗</a><a href="https://github.com/Siddhidesign" target="_blank" rel="noopener" style="text-decoration: none; padding: 2px 0">GitHub ↗</a></dd></div>
+<footer class="on-black" style="overflow:hidden">
+  <div class="wrap" style="padding-top:64px">
+    <div class="mono caption-5" style="display:flex;justify-content:space-between;gap:16px;padding-bottom:16px;border-bottom:1px solid #313131;color:var(--accent)"><span>PHOTO INFO</span><span style="color:var(--quiet-on-dark)">IMG_SIDDHI.RAW</span></div>
+    <dl class="exif">
+      <div><dt class="mono caption-5">PHOTOGRAPHER</dt><dd class="body-3">Siddhi Manche<br><span>UX Researcher and Designer</span></dd></div>
+      <div><dt class="mono caption-5">FOCUS</dt><dd class="body-3">AI products<br><span>B2B workflows · UX research</span></dd></div>
+      <div><dt class="mono caption-5">STATUS</dt><dd class="body-3"><span aria-hidden="true" style="color:#5BD08A">●</span> Available now<br><span>Open to US roles</span></dd></div>
+      <div><dt class="mono caption-5">CONNECT</dt><dd class="body-3 foot-links" style="display:flex;flex-direction:column;align-items:flex-start"><a href="https://www.linkedin.com/in/siddhi-manche" target="_blank" rel="noopener">LinkedIn <svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg><span class="skip-sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"> (opens in a new tab)</span></a><a href="https://github.com/Siddhidesign" target="_blank" rel="noopener">GitHub <svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"> (opens in a new tab)</span></a></dd></div>
     </dl>
-  </div>
-
-  <div class="roll-strip mono" aria-hidden="true" style="margin-top: 56px; border-top: 1px solid #2A2522; border-bottom: 1px solid #2A2522; padding: 14px 0; overflow: hidden; white-space: nowrap; font-size: 12px; letter-spacing: 0.18em; color: #E39A80">
-    <div class="marquee" style="display: inline-block">END OF ROLL ▸ 36 / 36 ▸ THANKS FOR LOOKING ▸ NOTICE FIRST, THEN FRAME ▸ END OF ROLL ▸ 36 / 36 ▸ THANKS FOR LOOKING ▸ NOTICE FIRST, THEN FRAME ▸ END OF ROLL ▸ 36 / 36 ▸ THANKS FOR LOOKING ▸ NOTICE FIRST, THEN FRAME ▸ END OF ROLL ▸ 36 / 36 ▸ THANKS FOR LOOKING ▸ NOTICE FIRST, THEN FRAME ▸&#160;</div>
-  </div>
-
-  <div style="max-width: 1200px; margin: 0 auto; padding: 0 40px">
-    <div class="mono" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; padding: 22px 0; font-size: 12px; letter-spacing: 0.1em; color: #CFC7BC">
+    <div class="mono caption-5 foot-links" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;padding:24px 0;color:var(--muted-on-dark)">
+      <span>END OF ROLL · 36 / 36 · THANKS FOR LOOKING</span>
       <span>© 2026 SIDDHI MANCHE · DESIGNED BY ME, BUILT WITH AN AI CODING ASSISTANT</span>
-      <a href="#top" style="text-decoration: none; padding: 12px 0">REWIND TO TOP ↑</a>
+      <a href="#top">BACK TO TOP <svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M205.66,117.66a8,8,0,0,1-11.32,0L136,59.31V216a8,8,0,0,1-16,0V59.31L61.66,117.66a8,8,0,0,1-11.32-11.32l72-72a8,8,0,0,1,11.32,0l72,72A8,8,0,0,1,205.66,117.66Z"/></svg></a>
     </div>
   </div>
-  <svg class="wordmark" aria-hidden="true" focusable="false" viewBox="0 0 1000 150" style="display: block; width: 100%; height: auto; margin-bottom: -1.5vw"><text x="500" y="140" text-anchor="middle" textLength="980" lengthAdjust="spacingAndGlyphs" font-size="180" font-weight="800" fill="#1E1A17" style="font-family: 'Bricolage Grotesque', system-ui, sans-serif">Siddhi Manche</text></svg>
+  <svg class="wordmark" aria-hidden="true" focusable="false" viewBox="0 0 1000 150"><text x="500" y="140" text-anchor="middle" textLength="980" lengthAdjust="spacingAndGlyphs" font-size="180" font-weight="700" fill="#1F1F1F" style="font-family:'Manrope',system-ui,sans-serif">Siddhi Manche</text></svg>
 </footer>
 
-</div>
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* mobile menu */
+  var btn=document.querySelector('.menu-btn'),panel=document.getElementById('menu-panel');
+  function setMenu(open){btn.setAttribute('aria-expanded',open);btn.setAttribute('aria-label',open?'Close menu':'Open menu');panel.classList.toggle('open',open);panel.setAttribute('aria-hidden',!open);document.body.style.overflow=open?'hidden':'';if(open){var f=panel.querySelector('a');f&&f.focus();}}
+  btn.addEventListener('click',function(){setMenu(btn.getAttribute('aria-expanded')!=='true')});
+  panel.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&panel.classList.contains('open')){setMenu(false);btn.focus()}});
+  if(!('IntersectionObserver' in window)){document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')});document.documentElement.classList.remove('js');return;}
+  /* section reveals, once */
+  var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){ro.observe(el)});
+  /* tagline: wrap words, light them one at a time as they cross the trigger line */
+  var tag=document.querySelector('.tagline');
+  if(tag){
+    var html=tag.innerHTML.split(/(<br>)/).map(function(part){return part==='<br>'?part:part.split(/(\s+)/).map(function(w){return /^\s*$/.test(w)?w:'<span class="w">'+w+'</span>'}).join('')}).join('');
+    tag.innerHTML=html;
+    var words=tag.querySelectorAll('.w');
+    if(reduce){words.forEach(function(w){w.classList.add('on')})}
+    else{var wo=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');wo.unobserve(e.target)}})},{rootMargin:'0px 0px -45% 0px'});words.forEach(function(w){wo.observe(w)})}
+  }
+})();
+</script>
 </body>
 </html>
