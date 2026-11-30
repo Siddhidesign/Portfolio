@@ -1,0 +1,161 @@
+/* Homepage: responsive and interactive layer.
+   Loaded after the inline styles, so these rules win. Look and content stay the same. */
+
+html { scroll-behavior: smooth; }
+section[id] { scroll-margin-top: 64px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* ---------- Fluid type: no jumps between phone, tablet and desktop ---------- */
+.h1 { font-size: clamp(36px, 6.2vw, 72px) !important; }
+main h2 { font-size: clamp(34px, 5vw, 56px) !important; }
+#work article h3 { font-size: clamp(28px, 3.6vw, 44px) !important; }
+.more span:nth-child(2) { font-size: clamp(21px, 2.4vw, 28px) !important; }
+
+/* ---------- Hero ---------- */
+#top { min-height: max(640px, 100svh) !important; }
+.hero-ctas a { transition: transform .2s cubic-bezier(.2,.8,.2,1), background-color .2s, color .2s; }
+.hero-ctas a:hover { transform: translateY(-2px); opacity: 1; }
+.hero-ctas a:active { transform: scale(.98); }
+.af { transition: left .35s cubic-bezier(.2,.8,.2,1), top .35s cubic-bezier(.2,.8,.2,1), width .3s, height .3s, margin .3s, border-color .2s, box-shadow .2s; pointer-events: none; }
+.af.lock { border-color: #F0A08A !important; box-shadow: 0 0 0 4px rgba(240,160,138,.18); }
+
+@media (min-width: 861px) and (max-width: 1100px) {
+  .hero-frame { margin: 8px 24px 32px !important; padding: 24px !important; }
+}
+@media (max-width: 860px) {
+  #top > header .nav-main, #top > header .talk { display: none !important; }
+  .hero-frame { margin: 0 16px 24px !important; padding: 12px 0 8px !important; }
+  .hero-copy { max-width: none !important; }
+  .hero-ctas { width: 100%; }
+  .hero-ctas a { flex: 1 1 100%; text-align: center; }
+}
+
+/* ---------- Tap targets: at least 44px ---------- */
+.nav-main a, #top > header > a[href="#top"], footer a[href="#top"] { padding: 15px 0 !important; }
+#top > header .talk { padding: 15px 18px !important; }
+.case-link { padding: 16px 0 7px !important; transition: color .2s, border-color .2s; }
+.case-link:hover { color: #A8331B; border-color: #A8331B !important; opacity: 1; }
+footer dd a { padding: 11px 0 !important; }
+
+/* ---------- Menu button and full-screen menu ---------- */
+.menu-btn { display: none; align-items: center; gap: 10px; font: 600 12px/1 'Bricolage Grotesque', system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #F2EEE7; background: rgba(20,18,16,.35); border: 1px solid rgba(242,238,231,.6); border-radius: 999px; padding: 15px 20px; cursor: pointer; }
+.menu-btn:active { transform: scale(.97); }
+@media (max-width: 860px) { .menu-btn { display: inline-flex; } }
+.mmenu { position: fixed; inset: 0; z-index: 60; background: #141210; color: #F2EEE7; display: flex; flex-direction: column; padding: calc(12px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) calc(24px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); font-family: 'Bricolage Grotesque', system-ui, sans-serif; overflow-y: auto; }
+.mmenu[hidden] { display: none; }
+.mm-top { display: flex; justify-content: space-between; align-items: center; }
+.mm-top .menu-btn { display: inline-flex; }
+.mm-name { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-decoration: none; padding: 15px 0; }
+.mmenu nav { display: flex; flex-direction: column; margin-top: 32px; border-top: 1px solid #3A332E; }
+.mmenu nav a { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid #3A332E; font-size: 40px; font-weight: 700; letter-spacing: -.03em; text-decoration: none; }
+.mmenu nav a span { color: #F0A08A; font-size: 28px; }
+.mm-talk { margin-top: auto; display: block; text-align: center; background: #F2EEE7; color: #141210; text-decoration: none; padding: 17px 24px; border-radius: 999px; font-weight: 700; font-size: 16px; }
+body.menu-open { overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .mmenu:not([hidden]) nav a { animation: mmIn .45s cubic-bezier(.2,.8,.2,1) both; }
+  .mmenu:not([hidden]) nav a:nth-child(2) { animation-delay: .04s; }
+  .mmenu:not([hidden]) nav a:nth-child(3) { animation-delay: .08s; }
+  .mmenu:not([hidden]) nav a:nth-child(4) { animation-delay: .12s; }
+}
+@keyframes mmIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Header that follows you and shows where you are ---------- */
+.minibar { position: fixed; left: 0; right: 0; top: 0; z-index: 40; transform: translateY(-110%); transition: transform .35s cubic-bezier(.2,.8,.2,1); background: rgba(20,18,16,.86); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid rgba(242,238,231,.1); color: #F2EEE7; padding-top: env(safe-area-inset-top, 0px); font-family: 'Bricolage Grotesque', system-ui, sans-serif; }
+.minibar.show { transform: none; }
+.minibar .in { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 4px max(40px, env(safe-area-inset-right, 0px)) 4px max(40px, env(safe-area-inset-left, 0px)); }
+.minibar .nm { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-decoration: none; padding: 15px 0; }
+.minibar nav { display: flex; gap: 4px; }
+.minibar nav a { font-size: 12px; letter-spacing: .1em; text-decoration: none; padding: 15px 14px; border-radius: 999px; color: #CFC7BC; transition: color .2s, background-color .2s; }
+.minibar nav a:hover { color: #F2EEE7; opacity: 1; }
+.minibar nav a.on { color: #F2EEE7; background: rgba(242,238,231,.12); }
+.minibar .talk { font-size: 12px; letter-spacing: .1em; text-decoration: none; padding: 14px 18px; border: 1px solid rgba(242,238,231,.6); border-radius: 999px; }
+@media (max-width: 860px) {
+  .minibar nav, .minibar .talk { display: none; }
+  .minibar .in { padding: 4px 16px; }
+  .minibar .menu-btn { padding: 13px 18px; }
+}
+
+/* ---------- Work: hover feedback and covers you control ---------- */
+#work article { position: relative; }
+.photo { transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s; }
+.photo:active { transform: scale(.99); }
+@media (hover: hover) {
+  .photo:hover { transform: translateY(-4px); box-shadow: 0 24px 50px rgba(20,18,16,.16); }
+  /* Covers wait on the wide shot and zoom in while you hover */
+  .reel .wide, .reel .close, .reel .ring, .reel .cap { animation-play-state: paused; }
+  .photo:hover .reel .wide, .photo:hover .reel .close, .photo:hover .reel .ring, .photo:hover .reel .cap,
+  .photo:focus-visible .reel .wide, .photo:focus-visible .reel .close, .photo:focus-visible .reel .ring, .photo:focus-visible .reel .cap { animation-play-state: running; }
+  .reel-hud::after { content: " · HOVER TO ZOOM"; }
+  .photo:hover .reel-hud::after { content: " · ZOOMING"; }
+}
+@media (hover: none) {
+  /* On touch screens a cover only plays while it's on screen */
+  .reel:not(.inview) .wide, .reel:not(.inview) .close, .reel:not(.inview) .ring, .reel:not(.inview) .cap { animation-play-state: paused; }
+}
+.reel-expand { position: absolute; right: 14px; top: 14px; z-index: 3; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: rgba(20,18,16,.78); color: #F2EEE7; font: 500 12px/1 'JetBrains Mono', ui-monospace, monospace; letter-spacing: .08em; cursor: zoom-in; transition: background-color .2s, transform .2s; }
+.reel-expand:hover { background: #141210; transform: translateY(-1px); }
+.more { transition: background-color .25s, padding .25s; border-radius: 8px; }
+.more span:last-child { transition: transform .25s cubic-bezier(.2,.8,.2,1); }
+@media (hover: hover) {
+  .more:hover { background: rgba(20,18,16,.05); padding-left: 14px !important; padding-right: 14px !important; }
+  .more:hover span:last-child { transform: translate(4px, -4px); }
+}
+
+/* ---------- Journey: open a stop to see what I did ---------- */
+.stop-more { margin-top: 18px; }
+.stop-more summary { list-style: none; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; font: 600 12px/1 'Bricolage Grotesque', system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #F0A08A; }
+.stop-more summary::-webkit-details-marker { display: none; }
+.stop-more summary::before { content: "+"; display: inline-grid; place-items: center; width: 24px; height: 24px; border: 1px solid currentColor; border-radius: 50%; font-size: 16px; line-height: 1; transition: transform .25s; }
+.stop-more[open] summary::before { transform: rotate(45deg); }
+.stop-more summary:hover { color: #F2EEE7; }
+.stop-more p { margin: 4px 0 0; max-width: 40ch; font-size: 15px; line-height: 1.6; color: #E7E1D8; }
+.stop-more p a { color: #F0A08A; }
+@media (prefers-reduced-motion: no-preference) {
+  .stop-more[open] p { animation: mmIn .35s cubic-bezier(.2,.8,.2,1) both; }
+}
+
+/* ---------- Lens kit: steps respond to hover ---------- */
+#workflow ol > li { transition: border-color .25s; }
+#workflow ol > li:hover { border-top-color: #F0A08A !important; }
+
+/* ---------- Camera roll: open any photo, swipe on phones ---------- */
+.roll figure { overflow: hidden; }
+.roll img { transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.roll-open { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.roll-open:focus-visible { outline: 3px solid #F0A08A; outline-offset: -3px; }
+@media (hover: hover) { .roll figure:hover img { transform: scale(1.04); } }
+.roll-hint { display: none; margin: 0; padding: 0 16px 14px; font: 500 12px/1 'JetBrains Mono', ui-monospace, monospace; letter-spacing: .1em; color: #CFC7BC; }
+@media (max-width: 860px) {
+  .roll { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; gap: 8px !important; padding: 0 16px 8px; scrollbar-width: none; }
+  .roll::-webkit-scrollbar { display: none; }
+  .roll figure { flex: 0 0 82%; height: 440px; scroll-snap-align: center; }
+  .roll-hint { display: block; }
+}
+
+/* ---------- Lightbox for covers and photos ---------- */
+dialog.lb { border: 0; padding: 0; margin: 0; width: 100vw; max-width: 100vw; height: 100vh; max-height: 100vh; background: transparent; color: #F2EEE7; }
+dialog.lb::backdrop { background: rgba(12,10,9,.92); }
+.lb figure { margin: 0; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 72px 16px 24px; }
+.lb img { display: block; max-width: min(94vw, 1200px); max-height: calc(100vh - 170px); width: auto; height: auto; border-radius: 6px; }
+.lb figcaption { margin-top: 14px; max-width: 70ch; text-align: center; font: 500 14px/1.5 'Bricolage Grotesque', system-ui, sans-serif; color: #E7E1D8; }
+.lb-btn { position: absolute; min-width: 44px; min-height: 44px; padding: 0 16px; border: 1px solid rgba(242,238,231,.5); border-radius: 999px; background: rgba(20,18,16,.6); color: #F2EEE7; font: 600 14px/1 'Bricolage Grotesque', system-ui, sans-serif; cursor: pointer; }
+.lb-btn:hover { background: #F2EEE7; color: #141210; }
+.lb-close { top: calc(16px + env(safe-area-inset-top, 0px)); right: 16px; }
+.lb-prev, .lb-next { top: 50%; transform: translateY(-50%); font-size: 20px; }
+.lb-prev { left: 16px; } .lb-next { right: 16px; }
+.lb-prev[hidden], .lb-next[hidden] { display: none; }
+@media (max-width: 860px) { .lb-prev, .lb-next { top: auto; bottom: 20px; transform: none; } }
+
+/* ---------- Copy email ---------- */
+.copy-mail { display: inline-block; margin: 36px 0 0 10px; padding: 16px 24px; min-height: 44px; border: 1.5px solid #F2EEE7; border-radius: 999px; background: transparent; color: #F2EEE7; font: 600 16px/1 'Bricolage Grotesque', system-ui, sans-serif; cursor: pointer; vertical-align: top; transition: background-color .2s, color .2s; }
+.copy-mail:hover { background: #F2EEE7; color: #141210; }
+@media (max-width: 560px) {
+  #contact a[href^="mailto"], .copy-mail { display: block; width: 100%; margin-left: 0; box-sizing: border-box; }
+  .copy-mail { margin-top: 12px; }
+}
+
+/* ---------- Gentle reveal as sections arrive (visible without JS or with reduced motion) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .js .rv { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+  .js .rv.in { opacity: 1; transform: none; }
+}
