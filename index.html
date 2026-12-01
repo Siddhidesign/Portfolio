@@ -11,13 +11,13 @@
 <meta name="theme-color" content="#F7F5F1">
 <link rel="icon" href="assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@500&display=swap">
 <style>
 :root{
   --bg:#F7F5F1;--surface:#FFFFFF;--soft:#EFEBE4;--fg:#15120F;--muted:#6A6259;--line:#E2DCD2;
   --accent:#C2462B;--hl:#FFD9C9;--ok:#2F8F5B;--okt:#1D6B42;
   --sans:'Bricolage Grotesque',system-ui,-apple-system,sans-serif;
-  --serif:'Instrument Serif',Georgia,serif;
+  --serif:'Crimson Text',Georgia,serif;
   --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121010;--surface:#1B1816;--soft:#221E1B;--fg:#F2EEE7;--muted:#A79F95;--line:#322C27;--accent:#F0A08A;--hl:#5A2A20;--ok:#5CC38A;--okt:#7DD9A4;color-scheme:dark}}
@@ -65,8 +65,8 @@ nav a:hover{color:var(--fg);background:var(--soft)}
 .hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:48px;align-items:center;padding-block:72px 48px;min-height:calc(100svh - 64px)}
 .exif{display:inline-flex;gap:8px;align-items:center;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--muted)}
 .exif b{width:8px;height:8px;border-radius:50%;background:var(--accent)}
-h1{margin:18px 0 0;font-weight:500;font-size:clamp(44px,6.2vw,84px);line-height:1;letter-spacing:-.035em}
-h1 .name{display:block;font-weight:700}
+h1{margin:18px 0 0;font-family:var(--serif);font-weight:400;font-size:clamp(48px,6.6vw,90px);line-height:1;letter-spacing:-.01em}
+h1 .name{display:block;font-weight:600}
 .af{position:relative;display:inline-block;padding:0 .08em}
 .af s{position:absolute;width:16px;height:16px;border:2.5px solid var(--accent);text-decoration:none}
 .af s:nth-child(1){left:-6px;top:-2px;border-right:0;border-bottom:0}
@@ -102,7 +102,7 @@ section{padding-block:96px}
 .sh{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:48px}
 .eyebrow{display:flex;align-items:center;gap:10px;color:var(--muted);margin-bottom:12px}
 .eyebrow:before{content:"";width:18px;height:1px;background:var(--muted)}
-h2{margin:0;font-weight:700;font-size:clamp(40px,5vw,64px);line-height:1;letter-spacing:-.035em}
+h2{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(44px,5.4vw,70px);line-height:1;letter-spacing:-.01em}
 .sh p{margin:0;color:var(--muted);max-width:44ch}
 
 /* Frames: number-led case cards */

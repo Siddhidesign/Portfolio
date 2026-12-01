@@ -3,7 +3,7 @@
   --bg:#F7F5F1;--surface:#FFFFFF;--soft:#EFEBE4;--fg:#15120F;--muted:#615950;--line:#E2DCD2;
   --accent:#C2462B;--ok:#1D6B42;--brand:#5A1820;
   --sans:'Bricolage Grotesque',system-ui,-apple-system,sans-serif;
-  --serif:'Instrument Serif',Georgia,serif;
+  --serif:'Crimson Text',Georgia,serif;
   --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
 }
 @media (prefers-color-scheme:dark){:root{--bg:#121010;--surface:#1B1816;--soft:#221E1B;--fg:#F2EEE7;--muted:#A79F95;--line:#322C27;--accent:#F0A08A;--ok:#7DD9A4;color-scheme:dark}}
@@ -31,7 +31,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 .eyebrow{display:flex;flex-wrap:wrap;gap:8px;color:var(--muted)}
 .eyebrow span{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
 .eyebrow .st{border-color:transparent;background:var(--brand);color:#F2EEE7}
-h1{margin:18px 0 0;font-weight:700;font-size:clamp(38px,5.6vw,68px);line-height:1;letter-spacing:-.035em;max-width:18ch;text-wrap:balance}
+h1{margin:18px 0 0;font-family:var(--serif);font-weight:400;font-size:clamp(42px,6vw,74px);line-height:1.02;letter-spacing:-.01em;max-width:18ch;text-wrap:balance}
 .one{margin:22px 0 0;font-size:clamp(19px,2vw,23px);line-height:1.45;max-width:52ch;color:var(--muted);text-wrap:pretty}
 .one b{color:var(--fg);font-weight:600}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
@@ -61,7 +61,7 @@ section{padding-block:72px 8px}
 .sec>.lbl{position:sticky;top:84px;align-self:start}
 .sec>.lbl b{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:44px;line-height:1}
 .sec>.lbl .mono{color:var(--muted)}
-h2{margin:0;font-weight:700;font-size:clamp(26px,3vw,36px);line-height:1.12;letter-spacing:-.025em;max-width:26ch;text-wrap:balance}
+h2{margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(28px,3.2vw,38px);line-height:1.12;letter-spacing:-.01em;max-width:26ch;text-wrap:balance}
 .body p{margin:14px 0 0;max-width:62ch;color:var(--muted)}
 .body p b{color:var(--fg);font-weight:600}
 figure{margin:24px 0 0}

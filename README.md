@@ -40,7 +40,7 @@ assets/               Project images, sketches and photos
 
 These are deliberate. Please do not "fix" them back.
 
-- **One typeface, plus an accent.** Manrope for everything. Instrument Serif italic for a few accent words only.
+- **Two typefaces.** Crimson Text for headings and italic accent words (matches the LinkedIn banner). Bricolage Grotesque for everything else.
 - **Day and night.** Every color is a token in `css/store.css`, defined once for day and once for night. Every text pair passes WCAG 2.1 AA in both themes, checked with axe-core. The visitor's choice is remembered. Add `?theme=night` or `?theme=day` to any URL to force one.
 - **No em dashes or en dashes** in any copy.
 - **Nothing can be hidden by a script failure.** Without JavaScript every page reads in full, the step tracker is a plain list of links, and feedback falls back to an email link.
