@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Siddhi Manche</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: an editorial studio site, quiet and confident, with slow scroll-driven motion
+   IDEA: the portfolio reads like a printed lookbook; every section is a spread that moves as you scroll
+   PICTURE: Siddhi's own photographs full-bleed, project cards floating over them, her name set huge
+   COLOUR and TYPE: black, white and warm greys, one green dot for Sidi; Baskervville display, Inter for everything else
+   LAYOUT: hero, about with image stack, experience list, three pinned project spreads, photo carousel, process, testimonials, call to action, footer */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c0c0c);--ink:light-dark(#111,#f2f0ec);--ink2:light-dark(#666,#a5a19a);--line:light-dark(#e5e2dd,#2a2826);--soft:light-dark(#f0eeeb,#181716);--k:#0b0b0b;--sid:#5fd39a;
+--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+a{color:inherit}
+img{display:block}
+:focus-visible{outline:2px solid var(--sid);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sr:focus{position:fixed;top:8px;left:8px;width:auto;height:auto;clip:auto;background:#fff;color:#111;padding:8px 12px;z-index:99}
+.bask{font-family:Baskervville,serif;font-weight:400;letter-spacing:-.025em}
+.bask em{font-style:italic}
+.cap{font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.muted{color:var(--ink2)}
+.grain{position:relative}
+.grain::after{content:"";position:absolute;inset:0;background:var(--grain);mix-blend-mode:overlay;opacity:.4;pointer-events:none;z-index:2}
+.wrap{padding-inline:max(2.4vw,16px)}
+nav.top{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:center;gap:28px;padding:22px 16px;color:#fff;mix-blend-mode:difference}
+nav.top a{text-decoration:none;min-height:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid currentColor;text-decoration:none}
+.btn.fill{background:#fff;color:#111;border-color:#fff}
+.hero{height:100vh;min-height:640px;overflow:hidden;color:#fff;background:#111}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 35%,rgba(0,0,0,.55))}
+.name{position:absolute;z-index:3;left:0;right:0;top:64px;margin:0;text-align:center;font-size:clamp(64px,13vw,230px);line-height:.85;white-space:nowrap}
+.name span{display:inline-block}
+.hl{position:absolute;z-index:3;left:max(2.4vw,16px);bottom:max(4vh,24px)}
+.hl h2{font-size:clamp(34px,3.4vw,54px);margin:0 0 14px;line-height:1}
+.hl p{margin:0;line-height:1.7}
+.askbox{position:absolute;z-index:3;right:max(2.4vw,16px);bottom:max(4vh,24px);width:min(330px,42vw);background:rgba(18,18,18,.6);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:16px}
+.askbox .row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--sid);margin-right:8px;vertical-align:1px}
+.askbox h3{margin:0 0 4px;font-size:15px;font-weight:600}
+.askbox p{margin:0 0 12px;font-size:13px;opacity:.8}
+.prompts{display:flex;flex-direction:column;gap:6px}
+.prompts button{text-align:left;font-size:13px;min-height:40px;padding:8px 12px;border:1px solid rgba(255,255,255,.22);display:flex;justify-content:space-between;gap:8px}
+.prompts button:hover{background:#fff;color:#111}
+.about{background:var(--k);color:#fff;display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:clamp(24px,5vw,90px);padding-block:clamp(90px,14vh,170px)}
+.stackwrap{position:sticky;top:110px;align-self:start}
+.stack{position:relative;width:min(300px,100%);aspect-ratio:4/5}
+.stack img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .6s,transform 1.2s}
+.stack img.on{opacity:1;transform:none}
+.stackmeta{display:flex;justify-content:space-between;width:min(300px,100%);margin-top:12px;color:#9c978f}
+.more{margin-top:18px;color:#fff}
+.reveal{font:500 clamp(26px,2.9vw,46px)/1.16 Inter,sans-serif;letter-spacing:-.025em;margin:0 0 .7em}
+.reveal .w{color:#3f3d3a;transition:color .25s}
+.reveal .w.on{color:#fff}
+.sig{display:flex;gap:12px;align-items:center;font-size:13px;color:#cfcac2;margin-top:28px}
+.sig img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.sig b{display:block;color:#fff;font-weight:500}
+.exp{padding-block:clamp(80px,12vh,150px)}
+.exp h2,.ph2{font-size:clamp(40px,5vw,80px);line-height:.95;margin:0 0 48px}
+.xrow{display:grid;grid-template-columns:150px minmax(0,1.1fr) minmax(0,1fr) 140px;gap:20px;align-items:baseline;padding:26px 0;border-top:1px solid var(--line);transition:padding .3s}
+.xrow:last-child{border-bottom:1px solid var(--line)}
+.xrow:hover{padding-left:12px}
+.xrow h3{margin:0;font:400 clamp(24px,2.3vw,34px)/1.1 Baskervville,serif}
+.xrow p{margin:0;color:var(--ink2)}
+.xrow .yr,.xrow .loc{color:var(--ink2)}
+.xrow .loc{text-align:right}
+.projhead{padding-block:clamp(70px,10vh,120px) 40px}
+.projhead p{color:var(--ink2);max-width:36em;margin:0}
+.proj{position:relative;height:110vh;min-height:760px}
+.pin{position:relative;height:100%;overflow:hidden;display:grid;place-items:center;color:#fff}
+.frame{position:absolute;inset:0;overflow:hidden;will-change:clip-path}
+.frame img{width:100%;height:100%;object-fit:cover}
+.frame::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35)}
+.mq{position:absolute;z-index:3;left:0;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:clamp(110px,16vw,290px);line-height:1;color:rgba(255,255,255,.55);pointer-events:none}
+.card{position:relative;z-index:4;width:min(640px,86vw)}
+.card .ci{width:100%;height:min(440px,60vw);overflow:hidden;background:#222;position:relative;margin:0 auto}
+.card .ci img{width:100%;height:100%;object-fit:cover}
+.card .solv{position:absolute;inset:0;background:rgba(8,8,8,.88);padding:22px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;opacity:0;transition:opacity .4s}
+.card.open .solv{opacity:1}
+.solv p{margin:0;font-size:14px}.solv b{font:400 22px/1.15 Baskervville,serif}
+.cm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding-top:12px}
+.cm h3{margin:0;font:600 17px Inter,sans-serif}
+.cm p{margin:0;font-size:13px;opacity:.85;grid-column:1;line-height:1.45}
+.cm .yr{font-size:12px;opacity:.75}
+.cacts{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.cacts button,.cacts a{min-height:40px;padding:0 12px;border:1px solid rgba(255,255,255,.5);display:inline-flex;align-items:center;text-decoration:none}
+.tag{margin-left:8px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:2px 6px;border:1px solid rgba(255,255,255,.5);vertical-align:2px}
+.photos{padding-block:clamp(80px,12vh,140px);background:var(--soft)}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px max(16vw,16px) 24px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.shot{flex:0 0 min(760px,78vw);scroll-snap-align:center;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);background:var(--bg);transition:opacity .4s,transform .4s;opacity:.45;transform:scale(.94)}
+.shot.on{opacity:1;transform:none}
+.shot .t{padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.shot h3{margin:6px 0 10px;font:600 28px/1.1 Inter,sans-serif;letter-spacing:-.02em}
+.shot p{margin:0;color:var(--ink2);font-size:14px}
+.shot .big{font:400 30px Baskervville,serif}
+.shot img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover}
+.arrows{display:flex;justify-content:center;gap:10px;margin-top:8px}
+.arrows button{width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:18px}
+.sans{font-family:Inter,sans-serif;font-weight:600;letter-spacing:-.035em}
+.dim{color:#6f6b65}
+.xrow h3{font:600 clamp(19px,1.6vw,23px)/1.25 Inter,sans-serif !important;letter-spacing:-.02em}
+.xrow p{font-size:14px}
+.exp h2,.studio h2,.process .ph2,.whead h2{font-size:clamp(38px,4.4vw,68px);line-height:1.02}
+.workc{background:var(--soft);padding-block:clamp(80px,12vh,140px)}
+.whead{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.whead h2{margin:0}.whead>p{margin:0;max-width:24em}
+.wstage{position:relative}
+.wtrack{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px max(9vw,16px) 24px;scrollbar-width:none}
+.wtrack::-webkit-scrollbar{display:none}
+.wcard{flex:0 0 min(1040px,84vw);scroll-snap-align:center;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--bg);min-height:520px;opacity:.45;transform:scale(.95);transition:opacity .45s,transform .45s}
+.wcard.on{opacity:1;transform:none}
+.wtext{padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.wtext h3{margin:6px 0 18px;font:600 clamp(30px,3vw,44px)/1 Inter,sans-serif;letter-spacing:-.035em}
+.wtext dl{margin:0;display:grid;gap:4px}
+.wtext dt{color:var(--ink2);margin-top:10px}
+.wtext dd{margin:0;font-size:14px;line-height:1.55}
+.wfoot{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.wfoot b{font:600 clamp(22px,2vw,30px)/1.1 Inter,sans-serif;letter-spacing:-.03em}
+.wimg{position:relative;background:#e9e6e1;overflow:hidden}
+.wimg img{width:100%;height:100%;object-fit:cover}
+.wimg span{position:absolute;top:14px;right:14px;background:var(--bg);color:var(--ink);padding:4px 8px}
+.warr{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:48px;height:48px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:20px}
+.warr.l{left:max(2vw,8px)}.warr.r{right:max(2vw,8px)}
+@media(max-width:900px){.wcard{grid-template-columns:1fr}.wimg{aspect-ratio:16/10;order:-1}.warr{display:none}}
+.studio{padding-block:clamp(90px,13vh,150px);text-align:center}
+.studio h2{font-size:clamp(40px,5vw,80px);line-height:.95;margin:0 0 14px}
+.studio .sub{color:var(--ink2);max-width:30em;margin:0 auto 48px;font-size:14px}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;text-align:left}
+.pimg{position:relative;aspect-ratio:4/4.6;overflow:hidden;background:var(--soft)}
+.pimg img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.pcard:hover .pimg img{transform:scale(1.05)}
+.plab{position:absolute;top:14px;left:14px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.pcard h3{margin:14px 0 0;font:600 17px/1.3 Inter,sans-serif}
+.pmore{margin-top:40px}
+@media(max-width:900px){.pgrid{grid-template-columns:1fr 1fr}}@media(max-width:560px){.pgrid{grid-template-columns:1fr}}
+.process{background:var(--k);color:#fff;padding-block:clamp(90px,13vh,160px)}
+.process .ph2{margin-left:clamp(0px,18vw,300px)}
+.step{display:grid;grid-template-columns:clamp(60px,18vw,300px) minmax(0,1fr) 200px;gap:0 20px;padding:20px 0;border-top:1px solid #262422;align-items:start}
+.step .no{color:#77736d;font-size:12px;padding-top:8px}
+.step h3{margin:0;font:600 clamp(20px,1.8vw,26px)/1.3 Inter,sans-serif;color:#57534e;transition:color .3s}
+.step .d{max-width:34em;color:#a8a39b;font-size:14px;max-height:0;overflow:hidden;opacity:0;transition:max-height .5s,opacity .4s,margin .4s;margin:0}
+.step .r{text-align:right;color:#77736d;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding-top:8px}
+.step.on h3{color:#fff}.step.on .d{max-height:160px;opacity:1;margin-top:10px}
+.quotes{background:var(--k);color:#fff;padding-block:40px clamp(80px,12vh,140px)}
+.qcard{position:sticky;top:18vh;width:min(720px,90vw);margin:0 auto 22vh;background:#fff;color:#111;padding:clamp(24px,4vw,44px);min-height:340px;display:flex;flex-direction:column;justify-content:space-between;transform-origin:50% 0}
+.qcard .qm{font:400 54px/0.6 Baskervville,serif;color:#bbb}
+.qcard blockquote{margin:12px 0 28px;font:600 clamp(19px,1.9vw,26px)/1.35 Inter,sans-serif;letter-spacing:-.015em}
+.qcard .who{display:flex;justify-content:space-between;align-items:end;gap:16px}
+.qcard .who b{display:block;font:400 18px Baskervville,serif}
+.qcard .who span{font-size:12px;color:#666}
+.qcard .ph{width:64px;height:64px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font:400 22px Baskervville,serif}
+.qnote{text-align:center;color:#9c978f;font-size:12px;margin:0}
+.cta{background:var(--k);color:#fff;height:120vh;position:relative}
+.cta .pin2{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
+.cta .mid{width:min(300px,40vw);aspect-ratio:4/5;overflow:hidden;position:relative;z-index:1}
+.cta .mid img{width:100%;height:100%;object-fit:cover}
+.cta .ww{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;gap:min(320px,24vw);z-index:3;pointer-events:none;font-size:clamp(56px,8vw,140px);white-space:nowrap}
+.cta .corner{position:absolute;top:28px;left:max(2.4vw,16px);right:max(2.4vw,16px);display:flex;justify-content:space-between;color:#9c978f;z-index:3}
+.cta .go{position:absolute;bottom:56px;left:50%;transform:translateX(-50%);z-index:3}
+footer{background:var(--soft);padding:60px max(2.4vw,16px) 0;overflow:hidden}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.5fr) minmax(0,.5fr) minmax(0,1fr);gap:24px;align-items:start}
+.fgrid h3{margin:0 0 6px;font:600 28px Inter,sans-serif;letter-spacing:-.02em}
+.fgrid p{margin:0 0 16px;color:var(--ink2);font-size:13px}
+.fgrid a{display:block;text-decoration:none;min-height:28px}
+.mail{font:600 clamp(22px,2.2vw,32px) Inter,sans-serif;letter-spacing:-.02em;text-decoration:none;word-break:break-word}
+.copy{min-height:44px;padding:0 18px;background:var(--ink);color:var(--bg)}
+.fname{font-size:clamp(80px,15vw,270px);line-height:.8;color:var(--line);margin:40px 0 0;text-align:center;white-space:nowrap}
+.fbase{display:flex;justify-content:space-between;color:var(--ink2);font-size:12px;padding:16px 0}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40}
+.panel{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);background:var(--bg);color:var(--ink);z-index:41;display:flex;flex-direction:column}
+.phd{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line)}
+.phd h2{margin:0;font:400 26px Baskervville,serif}
+.x{width:44px;height:44px;font-size:20px}
+.pb{padding:24px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:90%;font-size:14px;padding:12px 14px;background:var(--soft)}
+.msg.me{align-self:flex-end;background:var(--ink);color:var(--bg)}
+.msg a{font-weight:500}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{min-height:40px;border:1px solid var(--line);padding:0 12px;font-size:13px}
+.opts button:hover{border-color:var(--ink)}
+.ask{display:flex;border:1px solid var(--ink);margin-top:auto}
+.ask input{flex:1;min-height:48px;border:0;background:transparent;color:var(--ink);font:400 15px Inter,sans-serif;padding:0 14px}
+.ask input:focus{outline:none}.ask:focus-within{outline:2px solid var(--sid);outline-offset:2px}
+.ask button{width:52px;font-size:18px;border-left:1px solid var(--ink)}
+.err{color:#c4361c;font-size:13px;margin:0}
+.fine{font-size:11px;color:var(--ink2);margin:0}
+.loading{padding:40vh 5vw;text-align:center;font:400 40px Baskervville,serif}
+@media(max-width:900px){.about{grid-template-columns:1fr}.stackwrap{position:relative;top:0}.xrow{grid-template-columns:1fr;gap:4px}.xrow .loc{text-align:left}.askbox{display:none}.step{grid-template-columns:48px minmax(0,1fr)}.step .r{display:none}.process .ph2{margin-left:0}.fgrid{grid-template-columns:1fr 1fr}.shot{grid-template-columns:1fr}nav.top{gap:16px}}
+@media(max-width:560px){nav.top a:nth-child(3){display:none}.fgrid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal .w{color:#fff}.stack img,.shot,.step .d,.step h3{transition:none}.proj{height:auto}.pin{position:relative}}
+</style>
+</head>
+<body>
+<div id="root"><p class="loading">Siddhi Manche</p></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/htm@3.1.1/dist/htm.umd.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+{
+const {useState,useEffect,useRef}=React;
+const html=htm.bind(React.createElement);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+gsap.registerPlugin(ScrollTrigger);
+const CASE='https://siddhidesign.github.io/Portfolio/work/';
+const EMAIL='manche.siddhi@gmail.com';
+const PROJECTS=[
+ {id:'fitcheck',name:'Fit Check',kind:'Retail AI',year:'2026',status:'Concept',
+  problem:'The store’s AI said yes, it fits, without knowing my TV.',
+  solution:'An assistant that asks only the three questions that change the answer, shows the checks behind each pick, and says “can’t verify” instead of guessing.',
+  result:'3 questions, not a retyped wishlist',why:'54% of AI shoppers double-check everything the assistant says, and 78% assume brands pay their way into AI picks. A wrong “yes” costs a return and the shopper’s trust.',url:CASE+'fitcheck.html'},
+ {id:'rewards',name:'Rewards',kind:'Fintech AI agent',year:'2026',status:'Prototype',
+  problem:'A friend was promised $60 cashback. The shoes arrived. The $60 never did.',
+  solution:'An AI agent that shows your real price after your own cards and offers, then watches until the reward actually lands.',
+  result:'6 → 2 questions per purchase',why:'Rewards are promised, not guaranteed: the CFPB received 1,200+ credit card rewards complaints in 2023. People lose money they were counting on.',url:CASE+'rewards.html'},
+ {id:'ir2go',name:'IRS2Go',kind:'Payments and refunds',year:'2025',status:'Tested',
+  problem:'An official app with 2.8 stars, where 45% of people quit mid-task.',
+  solution:'Refund, payment and tax help rebuilt to finish inside the app, with no account needed to check a refund.',
+  result:'Usability score 31 → 78',why:'When the official app fails, taxpayers can’t check a refund or pay on time without calling or going to the website.',url:CASE+'ir2go.html'}];
+const EXPERIENCE=[
+ ['2025 – 2026','HCD Researcher','University of Michigan-Dearborn','AI in two courses: 45+ students’ feedback, 5 recommendations a semester','Michigan'],
+ ['2025','UX/UI Design Intern','FindMe LLC','10 portfolio templates for 4 profile types, plus a shared design system','Remote, US'],
+ ['2023 – 2024','Product UX Designer','JaiHind-India, 10-store retailer','The bulk-order CRM from order to cash: 20+ screens for 22+ staff','India'],
+ ['2022 – 2023','Web Design Intern','Omkar Labels','A B2B marketing website and an inquiry form for brand buyers','India']];
+const PHOTOS=[
+ ['img/r1.jpg','Sunset over the sea','Light rays breaking through the clouds at low tide.','Frame 01A','Seascape'],
+ ['img/r3.jpg','The canal','A gondola under an arched arcade.','Frame 03A','Travel'],
+ ['img/r2.jpg','The station','A historic railway station lit up at night.','Frame 02A','Night'],
+ ['img/r4.jpg','The overpass','A lit road curving through the night.','Frame 04A','Night'],
+ ['img/r5.jpg','On the tarmac','An aircraft tail under a cloudy sky.','Frame 05A','Travel'],
+ ['img/me.jpg','By the river','Looking out at the skyline from the riverwalk.','Frame 00A','People']];
+const PROCESS=[
+ ['001','Find the real problem','Whose problem, and how big','I start where the work happens: talking to the people doing it, reading what they write, and recording the tasks where they get stuck.'],
+ ['002','Make it concrete','One clear sentence','I turn a vague pain into one clear sentence: who, at what moment, and what it costs them. That sentence guides every decision after it.'],
+ ['003','Explore widely','Many options, cheaply','Many quick options before any polish. I keep throwaway ideas cheap, so it is easy to pick the one that fits, not the first one I drew.'],
+ ['004','Prototype and test','Evidence, not opinions','I put a working prototype in front of real people on real tasks, measuring what changed, like a usability score that moved from 31 to 78.'],
+ ['005','Refine and hand off','Work a team can keep using','I tighten the decisions, document the components, and hand off work a team can build and keep using.']];
+const ASK={
+ retail:{q:'What retail experience does she have?',a:'At JaiHind, a 10-store retailer, she designed the bulk-order CRM from order to cash: 20+ screens used by 22+ staff across 2 stores. Her Fit Check concept redesigns the AI shopping assistants of Best Buy, Walmart, Home Depot and Target.',link:['fitcheck','Fit Check']},
+ fintech:{q:'Show me her fintech work',a:'Rewards is an AI agent that shows your real price after your own cards and offers, then watches until the cashback lands. IRS2Go rebuilt refund and payment flows, and its usability score went from 31 to 78.',link:['rewards','Rewards']},
+ tests:{q:'Has she run usability tests?',a:'Yes. IRS2Go went from 31 to 78 on the usability scale with the same tasks, and her EV charging app scored 78.75 with 10 drivers. Fit Check and Rewards are not tested with users yet, and she says so.',link:['ir2go','IRS2Go']},
+ ai:{q:'Why hire her for AI design?',a:'She designs AI that asks only what changes the answer, shows its evidence, and says “I can’t verify that” instead of guessing. With no coding background, she also built her own MCP tool for UX research with Claude.',link:['fitcheck','Fit Check']}};
+
+function Panel({onClose,children}){
+  const ref=useRef(null);
+  useEffect(()=>{ref.current&&ref.current.focus();const k=e=>{if(e.key==='Escape')onClose()};addEventListener('keydown',k);return()=>removeEventListener('keydown',k)},[]);
+  return html`<div><div class="scrim" onClick=${onClose}></div><aside class="panel" role="dialog" aria-modal="true" aria-label="Ask Sidi">
+    <div class="phd"><h2><span class="dot"></span>Sidi</h2><button class="x" ref=${ref} onClick=${onClose} aria-label="Close">✕</button></div><div class="pb">${children}</div></aside></div>`}
+
+function Sidi({seed,onClose}){
+  const [log,setLog]=useState([]);const [txt,setTxt]=useState('');const [err,setErr]=useState('');
+  const say=k=>{const x=ASK[k];setLog(l=>[...l,{me:x.q},{sid:x.a,link:x.link}])};
+  const classify=s=>{s=s.toLowerCase();if(/retail|e-?commerce|shop|store|commerce|fashion/.test(s))return 'retail';if(/fin|bank|pay|credit|insur|money|tax/.test(s))return 'fintech';if(/test|usab|research|sus/.test(s))return 'tests';if(/\bai\b|agent|llm|gen ?ai|assistant|why/.test(s))return 'ai';return null};
+  const [busy,setBusy]=useState(false);
+  const local=s=>{const k=classify(s);return k?{sid:ASK[k].a,link:ASK[k].link}:{sid:'I can’t answer that from her case studies, so I won’t guess. Siddhi can tell you directly at '+EMAIL+'.'}};
+  const send=async e=>{e.preventDefault();const s=txt.trim();if(!s){setErr('Type a question first.');return}if(s.length>400){setErr('Keep it under 400 characters.');return}setErr('');setTxt('');setLog(l=>[...l,{me:s}]);setBusy(true);
+    let reply=null;
+    try{const c=new AbortController();const to=setTimeout(()=>c.abort(),12000);const r=await fetch('/api/sidi',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:s}),signal:c.signal});clearTimeout(to);if(r.ok){const j=await r.json();if(j&&j.answer)reply={sid:j.answer}}}catch(_){}
+    setBusy(false);setLog(l=>[...l,reply||local(s)])};
+  useEffect(()=>{if(seed&&ASK[seed])say(seed)},[]);
+  return html`<${Panel} onClose=${onClose}>
+    <div class="msg">Hi, I’m Sidi, Siddhi’s AI. Ask me anything about her work, or pick a question.</div>
+    ${log.map((m,i)=>html`<div key=${i} class=${'msg'+(m.me?' me':'')}>${m.me||m.sid}${m.link?html` <a href=${CASE+m.link[0]+'.html'}>Open ${m.link[1]} →</a>`:''}</div>`)}
+    <div class="opts">${Object.keys(ASK).map(k=>html`<button key=${k} onClick=${()=>say(k)}>${ASK[k].q}</button>`)}</div>
+    <form class="ask" onSubmit=${send}><label class="sr" for="sidq">Ask Sidi a question</label><input id="sidq" value=${txt} onInput=${e=>{setTxt(e.target.value);setErr('')}} placeholder="Ask about her work" autocomplete="off"/><button type="submit" aria-label="Send">→</button></form>
+    ${busy&&html`<div class="msg" aria-live="polite">Sidi is thinking…</div>`}
+    ${err&&html`<p class="err" role="alert">${err}</p>`}
+    <p class="fine">Sidi answers only from Siddhi’s case studies and says when it can’t verify something. It can make mistakes, so check the case studies for details.</p>
+  </${Panel}>`}
+
+function kill(t){if(t){t.scrollTrigger&&t.scrollTrigger.kill();t.kill&&t.kill()}}
+
+function Hero({ask}){
+  const nm=useRef(null),bg=useRef(null),low=useRef(null);
+  useEffect(()=>{if(reduce)return;
+    gsap.from(nm.current.children,{yPercent:100,opacity:0,duration:1.2,stagger:.03,ease:'power4.out',delay:.1});
+    gsap.from(low.current.children,{opacity:0,y:20,duration:1,stagger:.1,delay:.6});
+    const b=gsap.to(bg.current,{yPercent:30,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+    return()=>kill(b)},[]);
+  return html`<section class="hero grain" id="home" aria-label="Introduction">
+    <img class="bg" ref=${bg} src="img/hero-bridge.jpg" alt="An arched bridge over a deep green river under a clear blue sky, photographed by Siddhi"/>
+    <h1 class="name bask" ref=${nm} aria-label="Siddhi Manche">${'Siddhi Manche'.split('').map((c,i)=>html`<span key=${i} aria-hidden="true">${c===' '?' ':c}</span>`)}</h1>
+    <div class="hl" ref=${low}>
+      <h2 class="bask">UX & Product Designer</h2>
+      <p class="cap">Retail, e-commerce and fintech.</p>
+      <p class="cap">B2B, SaaS and marketing websites.</p>
+      <p class="cap">AI that checks before it answers.</p>
+    </div>
+    <div class="askbox">
+      <div class="row cap"><span><span class="dot"></span>Ask Sidi</span><span>My AI</span></div>
+      <h3>Ask anything about my work</h3><p>Sidi answers from my case studies.</p>
+      <div class="prompts">${Object.keys(ASK).map(k=>html`<button key=${k} onClick=${()=>ask(k)}>${ASK[k].q}<span aria-hidden="true">→</span></button>`)}</div>
+    </div>
+  </section>`}
+
+function About(){
+  const imgs=['img/me.jpg','img/r1.jpg','img/r3.jpg','img/r5.jpg'];const [i,setI]=useState(0);const txt=useRef(null);
+  useEffect(()=>{const ws=txt.current.querySelectorAll('.w');if(reduce){ws.forEach(w=>w.classList.add('on'));return}
+    const st=ScrollTrigger.create({trigger:txt.current,start:'top 75%',end:'bottom 40%',scrub:true,onUpdate:s=>{const n=Math.round(s.progress*ws.length);ws.forEach((w,k)=>w.classList.toggle('on',k<n));setI(Math.min(3,Math.floor(s.progress*4)))}});
+    return()=>st.kill()},[]);
+  const P=['I’m Siddhi, a UX and product designer who starts where the work happens: the store floor, the checkout, the interview notes.','I design for retail, e-commerce and fintech, from a 10-store retailer’s order-to-cash CRM to AI that checks before it answers.','When I’m not designing, I’m behind a camera, noticing the small details screens forget to show.'];
+  return html`<section class="about wrap" id="about" aria-label="About me">
+    <div class="stackwrap"><div class="stack">${imgs.map((s,k)=>html`<img key=${s} src=${s} alt=${k===0?'Siddhi by the Chicago River':'A photograph by Siddhi'} class=${k===i?'on':''}/>`)}</div>
+      <div class="stackmeta cap"><span>About me</span><span>0${i+1} / 04</span></div>
+      <a class="btn cap more" href="https://siddhidesign.github.io/Portfolio/#about">More about me</a></div>
+    <div ref=${txt}>
+      ${P.map((p,k)=>html`<p key=${k} class="reveal">${p.split(' ').map((w,j)=>html`<span key=${j} class="w">${w} </span>`)}</p>`)}
+      <div class="sig"><img src="img/me.jpg" alt=""/><div><b>Siddhi Manche</b>M.S. Human-Centered Design, University of Michigan-Dearborn</div></div>
+    </div></section>`}
+
+function Experience(){
+  const ref=useRef(null);
+  useEffect(()=>{if(reduce)return;const t=gsap.from(ref.current.querySelectorAll('.xrow'),{opacity:0,y:30,duration:.8,stagger:.1,ease:'power3.out',scrollTrigger:{trigger:ref.current,start:'top 75%'}});return()=>kill(t)},[]);
+  return html`<section class="exp wrap" id="work" ref=${ref} aria-label="Where I’ve worked">
+    <p class="cap muted">Experience</p><h2 class="sans">Where I’ve <span class="muted">worked.</span></h2>
+    ${EXPERIENCE.map(e=>html`<div class="xrow" key=${e[2]}><span class="yr cap">${e[0]}</span><div><h3>${e[1]}</h3><p>${e[2]}</p></div><p>${e[3]}</p><span class="loc cap">${e[4]}</span></div>`)}
+  </section>`}
+
+function Work(){
+  const tr=useRef(null);const [cur,setCur]=useState(0);
+  useEffect(()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setCur(+e.target.dataset.i)}),{root:tr.current,threshold:.6});tr.current.querySelectorAll('.wcard').forEach(s=>io.observe(s));return()=>io.disconnect()},[]);
+  const go=d=>{const n=Math.max(0,Math.min(PROJECTS.length-1,cur+d));const el=tr.current.children[n];tr.current.scrollTo({left:el.offsetLeft-(tr.current.clientWidth-el.clientWidth)/2,behavior:reduce?'auto':'smooth'})};
+  return html`<section class="workc" id="projects" aria-label="Selected work">
+    <div class="wrap whead"><div><p class="cap muted">Selected work</p><h2 class="sans">Three problems, <span class="muted">solved.</span></h2></div><p class="muted">Retail, fintech and payments. Scroll sideways or use the arrows.</p></div>
+    <div class="wstage">
+      <button class="warr l" aria-label="Previous project" onClick=${()=>go(-1)}>‹</button>
+      <div class="wtrack" ref=${tr} tabIndex="0" aria-label="Projects, use the arrow keys" onKeyDown=${e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}}}>
+        ${PROJECTS.map((p,i)=>html`<article key=${p.id} data-i=${i} class=${'wcard'+(i===cur?' on':'')} aria-label=${p.name}>
+          <div class="wtext">
+            <div><p class="cap muted">${p.kind} · ${p.status} · ${p.year}</p><h3>${p.name}</h3>
+              <dl><dt class="cap">The problem</dt><dd>${p.problem}</dd><dt class="cap">Why it mattered</dt><dd>${p.why}</dd><dt class="cap">The solution</dt><dd>${p.solution}</dd></dl></div>
+            <div class="wfoot"><div><p class="cap muted">Result</p><b>${p.result}</b></div><a class="btn cap" href=${p.url}>Read the case</a></div>
+          </div>
+          <div class="wimg"><img src=${'img/'+p.id+'.jpg'} alt=${p.name+' screens'} loading="lazy"/><span class="cap">Project 0${i+1}</span></div>
+        </article>`)}
+      </div>
+      <button class="warr r" aria-label="Next project" onClick=${()=>go(1)}>›</button>
+    </div>
+  </section>`}
+
+function Photos(){
+  const [more,setMore]=useState(false);const ref=useRef(null);
+  useEffect(()=>{if(reduce)return;const t=gsap.from(ref.current.querySelectorAll('.pcard'),{opacity:0,y:40,duration:.9,stagger:.12,ease:'power3.out',scrollTrigger:{trigger:ref.current,start:'top 75%'}});return()=>kill(t)},[]);
+  const list=more?PHOTOS:PHOTOS.slice(0,3);
+  return html`<section class="studio wrap" aria-label="Photographs">
+    <h2 class="sans">From behind <span class="muted">the lens.</span></h2>
+    <p class="sub">Photographs I’ve taken: light, places, and the small details screens forget to show.</p>
+    <div class="pgrid" ref=${ref}>${list.map(ph=>html`<article class="pcard" key=${ph[0]}><div class="pimg"><img src=${ph[0]} alt=${ph[2]} loading="lazy"/><span class="plab cap">${ph[4]} · ${ph[3]}</span></div><h3>${ph[1]}</h3></article>`)}</div>
+    <div class="pmore"><button class="btn cap" aria-expanded=${more} onClick=${()=>setMore(m=>!m)}>${more?'Show fewer':'See more photos'}</button></div>
+  </section>`}
+
+function Process(){
+  const ref=useRef(null);const [on,setOn]=useState(0);
+  useEffect(()=>{if(reduce)return;const rows=ref.current.querySelectorAll('.step');const sts=[...rows].map((r,i)=>ScrollTrigger.create({trigger:r,start:'top 62%',end:'bottom 62%',onToggle:s=>{if(s.isActive)setOn(i)}}));return()=>sts.forEach(s=>s.kill())},[]);
+  return html`<section class="process wrap" ref=${ref} aria-label="My process">
+    <h2 class="sans ph2">A process built on <span class="dim">clarity.</span></h2>
+    ${PROCESS.map((s,i)=>html`<div key=${s[0]} class=${'step'+(i===on||reduce?' on':'')} onMouseEnter=${()=>setOn(i)}><span class="no">${s[0]}</span><div><h3>${s[1]}</h3><p class="d">${s[3]}</p></div><span class="r">${s[2]}</span></div>`)}
+  </section>`}
+
+function Quotes(){
+  const ref=useRef(null);
+  useEffect(()=>{if(reduce)return;const cs=[...ref.current.querySelectorAll('.qcard')];const ts=cs.slice(0,-1).map((c,i)=>gsap.to(c,{scale:.92,rotate:-3,y:-40,opacity:.6,ease:'none',scrollTrigger:{trigger:cs[i+1],start:'top bottom',end:'top 18%',scrub:true}}));return()=>ts.forEach(kill)},[]);
+  const Q=[['Siddhi understood user pain points quickly and was always enthusiastic about ideation. I never had to remind her of things; she came forward with ideas on her own. She is genuinely passionate about understanding users and solving their problems.','Priyanka Jain','Manager, JaiHind-India','PJ'],['Siddhi was very adaptable. She took every piece of feedback positively, understood it quickly, and stayed active and involved throughout.','Shaban Hussain','CEO, FindMe LLC','SH'],['Siddhi did the research thoroughly, often before I asked, and kept me involved at every step. You don’t need to tell her everything to do; she gets much of the work done up front.','Dr. Feng','Professor, University of Michigan-Dearborn','F']];
+  return html`<section class="quotes wrap" aria-label="Testimonials"><div ref=${ref}>
+    ${Q.map((q,i)=>html`<article class="qcard" key=${i}><div><div class="qm">“</div><blockquote>${q[0]}</blockquote></div><div class="who"><div><b>${q[1]}</b><span>${q[2]}</span></div><div class="ph" aria-hidden="true">${q[3]}</div></div></article>`)}
+  </div><p class="qnote cap">What people I’ve worked with say</p></section>`}
+
+function CTA(){
+  const sec=useRef(null),l=useRef(null),r=useRef(null),m=useRef(null);
+  useEffect(()=>{if(reduce)return;const tl=gsap.timeline({scrollTrigger:{trigger:sec.current,start:'top bottom',end:'bottom bottom',scrub:true}});
+    tl.fromTo(l.current,{xPercent:40},{xPercent:0,ease:'none'},0).fromTo(r.current,{xPercent:-40},{xPercent:0,ease:'none'},0).fromTo(m.current,{scale:.6},{scale:1,ease:'none'},0);
+    return()=>kill(tl)},[]);
+  return html`<section class="cta" ref=${sec} aria-label="Work with me"><div class="pin2 grain">
+    <div class="corner cap"><span>Open to roles in the US</span><span>Retail · e-commerce · fintech · AI</span></div>
+    <div class="mid" ref=${m}><img src="img/r1.jpg" alt="Sunset over the sea, photographed by Siddhi"/></div>
+    <div class="ww bask"><span ref=${l}>Good Work</span><span ref=${r}>Starts Here</span></div>
+    <a class="btn fill cap go" href=${'mailto:'+EMAIL}>Let’s talk</a>
+  </div></section>`}
+
+function Footer(){
+  const [copied,setCopied]=useState(false);
+  const copy=async()=>{try{await navigator.clipboard.writeText(EMAIL);setCopied(true);setTimeout(()=>setCopied(false),2000)}catch(e){setCopied(false)}};
+  return html`<footer id="contact" aria-label="Footer"><div class="fgrid">
+    <div><h3>Let’s talk.</h3><p>Hiring for retail, e-commerce, fintech or AI? I’d love to hear from you.</p><button class="copy cap" onClick=${copy}>${copied?'Email copied':'Copy my email'}</button></div>
+    <div>${['Home','About','Work','Projects','Contact'].map(x=>html`<a key=${x} href=${'#'+x.toLowerCase()}>${x}</a>`)}</div>
+    <div><a href="https://www.linkedin.com/in/siddhi-manche">LinkedIn</a><a href="https://siddhidesign.github.io/Portfolio/">Current portfolio</a></div>
+    <div><p class="cap">Dayton, Ohio</p><a class="mail" href=${'mailto:'+EMAIL}>${EMAIL}</a></div>
+  </div><div class="fname bask" aria-hidden="true">Siddhi Manche</div>
+  <div class="fbase"><span>© 2026 Siddhi Manche</span><span>Designed and coded by Siddhi</span></div></footer>`}
+
+function App(){
+  const [sid,setSid]=useState(null);
+  const ask=k=>setSid({seed:k||null});
+  useEffect(()=>{const t=setTimeout(()=>ScrollTrigger.refresh(),800);return()=>clearTimeout(t)},[]);
+  return html`<div>
+    <a class="sr" href="#projects">Skip to the projects</a>
+    <nav class="top cap" aria-label="Main"><a href="#home">Home</a><a href="#about">About</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+    <main>
+      <${Hero} ask=${ask}/>
+      <${About}/>
+      <${Experience}/>
+      <${Work}/>
+      <${Photos}/>
+      <${Process}/>
+      <${Quotes}/>
+    </main>
+    <${Footer}/>
+    ${sid&&html`<${Sidi} seed=${sid.seed} onClose=${()=>setSid(null)}/>`}
+  </div>`}
+
+ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
+}
+</script>
+</body>
+</html>
