@@ -36,7 +36,7 @@ nav.top a{text-decoration:none;min-height:24px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid currentColor;text-decoration:none}
 .btn.fill{background:#fff;color:#111;border-color:#fff}
 .hero{height:100vh;min-height:640px;overflow:hidden;color:#fff;background:#111}
-.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 35%,rgba(0,0,0,.55))}
 .name{position:absolute;z-index:3;left:0;right:0;top:64px;margin:0;text-align:center;font-size:clamp(64px,13vw,230px);line-height:.85;white-space:nowrap}
 .name span{display:inline-block}
@@ -132,7 +132,7 @@ nav.top a{text-decoration:none;min-height:24px}
 .qcard .who{display:flex;justify-content:space-between;align-items:end;gap:16px}
 .qcard .who b{display:block;font:400 18px Baskervville,serif}
 .qcard .who span{font-size:12px;color:#666}
-.qcard .ph{width:72px;height:72px;background:#e9e6e1;display:grid;place-items:center;font-size:11px;color:#888}
+.qcard .ph{width:64px;height:64px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font:400 22px Baskervville,serif}
 .qnote{text-align:center;color:#9c978f;font-size:12px;margin:0}
 .cta{background:var(--k);color:#fff;height:120vh;position:relative}
 .cta .pin2{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
@@ -341,10 +341,10 @@ function Process(){
 function Quotes(){
   const ref=useRef(null);
   useEffect(()=>{if(reduce)return;const cs=[...ref.current.querySelectorAll('.qcard')];const ts=cs.slice(0,-1).map((c,i)=>gsap.to(c,{scale:.92,rotate:-3,y:-40,opacity:.6,ease:'none',scrollTrigger:{trigger:cs[i+1],start:'top bottom',end:'top 18%',scrub:true}}));return()=>ts.forEach(kill)},[]);
-  const Q=[['A quote from your manager at JaiHind goes here.','Name','Role, JaiHind-India'],['A quote from a teammate or the CEO at FindMe goes here.','Name','Role, FindMe LLC'],['A quote from the professor you researched with goes here.','Name','Professor, University of Michigan-Dearborn']];
+  const Q=[['Siddhi understood user pain points quickly and was always enthusiastic about ideation. I never had to remind her of things; she came forward with ideas on her own. She is genuinely passionate about understanding users and solving their problems.','Priyanka Jain','Manager, JaiHind-India','PJ'],['Siddhi was very adaptable. She took every piece of feedback positively, understood it quickly, and stayed active and involved throughout.','Shaban Hussain','CEO, FindMe LLC','SH'],['Siddhi did the research thoroughly, often before I asked, and kept me involved at every step. You don’t need to tell her everything to do; she gets much of the work done up front.','Dr. Feng','Professor, University of Michigan-Dearborn','F']];
   return html`<section class="quotes wrap" aria-label="Testimonials"><div ref=${ref}>
-    ${Q.map((q,i)=>html`<article class="qcard" key=${i}><div><div class="qm">“</div><blockquote>${q[0]}</blockquote></div><div class="who"><div><b>${q[1]}</b><span>${q[2]}</span></div><div class="ph">Photo</div></div></article>`)}
-  </div><p class="qnote">Placeholder cards: real quotes from the people you worked with go here.</p></section>`}
+    ${Q.map((q,i)=>html`<article class="qcard" key=${i}><div><div class="qm">“</div><blockquote>${q[0]}</blockquote></div><div class="who"><div><b>${q[1]}</b><span>${q[2]}</span></div><div class="ph" aria-hidden="true">${q[3]}</div></div></article>`)}
+  </div><p class="qnote cap">What people I’ve worked with say</p></section>`}
 
 function CTA(){
   const sec=useRef(null),l=useRef(null),r=useRef(null),m=useRef(null);
@@ -380,7 +380,7 @@ function App(){
       <${Hero} ask=${ask}/>
       <${About}/>
       <${Experience}/>
-      <div class="projhead wrap" id="projects"><p class="cap muted">Selected projects</p><h2 class="bask ph2">Shop the problem. <em>Check out the solution.</em></h2><p>Three projects across retail, fintech and payments. Open any card to see how I solved it.</p></div>
+      <div class="projhead wrap" id="projects"><p class="cap muted">Selected projects</p><h2 class="bask ph2">Selected <em>work.</em></h2><p>Three projects across retail, fintech and payments. Open any card to see the problem and how I solved it.</p></div>
       ${PROJECTS.map(p=>html`<${Project} key=${p.id} p=${p}/>`)}
       <${Photos}/>
       <${Process}/>
