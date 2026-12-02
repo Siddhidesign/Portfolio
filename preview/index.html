@@ -36,7 +36,7 @@ nav.top a{text-decoration:none;min-height:24px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid currentColor;text-decoration:none}
 .btn.fill{background:#fff;color:#111;border-color:#fff}
 .hero{height:100vh;min-height:640px;overflow:hidden;color:#fff;background:#111}
-.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 35%,rgba(0,0,0,.55))}
 .name{position:absolute;z-index:3;left:0;right:0;top:64px;margin:0;text-align:center;font-size:clamp(64px,13vw,230px);line-height:.85;white-space:nowrap}
 .name span{display:inline-block}
@@ -258,7 +258,7 @@ function Hero({ask}){
     const b=gsap.to(bg.current,{yPercent:30,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
     return()=>kill(b)},[]);
   return html`<section class="hero grain" id="home" aria-label="Introduction">
-    <img class="bg" ref=${bg} src="https://raw.githubusercontent.com/Siddhidesign/Portfolio/640033297af1a196c313f26c0986c4f14db1894d/preview/hero-me.jpg" alt="Siddhi smiling on a bridge over a rushing river under a cloudy blue sky"/>
+    <img class="bg" ref=${bg} src="img/hero-bridge.jpg" alt="An arched bridge over a deep green river under a clear blue sky, photographed by Siddhi"/>
     <h1 class="name bask" ref=${nm} aria-label="Siddhi Manche">${'Siddhi Manche'.split('').map((c,i)=>html`<span key=${i} aria-hidden="true">${c===' '?' ':c}</span>`)}</h1>
     <div class="hl" ref=${low}>
       <h2 class="bask">UX & Product Designer</h2>
