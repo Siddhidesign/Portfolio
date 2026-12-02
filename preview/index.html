@@ -82,7 +82,7 @@ nav.top a{text-decoration:none;min-height:24px}
 .frame::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35)}
 .mq{position:absolute;z-index:3;left:0;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:clamp(110px,16vw,290px);line-height:1;color:rgba(255,255,255,.55);pointer-events:none}
 .card{position:relative;z-index:4;width:min(640px,86vw)}
-.card .ci{width:100%;height:min(400px,52vw);overflow:hidden;background:#222;position:relative;margin:0 auto}
+.card .ci{width:100%;height:min(440px,60vw);overflow:hidden;background:#222;position:relative;margin:0 auto}
 .card .ci img{width:100%;height:100%;object-fit:cover}
 .card .solv{position:absolute;inset:0;background:rgba(8,8,8,.88);padding:22px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;opacity:0;transition:opacity .4s}
 .card.open .solv{opacity:1}
@@ -193,15 +193,15 @@ const PROJECTS=[
  {id:'fitcheck',name:'Fit Check',year:'2026',status:'Concept',bg:'assets/home/roll-04.jpg',
   problem:'The store’s AI said yes, it fits, without knowing my TV.',
   solution:'An assistant that asks only the three questions that change the answer, shows the checks behind each pick, and says “can’t verify” instead of guessing.',
-  result:'3 questions, not a retyped wishlist',url:CASE+'fitcheck.html'},
+  result:'3 questions, not a retyped wishlist',why:'54% of AI shoppers double-check everything the assistant says, and 78% assume brands pay their way into AI picks. A wrong “yes” costs a return and the shopper’s trust.',url:CASE+'fitcheck.html'},
  {id:'rewards',name:'Rewards',year:'2026',status:'Prototype',bg:'assets/home/roll-05.jpg',
   problem:'A friend was promised $60 cashback. The shoes arrived. The $60 never did.',
   solution:'An AI agent that shows your real price after your own cards and offers, then watches until the reward actually lands.',
-  result:'6 → 2 questions per purchase',url:CASE+'rewards.html'},
+  result:'6 → 2 questions per purchase',why:'Rewards are promised, not guaranteed: the CFPB received 1,200+ credit card rewards complaints in 2023. People lose money they were counting on.',url:CASE+'rewards.html'},
  {id:'ir2go',name:'IRS2Go',year:'2025',status:'Tested',bg:'assets/home/roll-02.jpg',
   problem:'An official app with 2.8 stars, where 45% of people quit mid-task.',
   solution:'Refund, payment and tax help rebuilt to finish inside the app, with no account needed to check a refund.',
-  result:'Usability score 31 → 78',url:CASE+'ir2go.html'}];
+  result:'Usability score 31 → 78',why:'When the official app fails, taxpayers can’t check a refund or pay on time without calling or going to the website.',url:CASE+'ir2go.html'}];
 const EXPERIENCE=[
  ['2025 – 2026','HCD Researcher','University of Michigan-Dearborn','AI in two courses: 45+ students’ feedback, 5 recommendations a semester','Michigan'],
  ['2025','UX/UI Design Intern','FindMe LLC','10 portfolio templates for 4 profile types, plus a shared design system','Remote, US'],
@@ -215,11 +215,11 @@ const PHOTOS=[
  ['assets/home/roll-05.jpg','On the tarmac','An aircraft tail under a cloudy sky.','Frame 05A','Travel'],
  ['assets/home/about.jpg','By the river','Looking out at the skyline from the riverwalk.','Frame 00A','People']];
 const PROCESS=[
- ['001','Find the real problem','Interviews, reviews, recordings','I start where the work happens: talking to the people doing it, reading what they write, and recording the tasks where they get stuck.'],
- ['002','Make it concrete','Problem statement','I turn a vague pain into one clear sentence: who, at what moment, and what it costs them. That sentence guides every decision after it.'],
- ['003','Explore widely','Sketches, crazy 8s','Many quick options before any polish. I keep throwaway ideas cheap, so it is easy to pick the one that fits, not the first one I drew.'],
- ['004','Prototype and test','Figma, usability tests','I build clickable prototypes and test them with real tasks, measuring what changed, like a usability score that moved from 31 to 78.'],
- ['005','Refine and hand off','Design system, specs','I tighten the decisions, document the components, and hand off work a team can build and keep using.']];
+ ['001','Find the real problem','Whose problem, and how big','I start where the work happens: talking to the people doing it, reading what they write, and recording the tasks where they get stuck.'],
+ ['002','Make it concrete','One clear sentence','I turn a vague pain into one clear sentence: who, at what moment, and what it costs them. That sentence guides every decision after it.'],
+ ['003','Explore widely','Many options, cheaply','Many quick options before any polish. I keep throwaway ideas cheap, so it is easy to pick the one that fits, not the first one I drew.'],
+ ['004','Prototype and test','Evidence, not opinions','I put a working prototype in front of real people on real tasks, measuring what changed, like a usability score that moved from 31 to 78.'],
+ ['005','Refine and hand off','Work a team can keep using','I tighten the decisions, document the components, and hand off work a team can build and keep using.']];
 const ASK={
  retail:{q:'What retail experience does she have?',a:'At JaiHind, a 10-store retailer, she designed the bulk-order CRM from order to cash: 20+ screens used by 22+ staff across 2 stores. Her Fit Check concept redesigns the AI shopping assistants of Best Buy, Walmart, Home Depot and Target.',link:['fitcheck','Fit Check']},
  fintech:{q:'Show me her fintech work',a:'Rewards is an AI agent that shows your real price after your own cards and offers, then watches until the cashback lands. IRS2Go rebuilt refund and payment flows, and its usability score went from 31 to 78.',link:['rewards','Rewards']},
@@ -258,7 +258,7 @@ function Hero({ask}){
     const b=gsap.to(bg.current,{yPercent:30,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
     return()=>kill(b)},[]);
   return html`<section class="hero grain" id="home" aria-label="Introduction">
-    <img class="bg" ref=${bg} src="https://raw.githubusercontent.com/Siddhidesign/Portfolio/8856f716111511746509a7bf1c2ba610cdb29ea1/preview/hero-bridge.jpg" alt="An arched bridge over a deep green river under a clear blue sky, photographed by Siddhi"/>
+    <img class="bg" ref=${bg} src="https://raw.githubusercontent.com/Siddhidesign/Portfolio/40424473c6ab854eb8d6386b22b2eb6c9064bd79/preview/hero-bridge.jpg" alt="An arched bridge over a deep green river under a clear blue sky, photographed by Siddhi"/>
     <h1 class="name bask" ref=${nm} aria-label="Siddhi Manche">${'Siddhi Manche'.split('').map((c,i)=>html`<span key=${i} aria-hidden="true">${c===' '?' ':c}</span>`)}</h1>
     <div class="hl" ref=${low}>
       <h2 class="bask">UX & Product Designer</h2>
@@ -304,7 +304,7 @@ function Project({p}){
     tl.fromTo(fr.current.querySelector('img'),{scale:1.06},{scale:1,ease:'none',duration:.5},0)
       .fromTo(mq.current,{xPercent:6},{xPercent:-38,ease:'none',duration:1},0)
       .fromTo(cd.current,{width:'min(1280px,89vw)'},{width:'min(640px,86vw)',ease:'power2.out',duration:.5},0)
-      .fromTo(ci,{height:'30vh'},{height:'min(400px,52vw)',ease:'power2.out',duration:.5},0)
+      .fromTo(ci,{height:'30vh'},{height:'min(440px,60vw)',ease:'power2.out',duration:.5},0)
       .fromTo(cd.current,{y:'22vh'},{y:'-8vh',ease:'none',duration:1},0);
     return()=>kill(tl)},[]);
   return html`<section class="proj" ref=${sec} id=${'p-'+p.id} aria-label=${p.name}>
@@ -313,9 +313,9 @@ function Project({p}){
       <div class="mq bask" ref=${mq} aria-hidden="true">${(p.name+'  ').repeat(4)}</div>
       <div class=${'card'+(open?' open':'')} ref=${cd}>
         <div class="ci"><img src=${'assets/home/cover-'+p.id+'.jpg'} alt=${p.name+' screens'} loading="lazy"/>
-          <div class="solv" aria-hidden=${!open}><span class="cap">The solution</span><p>${p.solution}</p><b>${p.result}</b></div></div>
+          <div class="solv" aria-hidden=${!open}><span class="cap">Why it mattered</span><p>${p.why}</p><span class="cap">The solution</span><p>${p.solution}</p><b>${p.result}</b></div></div>
         <div class="cm"><h3>${p.name}<span class="tag">${p.status}</span></h3><span class="yr">${p.year}</span><p>${p.problem}</p></div>
-        <div class="cacts cap"><button aria-pressed=${open} onClick=${()=>setOpen(o=>!o)}>${open?'The problem':'See the solution'}</button><a href=${p.url}>Read the case</a></div>
+        <div class="cacts cap"><button aria-pressed=${open} onClick=${()=>setOpen(o=>!o)}>${open?'The problem':'Why it mattered and the solution'}</button><a href=${p.url}>Read the case</a></div>
       </div>
     </div></section>`}
 
