@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Siddhi Manche</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a quiet luxury flagship: black, white, air, one confident image
+   IDEA: the portfolio is a seasonal collection; each project is a piece whose hover turns the problem into the solution
+   PICTURE: a full-bleed campaign photo (Siddhi's own skyline), then a product grid where problem panels swap to solution screens
+   COLOUR and TYPE: white and ink, warm stone image grounds, one green for Sidi; Italiana for the brand wordmark, Cormorant Garamond light for display, Geist for UI
+   LAYOUT: centered wordmark header, full-bleed hero, 4-up grid, alternating editorial story blocks, a concierge band, quiet footer */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f0f);--stone:light-dark(#f2efea,#1b1a18);--stone2:light-dark(#e7e2da,#262421);--ink:light-dark(#111111,#f3f1ed);--ink2:light-dark(#5c5a56,#b2ada4);--line:light-dark(#e3dfd8,#2e2c29);--sid:light-dark(#16573c,#7fd9a9);
+--s2:8px;--s3:16px;--s4:24px;--s5:48px;--s6:96px;--t-hero:clamp(44px,6.6vw,104px);--t-l:clamp(30px,3.6vw,52px);--t-m:19px;--t-s:13px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.65 Geist,system-ui,sans-serif;letter-spacing:.005em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--sid);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sr:focus{position:fixed;top:8px;left:8px;width:auto;height:auto;clip:auto;background:var(--bg);padding:8px 12px;z-index:99}
+.serif{font-family:'Cormorant Garamond',serif;font-weight:300;letter-spacing:-.01em}
+.ulink{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;border-bottom:1px solid currentColor;font-size:15px;font-weight:500;padding:0}
+.notice{background:var(--ink);color:var(--bg);text-align:center;font-size:var(--t-s);padding:9px 16px}
+.notice button{text-decoration:underline;text-underline-offset:3px;color:inherit;font-size:inherit;min-height:24px}
+header{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+.hbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:76px;padding:0 max(4vw,16px)}
+.hl,.hr{display:flex;gap:var(--s4);align-items:center;font-size:14px}
+.hr{justify-content:flex-end}
+.hl a,.hr button{text-decoration:none;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.word{font:400 clamp(22px,2.6vw,34px)/1 Italiana,serif;letter-spacing:.32em;padding-left:.32em;text-decoration:none;white-space:nowrap}
+.cnt{font-size:12px;border:1px solid var(--ink);border-radius:999px;min-width:22px;height:22px;display:inline-grid;place-items:center;padding:0 6px}
+.hero{position:relative;height:min(88vh,860px);min-height:520px;overflow:hidden;color:#fff}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 60%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.6))}
+.hcopy{position:absolute;left:max(4vw,16px);right:max(4vw,16px);bottom:clamp(28px,6vh,72px);z-index:1;max-width:900px}
+.season{font-size:var(--t-s);margin:0 0 var(--s3);opacity:.9}
+.hero h1{font-size:var(--t-hero);line-height:1;margin:0 0 var(--s4);letter-spacing:-.02em;text-wrap:balance}
+.hero h1 em{font-style:italic}
+.hero p{font-size:var(--t-m);max-width:34em;margin:0 0 var(--s4);opacity:.92}
+.hacts{display:flex;gap:var(--s4);flex-wrap:wrap}
+.credit{position:absolute;right:max(4vw,16px);bottom:18px;z-index:1;font-size:12px;opacity:.75}
+.sec{padding:var(--s6) max(4vw,16px)}
+.shead{display:flex;justify-content:space-between;align-items:end;gap:var(--s4);flex-wrap:wrap;margin-bottom:var(--s5)}
+h2{font-size:var(--t-l);line-height:1.05;margin:0}
+.shead p{margin:8px 0 0;color:var(--ink2);max-width:34em}
+.filters{display:flex;gap:var(--s4);flex-wrap:wrap}
+.filters button{min-height:44px;font-size:14px;color:var(--ink2);border-bottom:1px solid transparent}
+.filters button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s5) var(--s3)}
+.piece{transition:opacity .4s}
+.piece.dim{opacity:.2}
+.frame{position:relative;aspect-ratio:3/4;background:var(--stone);overflow:hidden;display:block;width:100%;text-align:left;padding:0}
+.ppanel{position:absolute;inset:0;padding:clamp(18px,2vw,28px);display:flex;flex-direction:column;justify-content:space-between;transition:opacity .5s ease}
+.ppanel small{font-size:12px;color:var(--ink2)}
+.ppanel q{font:400 clamp(20px,1.9vw,27px)/1.25 'Cormorant Garamond',serif;quotes:"“" "”"}
+.ppanel span{font-size:13px;display:flex;justify-content:space-between}
+.sol{position:absolute;inset:0;opacity:0;transition:opacity .5s ease;background:var(--stone2)}
+.sol img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 1.2s ease}
+.sol b{position:absolute;left:14px;bottom:14px;background:var(--bg);color:var(--ink);font-size:12px;font-weight:600;padding:6px 10px}
+.piece:hover .sol,.piece.show .sol,.frame:focus-visible .sol{opacity:1}
+.piece:hover .sol img,.piece.show .sol img{transform:scale(1)}
+.piece:hover .ppanel,.piece.show .ppanel,.frame:focus-visible .ppanel{opacity:0}
+.pinfo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding-top:14px;align-items:start}
+.pinfo h3{font-size:15px;font-weight:500;margin:0}
+.pinfo p{grid-column:1;margin:0;font-size:14px;color:var(--ink2)}
+.tagl{font-size:12px;color:var(--ink2)}
+.tested{color:var(--sid);font-weight:600}
+.addb{grid-row:1/3;grid-column:2;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;font-size:20px;line-height:1;display:grid;place-items:center;transition:background .2s}
+.addb[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.addb:hover{border-color:var(--ink)}
+.story{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:620px;border-top:1px solid var(--line)}
+.story.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.story.rev .simg{order:2}
+.simg{background:var(--stone);overflow:hidden}
+.simg img{width:100%;height:100%;object-fit:cover;display:block}
+.stxt{padding:clamp(32px,6vw,96px);display:flex;flex-direction:column;justify-content:center;gap:var(--s3)}
+.stxt h2 em{font-style:italic}
+.pair{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:var(--s3) 0;font-size:16px}
+.pair dt{font-size:12px;color:var(--ink2);padding-top:3px}
+.pair dd{margin:0}
+.res{font:400 22px 'Cormorant Garamond',serif}
+.concierge{background:var(--stone);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s5);align-items:center}
+.concierge p{color:var(--ink2);max-width:30em}
+.qs{display:flex;flex-direction:column;gap:10px}
+.qs button{min-height:56px;border:1px solid var(--ink);padding:0 20px;display:flex;justify-content:space-between;align-items:center;font-size:15px;text-align:left;background:var(--bg)}
+.qs button:hover{background:var(--ink);color:var(--bg)}
+footer{padding:var(--s5) max(4vw,16px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4);font-size:14px;color:var(--ink2)}
+footer b{display:block;color:var(--ink);font-weight:500;margin-bottom:8px}
+footer a{display:block;text-decoration:none;min-height:32px}
+.skills{display:flex;gap:var(--s4);flex-wrap:wrap;align-items:baseline;padding:var(--s4) max(4vw,16px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:15px}
+.skills b{font-weight:500}.skills span{color:var(--ink2)}
+.atelier{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:var(--s5);border-top:1px solid var(--line)}
+.atelier blockquote{margin:var(--s4) 0 0;font:400 italic 24px/1.35 'Cormorant Garamond',serif}
+.atelier cite{display:block;font-style:normal;font-size:13px;color:var(--ink2);margin-top:10px}
+.swaps{display:flex;flex-direction:column}
+.swap{display:grid;grid-template-columns:minmax(0,1fr) 32px minmax(0,1fr);gap:var(--s3);align-items:center;padding:var(--s4) 0;border-bottom:1px solid var(--line)}
+.swap small{display:block;font-size:12px;color:var(--ink2);margin-bottom:4px}
+.swap .old{color:var(--ink2);text-decoration:line-through;text-decoration-thickness:1px}
+.swap .arr{font:400 24px 'Cormorant Garamond',serif;text-align:center}
+@media(max-width:1000px){.atelier{grid-template-columns:1fr}}
+@media(max-width:560px){.swap{grid-template-columns:1fr}.swap .arr{text-align:left}}
+.ask{display:flex;border:1px solid var(--ink);margin-top:var(--s2)}
+.ask input{flex:1;min-height:48px;border:0;background:transparent;color:var(--ink);font:300 16px Geist,sans-serif;padding:0 14px}
+.ask input:focus{outline:none}.ask:focus-within{outline:2px solid var(--sid);outline-offset:2px}
+.ask button{width:52px;font-size:18px;border-left:1px solid var(--ink)}
+.err{color:#b4321a;font-size:13px;margin:0}
+.qs .other{border-style:dashed}
+.hero h1{font-weight:300}.hero h1 em{font-weight:300}
+.pinfo h3,.line h3{font-weight:500;letter-spacing:.01em}
+.ulink{font-weight:400;letter-spacing:.02em}
+.hl,.hr{letter-spacing:.02em}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:40}
+.panel{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);background:var(--bg);z-index:41;display:flex;flex-direction:column;border-left:1px solid var(--line)}
+.ph{display:flex;justify-content:space-between;align-items:center;padding:var(--s4);border-bottom:1px solid var(--line)}
+.ph h2{font-size:28px}
+.x{width:44px;height:44px;font-size:20px}
+.pb{padding:var(--s4);overflow:auto;flex:1;display:flex;flex-direction:column;gap:var(--s3)}
+.line{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:center;padding-bottom:var(--s3);border-bottom:1px solid var(--line)}
+.line img{width:72px;height:90px;object-fit:cover;background:var(--stone)}
+.line p{margin:0;font-size:13px;color:var(--ink2)}
+.line h3{margin:0;font-size:15px;font-weight:500}
+.tot{display:flex;justify-content:space-between;font-size:15px}
+.btn{min-height:52px;background:var(--ink);color:var(--bg);display:grid;place-items:center;text-decoration:none;font-weight:500}
+.fine{font-size:12px;color:var(--ink2);margin:0}.fine.bottom{margin-top:auto}.muted{color:var(--ink2)}.pt{padding-top:var(--s4)}
+.msg{max-width:88%;font-size:15px;padding:12px 14px;background:var(--stone)}
+.msg.me{align-self:flex-end;background:var(--ink);color:var(--bg)}
+.msg b{font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{min-height:44px;border:1px solid var(--line);padding:0 14px;font-size:14px}
+.opts button:hover{border-color:var(--ink)}
+.sidtag{display:inline-flex;align-items:center;gap:8px}
+.sidtag i{width:8px;height:8px;border-radius:50%;background:var(--sid)}
+.loading{padding:30vh 5vw;text-align:center;font:400 30px Italiana,serif;letter-spacing:.32em}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.story,.story.rev{grid-template-columns:1fr}.story.rev .simg{order:0}.simg{aspect-ratio:16/10}.concierge{grid-template-columns:1fr}}
+@media(max-width:640px){.hl a:not(:first-child){display:none}.hr .lbl{display:none}footer{grid-template-columns:1fr}.word{letter-spacing:.08em}}
+@media(max-width:420px){.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.sol,.ppanel,.sol img,.piece{transition:none}}
+</style>
+</head>
+<body>
+<div id="root"><p class="loading">SIDDHI MANCHE</p></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/htm@3.1.1/dist/htm.umd.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+{
+const {useState,useEffect,useRef}=React;
+const html=htm.bind(React.createElement);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const CASE='https://siddhidesign.github.io/Portfolio/work/';
+const ITEMS=[
+ {id:'fitcheck',name:'Fit Check',kind:'Retail AI',min:3,aisles:['retail','ai'],status:'Concept',
+  problem:'The store’s AI said yes, it fits, without knowing my TV.',
+  solution:'An assistant that asks only the three questions that change the answer, shows the checks behind each pick, and says “can’t verify” instead of guessing.',
+  result:'3 questions, not a retyped wishlist',url:CASE+'fitcheck.html'},
+ {id:'rewards',name:'Rewards',kind:'Fintech AI agent',min:4,aisles:['fintech','ai'],status:'Prototype',
+  problem:'A friend was promised $60 cashback. The shoes arrived. The $60 never did.',
+  solution:'An AI agent that shows your real price after your own cards and offers, then watches until the reward actually lands.',
+  result:'6 → 2 questions per purchase',url:CASE+'rewards.html'},
+ {id:'ir2go',name:'IRS2Go',kind:'Payments and refunds',min:3,aisles:['fintech','research'],status:'Tested',
+  problem:'An official app with 2.8 stars, where 45% of people quit mid-task.',
+  solution:'Refund, payment and tax help rebuilt to finish inside the app, with no account needed to check a refund.',
+  result:'Usability score 31 → 78',url:CASE+'ir2go.html'},
+ {id:'ev',name:'EV Charging',kind:'Research and app',min:4,aisles:['research'],status:'Tested',
+  problem:'Every charging network wants its own app, and drivers can’t tell if a charger works.',
+  solution:'One app to find a charger you can trust, then check in and pay on any network, built from 16,767 reviews.',
+  result:'Usability 78.75 with 10 drivers',url:CASE+'ev.html'}];
+const FILTERS=[['all','View all'],['retail','Retail'],['fintech','Fintech'],['ai','AI'],['research','Research']];
+
+function Piece({it,dim,inBag,onAdd}){
+  const [show,setShow]=useState(false);
+  return html`<article class=${'piece'+(dim?' dim':'')+(show?' show':'')} id=${'p-'+it.id}>
+    <button class="frame" aria-label=${it.name+': show the solution'} aria-pressed=${show} onClick=${()=>setShow(s=>!s)}>
+      <div class="ppanel"><small>The problem · ${it.kind}</small><q>${it.problem}</q><span><span>${it.min} min read</span><span aria-hidden="true">Hover to solve</span></span></div>
+      <div class="sol"><img src=${'assets/home/cover-'+it.id+'.jpg'} alt="" loading="lazy"/><b>The solution</b></div>
+    </button>
+    <div class="pinfo"><h3>${it.name}</h3>
+      <button class="addb" aria-label=${(inBag?'Remove ':'Add ')+it.name+(inBag?' from bag':' to bag')} aria-pressed=${inBag} onClick=${()=>onAdd(it.id)}>${inBag?'✓':'+'}</button>
+      <p>${it.result}</p><span class=${'tagl'+(it.status==='Tested'?' tested':'')}>${it.status}</span></div>
+  </article>`}
+
+function Story({it,rev,title}){
+  const ref=useRef(null);
+  useEffect(()=>{if(reduce||!ref.current||!('IntersectionObserver' in window))return;const el=ref.current;gsap.set(el.querySelectorAll('.rv'),{opacity:0,y:24});
+    const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){gsap.to(el.querySelectorAll('.rv'),{opacity:1,y:0,duration:.9,stagger:.08,ease:'power3.out'});io.disconnect()}})},{threshold:.25});io.observe(el);return()=>io.disconnect()},[]);
+  return html`<section class=${'story'+(rev?' rev':'')} ref=${ref} aria-label=${it.name}>
+    <div class="simg"><img src=${'assets/home/cover-'+it.id+'.jpg'} alt=${it.name+' screens'} loading="lazy"/></div>
+    <div class="stxt"><small class="rv tagl">${it.kind} · ${it.status}</small>
+      <h2 class="serif rv">${title}</h2>
+      <dl class="pair rv"><dt>Problem</dt><dd>${it.problem}</dd><dt>Solution</dt><dd>${it.solution}</dd></dl>
+      <div class="res rv">${it.result}</div>
+      <div class="rv"><a class="ulink" href=${it.url}>Read the case study</a></div></div></section>`}
+
+function Panel({title,onClose,children}){
+  const ref=useRef(null);
+  useEffect(()=>{ref.current&&ref.current.focus();const k=e=>{if(e.key==='Escape')onClose()};addEventListener('keydown',k);return()=>removeEventListener('keydown',k)},[]);
+  return html`<div><div class="scrim" onClick=${onClose}></div><aside class="panel" role="dialog" aria-modal="true" aria-label=${typeof title==='string'?title:'Ask Sidi'}>
+    <div class="ph"><h2 class="serif">${title}</h2><button class="x" ref=${ref} onClick=${onClose} aria-label="Close">✕</button></div><div class="pb">${children}</div></aside></div>`}
+
+function Bag({ids,onClose,onRemove}){
+  const items=ITEMS.filter(i=>ids.includes(i.id));const mins=items.reduce((s,i)=>s+i.min,0);
+  return html`<${Panel} title="Your bag" onClose=${onClose}>
+    ${items.length?html`<div>${items.map(i=>html`<div class="line" key=${i.id}><img src=${'assets/home/cover-'+i.id+'.jpg'} alt=""/><div><h3>${i.name}</h3><p>${i.result}</p><p>${i.min} min read</p></div><button class="x" aria-label=${'Remove '+i.name} onClick=${()=>onRemove(i.id)}>✕</button></div>`)}</div>
+      <div class="tot"><span>Reading time</span><span>${mins} min</span></div>
+      <div class="tot"><span>To check out</span><span>A 15-minute call</span></div>
+      <a class="btn" href="mailto:manche.siddhi@gmail.com?subject=Interview%20bag">Check out with a 15-minute call</a>
+      <p class="fine">Or email manche.siddhi@gmail.com directly.</p>`
+    :html`<p>Your bag is empty.</p><p class="fine">Add a piece from the collection, or ask Sidi to choose for you.</p>`}
+  </${Panel}>`}
+
+function Sidi({onClose,onPick,seed}){
+  const PICK={retail:['fitcheck','ir2go'],fintech:['rewards','ir2go'],ai:['fitcheck','rewards'],research:['ev','ir2go']};
+  const LABEL={retail:'retail or e-commerce',fintech:'fintech',ai:'AI product design',research:'UX research'};
+  const Q=[['What role are you hiring for?',[['retail','Retail or e-commerce'],['fintech','Fintech'],['ai','AI product design']]],['How much time do you have?',[['5','About 5 minutes'],['15','15 minutes or more']]]];
+  const [log,setLog]=useState([]);const [step,setStep]=useState(0);const [role,setRole]=useState(null);const [txt,setTxt]=useState('');const [err,setErr]=useState('');const inp=useRef(null);
+  const classify=s=>{s=s.toLowerCase();if(/retail|e-?commerce|shop|store|commerce|marketplace|fashion|cpg/.test(s))return 'retail';if(/fin|bank|pay|credit|insur|wealth|money|tax|lend/.test(s))return 'fintech';if(/\bai\b|agent|llm|ml|machine|gen ?ai|conversational|assistant/.test(s))return 'ai';if(/research|insight|usability/.test(s))return 'research';return null};
+  const finish=(r,v,label)=>{const ids=v==='5'?PICK[r].slice(0,1):PICK[r];const ns=ids.map(id=>ITEMS.find(i=>i.id===id));setLog(x=>[...x,{me:label},{sid:ns.map(n=>n.name+': '+n.result).join('. ')+'. I’ve added '+(ids.length>1?'both':'it')+' to your bag.'}]);setStep(2);onPick(ids)};
+  const choose=(v,l,r)=>{if(step===0){setRole(v);setLog(x=>[...x,{me:l}]);setStep(1)}else finish(r,v,l)};
+  const send=e=>{e.preventDefault();const s=txt.trim();if(!s){setErr('Type a role first, for example “Product designer, payments”.');return}setErr('');setTxt('');
+    if(step===1){const v=/\b([1-9]|10)\b|quick|short|few/.test(s.toLowerCase())?'5':'15';finish(role,v,s);return}
+    const k=classify(s);if(k){setRole(k);setLog(x=>[...x,{me:s},{sid:'Got it, that sounds closest to '+LABEL[k]+'.'}]);setStep(1)}
+    else setLog(x=>[...x,{me:s},{sid:'I can’t match “'+s+'” to her work confidently, so I won’t guess. Siddhi can tell you directly at manche.siddhi@gmail.com. Or pick the closest option above.'}])};
+  useEffect(()=>{if(seed&&seed[0]!=='other')choose(seed[0],seed[1],seed[0]);if(seed&&seed[0]==='other'&&inp.current)setTimeout(()=>inp.current.focus(),80)},[]);
+  return html`<${Panel} title=${html`<span class="sidtag"><i></i>Sidi</span>`} onClose=${onClose}>
+    <div class="msg">Hi, I’m Sidi, Siddhi’s AI. Tell me what you’re hiring for and I’ll pick the work that matters most to you.</div>
+    ${log.map((m,i)=>html`<div key=${i} class=${'msg'+(m.me?' me':'')}>${m.me||m.sid}</div>`)}
+    ${step<2?html`<div class="msg">${Q[step][0]}</div><div class="opts">${Q[step][1].map(o=>html`<button key=${o[0]} onClick=${()=>choose(o[0],o[1],role)}>${o[1]}</button>`)}</div>`
+      :html`<div class="opts"><button onClick=${()=>{setLog([]);setStep(0);setRole(null)}}>Start over</button></div>`}
+    <form class="ask" onSubmit=${send}><label class="sr" for="sidq">${step===1?'Type how much time you have':'Type the role you’re hiring for'}</label>
+      <input id="sidq" ref=${inp} value=${txt} onInput=${e=>{setTxt(e.target.value);setErr('')}} placeholder=${step===1?'About 10 minutes':'Product designer, payments'} autocomplete="off"/>
+      <button type="submit" aria-label="Send">→</button></form>
+    ${err&&html`<p class="err" role="alert">${err}</p>`}
+    <p class="fine bottom">Preview: Sidi follows a script here. The live Sidi answers only from Siddhi’s case studies, links its source, and says when it can’t verify something.</p>
+  </${Panel}>`}
+
+function App(){
+  const [filter,setFilter]=useState('all');const [bag,setBag]=useState([]);const [open,setOpen]=useState(null);const [seed,setSeed]=useState(null);
+  const heroImg=useRef(null),heroTxt=useRef(null),bagBtn=useRef(null);
+  useEffect(()=>{if(reduce)return;gsap.fromTo(heroImg.current,{scale:1.12},{scale:1,duration:2.4,ease:'power2.out'});gsap.from(heroTxt.current.children,{opacity:0,y:30,duration:1,stagger:.12,delay:.3,ease:'power3.out'})},[]);
+  const bump=()=>{if(!reduce&&bagBtn.current)gsap.fromTo(bagBtn.current,{y:0},{y:-4,yoyo:true,repeat:1,duration:.15})};
+  const add=id=>{setBag(b=>b.includes(id)?b.filter(x=>x!==id):[...b,id]);bump()};
+  const pick=ids=>{setBag(b=>Array.from(new Set([...b,...ids])));bump()};
+  const askSid=s=>{setSeed(s||null);setOpen('sid')};
+  return html`<div>
+    <a class="sr" href="#collection">Skip to the work</a>
+    <div class="notice">Open to AI design and UX research roles in the US · <button onClick=${()=>askSid()}>Ask Sidi what to see first</button></div>
+    <header><div class="hbar">
+      <nav class="hl" aria-label="Main"><a href="#collection">Work</a><a href="#stories">Stories</a><a href="https://siddhidesign.github.io/Portfolio/#about">About</a></nav>
+      <a class="word" href="#" aria-label="Siddhi Manche, home">SIDDHI MANCHE</a>
+      <div class="hr"><button onClick=${()=>askSid()}><span class="sidtag"><i></i>Ask Sidi</span></button><button ref=${bagBtn} onClick=${()=>setOpen('bag')} aria-label=${'Bag, '+bag.length+' items'}><span class="lbl">Bag</span><span class="cnt">${bag.length}</span></button></div>
+    </div></header>
+    <main>
+      <section class="hero" aria-label="Introduction">
+        <img ref=${heroImg} src="assets/home/hero.jpg" alt="Chicago skyline at sunset, photographed by Siddhi"/>
+        <div class="hcopy" ref=${heroTxt}>
+          <p class="season">The winter collection · AI experiences for retail and fintech</p>
+          <h1 class="serif">Shop the problem.<br/><em>Check out the solution.</em></h1>
+          <p>I’m an AI experience designer and UX researcher. Each piece here starts as a real problem. Hover to see how I solved it.</p>
+          <div class="hacts"><a class="ulink" href="#collection">Discover the collection</a><button class="ulink" onClick=${()=>askSid()}>Ask Sidi to pick for you</button></div>
+        </div>
+        <span class="credit">Photo: Siddhi Manche</span>
+      </section>
+      <section class="sec" id="collection">
+        <div class="shead"><div><h2 class="serif">New in</h2><p>Four problems, four solutions. Tested means a real usability test. Concept and prototype are not tested with users yet.</p></div>
+          <div class="filters" role="group" aria-label="Filter the collection">${FILTERS.map(f=>html`<button key=${f[0]} aria-pressed=${filter===f[0]} onClick=${()=>setFilter(f[0])}>${f[1]}</button>`)}</div></div>
+        <div class="grid">${ITEMS.map(it=>html`<${Piece} key=${it.id} it=${it} dim=${filter!=='all'&&!it.aisles.includes(filter)} inBag=${bag.includes(it.id)} onAdd=${add}/>`)}</div>
+      </section>
+      <section class="skills" aria-label="Also crafted"><b>Also crafted by hand</b><span>AI prototyping with Claude and Figma MCP</span><span>My own MCP tool for UX research</span><span>This site, coded</span><span>Motion</span><span>Photography</span></section>
+      <div id="stories">
+        <${Story} it=${ITEMS[0]} title=${html`The <em>fit</em> edit`}/>
+        <${Story} it=${ITEMS[1]} rev=${true} title=${html`The <em>real price</em> edit`}/>
+      </div>
+      <section class="sec atelier" aria-label="From the atelier">
+        <div><p class="tagl">From the atelier · Fit Check</p><h2 class="serif">Every piece starts <em>messy.</em></h2><p class="muted">What I tried, what I threw away, and what made the cut.</p>
+          <blockquote>“Polish hides gaps. Asking one question at a time felt careful, but it was really a form.”<cite>What I learned, Fit Check</cite></blockquote></div>
+        <div class="swaps">
+          <div class="swap"><div><small>Tried</small><span class="old">One question per screen</span></div><span class="arr" aria-hidden="true">→</span><div><small>Kept</small>Three questions on one screen, known answers filled in</div></div>
+          <div class="swap"><div><small>Tried</small><span class="old">Deals and sale tags first, ads that look like picks</span></div><span class="arr" aria-hidden="true">→</span><div><small>Kept</small>Picks ranked by fit, sponsored items labelled</div></div>
+          <div class="swap"><div><small>Tried</small><span class="old">“Yes, it works with your TV”</span></div><span class="arr" aria-hidden="true">→</span><div><small>Kept</small>“I can’t verify that”, with a person one tap away</div></div>
+          <div class="pt"><a class="ulink" href=${CASE+'fitcheck.html'}>See every decision in the case study</a></div>
+        </div>
+      </section>
+      <section class="sec concierge" aria-label="Ask Sidi">
+        <div><p class="tagl"><span class="sidtag"><i></i>Personal shopper</span></p><h2 class="serif">Not sure where to start? <em>Ask Sidi.</em></h2><p>Sidi is my AI. Tell Sidi what you’re hiring for, in your own words, and it picks the pieces worth your time, then adds them to your bag.</p></div>
+        <div class="qs">
+          <button onClick=${()=>askSid(['retail','Retail or e-commerce'])}>I’m hiring for retail or e-commerce <span aria-hidden="true">→</span></button>
+          <button onClick=${()=>askSid(['fintech','Fintech'])}>I’m hiring for fintech <span aria-hidden="true">→</span></button>
+          <button onClick=${()=>askSid(['ai','AI product design'])}>I need an AI product designer <span aria-hidden="true">→</span></button>
+          <button class="other" onClick=${()=>askSid(['other'])}>I’m hiring for something else <span aria-hidden="true">Type it →</span></button>
+        </div>
+      </section>
+    </main>
+    <footer><div><b>Siddhi Manche</b>AI experience designer and UX researcher. M.S. Human-Centered Design, University of Michigan-Dearborn.</div>
+      <div><b>Work</b><a href=${CASE+'fitcheck.html'}>Fit Check</a><a href=${CASE+'rewards.html'}>Rewards</a><a href=${CASE+'ir2go.html'}>IRS2Go</a><a href=${CASE+'ev.html'}>EV Charging</a></div>
+      <div><b>Contact</b><a href="mailto:manche.siddhi@gmail.com">manche.siddhi@gmail.com</a><a href="https://www.linkedin.com/in/siddhi-manche">LinkedIn</a></div></footer>
+    ${open==='bag'&&html`<${Bag} ids=${bag} onClose=${()=>setOpen(null)} onRemove=${id=>setBag(b=>b.filter(x=>x!==id))}/>`}
+    ${open==='sid'&&html`<${Sidi} seed=${seed} onClose=${()=>setOpen(null)} onPick=${pick}/>`}
+  </div>`}
+
+ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
+}
+</script>
+</body>
+</html>
