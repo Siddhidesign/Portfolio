@@ -106,6 +106,32 @@ nav.top a{text-decoration:none;min-height:24px}
 .shot img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover}
 .arrows{display:flex;justify-content:center;gap:10px;margin-top:8px}
 .arrows button{width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:18px}
+.sans{font-family:Inter,sans-serif;font-weight:600;letter-spacing:-.035em}
+.dim{color:#6f6b65}
+.xrow h3{font:600 clamp(19px,1.6vw,23px)/1.25 Inter,sans-serif !important;letter-spacing:-.02em}
+.xrow p{font-size:14px}
+.exp h2,.studio h2,.process .ph2,.whead h2{font-size:clamp(38px,4.4vw,68px);line-height:1.02}
+.workc{background:var(--soft);padding-block:clamp(80px,12vh,140px)}
+.whead{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.whead h2{margin:0}.whead>p{margin:0;max-width:24em}
+.wstage{position:relative}
+.wtrack{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px max(9vw,16px) 24px;scrollbar-width:none}
+.wtrack::-webkit-scrollbar{display:none}
+.wcard{flex:0 0 min(1040px,84vw);scroll-snap-align:center;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--bg);min-height:520px;opacity:.45;transform:scale(.95);transition:opacity .45s,transform .45s}
+.wcard.on{opacity:1;transform:none}
+.wtext{padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.wtext h3{margin:6px 0 18px;font:600 clamp(30px,3vw,44px)/1 Inter,sans-serif;letter-spacing:-.035em}
+.wtext dl{margin:0;display:grid;gap:4px}
+.wtext dt{color:var(--ink2);margin-top:10px}
+.wtext dd{margin:0;font-size:14px;line-height:1.55}
+.wfoot{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.wfoot b{font:600 clamp(22px,2vw,30px)/1.1 Inter,sans-serif;letter-spacing:-.03em}
+.wimg{position:relative;background:#e9e6e1;overflow:hidden}
+.wimg img{width:100%;height:100%;object-fit:cover}
+.wimg span{position:absolute;top:14px;right:14px;background:var(--bg);color:var(--ink);padding:4px 8px}
+.warr{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:48px;height:48px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:20px}
+.warr.l{left:max(2vw,8px)}.warr.r{right:max(2vw,8px)}
+@media(max-width:900px){.wcard{grid-template-columns:1fr}.wimg{aspect-ratio:16/10;order:-1}.warr{display:none}}
 .studio{padding-block:clamp(90px,13vh,150px);text-align:center}
 .studio h2{font-size:clamp(40px,5vw,80px);line-height:.95;margin:0 0 14px}
 .studio .sub{color:var(--ink2);max-width:30em;margin:0 auto 48px;font-size:14px}
@@ -190,15 +216,15 @@ gsap.registerPlugin(ScrollTrigger);
 const CASE='https://siddhidesign.github.io/Portfolio/work/';
 const EMAIL='manche.siddhi@gmail.com';
 const PROJECTS=[
- {id:'fitcheck',name:'Fit Check',year:'2026',status:'Concept',bg:'assets/home/roll-04.jpg',
+ {id:'fitcheck',name:'Fit Check',kind:'Retail AI',year:'2026',status:'Concept',
   problem:'The store’s AI said yes, it fits, without knowing my TV.',
   solution:'An assistant that asks only the three questions that change the answer, shows the checks behind each pick, and says “can’t verify” instead of guessing.',
   result:'3 questions, not a retyped wishlist',why:'54% of AI shoppers double-check everything the assistant says, and 78% assume brands pay their way into AI picks. A wrong “yes” costs a return and the shopper’s trust.',url:CASE+'fitcheck.html'},
- {id:'rewards',name:'Rewards',year:'2026',status:'Prototype',bg:'assets/home/roll-05.jpg',
+ {id:'rewards',name:'Rewards',kind:'Fintech AI agent',year:'2026',status:'Prototype',
   problem:'A friend was promised $60 cashback. The shoes arrived. The $60 never did.',
   solution:'An AI agent that shows your real price after your own cards and offers, then watches until the reward actually lands.',
   result:'6 → 2 questions per purchase',why:'Rewards are promised, not guaranteed: the CFPB received 1,200+ credit card rewards complaints in 2023. People lose money they were counting on.',url:CASE+'rewards.html'},
- {id:'ir2go',name:'IRS2Go',year:'2025',status:'Tested',bg:'assets/home/roll-02.jpg',
+ {id:'ir2go',name:'IRS2Go',kind:'Payments and refunds',year:'2025',status:'Tested',
   problem:'An official app with 2.8 stars, where 45% of people quit mid-task.',
   solution:'Refund, payment and tax help rebuilt to finish inside the app, with no account needed to check a refund.',
   result:'Usability score 31 → 78',why:'When the official app fails, taxpayers can’t check a refund or pay on time without calling or going to the website.',url:CASE+'ir2go.html'}];
@@ -292,39 +318,38 @@ function Experience(){
   const ref=useRef(null);
   useEffect(()=>{if(reduce)return;const t=gsap.from(ref.current.querySelectorAll('.xrow'),{opacity:0,y:30,duration:.8,stagger:.1,ease:'power3.out',scrollTrigger:{trigger:ref.current,start:'top 75%'}});return()=>kill(t)},[]);
   return html`<section class="exp wrap" id="work" ref=${ref} aria-label="Where I’ve worked">
-    <p class="cap muted">Experience</p><h2 class="bask">Where I’ve <em>worked.</em></h2>
+    <p class="cap muted">Experience</p><h2 class="sans">Where I’ve <span class="muted">worked.</span></h2>
     ${EXPERIENCE.map(e=>html`<div class="xrow" key=${e[2]}><span class="yr cap">${e[0]}</span><div><h3>${e[1]}</h3><p>${e[2]}</p></div><p>${e[3]}</p><span class="loc cap">${e[4]}</span></div>`)}
   </section>`}
 
-function Project({p}){
-  const sec=useRef(null),fr=useRef(null),mq=useRef(null),cd=useRef(null);const [open,setOpen]=useState(false);
-  useEffect(()=>{if(reduce)return;
-    const ci=cd.current.querySelector('.ci');
-    const tl=gsap.timeline({scrollTrigger:{trigger:sec.current,start:'top bottom',end:'bottom top',scrub:true}});
-    tl.fromTo(fr.current.querySelector('img'),{scale:1.06},{scale:1,ease:'none',duration:.5},0)
-      .fromTo(mq.current,{xPercent:6},{xPercent:-38,ease:'none',duration:1},0)
-      .fromTo(cd.current,{width:'min(1280px,89vw)'},{width:'min(640px,86vw)',ease:'power2.out',duration:.5},0)
-      .fromTo(ci,{height:'30vh'},{height:'min(440px,60vw)',ease:'power2.out',duration:.5},0)
-      .fromTo(cd.current,{y:'22vh'},{y:'-8vh',ease:'none',duration:1},0);
-    return()=>kill(tl)},[]);
-  return html`<section class="proj" ref=${sec} id=${'p-'+p.id} aria-label=${p.name}>
-    <div class="pin grain">
-      <div class="frame" ref=${fr}><img src=${p.bg} alt=""/></div>
-      <div class="mq bask" ref=${mq} aria-hidden="true">${(p.name+'  ').repeat(4)}</div>
-      <div class=${'card'+(open?' open':'')} ref=${cd}>
-        <div class="ci"><img src=${'assets/home/cover-'+p.id+'.jpg'} alt=${p.name+' screens'} loading="lazy"/>
-          <div class="solv" aria-hidden=${!open}><span class="cap">Why it mattered</span><p>${p.why}</p><span class="cap">The solution</span><p>${p.solution}</p><b>${p.result}</b></div></div>
-        <div class="cm"><h3>${p.name}<span class="tag">${p.status}</span></h3><span class="yr">${p.year}</span><p>${p.problem}</p></div>
-        <div class="cacts cap"><button aria-pressed=${open} onClick=${()=>setOpen(o=>!o)}>${open?'The problem':'Why it mattered and the solution'}</button><a href=${p.url}>Read the case</a></div>
+function Work(){
+  const tr=useRef(null);const [cur,setCur]=useState(0);
+  useEffect(()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setCur(+e.target.dataset.i)}),{root:tr.current,threshold:.6});tr.current.querySelectorAll('.wcard').forEach(s=>io.observe(s));return()=>io.disconnect()},[]);
+  const go=d=>{const n=Math.max(0,Math.min(PROJECTS.length-1,cur+d));const el=tr.current.children[n];tr.current.scrollTo({left:el.offsetLeft-(tr.current.clientWidth-el.clientWidth)/2,behavior:reduce?'auto':'smooth'})};
+  return html`<section class="workc" id="projects" aria-label="Selected work">
+    <div class="wrap whead"><div><p class="cap muted">Selected work</p><h2 class="sans">Three problems, <span class="muted">solved.</span></h2></div><p class="muted">Retail, fintech and payments. Scroll sideways or use the arrows.</p></div>
+    <div class="wstage">
+      <button class="warr l" aria-label="Previous project" onClick=${()=>go(-1)}>‹</button>
+      <div class="wtrack" ref=${tr} tabIndex="0" aria-label="Projects, use the arrow keys" onKeyDown=${e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}}}>
+        ${PROJECTS.map((p,i)=>html`<article key=${p.id} data-i=${i} class=${'wcard'+(i===cur?' on':'')} aria-label=${p.name}>
+          <div class="wtext">
+            <div><p class="cap muted">${p.kind} · ${p.status} · ${p.year}</p><h3>${p.name}</h3>
+              <dl><dt class="cap">The problem</dt><dd>${p.problem}</dd><dt class="cap">Why it mattered</dt><dd>${p.why}</dd><dt class="cap">The solution</dt><dd>${p.solution}</dd></dl></div>
+            <div class="wfoot"><div><p class="cap muted">Result</p><b>${p.result}</b></div><a class="btn cap" href=${p.url}>Read the case</a></div>
+          </div>
+          <div class="wimg"><img src=${'assets/home/cover-'+p.id+'.jpg'} alt=${p.name+' screens'} loading="lazy"/><span class="cap">Project 0${i+1}</span></div>
+        </article>`)}
       </div>
-    </div></section>`}
+      <button class="warr r" aria-label="Next project" onClick=${()=>go(1)}>›</button>
+    </div>
+  </section>`}
 
 function Photos(){
   const [more,setMore]=useState(false);const ref=useRef(null);
   useEffect(()=>{if(reduce)return;const t=gsap.from(ref.current.querySelectorAll('.pcard'),{opacity:0,y:40,duration:.9,stagger:.12,ease:'power3.out',scrollTrigger:{trigger:ref.current,start:'top 75%'}});return()=>kill(t)},[]);
   const list=more?PHOTOS:PHOTOS.slice(0,3);
   return html`<section class="studio wrap" aria-label="Photographs">
-    <h2 class="bask">From behind <em>the lens.</em></h2>
+    <h2 class="sans">From behind <span class="muted">the lens.</span></h2>
     <p class="sub">Photographs I’ve taken: light, places, and the small details screens forget to show.</p>
     <div class="pgrid" ref=${ref}>${list.map(ph=>html`<article class="pcard" key=${ph[0]}><div class="pimg"><img src=${ph[0]} alt=${ph[2]} loading="lazy"/><span class="plab cap">${ph[4]} · ${ph[3]}</span></div><h3>${ph[1]}</h3></article>`)}</div>
     <div class="pmore"><button class="btn cap" aria-expanded=${more} onClick=${()=>setMore(m=>!m)}>${more?'Show fewer':'See more photos'}</button></div>
@@ -334,7 +359,7 @@ function Process(){
   const ref=useRef(null);const [on,setOn]=useState(0);
   useEffect(()=>{if(reduce)return;const rows=ref.current.querySelectorAll('.step');const sts=[...rows].map((r,i)=>ScrollTrigger.create({trigger:r,start:'top 62%',end:'bottom 62%',onToggle:s=>{if(s.isActive)setOn(i)}}));return()=>sts.forEach(s=>s.kill())},[]);
   return html`<section class="process wrap" ref=${ref} aria-label="My process">
-    <h2 class="bask ph2">A process built on <em>clarity.</em></h2>
+    <h2 class="sans ph2">A process built on <span class="dim">clarity.</span></h2>
     ${PROCESS.map((s,i)=>html`<div key=${s[0]} class=${'step'+(i===on||reduce?' on':'')} onMouseEnter=${()=>setOn(i)}><span class="no">${s[0]}</span><div><h3>${s[1]}</h3><p class="d">${s[3]}</p></div><span class="r">${s[2]}</span></div>`)}
   </section>`}
 
@@ -351,7 +376,7 @@ function CTA(){
   useEffect(()=>{if(reduce)return;const tl=gsap.timeline({scrollTrigger:{trigger:sec.current,start:'top bottom',end:'bottom bottom',scrub:true}});
     tl.fromTo(l.current,{xPercent:40},{xPercent:0,ease:'none'},0).fromTo(r.current,{xPercent:-40},{xPercent:0,ease:'none'},0).fromTo(m.current,{scale:.6},{scale:1,ease:'none'},0);
     return()=>kill(tl)},[]);
-  return html`<section class="cta" id="contact" ref=${sec} aria-label="Work with me"><div class="pin2 grain">
+  return html`<section class="cta" ref=${sec} aria-label="Work with me"><div class="pin2 grain">
     <div class="corner cap"><span>Open to roles in the US</span><span>Retail · e-commerce · fintech · AI</span></div>
     <div class="mid" ref=${m}><img src="assets/home/roll-01.jpg" alt="Sunset over the sea, photographed by Siddhi"/></div>
     <div class="ww bask"><span ref=${l}>Good Work</span><span ref=${r}>Starts Here</span></div>
@@ -361,7 +386,7 @@ function CTA(){
 function Footer(){
   const [copied,setCopied]=useState(false);
   const copy=async()=>{try{await navigator.clipboard.writeText(EMAIL);setCopied(true);setTimeout(()=>setCopied(false),2000)}catch(e){setCopied(false)}};
-  return html`<footer aria-label="Footer"><div class="fgrid">
+  return html`<footer id="contact" aria-label="Footer"><div class="fgrid">
     <div><h3>Let’s talk.</h3><p>Hiring for retail, e-commerce, fintech or AI? I’d love to hear from you.</p><button class="copy cap" onClick=${copy}>${copied?'Email copied':'Copy my email'}</button></div>
     <div>${['Home','About','Work','Projects','Contact'].map(x=>html`<a key=${x} href=${'#'+x.toLowerCase()}>${x}</a>`)}</div>
     <div><a href="https://www.linkedin.com/in/siddhi-manche">LinkedIn</a><a href="https://siddhidesign.github.io/Portfolio/">Current portfolio</a></div>
@@ -380,12 +405,10 @@ function App(){
       <${Hero} ask=${ask}/>
       <${About}/>
       <${Experience}/>
-      <div class="projhead wrap" id="projects"><p class="cap muted">Selected projects</p><h2 class="bask ph2">Selected <em>work.</em></h2><p>Three projects across retail, fintech and payments. Open any card to see the problem and how I solved it.</p></div>
-      ${PROJECTS.map(p=>html`<${Project} key=${p.id} p=${p}/>`)}
+      <${Work}/>
       <${Photos}/>
       <${Process}/>
       <${Quotes}/>
-      <${CTA}/>
     </main>
     <${Footer}/>
     ${sid&&html`<${Sidi} seed=${sid.seed} onClose=${()=>setSid(null)}/>`}
