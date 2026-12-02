@@ -258,7 +258,7 @@ function Hero({ask}){
     const b=gsap.to(bg.current,{yPercent:30,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
     return()=>kill(b)},[]);
   return html`<section class="hero grain" id="home" aria-label="Introduction">
-    <img class="bg" ref=${bg} src="img/hero-bridge.jpg" alt="An arched bridge over a deep green river under a clear blue sky, photographed by Siddhi"/>
+    <img class="bg" ref=${bg} src="https://raw.githubusercontent.com/Siddhidesign/Portfolio/8856f716111511746509a7bf1c2ba610cdb29ea1/preview/hero-bridge.jpg" alt="An arched bridge over a deep green river under a clear blue sky, photographed by Siddhi"/>
     <h1 class="name bask" ref=${nm} aria-label="Siddhi Manche">${'Siddhi Manche'.split('').map((c,i)=>html`<span key=${i} aria-hidden="true">${c===' '?' ':c}</span>`)}</h1>
     <div class="hl" ref=${low}>
       <h2 class="bask">UX & Product Designer</h2>
