@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Siddhi Manche</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Instrument+Serif:ital@0;1&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a quiet luxury flagship: black, white, air, one confident image
    IDEA: the portfolio is a seasonal collection; each project is a piece whose hover turns the problem into the solution
    PICTURE: a full-bleed campaign photo (Siddhi's own skyline), then a product grid where problem panels swap to solution screens
    COLOUR and TYPE: white and ink, warm stone image grounds, one green for Sidi; Italiana for the brand wordmark, Cormorant Garamond light for display, Geist for UI
    LAYOUT: centered wordmark header, full-bleed hero, 4-up grid, alternating editorial story blocks, a concierge band, quiet footer */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f0f);--stone:light-dark(#f2efea,#1b1a18);--stone2:light-dark(#e7e2da,#262421);--ink:light-dark(#111111,#f3f1ed);--ink2:light-dark(#5c5a56,#b2ada4);--line:light-dark(#e3dfd8,#2e2c29);--sid:light-dark(#16573c,#7fd9a9);
+:root{color-scheme:light dark;--bg:light-dark(#e6dfd5,#151513);--stone:light-dark(#d6cdc1,#1f1e1b);--stone2:light-dark(#c9bfb2,#2a2825);--ink:light-dark(#1c1a17,#ece6dc);--ink2:light-dark(#5e574e,#aaa196);--line:light-dark(#c4baac,#34312d);--sid:light-dark(#2f5d47,#9fd8b8);--char:#1c1b19;--char2:#26241f;--ivory:#ece6dc;--taupe:#8b7e72;
 --s2:8px;--s3:16px;--s4:24px;--s5:48px;--s6:96px;--t-hero:clamp(44px,6.6vw,104px);--t-l:clamp(30px,3.6vw,52px);--t-m:19px;--t-s:13px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -31,7 +31,7 @@ header{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px s
 .hl,.hr{display:flex;gap:var(--s4);align-items:center;font-size:14px}
 .hr{justify-content:flex-end}
 .hl a,.hr button{text-decoration:none;min-height:44px;display:inline-flex;align-items:center;gap:6px}
-.word{font:400 clamp(22px,2.6vw,34px)/1 Italiana,serif;letter-spacing:.32em;padding-left:.32em;text-decoration:none;white-space:nowrap}
+.word{font:400 clamp(16px,1.6vw,20px)/1 Italiana,serif;letter-spacing:.32em;padding-left:.32em;text-decoration:none;white-space:nowrap}
 .cnt{font-size:12px;border:1px solid var(--ink);border-radius:999px;min-width:22px;height:22px;display:inline-grid;place-items:center;padding:0 6px}
 .hero{position:relative;height:min(88vh,860px);min-height:520px;overflow:hidden;color:#fff}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 60%}
@@ -109,10 +109,47 @@ footer a{display:block;text-decoration:none;min-height:32px}
 .ask button{width:52px;font-size:18px;border-left:1px solid var(--ink)}
 .err{color:#b4321a;font-size:13px;margin:0}
 .qs .other{border-style:dashed}
-.hero h1{font-weight:300}.hero h1 em{font-weight:300}
+.hero p,.season,.hero .ulink{font-weight:400;text-shadow:0 1px 12px rgba(0,0,0,.45)}.hero h1{font-weight:300;text-shadow:0 2px 24px rgba(0,0,0,.3)}.hero h1 em{font-weight:300}
 .pinfo h3,.line h3{font-weight:500;letter-spacing:.01em}
 .ulink{font-weight:400;letter-spacing:.02em}
 .hl,.hr{letter-spacing:.02em}
+
+.dark{background:var(--char);color:var(--ivory);--ink:var(--ivory);--ink2:#b0a79b;--line:#3a3732;--stone:#2a2824;--stone2:#34312c}
+.disp{font-family:'Instrument Serif',serif;font-weight:400;text-transform:uppercase;letter-spacing:-.005em;line-height:.9}
+.disp em{font-style:italic}
+header{background:var(--char);color:var(--ivory);border-bottom-color:#3a3732}
+.cnt{border-color:var(--ivory)}
+.hero2{padding:56px max(4vw,16px) 0;position:relative;overflow:hidden}
+.portrait{width:min(340px,58vw);aspect-ratio:3/4;margin:0 auto;overflow:hidden;background:var(--char2)}
+.portrait img{width:100%;height:100%;object-fit:cover;filter:grayscale(.15) contrast(1.05)}
+.name{font-size:clamp(64px,13.5vw,220px);text-align:center;margin:-.42em 0 0;position:relative;z-index:1;white-space:nowrap;mix-blend-mode:normal}
+.name span{display:inline-block}
+.role{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:#b0a79b;padding:18px 0 40px;border-bottom:1px solid #3a3732;letter-spacing:.06em;text-transform:uppercase}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center;padding:56px 0 80px}
+.himg{aspect-ratio:4/3;overflow:hidden;background:var(--char2)}
+.himg img{width:100%;height:100%;object-fit:cover;transform-origin:50% 60%}
+.htext h2{font-size:clamp(40px,4.6vw,72px);margin:0 0 20px}
+.htext p{color:#c9c0b4;max-width:30em;margin:0 0 24px;font-size:17px}
+.season{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#b0a79b;margin:0 0 18px}
+.stack{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,80px);align-items:center}
+.cats{display:flex;flex-direction:column;align-items:flex-start}
+.cats button{font-size:clamp(40px,6vw,92px);min-height:44px;color:var(--ink2);transition:color .25s;text-align:left;display:flex;align-items:center;gap:18px}
+.cats button[aria-pressed=true],.cats button:hover{color:var(--ink)}
+.cats small{font:400 13px Geist,sans-serif;letter-spacing:.06em;color:var(--ink2);text-transform:uppercase}
+.chipimg{display:inline-block;width:1.4em;height:.72em;vertical-align:.04em;overflow:hidden;border-radius:999px;margin:0 .12em}
+.chipimg img{width:100%;height:100%;object-fit:cover;display:block}
+.stackimg{aspect-ratio:4/5;overflow:hidden;background:var(--stone)}
+.stackimg img{width:100%;height:100%;object-fit:cover}
+.cform{display:flex;border-bottom:1px solid var(--ivory);margin-top:8px}
+.cform input{flex:1;min-height:56px;background:transparent;border:0;color:var(--ivory);font:300 18px Geist,sans-serif}
+.cform input::placeholder{color:#8f877c}.cform input:focus{outline:none}.cform:focus-within{outline:2px solid var(--sid);outline-offset:4px}
+.cform button{min-width:56px;font-size:20px}
+.concierge h2{font-size:clamp(40px,5vw,80px)}
+.concierge .qs button{background:transparent;border-color:#5a554d;color:var(--ivory)}
+.concierge .qs button:hover{background:var(--ivory);color:var(--char)}
+footer{background:var(--char);color:#b0a79b;border-top-color:#3a3732}footer b{color:var(--ivory)}
+h2.serif,.stxt h2{font-family:'Instrument Serif',serif;text-transform:uppercase;line-height:.92;font-weight:400}
+@media(max-width:900px){.hgrid,.stack{grid-template-columns:1fr}.stackimg{display:none}}
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:40}
 .panel{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);background:var(--bg);z-index:41;display:flex;flex-direction:column;border-left:1px solid var(--line)}
 .ph{display:flex;justify-content:space-between;align-items:center;padding:var(--s4);border-bottom:1px solid var(--line)}
@@ -221,11 +258,12 @@ function Sidi({onClose,onPick,seed}){
   const classify=s=>{s=s.toLowerCase();if(/retail|e-?commerce|shop|store|commerce|marketplace|fashion|cpg/.test(s))return 'retail';if(/fin|bank|pay|credit|insur|wealth|money|tax|lend/.test(s))return 'fintech';if(/\bai\b|agent|llm|ml|machine|gen ?ai|conversational|assistant/.test(s))return 'ai';if(/research|insight|usability/.test(s))return 'research';return null};
   const finish=(r,v,label)=>{const ids=v==='5'?PICK[r].slice(0,1):PICK[r];const ns=ids.map(id=>ITEMS.find(i=>i.id===id));setLog(x=>[...x,{me:label},{sid:ns.map(n=>n.name+': '+n.result).join('. ')+'. I’ve added '+(ids.length>1?'both':'it')+' to your bag.'}]);setStep(2);onPick(ids)};
   const choose=(v,l,r)=>{if(step===0){setRole(v);setLog(x=>[...x,{me:l}]);setStep(1)}else finish(r,v,l)};
-  const send=e=>{e.preventDefault();const s=txt.trim();if(!s){setErr('Type a role first, for example “Product designer, payments”.');return}setErr('');setTxt('');
+  const send=e=>{e.preventDefault();const s=txt.trim();if(!s){setErr('Type a role first, for example “Product designer, payments”.');return}setErr('');setTxt('');handle(s)};
+  const handle=s=>{
     if(step===1){const v=/\b([1-9]|10)\b|quick|short|few/.test(s.toLowerCase())?'5':'15';finish(role,v,s);return}
     const k=classify(s);if(k){setRole(k);setLog(x=>[...x,{me:s},{sid:'Got it, that sounds closest to '+LABEL[k]+'.'}]);setStep(1)}
     else setLog(x=>[...x,{me:s},{sid:'I can’t match “'+s+'” to her work confidently, so I won’t guess. Siddhi can tell you directly at manche.siddhi@gmail.com. Or pick the closest option above.'}])};
-  useEffect(()=>{if(seed&&seed[0]!=='other')choose(seed[0],seed[1],seed[0]);if(seed&&seed[0]==='other'&&inp.current)setTimeout(()=>inp.current.focus(),80)},[]);
+  useEffect(()=>{if(seed&&seed[0]==='text'){handle(seed[1]);return}if(seed&&seed[0]!=='other')choose(seed[0],seed[1],seed[0]);if(seed&&seed[0]==='other'&&inp.current)setTimeout(()=>inp.current.focus(),80)},[]);
   return html`<${Panel} title=${html`<span class="sidtag"><i></i>Sidi</span>`} onClose=${onClose}>
     <div class="msg">Hi, I’m Sidi, Siddhi’s AI. Tell me what you’re hiring for and I’ll pick the work that matters most to you.</div>
     ${log.map((m,i)=>html`<div key=${i} class=${'msg'+(m.me?' me':'')}>${m.me||m.sid}</div>`)}
@@ -240,8 +278,8 @@ function Sidi({onClose,onPick,seed}){
 
 function App(){
   const [filter,setFilter]=useState('all');const [bag,setBag]=useState([]);const [open,setOpen]=useState(null);const [seed,setSeed]=useState(null);
-  const heroImg=useRef(null),heroTxt=useRef(null),bagBtn=useRef(null);
-  useEffect(()=>{if(reduce)return;gsap.fromTo(heroImg.current,{scale:1.12},{scale:1,duration:2.4,ease:'power2.out'});gsap.from(heroTxt.current.children,{opacity:0,y:30,duration:1,stagger:.12,delay:.3,ease:'power3.out'})},[]);
+  const heroImg=useRef(null),heroTxt=useRef(null),bagBtn=useRef(null),nameRef=useRef(null);
+  useEffect(()=>{if(reduce)return;gsap.from(nameRef.current.children,{yPercent:110,opacity:0,duration:1.1,stagger:.04,ease:'power4.out',delay:.2});gsap.fromTo(heroImg.current,{scale:1.15},{scale:1,duration:2.4,ease:'power2.out'});gsap.from(heroTxt.current.children,{opacity:0,y:30,duration:1,stagger:.12,delay:.5,ease:'power3.out'})},[]);
   const bump=()=>{if(!reduce&&bagBtn.current)gsap.fromTo(bagBtn.current,{y:0},{y:-4,yoyo:true,repeat:1,duration:.15})};
   const add=id=>{setBag(b=>b.includes(id)?b.filter(x=>x!==id):[...b,id]);bump()};
   const pick=ids=>{setBag(b=>Array.from(new Set([...b,...ids])));bump()};
@@ -255,15 +293,26 @@ function App(){
       <div class="hr"><button onClick=${()=>askSid()}><span class="sidtag"><i></i>Ask Sidi</span></button><button ref=${bagBtn} onClick=${()=>setOpen('bag')} aria-label=${'Bag, '+bag.length+' items'}><span class="lbl">Bag</span><span class="cnt">${bag.length}</span></button></div>
     </div></header>
     <main>
-      <section class="hero" aria-label="Introduction">
-        <img ref=${heroImg} src="assets/home/hero.jpg" alt="Chicago skyline at sunset, photographed by Siddhi"/>
-        <div class="hcopy" ref=${heroTxt}>
-          <p class="season">The winter collection · AI experiences for retail and fintech</p>
-          <h1 class="serif">Shop the problem.<br/><em>Check out the solution.</em></h1>
-          <p>I’m an AI experience designer and UX researcher. Each piece here starts as a real problem. Hover to see how I solved it.</p>
-          <div class="hacts"><a class="ulink" href="#collection">Discover the collection</a><button class="ulink" onClick=${()=>askSid()}>Ask Sidi to pick for you</button></div>
+      <section class="hero2 dark" aria-label="Introduction">
+        <div class="portrait"><img src="assets/home/about.jpg" alt="Siddhi by the Chicago River, looking out at the skyline"/></div>
+        <h1 class="name disp" ref=${nameRef} aria-label="Siddhi Manche">${'SIDDHI MANCHE'.split('').map((c,i)=>html`<span key=${i} aria-hidden="true">${c===' '?'\u00a0':c}</span>`)}</h1>
+        <div class="role"><span>AI experience designer</span><span>UX researcher</span><span>Retail and fintech</span><span>Dayton, Ohio</span></div>
+        <div class="hgrid">
+          <div class="himg"><img ref=${heroImg} src="assets/home/hero.jpg" alt="Chicago skyline at sunset, photographed by Siddhi"/></div>
+          <div class="htext" ref=${heroTxt}>
+            <p class="season">The winter collection</p>
+            <h2 class="disp">Shop the problem. <em>Check out the solution.</em></h2>
+            <p>Each piece here starts as a real problem from retail, fintech or AI. Hover any piece to see how I solved it, or let Sidi pick for you.</p>
+            <div class="hacts"><a class="ulink" href="#collection">Discover the collection</a><button class="ulink" onClick=${()=>askSid()}>Ask Sidi to pick for you</button></div>
+          </div>
         </div>
-        <span class="credit">Photo: Siddhi Manche</span>
+      </section>
+      <section class="sec stack" aria-label="Browse by category">
+        <div class="cats" role="group" aria-label="Browse the collection by category">
+          <small>Browse by category</small>
+          ${[['retail','Retail AI'],['fintech','Fintech'],['ai','Agentic AI'],['research','Research']].map((c,i)=>html`<button key=${c[0]} class="disp" aria-pressed=${filter===c[0]} onClick=${()=>{setFilter(c[0]);document.getElementById('collection').scrollIntoView({behavior:reduce?'auto':'smooth'})}}>${c[1]}${i===1?html`<span class="chipimg" aria-hidden="true"><img src="assets/home/cover-rewards.jpg" alt=""/></span>`:''}</button>`)}
+        </div>
+        <div class="stackimg"><img src="assets/home/roll-02.jpg" alt="A historic railway station lit up at night, photographed by Siddhi" loading="lazy"/></div>
       </section>
       <section class="sec" id="collection">
         <div class="shead"><div><h2 class="serif">New in</h2><p>Four problems, four solutions. Tested means a real usability test. Concept and prototype are not tested with users yet.</p></div>
@@ -285,8 +334,9 @@ function App(){
           <div class="pt"><a class="ulink" href=${CASE+'fitcheck.html'}>See every decision in the case study</a></div>
         </div>
       </section>
-      <section class="sec concierge" aria-label="Ask Sidi">
-        <div><p class="tagl"><span class="sidtag"><i></i>Personal shopper</span></p><h2 class="serif">Not sure where to start? <em>Ask Sidi.</em></h2><p>Sidi is my AI. Tell Sidi what you’re hiring for, in your own words, and it picks the pieces worth your time, then adds them to your bag.</p></div>
+      <section class="sec concierge dark" aria-label="Ask Sidi">
+        <div><p class="tagl"><span class="sidtag"><i></i>Personal shopper</span></p><h2 class="disp">Finding the right <span class="chipimg" aria-hidden="true"><img src="assets/home/cover-fitcheck.jpg" alt=""/></span> work, <em>together</em></h2><p>Sidi is my AI. Tell Sidi what you’re hiring for, in your own words, and it picks the pieces worth your time, then adds them to your bag.</p>
+          <form class="cform" onSubmit=${e=>{e.preventDefault();const v=e.target.q.value.trim();if(v)askSid(['text',v])}}><label class="sr" for="cq">Tell Sidi the role you’re hiring for</label><input id="cq" name="q" placeholder="I’m hiring a product designer for payments" autocomplete="off"/><button type="submit" aria-label="Ask Sidi">→</button></form></div>
         <div class="qs">
           <button onClick=${()=>askSid(['retail','Retail or e-commerce'])}>I’m hiring for retail or e-commerce <span aria-hidden="true">→</span></button>
           <button onClick=${()=>askSid(['fintech','Fintech'])}>I’m hiring for fintech <span aria-hidden="true">→</span></button>
