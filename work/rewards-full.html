@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rewards, the full case study · Siddhi Manche</title>
+<meta name="description" content="Rewards is a pre-purchase guide for your cards. Before you pay, Roney stacks the store's sale, Rakuten cashback and your best card into one real price, with the steps to get it. Figma prototype, not tested with users yet.">
+<meta property="og:title" content="Rewards, the full case study · Siddhi Manche">
+<meta property="og:description" content="Rewards is a pre-purchase guide for your cards: one search, three layers, one real price. Figma prototype, not tested with users yet.">
+<meta property="og:image" content="../assets/rewards/v2-results.webp">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="../css/case-lite.css">
+<link rel="stylesheet" href="../css/rewards.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body style="--brand:#183A2D">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in"><a class="back" href="rewards.html">← <span>Short version</span></a><a class="logo" href="../index.html">Siddhi<span>.</span>Manche</a><a class="talk" href="../index.html#contact">Let's talk</a></div></header>
+<main id="main">
+<div class="in">
+  <div class="head">
+    <div class="eyebrow mono"><span>Rewards</span><span>Full case study</span><span class="st">Figma prototype</span></div>
+    <h1>Rewards, <em>every step</em> of the process</h1>
+    <p class="one">The deep dive behind <a href="rewards.html">the short version</a>: research, personas, the journey, IA, Roney, hi-fi designs, failure states, iteration and the validation plan.</p>
+    <div class="facts"><div><span class="mono">Role</span>Product designer, solo</div><div><span class="mono">Timeline</span>Nov to Dec 2026</div><div><span class="mono">Tools</span>Figma, FigJam, HAX Toolkit, Buildpad</div><div><span class="mono">Status</span>Prototype, not tested with users yet</div></div>
+    <div class="links">
+      <a class="p" href="https://www.figma.com/design/wVgI4Ri35z3XH0hpZjK2vY/Rewards?node-id=74-270" target="_blank" rel="noopener">Open the Figma file ↗</a>
+      <a href="https://www.figma.com/proto/wVgI4Ri35z3XH0hpZjK2vY/Rewards?page-id=74%3A270&amp;node-id=334-8169&amp;starting-point-node-id=334%3A8169&amp;scaling=scale-down&amp;content-scaling=fixed" target="_blank" rel="noopener">Try the prototype ↗</a>
+    </div>
+    <p class="pivot-note">Some sections show my first 360° design, which also tracked rewards after checkout. Section 02 explains why I cut that, and the product today is pre-purchase only.</p>
+    <nav class="toc" aria-label="Sections"><a href="#pivot">Pivot</a><a href="#research">Research</a><a href="#personas">Personas</a><a href="#journey">Journey</a><a href="#ia">IA</a><a href="#roney">Roney</a><a href="#hifi">Hi-fi</a><a href="#wrong">Failure states</a><a href="#iteration">Iteration</a><a href="#validation">Validation</a><a href="#learnings">Learnings</a></nav>
+  </div>
+  <figure class="frame-hero"><button type="button" data-zoom aria-label="Enlarge: cover"><img src="../assets/rewards/full/01-hero.webp" alt="Cover: Home and Results screens with the real price of $192.43" decoding="async"></button></figure>
+  <section class="frame" id="overview">
+    <span class="mono">01 · Overview</span>
+    <h2>Project overview and how Rewards works</h2>
+    <p>Rewards is an iOS app with an AI assistant, Roney. You search once and see what each store really costs after your own cards, offers and Rakuten. The problem statement, how one purchase flows from search to checkout, and the user problems it answers.</p>
+    <figure><button type="button" data-zoom aria-label="Enlarge: Overview"><img src="../assets/rewards/full/02-overview.webp" alt="Overview frame: project overview, problem statement, how Rewards works across four phone screens, and the user problems" loading="lazy" decoding="async"></button></figure>
+  </section>
+  <section class="frame" id="pivot">
+    <span class="mono">02 · How the idea pivoted</span>
+    <h2>From chasing rewards to paying the right price</h2>
+    <p>I tested every part of the first idea against what the data can actually see, using Buildpad. Post-purchase can't be confirmed: banks credit rewards in one monthly bundle and order numbers aren't in bank data. Before checkout, all the data exists. So I dropped tracking, claims and reminders.</p>
+    <figure><button type="button" data-zoom aria-label="Enlarge: How the idea pivoted"><img src="../assets/rewards/full/02b-pivot.webp" alt="How the idea pivoted: the earlier 360° idea, what the research said, why it didn't work and what works now" loading="lazy" decoding="async"></button></figure>
+  </section>
+  <section class="frame" id="research">
+    <span class="mono">03 · Research</span>
+    <h2>Understanding the problem</h2>
+    <p>People with good rewards cards still overpay, and still lose cashback they were promised. My process: primary research, secondary research, themes, personas, journey.</p>
+    <figure><button type="button" data-zoom aria-label="Enlarge: Research"><img src="../assets/rewards/full/03-research.webp" alt="Research overview: primary research with friends, secondary research with a market comparison and reports" loading="lazy" decoding="async"></button></figure>
+  </section>
+  <section class="frame" id="primary">
+    <span class="mono">04 · Primary research</span>
+    <h2>What I heard</h2>
+    <p>I talked with friends who shop with rewards cards about real purchases that went wrong, like borrowing a friend's card or forgetting to activate an offer. Each insight is paired with the screen it shaped.</p>
+    <figure><button type="button" data-zoom aria-label="Enlarge: Primary research"><img src="../assets/rewards/full/04-primary.webp" alt="Primary research insights from friends' real purchases, each next to the screen it shaped" loading="lazy" decoding="async"></button></figure>
+  </section>
+  <section class="frame" id="secondary">
+    <span class="mono">05 · Secondary research</span>
+    <h2>Market comparison</h2>
+    <p>What today's shopping and rewards apps do, and what they miss, from public product pages: Google Shopping, ChatGPT shopping research, Capital One Shopping, CardPointers and MaxRewards, Rakuten.</p>
+    <figure><button type="button" data-zoom aria-label="Enlarge: Secondary research"><img src="../assets/rewards/full/05-secondary.webp" alt="Feature comparison table of six shopping and rewards apps against Rewards, plus report findings" loading="lazy" decoding="async"></button></figure>
+  </section>
+  <section class="frame" id="themes">
+    <span class="mono">06 · Themes</span>
+    <h2>Six themes from the research</h2>
+    <p>Primary and secondary research grouped into six themes, each with its evidence. Each one shaped a part of the app.</p>
+    <figure><button type="button" data-zoom aria-label="Enlarge: Themes"><img src="../assets/rewards/full/06-themes.webp" alt="Six research themes such as the listed price isn't my price and small steps get forgotten, each with evidence" loading="lazy" decoding="async"></button></figure>
+  </section>
+  <section class="frame" id="personas">
+    <span class="mono">07 · Personas</span>
+    <h2>Alex and Priya</h2>
+    <p>Proto-personas built from the research themes, to validate with real users. Alex checks prices before any purchase over $100; Priya uses cashback sites and card offers but life is busy.</p>
+    <figure><button type="button" data-zoom aria-label="Enlarge: Personas"><img src="../assets/rewards/full/07-personas.webp" alt="Two proto-personas, Alex Lee and Priya, with pain points and goals" loading="lazy" decoding="async"></button></figure>
+  </section>
+  <section class="frame" id="journey">
+    <span class="mono">08 · Journey map</span>
+    <h2>Priya's $60 that never came</h2>
+    <p>Priya buys $100 running shoes because a shopping app promised $60 back: sees an offer, compares, buys, waits, the cashback goes missing, and the return window passes.</p>
+    <figure><button type="button" data-zoom aria-label="Enlarge: Journey map"><img src="../assets/rewards/full/08-journey.webp" alt="Journey map of Priya's purchase from offer to missing cashback, with the emotional curve" loading="lazy" decoding="async"></button></figure>
+  </section>
+  <section class="frame" id="ia">
+    <span class="mono">09 · Ideation and IA · <span class="old-tag">Includes my first 360° design</span></span>
+    <h2>How much Roney does</h2>
+    <p>How might we questions, and the line between what Roney does and shows you, what Roney guides while you act, and what Roney never does: money and anything sent as you.</p>
+    <figure><button type="button" data-zoom aria-label="Enlarge: Ideation and IA"><img src="../assets/rewards/full/09-ia.webp" alt="Information architecture: how might we questions and three levels of what Roney does, guides or never does" loading="lazy" decoding="async"></button></figure>
+  </section>
+  <section class="frame" id="flow">
+    <span class="mono">10 · User flow · <span class="old-tag">Includes my first 360° design</span></span>
+    <h2>The core loop</h2>
+    <p>Search, Roney checks 5 stores, see the breakdown, approve the offer, buy at the store. This flow is from the first design, which went on to track the reward after checkout.</p>
+    <figure><button type="button" data-zoom aria-label="Enlarge: User flow"><img src="../assets/rewards/full/10-flow.webp" alt="User flow from search to purchase, including the first design's post-purchase tracking loop" loading="lazy" decoding="async"></button></figure>
+  </section>
+  <section class="frame" id="roney">
+    <span class="mono">11 · Meet Roney</span>
+    <h2>A price tag with a face</h2>
+    <p>Roney is built from the logo, so the agent feels like part of the app. Its lime level works like water in a glass: it fills while Roney works and sloshes when something's off.</p>
+    <figure><button type="button" data-zoom aria-label="Enlarge: Meet Roney"><img src="../assets/rewards/full/11-roney.webp" alt="Roney's seven states: ready, checking, found it, needs your OK, confused, something's off, waiting" loading="lazy" decoding="async"></button></figure>
+  </section>
+  <section class="frame" id="prototype">
+    <span class="mono">12 · Prototype · <span class="old-tag">Includes my first 360° design</span></span>
+    <h2>From sign up to a real price</h2>
+    <p>The clickable prototype, from creating an account to Home and search.</p>
+    <figure><button type="button" data-zoom aria-label="Enlarge: Prototype"><img src="../assets/rewards/full/12-prototype.webp" alt="Prototype screens from account creation to Home" loading="lazy" decoding="async"></button></figure>
+  </section>
+  <section class="frame" id="hifi">
+    <span class="mono">13 · Hi-fi designs · <span class="old-tag">Includes my first 360° design</span></span>
+    <h2>Six moments that carry the product</h2>
+    <p>Each callout names the decision and why it was made, starting with Results: the first answer should be readable in one glance.</p>
+    <figure><button type="button" data-zoom aria-label="Enlarge: Hi-fi designs"><img src="../assets/rewards/full/13-hifi.webp" alt="Final hi-fi screens with callouts explaining each design decision" loading="lazy" decoding="async"></button></figure>
+  </section>
+  <section class="frame" id="wrong">
+    <span class="mono">14 · When Roney is wrong · <span class="old-tag">Includes my first 360° design</span></span>
+    <h2>Designing for failure</h2>
+    <p>Designing for failure was part of the brief. Each state maps to a Microsoft HAX guideline.</p>
+    <figure><button type="button" data-zoom aria-label="Enlarge: When Roney is wrong"><img src="../assets/rewards/full/14-wrong.webp" alt="Failure states for Roney, each mapped to a Microsoft HAX guideline" loading="lazy" decoding="async"></button></figure>
+  </section>
+  <section class="frame" id="iteration">
+    <span class="mono">15 · Iteration · <span class="old-tag">Includes my first 360° design</span></span>
+    <h2>Eight decisions that changed</h2>
+    <p>Eight design decisions changed after critique from expert-style reviews (UX, product, engineering): two prices not one, lead with the winner, show how not just how much, fewer check-ins, and more.</p>
+    <figure><button type="button" data-zoom aria-label="Enlarge: Iteration"><img src="../assets/rewards/full/15-iteration.webp" alt="Before and after comparisons for eight design decisions" loading="lazy" decoding="async"></button></figure>
+  </section>
+  <section class="frame" id="validation">
+    <span class="mono">16 · Validation plan</span>
+    <h2>How I'd validate it</h2>
+    <p>This is a design-only project and has not been tested with users yet. Four tests with targets: a 5-second first-glance test (8 of 10), following the steps (9 of 10), proof of value (8 of 10) and weekly use over 4 weeks.</p>
+    <figure><button type="button" data-zoom aria-label="Enlarge: Validation plan"><img src="../assets/rewards/full/16-validation.webp" alt="Validation plan with four tests and their targets" loading="lazy" decoding="async"></button></figure>
+  </section>
+  <section class="frame" id="learnings">
+    <span class="mono">17 · Key learnings</span>
+    <h2>What I'm taking with me</h2>
+    <div class="learn">
+      <div><b>Trust is a layout problem</b><p>Where the approval sits, what the button says and whether Undo exists did more for trust than any copy about AI.</p></div>
+      <div><b>Promise only what the data can see</b><p>The API research moved the product from tracking rewards to guiding the purchase. Every claim left is one the data can back.</p></div>
+      <div><b>Say what the AI cannot do</b><p>Stating that Roney never sends, buys or moves money made every other feature easier to explain.</p></div>
+    </div>
+  </section>
+
+  <div class="next rv">
+    <a href="rewards.html"><img src="../assets/rewards/v2-results.webp" alt="" loading="lazy" style="object-position:top"><div><span class="mono">Back to the 20-second version</span><b>I had good rewards cards. I still overpaid. →</b></div></a>
+    <a class="ask" href="../index.html#contact"><span class="mono">Questions about this case?</span><div><b>Let's talk it through.</b><p>I'm happy to walk through any part of it. manche.siddhi@gmail.com</p></div></a>
+  </div>
+</div>
+</main>
+<footer><div class="in">Designed and built by Siddhi Manche, with an AI coding assistant.</div></footer>
+<dialog id="lb" class="tall" aria-label="Frame, full size"><img alt=""><div class="bar"><span class="cap"></span><button type="button" class="x">Close</button></div></dialog>
+<script src="../js/case-lite.js" defer></script>
+</body>
+</html>
