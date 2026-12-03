@@ -3,15 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Know your real price, keep every reward · Siddhi Manche</title>
-<meta name="description" content="Rewards is an AI shopping agent concept. It shows what you really pay after your own cards and offers, then makes sure the reward arrives. Working Figma prototype, not tested with users yet.">
-<meta property="og:title" content="Know your real price, keep every reward · Siddhi Manche">
-<meta property="og:description" content="Rewards is an AI shopping agent concept. It shows what you really pay after your own cards and offers, then makes sure the reward arrives. Working Figma prototype, not tested with users yet.">
-<meta property="og:image" content="../assets/rewards/results.webp">
+<title>I had good rewards cards. I still overpaid. · Siddhi Manche</title>
+<meta name="description" content="Rewards is a pre-purchase guide for your cards. Before you pay, Roney stacks the store's sale, Rakuten cashback and your best card into one real price, with the steps to get it. Figma prototype, not tested with users yet.">
+<meta property="og:title" content="I had good rewards cards. I still overpaid. · Siddhi Manche">
+<meta property="og:description" content="Rewards is a pre-purchase guide for your cards: one search, three layers, one real price. Figma prototype, not tested with users yet.">
+<meta property="og:image" content="../assets/rewards/v2-results.webp">
 <link rel="icon" href="../assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="../css/case-lite.css">
+<link rel="stylesheet" href="../css/rewards.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body style="--brand:#183A2D">
@@ -20,42 +21,168 @@
 <main id="main">
 <div class="in">
   <div class="head">
-    <div class="eyebrow mono"><span>AI agent</span><span>Fintech concept</span><span class="st">Working prototype</span></div>
-    <h1>Know your real price, keep every reward</h1>
-    <p class="one">I designed Rewards, an AI shopping agent, for <b>people who hold 2 to 4 rewards cards and shop online</b>. It's best at <b>showing what you really pay after your own cards and offers</b>, then making sure the reward actually arrives.</p>
-    <div class="facts"><div><span class="mono">Role</span>UX and AI experience designer, solo</div><div><span class="mono">Timeline</span>Nov 2026</div><div><span class="mono">Tools</span>Figma, Claude with Figma MCP</div><div><span class="mono">Status</span>Working prototype, not tested with users yet</div></div>
+    <div class="eyebrow mono"><span>iOS app</span><span>AI fintech concept</span><span class="st">Figma prototype</span></div>
+    <h1>I had good rewards cards. I <em>still</em> overpaid.</h1>
+    <p class="one">So I designed <b>Rewards</b>, a pre-purchase guide for your cards. Before you pay, an AI assistant called Roney stacks <b>the store's sale, Rakuten cashback and your best card</b> into one real price, with the steps to get it.</p>
+    <div class="facts"><div><span class="mono">Role</span>Product designer, solo</div><div><span class="mono">Timeline</span>Nov to Dec 2026</div><div><span class="mono">Tools</span>Figma, FigJam, HAX Toolkit, Buildpad</div><div><span class="mono">Status</span>Prototype, not tested with users yet</div></div>
   </div>
-  <div class="hero"><button type="button" data-zoom aria-label="Enlarge: Results for AirPods Pro 3: Best Buy is the best price for you at a net $192.43 after the Amex offer, Rakuten and points"><img src="../assets/rewards/results.webp" alt="Results for AirPods Pro 3: Best Buy is the best price for you at a net $192.43 after the Amex offer, Rakuten and points" decoding="async"></button></div>
-  <div class="links"><a class="p" href="https://www.figma.com/proto/wVgI4Ri35z3XH0hpZjK2vY/Rewards?page-id=74%3A270&amp;node-id=334-8169&amp;starting-point-node-id=334%3A8169&amp;scaling=scale-down&amp;content-scaling=fixed" target="_blank" rel="noopener">Try the working prototype ↗</a></div>
-  <div class="nums"><div class="num rv"><b>8 of 8</b><span>pain points from my research, covered</span><i class="">Built</i></div><div class="num rv"><b>6 → 2</b><span>questions per purchase, 1 after the first</span><i class="">Built</i></div><div class="num rv"><b>0</b><span>things the agent does with your money</span><i class="">By design</i></div></div>
 
-  <section id="problem"><div class="sec"><div class="lbl"><b>01</b><span class="mono">The problem</span></div><div class="body">
-    <h2 class="rv">The reward is promised, not guaranteed</h2><p class="rv">A friend bought $100 shoes because a shopping app promised <b>$60 back</b>. The shoes arrived; the $60 didn't, and he had to email support to chase it. Nobody told him what the offer required, and nothing was watching for the money. He isn't alone: the CFPB received <b>1,200+ credit card rewards complaints in 2023</b>.</p><figure class="rv"><button type="button" data-zoom aria-label="Enlarge: Journey map: today the feeling drops when the cashback goes missing; with Rewards it stays level"><img src="../assets/rewards/journey.webp" alt="Journey map: today the feeling drops when the cashback goes missing; with Rewards it stays level" loading="lazy" decoding="async"></button><figcaption>Journey map: today the feeling drops when the cashback goes missing; with Rewards it stays level</figcaption></figure>
+  <div class="rw-hero">
+    <button type="button" data-zoom class="ph" aria-label="Enlarge: Home"><img src="../assets/rewards/v2-home.webp" alt="Home: search or paste a link, the best way to pay at your stores, recent searches and deals from your brands" decoding="async"></button>
+    <button type="button" data-zoom class="ph mid" aria-label="Enlarge: Results"><img src="../assets/rewards/v2-results.webp" alt="Results for AirPods Pro 3: Best Buy is best for you at a real price of $192.43, paying $219.00 today with $26.57 back" decoding="async"></button>
+    <button type="button" data-zoom class="ph" aria-label="Enlarge: Steps"><img src="../assets/rewards/v2-steps.webp" alt="The four steps to get $26.57 back: add the Amex offer, open Best Buy through Rakuten, buy on bestbuy.com, pay with Amex Gold" decoding="async"></button>
+  </div>
+  <div class="links">
+    <a class="p" href="https://www.figma.com/proto/wVgI4Ri35z3XH0hpZjK2vY/Rewards?page-id=74%3A270&amp;node-id=334-8169&amp;starting-point-node-id=334%3A8169&amp;scaling=scale-down&amp;content-scaling=fixed" target="_blank" rel="noopener">Try the prototype ↗</a>
+    <a href="https://www.figma.com/design/wVgI4Ri35z3XH0hpZjK2vY/Rewards?node-id=74-270" target="_blank" rel="noopener">Open the Figma file ↗</a>
+    <a href="rewards-full.html">Read the full case study →</a>
+  </div>
+  <div class="nums">
+    <div class="num rv"><b>$192.43</b><span>real price for AirPods Pro 3 at Best Buy, instead of $219.00</span><i>Concept · sample purchase</i></div>
+    <div class="num rv"><b>5 → 1</b><span>steps across 4 to 5 apps, folded into one search</span><i>Concept</i></div>
+    <div class="num rv"><b>0</b><span>things Roney does with your money. Read only, by design</span><i>Built</i></div>
+  </div>
+
+  <section id="start"><div class="sec"><div class="lbl"><b>01</b><span class="mono">Where it started</span></div><div class="body">
+    <h2 class="rv">The best price was split across three places</h2>
+    <div class="rw-split rv">
+      <p>I use rewards cards a lot, and I kept noticing the same thing. The best price was never in one place: it was split between <b>the store's sale, Rakuten, and the card that earns most</b>. Getting all three meant doing a routine before every purchase, in the right order. Most of the time I skipped it.</p>
+      <div class="rw-stat"><b>$500M</b><span>in credit card rewards Americans lose every year</span><i>CFPB</i></div>
+    </div>
+    <p class="mono rw-k rv">What getting the best price takes today</p>
+    <ol class="rw-route rv">
+      <li><b>Compare prices</b>across stores</li>
+      <li><b>Check your card app</b>for offers</li>
+      <li><b>Start at Rakuten</b>not the store</li>
+      <li><b>Use only codes</b>Rakuten allows</li>
+      <li><b>Pay with the card</b>that earns most</li>
+    </ol>
+    <p class="rw-warn rv">4 to 5 apps, in the right order, before every purchase. Most people skip it and overpay.</p>
   </div></div></section>
 
-  <section id="found"><div class="sec"><div class="lbl"><b>02</b><span class="mono">What I found</span></div><div class="body">
-    <h2 class="rv">Three things that shaped the design</h2>
-    <div class="method rv"><span class="mono">How I found out</span><br>I talked with friends about <b>real purchases that went wrong</b>, compared <b>6 shopping and rewards apps</b> feature by feature, and checked what bank-data services can actually reach today.</div>
-    <ul class="finds"><li class="rv"><span>1</span><div><p>Price tools stop at the store, rewards tools stop at the card. None of the 6 apps showed your real price after your own cards.</p><small>Market comparison</small></div></li><li class="rv"><span>2</span><div><p>A breakdown says how much, not how. Offers have terms, Rakuten has steps, and small steps get forgotten.</p><small>Friends&#x27; purchases</small></div></li><li class="rv"><span>3</span><div><p>People want an AI to do the checking, but to approve anything that touches their accounts.</p><small>Friends&#x27; purchases</small></div></li></ul>
+  <section id="idea"><div class="sec"><div class="lbl"><b>02</b><span class="mono">The idea</span></div><div class="body">
+    <h2 class="rv">One search. Three layers. <em>One real price.</em></h2>
+    <p class="rv">You search a product once. Roney checks 5 stores against your own cards, then shows the price you really pay and the steps to get it, in order. You make every decision.</p>
+    <div class="rw-stack rv" role="group" aria-label="How $219.00 becomes $192.43">
+      <div class="r"><span>Best Buy price</span><b>$219.00</b></div>
+      <div class="r m"><span><i>1</i>Amex offer · 10% back, up to $20</span><b>−$20.00</b></div>
+      <div class="r m"><span><i>2</i>Rakuten · 2% back</span><b>−$4.38</b></div>
+      <div class="r m"><span><i>3</i>Amex Gold · 1x, 219 pts at 1¢</span><b>−$2.19</b></div>
+      <div class="r t"><span>Your real price</span><b>$192.43</b></div>
+    </div>
+    <p class="rw-cap rv">Each reward is shown as a % from public card and Rakuten data, then in dollars. Sample purchase.</p>
+    <ol class="rw-phones rv">
+      <li><button type="button" data-zoom aria-label="Enlarge: Search"><img src="../assets/rewards/v2-home.webp" alt="Home with the search bar at the top" loading="lazy" decoding="async"></button><b>Search</b><span>Paste a link or type a product</span></li>
+      <li><button type="button" data-zoom aria-label="Enlarge: Compare stores"><img src="../assets/rewards/v2-results.webp" alt="Results: Best Buy at $192.43 beats Amazon, Walmart and Target after your cards" loading="lazy" decoding="async"></button><b>Compare stores</b><span>Real price after your cards</span></li>
+      <li><button type="button" data-zoom aria-label="Enlarge: Follow the steps"><img src="../assets/rewards/v2-steps.webp" alt="Four steps in order, with the dollar value of each" loading="lazy" decoding="async"></button><b>Follow the steps</b><span>Offer, Rakuten, store, card</span></li>
+      <li><button type="button" data-zoom aria-label="Enlarge: Pay at the store"><img src="../assets/rewards/v2-rakuten.webp" alt="Opening Best Buy through Rakuten, with a note to stay in Safari to check out" loading="lazy" decoding="async"></button><b>Pay at the store</b><span>Roney hands off, you buy</span></li>
+    </ol>
   </div></div></section>
 
-  <section id="decisions"><div class="sec"><div class="lbl"><b>03</b><span class="mono">Key decisions</span></div><div class="body">
-    <h2 class="rv">Three decisions that changed the product</h2>
-    <div class="dec rv"><span class="mono k">Decision 01</span><h3>Show the real price, and the steps to get it</h3>
-<div class="why"><div class="y"><span class="mono">Why</span>The best store for you gets its own card with your net price after offers, Rakuten and points. &quot;Show me how&quot; opens the steps in order, after the agent has read the offer terms for this exact item.</div><div class="n"><span class="mono">Instead of</span>A plain list of store prices, like every price tool today.</div></div>
-<figure class="rv"><button type="button" data-zoom aria-label="Enlarge: The Best Buy card opened into its breakdown and four steps"><img src="../assets/rewards/how-to.webp" alt="The Best Buy card opened into its breakdown and four steps" loading="lazy" decoding="async"></button><figcaption>The Best Buy card opened into its breakdown and four steps</figcaption></figure><div class="out">Covers 5 of the 8 pain points in one screen</div></div><div class="dec rv"><span class="mono k">Decision 02</span><h3>The agent checks first, then asks one question</h3>
-<div class="why"><div class="y"><span class="mono">Why</span>When cashback is late, Roney shows what it already checked from your accounts and asks only what it can&#x27;t see, then drafts the claim for you to send.</div><div class="n"><span class="mono">Instead of</span>&quot;Did you add it? Did you buy it?&quot; Six check-ins per purchase felt like nagging.</div></div>
-<figure class="rv"><button type="button" data-zoom aria-label="Enlarge: The late Amex $20 row opened: three checks from your accounts, then one question"><img src="../assets/rewards/pre-claim.webp" alt="The late Amex $20 row opened: three checks from your accounts, then one question" loading="lazy" decoding="async"></button><figcaption>The late Amex $20 row opened: three checks from your accounts, then one question</figcaption></figure><div class="out">6 questions per purchase became 2, then 1</div></div><div class="dec rv"><span class="mono k">Decision 03</span><h3>The agent guides, you act</h3>
-<div class="why"><div class="y"><span class="mono">Why</span>Roney never buys, pays, adds offers, moves points or sends anything as you. It opens the right app on the right screen, and you tap.</div><div class="n"><span class="mono">Instead of</span>Roney moving your points. Amex transfers are final, and no data service allows it today.</div></div>
-<figure class="rv"><button type="button" data-zoom aria-label="Enlarge: A sheet opening Amex on the offer, with Cancel and a way back"><img src="../assets/rewards/handoff.webp" alt="A sheet opening Amex on the offer, with Cancel and a way back" loading="lazy" decoding="async"></button><figcaption>A sheet opening Amex on the offer, with Cancel and a way back</figcaption></figure><div class="out">0 actions with your money</div></div>
+  <section id="research"><div class="sec"><div class="lbl"><b>03</b><span class="mono">Was it just me?</span></div><div class="body">
+    <h2 class="rv">It wasn't just me</h2>
+    <p class="rv">I talked to friends who shop with rewards cards, compared 6 apps and read public reports. The numbers backed the feeling.</p>
+    <div class="rw-tiles rv">
+      <div><b>1,200+</b><span>rewards complaints to the CFPB in 2023, up 70%</span><i>CFPB, 2024</i></div>
+      <div><b>32%</b><span>of rewards cardholders have had rewards expire</span><i>LendingTree</i></div>
+      <div><b>34%</b><span>don't know how many points they have</span><i>point.me, 2025</i></div>
+      <div><b>23.4%</b><span>of Rakuten's bad reviews are about missing cash back</span><i>Rakuten app reviews</i></div>
+    </div>
+    <div class="rw-two rv">
+      <div class="rw-quotes">
+        <blockquote class="dk"><span class="mono">Primary research · a friend's story</span><p>“I only bought the shoes for the $60 back. The shoes came. The $60 didn't.”</p><small>$100 shoes, $60 promised by a shopping app, chased by email for weeks.</small></blockquote>
+        <blockquote><span class="mono">From Rakuten users</span><p>“90% of my cashbacks have to be made by submissions on my part.”</p><small>20 to 50% of purchases need a manual claim. Most people never file.</small></blockquote>
+      </div>
+      <div class="rw-grid">
+        <span class="mono">Secondary research · 6 apps compared</span>
+        <div class="tw"><table>
+          <caption class="sr">What each app does: full, partly or not at all</caption>
+          <thead><tr><th scope="col"><span class="sr">Feature</span></th><th scope="col">Google</th><th scope="col">ChatGPT</th><th scope="col">Cap One Shopping</th><th scope="col">Rakuten</th><th scope="col">Card apps</th><th scope="col" class="me">Rewards</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Compares store prices</th><td><i class="y" title="Yes"></i><span class="sr">Yes</span></td><td><i class="y"></i><span class="sr">Yes</span></td><td><i class="y"></i><span class="sr">Yes</span></td><td><i class="n"></i><span class="sr">No</span></td><td><i class="n"></i><span class="sr">No</span></td><td class="me"><i class="y"></i><span class="sr">Yes</span></td></tr>
+            <tr><th scope="row">Real price after your cards</th><td><i class="n"></i><span class="sr">No</span></td><td><i class="n"></i><span class="sr">No</span></td><td><i class="n"></i><span class="sr">No</span></td><td><i class="n"></i><span class="sr">No</span></td><td><i class="h"></i><span class="sr">Partly</span></td><td class="me"><i class="y"></i><span class="sr">Yes</span></td></tr>
+            <tr><th scope="row">Card offers before you buy</th><td><i class="n"></i><span class="sr">No</span></td><td><i class="n"></i><span class="sr">No</span></td><td><i class="n"></i><span class="sr">No</span></td><td><i class="n"></i><span class="sr">No</span></td><td><i class="y"></i><span class="sr">Yes</span></td><td class="me"><i class="y"></i><span class="sr">Yes</span></td></tr>
+            <tr><th scope="row">AI that asks before acting</th><td><i class="h"></i><span class="sr">Partly</span></td><td><i class="h"></i><span class="sr">Partly</span></td><td><i class="n"></i><span class="sr">No</span></td><td><i class="n"></i><span class="sr">No</span></td><td><i class="n"></i><span class="sr">No</span></td><td class="me"><i class="y"></i><span class="sr">Yes</span></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+    <p class="mono rw-k rv">6 user problems I designed for</p>
+    <ol class="rw-probs rv">
+      <li>The listed price isn't my price</li>
+      <li>Too many apps before checkout</li>
+      <li>The order of steps is hidden</li>
+      <li>The wrong card at checkout</li>
+      <li>Value stays hidden</li>
+      <li>After checkout, nothing is certain</li>
+    </ol>
+  </div></div></section>
+</div>
+
+<section id="validate" class="rw-dark"><div class="in"><div class="sec"><div class="lbl"><b>04</b><span class="mono">Validating my design</span></div><div class="body">
+  <h2 class="rv">Before calling it done, I asked: does this actually <em>work?</em></h2>
+  <p class="rv">My first design was a 360° agent. It found the best card before you bought, then tracked every reward, drafted claims and reminded you about returns. To check if I was solving a real problem, or missing something AI and today's APIs can't do yet, I tested every part of it in <a href="https://buildpad.io" target="_blank" rel="noopener">Buildpad (buildpad.io)</a>.</p>
+  <div class="rw-pivot rv">
+    <div class="old">
+      <div class="fan" aria-hidden="true"><img src="../assets/rewards/pre-claim.webp" alt="" loading="lazy"><img src="../assets/rewards/claim-message.webp" alt="" loading="lazy"><img src="../assets/rewards/refunds.webp" alt="" loading="lazy"></div>
+      <span class="mono">My first design · 360°</span>
+      <p>Best card before you buy, then track every reward, draft claims and remind about returns.</p>
+    </div>
+    <div class="test">
+      <span class="mono">Tested in Buildpad</span>
+      <ul>
+        <li class="ok"><b>Store prices</b>Zinc, OpenWeb Ninja · about $0.01 a search</li>
+        <li class="ok"><b>Card reward rates</b>pointsPal · 73 cards, free</li>
+        <li class="ok"><b>Rakuten rate and code rules</b>Public Rakuten store pages</li>
+        <li class="ok"><b>Your cards</b>Plaid, read only</li>
+        <li class="no"><b>Which reward arrived</b>Banks credit rewards in one monthly bundle</li>
+        <li class="no"><b>Missing Rakuten cash back</b>No Rakuten API · pays 4 times a year</li>
+        <li class="no"><b>Claims with order numbers</b>Order numbers aren't in bank data</li>
+      </ul>
+    </div>
+    <div class="new">
+      <button type="button" data-zoom aria-label="Enlarge: Results, pre-purchase only"><img src="../assets/rewards/v2-results.webp" alt="The redesigned Results screen: real price before you pay" loading="lazy" decoding="async"></button>
+      <span class="mono">What I changed · pre-purchase only</span>
+    </div>
+  </div>
+  <p class="rw-big rv">I cut everything real data can't back, and kept what it can: <em>the right price before you pay.</em></p>
+</div></div></div></section>
+
+<div class="in">
+  <section id="decisions"><div class="sec"><div class="lbl"><b>05</b><span class="mono">Design decisions</span></div><div class="body">
+    <h2 class="rv">Four calls that shape the app</h2>
+    <p class="rv">Each one follows from what Buildpad showed me we can and can't promise.</p>
+    <div class="rw-decs">
+      <div class="rv"><button type="button" data-zoom aria-label="Enlarge: Home"><img src="../assets/rewards/v2-home.webp" alt="Home with search at the top" loading="lazy" decoding="async"></button><span class="mono">01</span><h3>Search comes first</h3><p>People open the app before they buy, so search sits at the top of Home.</p></div>
+      <div class="rv"><button type="button" data-zoom aria-label="Enlarge: Steps"><img src="../assets/rewards/v2-steps.webp" alt="Four steps with the math visible" loading="lazy" decoding="async"></button><span class="mono">02</span><h3>Show the steps, not just a number</h3><p>A price is only real if you can repeat it. Four steps, in order, with the math visible.</p></div>
+      <div class="rv"><button type="button" data-zoom aria-label="Enlarge: Rakuten hand-off"><img src="../assets/rewards/v2-rakuten.webp" alt="Hand-off to Best Buy through Rakuten" loading="lazy" decoding="async"></button><span class="mono">03</span><h3>Stop at the store</h3><p>No Rakuten API, so Roney hands off to Rakuten and never claims to track what happens next.</p></div>
+      <div class="rv"><button type="button" data-zoom aria-label="Enlarge: Connect your cards"><img src="../assets/rewards/v2-card.webp" alt="Connect your cards: what Roney can see, read only" loading="lazy" decoding="async"></button><span class="mono">04</span><h3>Plaid, read only</h3><p>Connect once so Roney knows your cards. Nothing is tracked after you pay.</p></div>
+    </div>
   </div></div></section>
 
-  <section id="result"><div class="sec"><div class="lbl"><b>04</b><span class="mono">The result</span></div><div class="body">
-    <h2 class="rv">Before and after</h2>
-    <div class="tw rv"><table class="tbl"><thead><tr><th scope="col">Measure</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr><td>Your real price after your own cards</td><td>Not shown by any of 6 apps compared</td><td>Shown at every store</td></tr><tr><td>Questions per purchase</td><td>6 check-ins in my early design</td><td>2, then 1</td></tr><tr><td>Research pain points covered</td><td></td><td>8 of 8, in a working prototype</td></tr></tbody></table></div>
-    <div class="note rv"><span class="mono">What I learned</span>An AI agent is only as honest as the data behind it. Checking what it could really see changed more screens than any visual pass.</div>
-    <div class="note rv"><span class="mono">What I'd do next</span>First test: show the results screen for 5 seconds. Target: 8 of 10 people name the best store and their real price.</div>
+  <section id="final"><div class="sec"><div class="lbl"><b>06</b><span class="mono">Final designs</span></div><div class="body">
+    <h2 class="rv">Where it landed</h2>
+    <p class="rv">One search to a real price, with the steps to get it.</p>
+    <ol class="rw-final rv">
+      <li><button type="button" data-zoom aria-label="Enlarge: Home"><img src="../assets/rewards/v2-home.webp" alt="Home" loading="lazy" decoding="async"></button><span class="mono">Home</span></li>
+      <li><button type="button" data-zoom aria-label="Enlarge: Results"><img src="../assets/rewards/v2-results.webp" alt="Results" loading="lazy" decoding="async"></button><span class="mono">Results</span></li>
+      <li><button type="button" data-zoom aria-label="Enlarge: Steps"><img src="../assets/rewards/v2-steps.webp" alt="Steps" loading="lazy" decoding="async"></button><span class="mono">Steps</span></li>
+      <li><button type="button" data-zoom aria-label="Enlarge: Rakuten hand-off"><img src="../assets/rewards/v2-rakuten.webp" alt="Rakuten hand-off" loading="lazy" decoding="async"></button><span class="mono">Rakuten hand-off</span></li>
+      <li><button type="button" data-zoom aria-label="Enlarge: Connect cards"><img src="../assets/rewards/v2-card.webp" alt="Connect cards" loading="lazy" decoding="async"></button><span class="mono">Connect cards</span></li>
+    </ol>
+    <div class="note rv"><span class="mono">What I'd test first · Not yet tested</span>Show the results screen for 5 seconds. Target: 8 of 10 people name the best store and their real price.</div>
   </div></div></section>
+
+  <section id="more" class="rw-more rv">
+    <span class="mono">Want to learn more?</span>
+    <h2>This was the 20-second version. The full case study has <em>everything</em>.</h2>
+    <p>Research, personas, the journey map, information architecture, Roney's states, eight iterations, what happens when Roney is wrong, and how I'd validate it.</p>
+    <div class="links">
+      <a class="p" href="rewards-full.html">Read the full case study →</a>
+      <a href="https://www.figma.com/design/wVgI4Ri35z3XH0hpZjK2vY/Rewards?node-id=74-270" target="_blank" rel="noopener">Open the Figma file ↗</a>
+      <a href="https://www.figma.com/proto/wVgI4Ri35z3XH0hpZjK2vY/Rewards?page-id=74%3A270&amp;node-id=334-8169&amp;starting-point-node-id=334%3A8169&amp;scaling=scale-down&amp;content-scaling=fixed" target="_blank" rel="noopener">Try the prototype ↗</a>
+    </div>
+  </section>
 
   <div class="next rv">
     <a href="fitcheck.html"><img src="../assets/fitcheck/cover-product-page.webp" alt="" loading="lazy"><div><span class="mono">Next case · AI assistant · Concept</span><b>Retail AI that checks before it answers →</b></div></a>
