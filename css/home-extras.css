@@ -148,3 +148,16 @@
 @keyframes faf{0%,100%{transform:scale(1);opacity:1}8%{transform:scale(1.12);opacity:.55}16%{transform:scale(1);opacity:1}}
 @media (max-width:960px){.vf.me-vf{aspect-ratio:4/5;max-width:440px;margin:0 auto}}
 @media (prefers-reduced-motion:reduce){.faf{animation:none!important}}
+
+/* ===== Path: hover previews and a clear case button ===== */
+#pv{position:fixed;left:0;top:0;z-index:60;width:340px;height:260px;pointer-events:none;opacity:0;transition:opacity .2s}
+#pv.on{opacity:1}
+#pv img{position:absolute;width:280px;aspect-ratio:16/11;object-fit:cover;object-position:50% 0;border-radius:12px;background:#fff;box-shadow:0 24px 50px -18px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.08);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+#pv img:first-child{left:0;top:0;transform:rotate(-4deg) translateY(8px);z-index:2}
+#pv img:last-child{left:60px;top:70px;transform:rotate(3deg) translateY(8px)}
+#pv.on img:first-child{transform:rotate(-4deg)}#pv.on img:last-child{transform:rotate(3deg)}
+.row.haspv{cursor:default;transition:background .2s}
+
+.casebtn{display:inline-flex;align-items:center;margin-top:10px;padding:9px 16px;border-radius:999px;background:var(--fg);color:var(--bg);font:600 14px var(--sans);text-decoration:none;white-space:nowrap}
+.casebtn:hover{background:var(--accent)}
+@media (prefers-reduced-motion:reduce){#pv img{transition:none}}

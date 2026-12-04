@@ -285,7 +285,7 @@ dialog button{font:500 14px var(--sans);background:#F2EEE7;color:#121010;border:
 }
 h1 .verb{display:block;font-size:.6em;line-height:1.15;margin:.08em 0 .32em}
 </style>
-<link rel="stylesheet" href="css/home-extras.css?v=1796349918">
+<link rel="stylesheet" href="css/home-extras.css?v=1796398463">
 </head>
 <body>
 <a class="skip" href="#work">Skip to the work</a>
@@ -322,9 +322,9 @@ h1 .verb{display:block;font-size:.6em;line-height:1.15;margin:.08em 0 .32em}
   <div class="path">
     <div class="row rv nextrow"><div class="co">Next<small>Available now</small></div><div class="ti">Looking for my next role</div><p>AI product design and UX research roles, where I can research the people doing the work and design the tools they use. <a href="#contact" class="caselink">Get in touch →</a></p><span class="yr now">Now</span></div>
     <div class="row rv"><div class="co">UM-Dearborn<small>M.S. Human-Centered Design</small></div><div class="ti">HCD Researcher</div><p>How AI should come into existing courses: feedback from 45+ students across 2 courses, synthesised with UM-GPT. 5 recommendations each semester, applied the next.</p><span class="yr">Sep 25 – May 26</span></div>
-    <div class="row rv"><div class="co">FindMe LLC<small>US career platform · remote</small></div><div class="ti">UX/UI Design Intern</div><p>Content for 4 user groups: what each template highlights, heading hierarchy, sign-up labels and error messages, plus components for a 25+ component design system.</p><span class="yr">May 25 – Aug 25</span></div>
-    <div class="row rv"><div class="co">JaiHind-India<small>Retail · 10 stores</small></div><div class="ti">Product UX Designer</div><p>The bulk-order CRM, from order to cash: 20+ screens for intake, orders and cheque tracking, used by 22+ staff across 2 stores. <a href="work/jaihind.html" class="caselink">Read the case →</a></p><span class="yr">Feb 23 – Jul 24</span></div>
-    <div class="row rv"><div class="co">Omkar Labels<small>B2B labels and packaging</small></div><div class="ti">Web Design Intern</div><p>A B2B marketing website and inquiry form. The sales team reported 30–40% more orders after launch.</p><span class="yr">May 22 – Jan 23</span></div>
+    <div class="row rv haspv" data-pv="assets/path/findme-academic.webp|assets/path/findme-business.webp" data-pvalt="FindMe portfolio templates"><div class="co">FindMe LLC<small>US career platform · remote</small></div><div class="ti">UX/UI Design Intern</div><p>Content for 4 user groups: what each template highlights, heading hierarchy, sign-up labels and error messages, plus components for a 25+ component design system.</p><span class="yr">May 25 – Aug 25</span></div>
+    <div class="row rv haspv" data-pv="assets/path/jaihind-crm.webp|assets/path/jaihind-site.webp" data-pvalt="JaiHind CRM dashboard and website"><div class="co">JaiHind-India<small>Retail · 10 stores</small></div><div class="ti">Product UX Designer</div><p>The bulk-order CRM, from order to cash: 20+ screens for intake, orders and cheque tracking, used by 22+ staff across 2 stores. <a href="work/jaihind.html" class="casebtn">Read the case study →</a></p><span class="yr">Feb 23 – Jul 24</span></div>
+    <div class="row rv haspv" data-pv="assets/path/omkar-site.webp|assets/path/omkar-form.webp" data-pvalt="Omkar Labels website and inquiry form"><div class="co">Omkar Labels<small>B2B labels and packaging</small></div><div class="ti">Web Design Intern</div><p>A B2B marketing website and inquiry form. The sales team reported 30–40% more orders after launch.</p><span class="yr">May 22 – Jan 23</span></div>
   </div>
 </div></section>
 
@@ -435,6 +435,7 @@ h1 .verb{display:block;font-size:.6em;line-height:1.15;margin:.08em 0 .32em}
   </div>
   <footer><div class="mono">Now<b style="font-family:var(--sans);text-transform:none;letter-spacing:0">Open to AI design and research roles</b></div><div class="mono">Before<b style="font-family:var(--sans);text-transform:none;letter-spacing:0">FindMe · JaiHind-India · Omkar Labels</b></div><div class="mono">Elsewhere<b style="font-family:var(--sans);text-transform:none;letter-spacing:0"><a href="#about">Behind a camera, usually</a></b></div></footer>
 </div></section>
+<div id="pv" aria-hidden="true"><img alt=""><img alt=""></div>
 </main>
 
 <div id="vfc" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
@@ -531,6 +532,15 @@ document.querySelectorAll('.reelcard').forEach(function(card){var v=card.querySe
     card.classList.add('playing');v.controls=true;v.muted=false;v.play().catch(function(){});v.focus()});
   v.addEventListener('ended',stop);
 });
+
+/* ---------- Path: two screens follow the cursor over a role ---------- */
+(function(){var pv=document.getElementById('pv');if(!pv||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;var im=pv.querySelectorAll('img'),x=0,y=0,tx=0,ty=0,raf=0;
+function loop(){x+=(tx-x)*.18;y+=(ty-y)*.18;pv.style.transform='translate('+x+'px,'+y+'px)';raf=requestAnimationFrame(loop)}
+document.querySelectorAll('.row.haspv').forEach(function(r){var srcs=r.dataset.pv.split('|');
+  r.addEventListener('mouseenter',function(e){im[0].src=srcs[0];im[1].src=srcs[1];tx=x=e.clientX+28;ty=y=e.clientY-120;pv.classList.add('on');if(!raf)raf=requestAnimationFrame(loop)});
+  r.addEventListener('mousemove',function(e){tx=Math.min(e.clientX+28,innerWidth-380);ty=Math.max(10,Math.min(e.clientY-120,innerHeight-300))});
+  r.addEventListener('mouseleave',function(){pv.classList.remove('on');setTimeout(function(){if(!pv.classList.contains('on')){cancelAnimationFrame(raf);raf=0}},300)});
+});})();
 document.querySelectorAll('[data-vid],[data-img]').forEach(function(b){b.addEventListener('click',function(){
   lc.textContent=b.dataset.cap||'';
   if(b.dataset.vid){li.hidden=true;lv.hidden=false;lv.muted=!b.dataset.sound;lv.loop=!b.dataset.sound;lv.src=b.dataset.vid;lb.showModal();lv.play().catch(function(){})}
@@ -549,6 +559,6 @@ function copy(){var done=function(){copied.hidden=false;setTimeout(function(){co
 document.getElementById('mail').addEventListener('click',copy);document.getElementById('copy').addEventListener('click',copy);
 })();
 </script>
-<script src="js/home-extras.js?v=1796349918" defer></script>
+<script src="js/home-extras.js?v=1796398463" defer></script>
 </body>
 </html>
