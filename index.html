@@ -285,13 +285,14 @@ dialog button{font:500 14px var(--sans);background:#F2EEE7;color:#121010;border:
 }
 h1 .verb{display:block;font-size:.6em;line-height:1.15;margin:.08em 0 .32em}
 </style>
+<link rel="stylesheet" href="css/home-extras.css">
 </head>
 <body>
 <a class="skip" href="#work">Skip to the work</a>
 <header><div class="in">
   <a class="logo" href="#top">Siddhi<span>.</span>Manche</a>
   <nav aria-label="Sections"><a href="#path">Path</a><a href="#work">Work</a><a href="#lenses">Lenses</a><a href="#numbers">Numbers</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-  <div class="ctrls"><button class="motion" id="sound" aria-pressed="false" type="button"><i aria-hidden="true"></i>Sound</button><button class="motion" id="motion" aria-pressed="true" type="button"><i aria-hidden="true"></i>Motion</button></div>
+  <div class="ctrls"><div class="radio-wrap"><button class="motion radio-btn" id="radio" type="button" aria-expanded="false" aria-controls="radioPanel" aria-label="Radio"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="lbl">Radio</span></button><div class="radio-panel" id="radioPanel" hidden><div class="mono">SM · Radio</div><p>Something to read along to. Original loops made live in your browser, nothing loads. Off until you pick a station.</p><div class="stations"><button type="button" data-station="lofi"><span class="disc" aria-hidden="true"></span><span>Lo-fi studio<small>Slow chords, soft drums</small></span></button><button type="button" data-station="drive" style="--dc:#8AB4F0"><span class="disc" aria-hidden="true" style="--dc:#8AB4F0"></span><span>Night drive<small>Synth arps, steady beat</small></span></button><button type="button" data-station="off"><span class="disc" aria-hidden="true" style="--dc:#6A6259"></span><span>Off<small>Silence</small></span></button></div></div></div><button class="motion" id="sound" aria-pressed="false" type="button"><i aria-hidden="true"></i>Sound</button><button class="motion" id="motion" aria-pressed="true" type="button"><i aria-hidden="true"></i>Motion</button></div>
 </div></header>
 
 <main id="top">
@@ -335,7 +336,7 @@ h1 .verb{display:block;font-size:.6em;line-height:1.15;margin:.08em 0 .32em}
   <div class="cases">
     <article class="case rv" style="--c:#16296A">
       <div class="top"><div class="brand">Fit Check<small>Retail AI · concept</small></div><span class="tagtry">CONCEPT</span></div>
-      <a class="screen" href="work/fitcheck.html" data-cur="Open" aria-label="Open the case: Fit Check redesign running on Best Buy"><video class="cv" src="assets/home/loop-fitcheck.mp4" poster="assets/home/loop-fitcheck.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="sr">Fit Check redesign running on Best Buy</span><span class="go">Open the case →</span></a>
+      <a class="screen" href="work/fitcheck.html" data-cur="Open" aria-label="Open the case: Fit Check redesign running on Best Buy"><video class="cv" src="assets/home/loop-fitcheck.mp4" poster="assets/home/loop-fitcheck.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="sr">Fit Check redesign running on Best Buy</span><span class="brief" aria-hidden="true"><span class="mono">Fit Check · concept</span><dl><dt>Problem</dt><dd>Store AI says "Yes" before it knows your TV.</dd><dt>Designed</dt><dd>Asks only what changes the answer, checks every pick, shows its proof.</dd><dt>Result</dt><dd>Concept for 4 retailers on one component set. Not tested yet.</dd></dl></span><span class="go">Open the case →</span></a>
       <div class="big">“Yes”</div>
       <h3>What a store's AI answered to “Will it work with my TV?” without knowing the TV. Fit Check checks before it answers.</h3>
       <dl class="value"><dt>For shoppers</dt><dd>The right fit in 3 questions, with the proof behind every pick, instead of a confident guess.</dd><dt>For the retailer</dt><dd>Fewer wrong-fit purchases and returns, and an assistant shoppers trust enough to buy from. Today 54% double-check everything AI tells them.</dd></dl>
@@ -344,7 +345,7 @@ h1 .verb{display:block;font-size:.6em;line-height:1.15;margin:.08em 0 .32em}
     </article>
     <article class="case rv" style="--c:#183A2D">
       <div class="top"><div class="brand">Rewards<small>AI agent · fintech</small></div><span class="tagtry">PROTOTYPE</span></div>
-      <a class="screen" href="work/rewards.html" data-cur="Open" aria-label="Open the case: Rewards prototype running: search to real price"><video class="cv" src="assets/home/loop-rewards.mp4" poster="assets/home/loop-rewards.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="sr">Rewards prototype running: search to real price</span><span class="go">Open the case →</span></a>
+      <a class="screen" href="work/rewards.html" data-cur="Open" aria-label="Open the case: Rewards prototype running: search to real price"><video class="cv" src="assets/home/loop-rewards.mp4" poster="assets/home/loop-rewards.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="sr">Rewards prototype running: search to real price</span><span class="brief" aria-hidden="true"><span class="mono">Rewards · prototype</span><dl><dt>Problem</dt><dd>Cashback is promised, not guaranteed. No app shows your real price after your own cards.</dd><dt>Designed</dt><dd>An AI agent that finds your real price and watches for the reward.</dd><dt>Result</dt><dd>Working prototype covering 8 of 8 research pain points. Not tested yet.</dd></dl></span><span class="go">Open the case →</span></a>
       <div class="big">$60</div>
       <h3>Cashback a shopping app promised a friend, then never paid. Rewards shows your real price and watches for the money.</h3>
       <dl class="value"><dt>For shoppers</dt><dd>The real price after their own cards and offers, and cashback that actually arrives.</dd><dt>For the brand</dt><dd>Fewer “where’s my reward?” complaints (1,200+ to the CFPB in 2023) and loyalty that lasts, because promises get kept.</dd></dl>
@@ -353,7 +354,7 @@ h1 .verb{display:block;font-size:.6em;line-height:1.15;margin:.08em 0 .32em}
     </article>
     <article class="case rv light">
       <div class="top"><div class="brand">IRS2Go<small>Gov tech · accessibility</small></div><span class="tagtry">TESTED</span></div>
-      <a class="screen" href="work/ir2go.html" data-cur="Open" aria-label="Open the case: IRS2Go redesign running: refund form to status timeline"><video class="cv" src="assets/home/loop-ir2go.mp4" poster="assets/home/loop-ir2go.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="sr">IRS2Go redesign running: refund form to status timeline</span><span class="go">Open the case →</span></a>
+      <a class="screen" href="work/ir2go.html" data-cur="Open" aria-label="Open the case: IRS2Go redesign running: refund form to status timeline"><video class="cv" src="assets/home/loop-ir2go.mp4" poster="assets/home/loop-ir2go.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="sr">IRS2Go redesign running: refund form to status timeline</span><span class="brief" aria-hidden="true"><span class="mono">IRS2Go · redesign</span><dl><dt>Problem</dt><dd>A 2.8-star app. 45% quit in the middle of a task.</dd><dt>Designed</dt><dd>Guest access, forms that explain themselves, payments in the app.</dd><dt>Result</dt><dd>Usability score 31 → 78. Every screen WCAG 2.1 AA.</dd></dl></span><span class="go">Open the case →</span></a>
       <div class="big">31<span class="ar"> → </span>78</div>
       <h3>Usability score after rebuilding refund, payment and tax-help flows.</h3>
       <dl class="value"><dt>For taxpayers</dt><dd>Check a refund or pay inside the app, with no account needed.</dd><dt>For the agency</dt><dd>In a 2.8-star app where 45% quit mid-task, every task finished in the app is one less trip to the website or phone call.</dd></dl>
@@ -435,10 +436,10 @@ h1 .verb{display:block;font-size:.6em;line-height:1.15;margin:.08em 0 .32em}
     <p>From shipped work, usability tests and research. Team-reported and prototype numbers are labelled.</p>
   </div>
   <div class="bento">
-    <div class="tile lead rv"><span class="src mono">JaiHind-India · shipped</span><b>22+ staff</b><p>across 2 stores use the bulk-order CRM I designed, from order to cash</p></div>
-    <div class="tile rv"><span class="src mono">JaiHind-India</span><b class="cnt" data-to="20" data-suf="+">20+</b><p>screens for the order-to-cash flow, plus 15+ design system components</p></div>
-    <div class="tile rv"><span class="src mono">Omkar Labels · team-reported</span><b>30–40%</b><p>more orders after the new site launched</p></div>
-    <div class="tile rv"><span class="src mono">IRS2Go · usability test</span><b>31 → 78</b><p>usability score (SUS)</p></div>
+    <div class="tile lead rv"><span class="src mono">JaiHind-India · shipped</span><b>22+ staff</b><p>across 2 stores use the bulk-order CRM I designed, from order to cash</p><div class="viz dots" data-viz="dots" data-n="22" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="tile rv"><span class="src mono">JaiHind-India</span><b class="cnt" data-to="20" data-suf="+">20+</b><p>screens for the order-to-cash flow, plus 15+ design system components</p><div class="viz sq" data-viz="sq" data-n="20" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="tile rv"><span class="src mono">Omkar Labels · team-reported</span><b>30–40%</b><p>more orders after the new site launched</p><div class="viz minibars" data-viz="bars" aria-hidden="true"><i data-h="40"></i><i data-h="44"></i><i data-h="42"></i><i data-h="58"></i><i data-h="62"></i><i data-h="100"></i></div></div>
+    <div class="tile rv"><span class="src mono">IRS2Go · usability test</span><b>31 → 78</b><p>usability score (SUS), out of 100</p><div class="viz gauge" data-viz="gauge" data-to="78" aria-hidden="true"><span class="fill"></span><span class="from"></span><span class="avg" style="left:68%" data-l="68 avg"></span></div></div>
     <div class="tile rv"><span class="src mono">EV charging · research</span><b class="cnt" data-to="16767" data-sep="1">16,767</b><p>reviews analysed in Google Colab</p></div>
     <div class="tile wide rv"><span class="src mono">EV charging · 10 drivers</span><b class="cnt" data-to="78.75" data-dec="2">78.75</b><p>usability score, and 89.5 from people new to EVs</p></div>
     <div class="tile rv"><span class="src mono">UM-Dearborn · research</span><b class="cnt" data-to="45" data-suf="+">45+</b><p>students' feedback across 2 courses, turned into 5 recommendations a semester</p></div>
@@ -446,6 +447,17 @@ h1 .verb{display:block;font-size:.6em;line-height:1.15;margin:.08em 0 .32em}
   </div>
 </div></section>
 
+
+<section id="words" style="padding-top:24px"><div class="in">
+  <div class="sh rv">
+    <div><div class="eyebrow mono">References</div><h2>Kind <em>words.</em></h2></div>
+    <p>From people I worked with. Ask me and I will put you in touch.</p>
+  </div>
+  <div class="words">
+    <figure class="letter rv"><blockquote>&ldquo;Siddhi designs with empathy. She took the time to understand our employees and how they work, and designed around them. She has a great understanding of users.&rdquo;</blockquote><figcaption><b>Priyanka Jain</b><span>My manager at JaiHind-India</span></figcaption><span class="stamp" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="sa" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="60" cy="60" r="34" fill="none" stroke="currentColor" stroke-width="1.5"/><text><textPath href="#sa">JAIHIND-INDIA · SHIPPED ·</textPath></text><text class="mid" x="60" y="58" text-anchor="middle">APPROVED</text><text x="60" y="74" text-anchor="middle">MANAGER</text></svg></span></figure>
+    <figure class="letter blue rv"><blockquote>&ldquo;Siddhi brought a rare mix of curiosity and rigor to our team. She dug into the research, listened carefully to users, and turned messy problems into clear, thoughtful design decisions.&rdquo;</blockquote><figcaption><b>Shabaan Hossain</b><span>Founder, FindMe</span></figcaption><span class="stamp" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="sb" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="60" cy="60" r="34" fill="none" stroke="currentColor" stroke-width="1.5"/><text><textPath href="#sb">FINDME · RESEARCH ·</textPath></text><text class="mid" x="60" y="58" text-anchor="middle">VERIFIED</text><text x="60" y="74" text-anchor="middle">FOUNDER</text></svg></span></figure>
+  </div>
+</div></section>
 
 <section id="about" style="padding-top:24px"><div class="in">
   <div class="sh rv">
@@ -462,7 +474,7 @@ h1 .verb{display:block;font-size:.6em;line-height:1.15;margin:.08em 0 .32em}
         <li><span>Shoots</span>Cities at night, light and travel</li>
       </ul>
     </div>
-    <div class="roll rv"><button type="button" class="shot tall" data-cur="View" data-img="assets/home/roll-01.jpg" data-cap="Sunset over the sea with light rays through clouds · frame 01A"><img src="assets/home/roll-01.jpg" alt="Sunset over the sea with light rays through clouds" loading="lazy"><span class="fr">01A</span><span class="vfx"></span></button><button type="button" class="shot" data-cur="View" data-img="assets/home/roll-02.jpg" data-cap="A historic railway station lit up at night · frame 02A"><img src="assets/home/roll-02.jpg" alt="A historic railway station lit up at night" loading="lazy"><span class="fr">02A</span><span class="vfx"></span></button><button type="button" class="shot" data-cur="View" data-img="assets/home/roll-05.jpg" data-cap="Aircraft wing on the tarmac under a cloudy sky · frame 05A"><img src="assets/home/roll-05.jpg" alt="Aircraft wing on the tarmac under a cloudy sky" loading="lazy"><span class="fr">05A</span><span class="vfx"></span></button><button type="button" class="shot tall" data-cur="View" data-img="assets/home/roll-03.jpg" data-cap="Canal with a gondola under an arched arcade · frame 03A"><img src="assets/home/roll-03.jpg" alt="Canal with a gondola under an arched arcade" loading="lazy"><span class="fr">03A</span><span class="vfx"></span></button><button type="button" class="shot tall" data-cur="View" data-img="assets/home/roll-04.jpg" data-cap="A lit overpass curving through the night · frame 04A"><img src="assets/home/roll-04.jpg" alt="A lit overpass curving through the night" loading="lazy"><span class="fr">04A</span><span class="vfx"></span></button></div>
+    <div class="board-wall rv"><div class="pins"><button type="button" class="print" style="--r:-3deg" data-cur="View" data-img="assets/home/roll-01.jpg" data-cap="Sunset over the sea with light rays through clouds · frame 01A"><span class="pin" aria-hidden="true"></span><img src="assets/home/roll-01.jpg" alt="Sunset over the sea with light rays through clouds" loading="lazy"><span class="cap">FRAME 01A</span></button><button type="button" class="print" style="--r:2.5deg" data-cur="View" data-img="assets/home/roll-02.jpg" data-cap="A historic railway station lit up at night · frame 02A"><span class="pin" aria-hidden="true"></span><img src="assets/home/roll-02.jpg" alt="A historic railway station lit up at night" loading="lazy"><span class="cap">FRAME 02A</span></button><button type="button" class="print" style="--r:-1.5deg" data-cur="View" data-img="assets/home/roll-05.jpg" data-cap="Aircraft wing on the tarmac under a cloudy sky · frame 05A"><span class="pin" aria-hidden="true"></span><img src="assets/home/roll-05.jpg" alt="Aircraft wing on the tarmac under a cloudy sky" loading="lazy"><span class="cap">FRAME 05A</span></button><button type="button" class="print" style="--r:3deg" data-cur="View" data-img="assets/home/roll-03.jpg" data-cap="Canal with a gondola under an arched arcade · frame 03A"><span class="pin" aria-hidden="true"></span><img src="assets/home/roll-03.jpg" alt="Canal with a gondola under an arched arcade" loading="lazy"><span class="cap">FRAME 03A</span></button><button type="button" class="print" style="--r:-2deg" data-cur="View" data-img="assets/home/roll-04.jpg" data-cap="A lit overpass curving through the night · frame 04A"><span class="pin" aria-hidden="true"></span><img src="assets/home/roll-04.jpg" alt="A lit overpass curving through the night" loading="lazy"><span class="cap">FRAME 04A</span></button></div><span class="board-note">Tap a print to see it big</span></div>
   </div>
 </div></section>
 
@@ -478,6 +490,7 @@ h1 .verb{display:block;font-size:.6em;line-height:1.15;margin:.08em 0 .32em}
 </main>
 
 <div id="vfc" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
+<div class="np" id="np" hidden role="status"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span>Now playing: <b id="npName">Lo-fi studio</b></span><button type="button" id="npStop">Stop</button></div>
 <dialog id="lb" aria-label="Preview"><video controls muted loop playsinline hidden></video><img alt="" hidden><div class="bar"><span id="lbCap" style="font-size:14px"></span><button type="button" id="lbClose">Close</button></div></dialog>
 
 <script>
@@ -503,6 +516,8 @@ function sfx(n){if(!ac())return;switch(n){
   case 'shutter':noise(.035,.16,'highpass',3000);tone(150,.05,'triangle',.08,70);noise(.05,.12,'bandpass',2200,900,.07);break; // two curtains
   case 'whir':noise(.55,.05,'bandpass',300,2600);tone(90,.5,'sawtooth',.008,140);break;       // film advance
   case 'pop':tone(420,.07,'sine',.06,980);break;
+  case 'stamp':tone(110,.12,'sine',.2,45);noise(.08,.14,'lowpass',900,200);noise(.03,.06,'highpass',2500,null,.02);break;   // rubber stamp thump
+  case 'pin':tone(1500,.03,'triangle',.03,900);noise(.02,.05,'highpass',4000);break;            // pushpin tap
 }}
 var sBtn=document.getElementById('sound');
 function applySound(){sBtn.setAttribute('aria-pressed',S.on);sBtn.setAttribute('aria-label',S.on?'Sound on':'Sound off')}
@@ -524,6 +539,7 @@ function startRoll(){stopRoll();rollT=setInterval(function(){if(!document.hidden
 function stopRoll(){clearInterval(rollT);rollT=null}
 af.addEventListener('click',function(){refocus();if(motionOn)startRoll()});
 applyMotion();
+window.SM={sfx:sfx,motion:function(){return motionOn}};
 mBtn.addEventListener('click',function(){motionOn=!motionOn;try{localStorage.setItem('sm-motion',motionOn?'on':'off')}catch(e){}applyMotion()});
 
 // Reveal on scroll
@@ -599,5 +615,6 @@ function copy(){var done=function(){copied.hidden=false;setTimeout(function(){co
 document.getElementById('mail').addEventListener('click',copy);document.getElementById('copy').addEventListener('click',copy);
 })();
 </script>
+<script src="js/home-extras.js" defer></script>
 </body>
 </html>
