@@ -136,3 +136,15 @@
 .cam-bar .shutter{width:66px;height:66px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #0B0B0D,0 0 0 7px #fff}
 .cam-bar .flip{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);font-size:20px}
 @media (prefers-reduced-motion:reduce){.cam-view .af{animation:none!important}}
+
+/* ===== Hero: my portrait in the viewfinder ===== */
+.vf.me-vf{margin:0;cursor:default;background:#2A2522}
+.vf.me-vf img{object-position:50% 30%}
+.vf.me-vf:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,transparent 18%,transparent 80%,rgba(0,0,0,.45) 100%);pointer-events:none}
+.vf.me-vf .hud,.vf.me-vf .c{z-index:2}
+.faf{position:absolute;left:31%;top:22%;width:38%;height:36%;border:2px solid #F5C518;border-radius:6px;z-index:2}
+.faf small{position:absolute;left:-2px;top:-22px;padding:2px 6px;border-radius:3px;background:#F5C518;color:#111;font:600 10px var(--mono);letter-spacing:.08em}
+.anim .faf{animation:faf 4s ease-in-out infinite}
+@keyframes faf{0%,100%{transform:scale(1);opacity:1}8%{transform:scale(1.12);opacity:.55}16%{transform:scale(1);opacity:1}}
+@media (max-width:960px){.vf.me-vf{aspect-ratio:4/5;max-width:440px;margin:0 auto}}
+@media (prefers-reduced-motion:reduce){.faf{animation:none!important}}

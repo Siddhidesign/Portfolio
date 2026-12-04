@@ -304,13 +304,13 @@ h1 .verb{display:block;font-size:.6em;line-height:1.15;margin:.08em 0 .32em}
       <p class="lede">I’ve designed marketing websites, B2B SaaS products and CRM operational dashboards for a retailer. Most recently, I worked in UX research at the University of Michigan-Dearborn.</p>
       <div class="cta"><a class="btn dark" href="#work">See the work ↓</a><a class="link" href="#path">or read my path →</a></div>
     </div>
-    <button class="vf" type="button" id="heroTile" data-vid="assets/reels/rewards.mp4" data-sound="1" data-cap="Rewards · 35-second reel, sound on" data-cur="Play" aria-label="Play the Rewards reel">
-      <video id="heroVid" poster="assets/reels/rewards-card.jpg" muted playsinline preload="none" aria-hidden="true"></video>
+    <figure class="vf me-vf" id="heroTile" data-cur="Hi">
+      <img src="assets/home/me.jpg" alt="Siddhi Manche, smiling, in glasses and a cream sweater" fetchpriority="high">
       <span class="c c1"></span><span class="c c2"></span><span class="c c3"></span><span class="c c4"></span>
-      <span class="hud mono"><span class="rec">REC</span><span>FRAME 01 / 36</span></span>
-      <span class="hud b mono"><span>REWARDS · FINAL DESIGNS</span><span>AF</span></span>
-      <span class="play">▶ Watch the reel</span>
-    </button>
+      <span class="hud mono" aria-hidden="true"><span class="rec">REC</span><span>PORTRAIT · 1×</span></span>
+      <span class="faf" aria-hidden="true"><small>FACE</small></span>
+      <span class="hud b mono" aria-hidden="true"><span>SIDDHI MANCHE · PRODUCT DESIGNER</span><span>AF</span></span>
+    </figure>
   </div>
   <div class="status mono"><span class="on">Open to AI product design and UX research roles</span><span>Scroll for the work ↓</span></div>
 </div>
@@ -479,7 +479,7 @@ applySound();
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var motionOn=!reduce;
 try{var saved=localStorage.getItem('sm-motion');if(saved)motionOn=saved==='on'}catch(e){}
-var mBtn=document.getElementById('motion'),heroVid=document.getElementById('heroVid');
+var mBtn=document.getElementById('motion');
 function applyMotion(){root.classList.toggle('anim',motionOn);mBtn.setAttribute('aria-pressed',motionOn);
   if(motionOn){startRoll()}else{stopRoll();document.querySelectorAll('.rv').forEach(function(e){e.classList.add('on')})}}
 /* ---------- Hero: the focus box re-focuses on a new word, then locks ---------- */
