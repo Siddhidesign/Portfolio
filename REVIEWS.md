@@ -6,6 +6,115 @@ Tags: [Certain] checked directly, [Likely] strong evidence, [Guessing] judgment 
 
 ---
 
+## 2026-12-04 (week 4)
+
+### The uncomfortable truth first
+
+The JaiHind numbers are gone, and with them the only measured business result from shipped work. On 11-30 the site led with "2–3 → 7–8 orders a day" and "27% fewer errors". The rebuilt case (`99659dc`, `ec79d71`, 12-03) now says "We didn't measure before and after", calls her "the junior on a team of three designers", and says "We talked to 22+ people" where the old version said "35+ contextual inquiries". [Certain] That correction is the right call and makes the case far more defensible in an interview. [Likely] But it has two consequences she has to act on:
+
+1. If her resume, LinkedIn or any application she has already sent still says "7–8 orders a day", "27% fewer errors" or "35+ contextual inquiries", a recruiter who compares them to the site will see two different stories. [Guessing] whether they still do; I cannot see her resume or LinkedIn. This is the single most important thing to check this week.
+2. The site now has no measured outcome from real shipped work. What is measured is from course projects (IRS2Go SUS 31 → 78, EV SUS 78.75 with 10 drivers) or team-reported (Omkar 30–40% more orders, labelled). [Certain]
+
+Second truth: the headline now promises "AI experiences people trust", and nothing on the site has measured trust. Both AI cases in Selected work are labelled "not tested yet" (Fit Check, Rewards), and the one tested AI project, Money Anchor, is still unlinked (`work/anchor.html`). [Certain]
+
+Third truth: the time is going into the frame, not the picture. 26 commits since 11-30: the home page changed again (opt-in radio, photo pinboard, white background, portrait viewfinder, lenses removed), JaiHind was deleted (`363609d`) and restored the same day (`99659dc`). [Certain] The three things that would most raise interview odds (a resume, a tested AI project, one real AI-checking example) need her, not more styling, and none of them moved. [Likely]
+
+### What changed since last review (2026-11-30)
+
+26 commits on `main`, PRs #26 to #50. Live home page matches `main` byte for byte. [Certain]
+
+- Short case format for EV, Magic Apron, Research Lens, FindMe, Omkar; real screen on every card (`bd57140`, `9a16713`, 11-30).
+- FindMe rewritten with "confirmed numbers only"; the unsourced 28% is gone; says "Pre-launch during my internship, so no usage data yet" (`adeb6ad`, 12-01).
+- JaiHind removed (`363609d`, 12-02), then rebuilt as a full order-to-cash CRM case: 7 stages, 15 edge cases she owned, honest role, honest impact, "what I'd do differently" (`99659dc`, `ec79d71`, 12-03). "Part-time" dropped from the role (`508925f`).
+- Rewards rebuilt around the pre-purchase pivot (`421cbc5`): cut tracking and claims after finding Plaid and Rakuten cannot see rewards. Still "not tested yet".
+- Video reels on home cards and case pages (`421cbc5`, `ebf267a`).
+- Home: hero is now her portrait in a camera viewfinder; "Lenses" section removed; archive "See them all" button removed; white background (`f64cd0b`, `2af0c4c`, `27c7f0d`, `9865e4c`, `d36ea30`). Project cards now say value "For shoppers" and "For the retailer" (`22930e8`).
+- New, not live on GitHub Pages: a React home page and "Sidi", an AI assistant that answers only from a fixed fact list, as a Vercel serverless function in `site/` (`869a951`). Not linked from the live site. [Certain] Its fact list still says JaiHind "(part-time)", which the site removed. [Certain]
+
+### Status of earlier suggestions
+
+| # | Suggestion (first raised) | Status | Evidence |
+|---|---|---|---|
+| 1 | Add resume.pdf and a Resume link on home (11-13) | Still open, week 4, ESCALATED | `resume.pdf` not in repo; live URL 404 today; home nav has no Resume; About, canvas and research pages still request it (404) |
+| C | Put tested AI work on home (11-30) | Still open, week 2 | Selected work is Fit Check (concept), Rewards (concept), IRS2Go (course, tested). Money Anchor still unlinked. Hero now claims "people trust" |
+| 2+4 | Real AI-checking example; ship or shelve Research Lens (11-13) | Still open, week 4, ESCALATED | "Lens 02" animation removed with the lenses section (`27c7f0d`), so the claim now lives only in About text ("Every AI theme goes back to the raw quotes"). Research Lens page still "Building, deploying next" |
+| A | Honest process images (dot-vote caption) (11-16) | Done | JaiHind rebuilt; sketches and sticker caption gone; now says "Drawn from our research. I don't have photos of the old books and sheets" |
+| D | Hero picture matches the words (11-30) | Done, differently | Hero shows her portrait, not the Rewards concept (`f64cd0b`). New gap moved to C (the words now over-claim) |
+| E | Fix stale build.py / README source of truth (11-30) | Still open, week 2, worse | `site-src/v5/build.py` last touched 11-23 and still contains the old JaiHind claims ("35+ contextual inquiries", "5 stores visited by me"). Running it would overwrite the corrected case. README still describes `cases/*.html` and a photography home |
+| B | Fit Check image weight (11-16) | Done | Fit Check rebuilt short: 7 images; page about 3.2 MB at 1440 px, most of it the reel video |
+| s1 | FindMe 28% method (11-13) | Done | Removed in `adeb6ad`; page states no usage data yet |
+| 5 | Proof line in hero; deliberate lead card (11-13) | Regressed | On 11-30 JaiHind was the first card. Today JaiHind is not in Selected work; it is only reachable from the Path section and the Numbers list |
+| x | Delete stale `obm-review-fixes` branch | Still open | Branch still on the remote |
+
+### Site check (2026-12-04)
+
+- Speed: 14 pages served locally from `main` (identical to live) load in 0.4 to 0.8 s. Home about 1.4 MB at 1440 px including reels; Rewards 2.3 MB, IRS2Go 2.3 MB, Fit Check 3.2 MB, story.html 3.6 MB. [Certain] Fine for a portfolio.
+- Accessibility: axe-core 4.10.2 (WCAG 2 A/AA + best practice), reduced motion, after full scroll: 0 violations on 12 of 14 pages. JaiHind has one `heading-order` issue (moderate); `story.html` has two `region` issues (best practice). [Certain]
+- Mobile (390 px): no horizontal scroll on home, About, JaiHind, Rewards. [Certain] The mobile header shows only Sound and Motion toggles, no Work or About links. [Certain] Whether that matters with a single scrolling page is a judgment call. [Guessing]
+- Links: only broken request is `resume.pdf` (404 on About, canvas, research). [Certain]
+- First 5 seconds (1440 px): "Siddhi researches and designs AI experiences people trust", then "I've designed marketing websites, B2B SaaS products and CRM operational dashboards for a retailer", next to a large portrait framed as a camera viewfinder (REC, AF LOCKED, f/1.8). The value is clear in words. [Certain] The B2B CRM is named in the subline but not shown until the Path section. [Certain] The portrait reads as a casual indoor photo at half the screen; a hiring manager may prefer to see work there. [Guessing]
+- JaiHind case quality: now the strongest B2B evidence on the site. Three user groups, constraints, three principles, 7 stages each tied to a research problem, 15 edge cases with a consistent pattern (say what happened, cost in rupees and days, 2 or 3 options with one recommended, approver above a limit, drafted customer message), an adoption story, and an honest "measure before we ship". [Certain] This is exactly the workflow-tool thinking B2B roles screen for. [Likely]
+
+### Top improvements, ranked by impact on getting interviews
+
+**1. Make the resume match the corrected story, then publish it. (Small. Needs her.) Week 4, escalated.**
+What: (a) check the resume, LinkedIn and any portfolio PDF for "7–8 orders a day", "27% fewer errors", "35+ contextual inquiries", "part-time", and align them with the JaiHind page as it is now. (b) Commit `resume.pdf` to the repo root on `main` and add "Resume" to the home nav. If she does not want it public, remove the dead `resume.pdf` checks from About, canvas and research instead, so the item can close.
+Why: four reviews running, still a 404 today. [Certain] Since 12-03 there is a second reason: the site and older documents may now disagree about the same project, and inconsistency is the fastest way to lose a recruiter's trust. [Likely]
+Ask her: Do the resume or LinkedIn still carry the old JaiHind numbers? Where did "2–3 → 7–8 orders a day" and "27%" come from, and is any part of it still true and sourceable?
+
+**2. Test one AI concept with 5 people, so "people trust" is earned. (Medium. Needs her.) Week 2.**
+What: run Rewards (prototype is already clickable) or Fit Check with 5 people. Record task success on the core task ("find the real price for these AirPods" or "will this TV mount fit my TV?") and one moment where a person trusted or doubted the assistant, and why. Put that on the card in place of "Not tested yet", even if it is mixed. Or, if the Money Anchor study (6 of 8 trusted) was real, bring it back as one of the three frames.
+Why: the hero claims trust; both AI cases say untested. [Certain] Current hiring commentary says speculative concepts "show craft but not judgment" ([Fountain Institute, Jun 2026](https://www.thefountaininstitute.com/blog/senior-product-designers-hired)), and an AI agent design posting asks how candidates handled "user trust, transparency, and control" ([Assembled, Product Designer AI Agents](https://designproject.io/jobs/product-designer-ai-agents-at-assembled-blxhn4)). Rewards already shows real judgment in its pivot; one small test would turn it into evidence. [Likely]
+Ask her: Why was Money Anchor taken off? Can you get 5 people through Rewards in the next 10 days?
+
+**3. Put JaiHind back in Selected work, first. (Small. No new info needed; one optional fact from her.)**
+What: make JaiHind the first of the frames (four frames, or swap out Fit Check). Lead with what is true and strong: "Shipped. 22+ staff, 2 stores, 7 stages from call to cheque. I owned 15 edge cases." Use one edge case (bounced cheque, or "we can't meet their date") as the card visual instead of a generic screen.
+Why: it is her only shipped B2B workflow tool and the best match for the roles she wants, but today a visitor reaches it only through the Path section. [Certain] "Shipped, traceable work beats case studies" ([Fountain Institute](https://www.thefountaininstitute.com/blog/senior-product-designers-hired)). [Likely] that this card does more for B2B screens than either concept.
+Ask her (optional): Is JaiHind still using the CRM in 2026? Could Priyanka confirm any single after-launch fact (for example, bulk orders now run through it, or bounced cheques caught on the dashboard)? A confirmed "still in use 2 years later" is an outcome.
+
+**4. Show one real AI-checking moment, or ship Research Lens. (Medium. Needs her.) Week 4, escalated: decide this week.**
+What: pick one. (a) On the EV case, add a short "What the AI said / what the reviews said / what I changed" block from the 16,767-review Colab work. (b) Record a 3-minute run of Research Lens on synthetic or consented data showing a participant count and a NOT SUPPORTED answer, and change its status. (c) If neither is possible in two weeks, change Research Lens to "In progress, demo on request" and stop claiming "deploying next". Note: the Sidi assistant in `site/` (answers only from a fact list) is a third, already-built way to show grounded AI, if she deploys and links it with a short note on how it refuses. [Guessing] whether a portfolio chatbot reads as substance or gimmick to a given hiring manager.
+Why: "Fast is AI's job, true is mine" is still the core promise, and after four weeks the site has no concrete instance of it. [Certain] Recruiters want to see how you used AI "and explain their choices" ([Design Buddies, Sep 2026](https://designbuddies.substack.com/p/design-hiring)).
+Ask her: One theme the Colab clustering got wrong on the EV reviews, and how you caught it. Is Research Lens running end to end?
+
+**5. Delete or update the stale source files. (Small. No new info needed.) Week 2.**
+What: delete `site-src/v5/` (or update it), rewrite the README to say the HTML files are the source, and fix "(part-time)" in `site/api/sidi.js`. Update this review's own instructions, which still say the site is built by `build.py`.
+Why: `build.py` now contains the exact JaiHind claims the site just corrected. Anyone (including an AI assistant) who runs it would put them back on the live site. [Certain]
+
+### Smaller fixes (when touching these files)
+
+- JaiHind: fix the one heading-level skip axe reports. [Certain]
+- Rewards: still no count of friends interviewed ("I talked to friends who shop with rewards cards"). [Certain]
+- Pause home page restyling until items 1 to 3 are done. [Guessing] that a hiring manager will notice the difference between this week's and last week's home page; they will notice a missing resume.
+- Delete `obm-review-fixes`. [Certain] it still exists.
+
+### Trends that apply to her
+
+1. Shipped beats speculative, and judgment beats craft. The Fountain Institute's "What Actually Gets Senior Product Designers Hired in 2026" (Jun 2026): "Shipped, traceable work beats case studies"; concept redesigns "show craft but not judgment"; and "No AI signals" is a red flag. For her: lead with JaiHind (item 3), and make Rewards' feasibility pivot the headline of that case, since it is real judgment. [Fountain Institute](https://www.thefountaininstitute.com/blog/senior-product-designers-hired)
+2. AI agent roles in B2B ask for trust and evaluation, for non-technical operators. Assembled's "Product Designer, AI Agents" (posted Jun 2026) wants "3+ years ... shipping production B2B software", AI agents for non-technical operations teams, "user trust, transparency, and control", and "building, observing, evaluating" agents. Recruiter Carl Wheatley (Design Buddies, Sep 2026): hiring teams want people who use AI "well and explain their choices". JaiHind's users (non-technical sales and accounts staff) plus Rewards' read-only rules are close to this brief; a tested AI flow would close the gap. [Assembled posting](https://designproject.io/jobs/product-designer-ai-agents-at-assembled-blxhn4), [Design Buddies](https://designbuddies.substack.com/p/design-hiring)
+
+Note: I did not find a strong hiring-manager source dated this month; both sources above are from mid 2026 and are opinion pieces or a single posting. [Certain]
+
+### Status tracker
+
+| # | Suggestion | First raised | Status |
+|---|---|---|---|
+| 1 | Resume: align with corrected JaiHind facts, publish, link on home | 2026-11-13 | Open, week 4, escalated |
+| C | Test one AI concept with 5 people (or restore Money Anchor) | 2026-11-30 | Open, week 2 |
+| F | JaiHind back in Selected work, first | 2026-12-04 | Open (new) |
+| 2+4 | Real AI-checking example; ship or relabel Research Lens | 2026-11-13 | Open, week 4, escalated: decide this week |
+| E | Delete or update stale build.py / README; fix sidi.js | 2026-11-30 | Open, week 2 |
+| 5 | Deliberate lead card | 2026-11-13 | Regressed (JaiHind left Selected work); folded into F |
+| A | Honest process images | 2026-11-16 | Done |
+| D | Hero picture matches the words | 2026-11-30 | Done (portrait) |
+| B | Contrast; Fit Check weight | 2026-11-16 | Done |
+| s1 | FindMe 28% method | 2026-11-13 | Done (removed) |
+| 3 | Curriculum case | 2026-11-13 | Done (archive) |
+| s2, s3 | Money Anchor "6 of 8"; Magic Apron section | 2026-11-13 | Done earlier (Money Anchor later removed, see C) |
+
+---
+
+
 ## 2026-11-30 (week 3)
 
 Note: no review ran on 2026-11-23, so this one covers two weeks of changes (2026-11-16 to 2026-11-30, 48 commits on `main`, PRs #5 to #25).
