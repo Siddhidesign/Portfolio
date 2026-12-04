@@ -161,3 +161,7 @@
 .casebtn{display:inline-flex;align-items:center;margin-top:10px;padding:9px 16px;border-radius:999px;background:var(--fg);color:var(--bg);font:600 14px var(--sans);text-decoration:none;white-space:nowrap}
 .casebtn:hover{background:var(--accent)}
 @media (prefers-reduced-motion:reduce){#pv img{transition:none}}
+
+.nextrow p.mid{text-align:center;margin:0}.nextrow p.mid .casebtn{margin-top:0}
+@media (max-width:960px){.nextrow p.mid{text-align:left}}
+.row p:not(.mid) .casebtn{display:flex;width:max-content;margin-top:12px}
