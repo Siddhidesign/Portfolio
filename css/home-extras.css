@@ -103,3 +103,17 @@
   .letter figcaption{padding-right:96px}
 }
 @media (prefers-reduced-motion:reduce){.radio-btn .eq i,.np .eq i,.stations .disc{animation:none!important}}
+
+/* ===== Case cards: the reel waits on its poster until asked ===== */
+.case .screen.reelcard{cursor:default}
+.case .screen.reelcard video{object-fit:contain;object-position:50% 50%;background:#fff}
+.case .screen.reelcard:hover video{transform:none}
+.playbtn{position:absolute;left:16px;bottom:16px;z-index:3;display:inline-flex;align-items:center;gap:12px;padding:14px 22px 14px 14px;border:0;border-radius:999px;background:rgba(12,10,10,.88);color:#F2EEE7;font:600 16px var(--sans);cursor:pointer;box-shadow:0 14px 34px -12px rgba(0,0,0,.55);transition:transform .25s cubic-bezier(.2,.8,.2,1),background .2s}
+.playbtn i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#F2EEE7;color:#121010;font-style:normal;font-size:14px;padding-left:3px}
+.playbtn small{font:500 12px var(--mono);color:rgba(242,238,231,.65)}
+.playbtn:hover,.playbtn:focus-visible{transform:scale(1.05);background:#121010}
+.case .screen.reelcard .brief{z-index:2}
+.case .screen.reelcard.playing .playbtn,.case .screen.reelcard.playing .brief{display:none}
+.case .screen.reelcard.playing video{background:#000}
+.case .screen.reelcard .brief{justify-content:flex-start;padding-top:20px;background:linear-gradient(180deg,rgba(12,10,10,.95) 0%,rgba(12,10,10,.9) 62%,rgba(12,10,10,.4) 100%)}
+@media (max-width:620px){.playbtn{left:10px;bottom:10px;padding:8px 14px 8px 8px;font-size:14px;gap:8px}.playbtn i{width:28px;height:28px;font-size:11px}.playbtn small{display:none}}
