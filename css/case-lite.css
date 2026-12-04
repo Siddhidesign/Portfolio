@@ -1,6 +1,6 @@
 /* Short case study layout: one line, problem, what I found, 3 decisions, result */
 :root{
-  --bg:#F7F5F1;--surface:#FFFFFF;--soft:#EFEBE4;--fg:#15120F;--muted:#615950;--line:#E2DCD2;
+  --bg:#FFFFFF;--surface:#FFFFFF;--soft:#EFEBE4;--fg:#15120F;--muted:#615950;--line:#E2DCD2;
   --accent:#C2462B;--ok:#1D6B42;--brand:#5A1820;
   --sans:'Bricolage Grotesque',system-ui,-apple-system,sans-serif;
   --serif:'Instrument Serif',Georgia,serif;
