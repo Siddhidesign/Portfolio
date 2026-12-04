@@ -14,3 +14,6 @@
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.08,rootMargin:'0px 0px -40px 0px'});
   els.forEach(function(e){io.observe(e)});
 })();
+
+/* Case reels: on phones and tablets, playing a reel opens it full screen */
+(function(){var small=matchMedia('(max-width:820px)');document.querySelectorAll('.reel video').forEach(function(v){v.addEventListener('play',function(){if(!small.matches||document.fullscreenElement||v.webkitDisplayingFullscreen)return;try{if(v.requestFullscreen){v.requestFullscreen().then(function(){if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(function(){})}).catch(function(){})}else if(v.webkitEnterFullscreen){v.webkitEnterFullscreen()}}catch(e){}})})})();
