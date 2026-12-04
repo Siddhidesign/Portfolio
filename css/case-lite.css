@@ -198,3 +198,8 @@ dialog button{font:500 14px var(--sans);background:#F2EEE7;color:#121010;border:
 .loop li{position:relative;padding:14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-size:15px;font-weight:500}
 .loop li:before{counter-increment:l;content:"0" counter(l);display:block;font:500 11px var(--mono);color:var(--muted);margin-bottom:6px}
 @media (max-width:860px){.ds .row{grid-template-columns:repeat(3,minmax(0,1fr))}.ds .lb{display:none}.loop{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+
+/* Reel at the top of a case */
+.reel{margin:20px 0 0}
+.reel video{display:block;width:100%;aspect-ratio:16/9;border-radius:20px;background:#0B0B0F}
+.reel figcaption{margin-top:10px;font-size:13.5px;color:var(--muted)}
