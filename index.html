@@ -285,7 +285,7 @@ dialog button{font:500 14px var(--sans);background:#F2EEE7;color:#121010;border:
 }
 h1 .verb{display:block;font-size:.6em;line-height:1.15;margin:.08em 0 .32em}
 </style>
-<link rel="stylesheet" href="css/home-extras.css?v=1796444421">
+<link rel="stylesheet" href="css/home-extras.css?v=1796492950">
 </head>
 <body>
 <a class="skip" href="#work">Skip to the work</a>
@@ -296,23 +296,22 @@ h1 .verb{display:block;font-size:.6em;line-height:1.15;margin:.08em 0 .32em}
 </div></header>
 
 <main id="top">
-<div class="in">
-  <div class="hero">
-    <div>
-      <span class="exif mono"><b aria-hidden="true"></b>f/1.8 · 1/250s · ISO 400</span>
-      <h1 aria-label="Siddhi researches and designs AI experiences, AI agents, retail AI and dashboards people trust."><span class="name" aria-hidden="true">Siddhi</span><span aria-hidden="true"><span class="verb">researches and designs</span> <span class="af lock" id="af" data-cur="Refocus"><s></s><s></s><s></s><s></s><span class="w" id="afw">AI experiences</span><small id="afs">AF · LOCKED</small></span><br>people <em class="hl">trust.</em></span></h1>
-      <p class="lede">I’ve designed marketing websites, B2B SaaS products and CRM operational dashboards for a retailer. Most recently, I worked in UX research at the University of Michigan-Dearborn.</p>
-      <div class="cta"><a class="btn dark" href="#work">See the work ↓</a><a class="link" href="#path">or read my path →</a></div>
+<section class="bh" id="intro" aria-labelledby="bh-name">
+  <div class="bh-stage">
+    <picture class="bh-bg" aria-hidden="true"><source type="image/webp" srcset="assets/home/bridge-900.webp 900w, assets/home/bridge.webp 1536w" sizes="100vw"><img src="assets/home/bridge.jpg" alt="" fetchpriority="high" decoding="async"></picture>
+    <div class="bh-scrim" aria-hidden="true"></div>
+    <div class="bh-copy in">
+      <h1 id="bh-name" class="bh-name">Siddhi Manche</h1>
+      <p class="bh-l bh-l1">UX designer and researcher.</p>
+      <div class="bh-cols">
+        <div class="bh-l bh-l2"><h2 class="bh-k mono">What I&rsquo;ve done</h2><ul><li>Marketing websites for B2B and B2C brands</li><li>CRM dashboards for B2B teams</li><li>UX research for EdTech</li></ul></div>
+        <div class="bh-l bh-l3"><h2 class="bh-k mono">Interested in now</h2><ul><li>Retail</li><li>Finance</li><li>E-commerce</li></ul></div>
+      </div>
+      <a class="bh-more" href="#path">Scroll for my path<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 4v15m0 0-6-6m6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
-    <figure class="vf me-vf" id="heroTile" data-cur="Hi">
-      <img src="assets/home/me.jpg" alt="Siddhi Manche, smiling, in glasses and a cream sweater" fetchpriority="high">
-      <span class="c c1"></span><span class="c c2"></span><span class="c c3"></span><span class="c c4"></span>
-      <span class="hud mono" aria-hidden="true"><span class="rec">REC</span><span>PORTRAIT · 1×</span></span>
-      <span class="hud b mono" aria-hidden="true"><span>SIDDHI MANCHE · PRODUCT DESIGNER</span><span>AF</span></span>
-    </figure>
+    <span class="bh-hint mono" aria-hidden="true">Scroll</span>
   </div>
-  <div class="status mono"><span class="on">Open to AI product design and UX research roles</span><span>Scroll for the work ↓</span></div>
-</div>
+</section>
 
 <section id="path"><div class="in">
   <div class="sh rv">
@@ -475,14 +474,7 @@ try{var saved=localStorage.getItem('sm-motion');if(saved)motionOn=saved==='on'}c
 var mBtn=document.getElementById('motion');
 function applyMotion(){root.classList.toggle('anim',motionOn);mBtn.setAttribute('aria-pressed',motionOn);
   if(motionOn){startRoll()}else{stopRoll();document.querySelectorAll('.rv').forEach(function(e){e.classList.add('on')})}}
-/* ---------- Hero: the focus box re-focuses on a new word, then locks ---------- */
-var af=document.getElementById('af'),afw=document.getElementById('afw'),afs=document.getElementById('afs');
-var words=['AI experiences','AI agents','retail AI','dashboards'],wi=0,rollT=null;
-function refocus(){af.classList.remove('lock');af.classList.add('blur');afs.textContent='AF · SEARCHING';
-  setTimeout(function(){wi=(wi+1)%words.length;afw.textContent=words[wi];af.classList.remove('blur');void af.offsetWidth;af.classList.add('lock');afs.textContent='AF · LOCKED';sfx('focus')},420)}
-function startRoll(){stopRoll();rollT=setInterval(function(){if(!document.hidden)refocus()},3200)}
-function stopRoll(){clearInterval(rollT);rollT=null}
-af.addEventListener('click',function(){refocus();if(motionOn)startRoll()});
+function startRoll(){}function stopRoll(){}
 applyMotion();
 window.SM={sfx:sfx,motion:function(){return motionOn}};
 mBtn.addEventListener('click',function(){motionOn=!motionOn;try{localStorage.setItem('sm-motion',motionOn?'on':'off')}catch(e){}applyMotion()});
@@ -549,6 +541,6 @@ function copy(){var done=function(){copied.hidden=false;setTimeout(function(){co
 document.getElementById('mail').addEventListener('click',copy);document.getElementById('copy').addEventListener('click',copy);
 })();
 </script>
-<script src="js/home-extras.js?v=1796444421" defer></script>
+<script src="js/home-extras.js?v=1796492950" defer></script>
 </body>
 </html>
