@@ -28,7 +28,7 @@
     var x0 = Math.min(0, Math.max(W - w, W / 2 - CX * s));
     /* where the horizon should end up: below the words, above the bottom button */
     var hd = rel(head), d = rel(done), n = rel(next);
-    var want = Math.max(H * .55, hd.b + Math.max(d.h, n.h) + (phone ? 36 : 48));
+    var want = Math.max(H * .55, hd.b + Math.max(d.h, n.h) + (phone ? 40 : 84));
     want = Math.min(want, H - 110);
     var yEnd = Math.min(0, Math.max(H - h, want - HZ * s));
     var y = yEnd * ease(cl(p, 0, .4));

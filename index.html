@@ -285,7 +285,7 @@ dialog button{font:500 14px var(--sans);background:#F2EEE7;color:#121010;border:
 }
 h1 .verb{display:block;font-size:.6em;line-height:1.15;margin:.08em 0 .32em}
 </style>
-<link rel="stylesheet" href="css/hero-bridge.css?v=1796501541">
+<link rel="stylesheet" href="css/hero-bridge.css?v=1796501991">
 <link rel="stylesheet" href="css/home-extras.css?v=1796500333">
 </head>
 <body>
@@ -301,6 +301,7 @@ h1 .verb{display:block;font-size:.6em;line-height:1.15;margin:.08em 0 .32em}
   <div class="bh-stage">
     <div class="bh-img" aria-hidden="true"><picture><source type="image/webp" srcset="assets/home/bridge-900.webp 900w, assets/home/bridge.webp 1536w" sizes="(max-width:820px) 900px, 1536px"><img src="assets/home/bridge.jpg" alt="" width="1536" height="2048" fetchpriority="high" decoding="async"></picture></div>
     <div class="bh-scrim" aria-hidden="true"></div>
+    <div class="bh-gold" aria-hidden="true"></div>
     <svg class="bh-svg" aria-hidden="true">
       <polyline class="bh-arc0"/><polyline class="bh-arc1" pathLength="1"/>
       <path class="bh-lead bh-lead-a" pathLength="1"/><path class="bh-lead bh-lead-b" pathLength="1"/>
@@ -314,11 +315,13 @@ h1 .verb{display:block;font-size:.6em;line-height:1.15;margin:.08em 0 .32em}
       </div>
       <div class="bh-bank bh-done">
         <h2 class="bh-k mono bh-i" style="--s:.18">Where I&rsquo;ve been</h2>
-        <p class="bh-story"><span class="bh-i" style="--s:.2">I started out building marketing websites for a B2B label maker.</span> <span class="bh-i" style="--s:.25">At JaiHind, a 10-store retailer, I helped design the CRM their staff use every day, shaped by talking with 22+ of them.</span> <span class="bh-i" style="--s:.31">Most recently, I researched how AI belongs in the university classroom at UM-Dearborn.</span></p>
+        <p class="bh-story"><span class="bh-i" style="--s:.2">I started out building <a class="bh-a" href="work/omkar.html" data-pv="assets/path/omkar-site.webp|assets/path/omkar-form.webp">marketing websites for a B2B label maker</a>.</span> <span class="bh-i" style="--s:.25">At JaiHind, a 10-store retailer, I helped design <a class="bh-a" href="work/jaihind.html" data-pv="assets/path/jaihind-crm.webp|assets/path/jaihind-site.webp">the CRM their staff use every day</a>, shaped by talking with 22+ of them.</span> <span class="bh-i" style="--s:.31">Most recently, I researched how AI belongs in the university classroom at <a class="bh-a" href="#path">UM-Dearborn</a>.</span></p>
+        <p class="bh-proof bh-i" style="--s:.35"><span><b>4</b> years</span><span><b>3</b> industries</span></p>
       </div>
       <div class="bh-bank bh-next">
         <h2 class="bh-k mono bh-i" style="--s:.7">Where I&rsquo;m headed</h2>
-        <p class="bh-story"><span class="bh-i" style="--s:.73">Now I want to design <b class="bh-ai">AI experiences</b> people can trust,</span> <span class="bh-i" style="--s:.79">in retail, finance and e-commerce, where one wrong answer costs someone real money.</span></p>
+        <p class="bh-story"><span class="bh-i" style="--s:.73">Now I want to design <a class="bh-a bh-ai" href="#work" data-pv="assets/reels/fitcheck-card.jpg|assets/reels/rewards-card.jpg">AI experiences</a> people can trust,</span> <span class="bh-i" style="--s:.79">in retail, finance and e-commerce, where one wrong answer costs someone real money.</span></p>
+        <p class="bh-proof bh-i" style="--s:.84"><span><b>2</b> AI concepts</span><span><b>1</b> AI tool in progress</span></p>
       </div>
       <a class="bh-more bh-i" style="--s:.88" href="#path">Scroll for my path<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 4v15m0 0-6-6m6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
@@ -539,7 +542,7 @@ document.querySelectorAll('.reelcard').forEach(function(card){var v=card.querySe
 /* ---------- Path: two screens follow the cursor over a role ---------- */
 (function(){var pv=document.getElementById('pv');if(!pv||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;var im=pv.querySelectorAll('img'),x=0,y=0,tx=0,ty=0,raf=0;
 function loop(){x+=(tx-x)*.18;y+=(ty-y)*.18;pv.style.transform='translate('+x+'px,'+y+'px)';raf=requestAnimationFrame(loop)}
-document.querySelectorAll('.row.haspv').forEach(function(r){var srcs=r.dataset.pv.split('|');
+document.querySelectorAll('[data-pv]').forEach(function(r){var srcs=r.dataset.pv.split('|');
   r.addEventListener('mouseenter',function(e){im[0].src=srcs[0];im[1].src=srcs[1];tx=x=e.clientX+28;ty=y=e.clientY-120;pv.classList.add('on');if(!raf)raf=requestAnimationFrame(loop)});
   r.addEventListener('mousemove',function(e){tx=Math.min(e.clientX+28,innerWidth-380);ty=Math.max(10,Math.min(e.clientY-120,innerHeight-300))});
   r.addEventListener('mouseleave',function(){pv.classList.remove('on');setTimeout(function(){if(!pv.classList.contains('on')){cancelAnimationFrame(raf);raf=0}},300)});
@@ -554,7 +557,7 @@ function copy(){var done=function(){copied.hidden=false;setTimeout(function(){co
 document.getElementById('mail').addEventListener('click',copy);document.getElementById('copy').addEventListener('click',copy);
 })();
 </script>
-<script src="js/hero-bridge.js?v=1796501541" defer></script>
+<script src="js/hero-bridge.js?v=1796501953" defer></script>
 <script src="js/home-extras.js?v=1796500333" defer></script>
 </body>
 </html>
