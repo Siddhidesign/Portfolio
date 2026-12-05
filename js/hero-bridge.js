@@ -28,7 +28,7 @@
     var x0 = Math.min(0, Math.max(W - w, W / 2 - CX * s));
     /* where the horizon should end up: below the words, above the bottom button */
     var hd = rel(head), d = rel(done), n = rel(next);
-    var want = phone ? Math.max(H * .55, n.b + 34) : Math.max(H * .55, hd.b + Math.max(d.h, n.h) + 48);
+    var want = Math.max(H * .55, hd.b + Math.max(d.h, n.h) + (phone ? 36 : 48));
     want = Math.min(want, H - 110);
     var yEnd = Math.min(0, Math.max(H - h, want - HZ * s));
     var y = yEnd * ease(cl(p, 0, .4));
@@ -49,13 +49,8 @@
     fa.setAttribute('cx', A[0]); fa.setAttribute('cy', A[1]); fb.setAttribute('cx', B[0]); fb.setAttribute('cy', B[1]);
     /* leader lines: from under each list to its end of the bridge */
     d = rel(done); n = rel(next);
-    if (phone) {
-      la.setAttribute('d', 'M' + (d.l - 8) + ',' + (d.t + 4) + 'V' + A[1]);
-      lb.setAttribute('d', 'M' + n.l + ',' + (n.b + 8) + 'H' + B[0] + 'V' + B[1]);
-    } else {
-      la.setAttribute('d', 'M' + d.l + ',' + (d.b + 10) + 'H' + A[0] + 'V' + A[1]);
-      lb.setAttribute('d', 'M' + n.r + ',' + (n.b + 10) + 'H' + B[0] + 'V' + B[1]);
-    }
+    la.setAttribute('d', 'M' + d.l + ',' + (d.b + 10) + 'H' + Math.max(A[0], d.l + 24) + 'V' + A[1]);
+    lb.setAttribute('d', 'M' + n.r + ',' + (n.b + 10) + 'H' + Math.min(B[0], n.r - 24) + 'V' + B[1]);
     var a1 = cl(p, .3, .38), b1 = cl(p, .66, .72);
     la.style.strokeDashoffset = 1 - a1; lb.style.strokeDashoffset = 1 - b1;
     fa.style.opacity = a1 >= 1 ? 1 : 0; fb.style.opacity = b1 >= 1 ? 1 : 0;
