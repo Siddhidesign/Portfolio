@@ -83,9 +83,3 @@
     if(instant){p.classList.add('pinned');return}
     setTimeout(function(){p.classList.add('pinned');setTimeout(function(){SM.sfx('pin')},420)},k*260)})},.25);
 })();
-
-/* Bridge hero: write scroll progress (0 to 1) into --p; CSS does the rest */
-(function(){var bh=document.getElementById('intro');if(!bh)return;var raf=0;
-function upd(){raf=0;var r=bh.getBoundingClientRect(),span=r.height-(innerHeight-64);var p=span>0?Math.min(1,Math.max(0,-r.top/span)):1;bh.style.setProperty('--p',p.toFixed(4))}
-function q(){if(!raf)raf=requestAnimationFrame(upd)}
-addEventListener('scroll',q,{passive:true});addEventListener('resize',q);upd();})();

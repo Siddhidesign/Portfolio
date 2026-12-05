@@ -1,0 +1,56 @@
+/* Bridge hero: past work on one bank, next on the other, the arch lights up between them as you scroll.
+   Without JS: a plain full-screen photo with all text stacked. With JS (.bh-js): photo, arch and labels are laid out by hero-bridge.js. */
+.bh{--p:1;--nk:1;position:relative;padding-block:0}
+.bh-stage{position:relative;height:calc(100svh - 64px);min-height:560px;overflow:hidden;color:#fff;isolation:isolate;background:#2b5fa6}
+.bh-img{position:absolute;inset:0;transform-origin:0 0}
+.bh-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.bh-js .bh-img{inset:auto;left:0;top:0}
+.bh-js .bh-img img{object-fit:fill}
+.bh-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,22,48,.42) 0%,rgba(6,22,48,.3) 50%,rgba(6,22,48,.12) 70%,rgba(6,22,48,.45) 100%)}
+.bh-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;display:none}
+.bh-js .bh-svg{display:block}
+.bh-arc0{fill:none;stroke:rgba(255,255,255,.0)}
+.bh-arc1{fill:none;stroke:#FFD27A;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--t,1));filter:drop-shadow(0 0 6px rgba(255,200,110,.8))}
+.bh-lead{fill:none;stroke:#fff;stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:1;opacity:.85}
+.bh-foot{fill:#FFD27A;stroke:#fff;stroke-width:2;opacity:0}
+.bh-walk{fill:#fff;stroke:#FFD27A;stroke-width:3;opacity:0}
+
+.bh-copy{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;gap:22px;padding-block:clamp(36px,8vh,96px) 28px}
+.bh-name{font:700 calc(clamp(52px,11.5vw,172px) * var(--nk))/.92 var(--sans);letter-spacing:-.045em;margin:0 0 12px;text-shadow:0 2px 30px rgba(6,22,48,.35)}
+.bh-role{font:500 clamp(20px,2.6vw,36px)/1.25 var(--sans);letter-spacing:-.01em;margin:0;text-shadow:0 1px 14px rgba(6,22,48,.55)}
+.bh-k{font-size:12px;margin:0 0 10px;color:#fff;letter-spacing:.12em}
+.bh-bank ul{list-style:none;margin:0;padding:0}
+.bh-bank li{font:500 clamp(17px,1.7vw,24px)/1.3 var(--sans);margin:0 0 6px}
+.bh-bank li,.bh-k{text-shadow:0 1px 3px rgba(6,22,48,.75),0 2px 18px rgba(6,22,48,.6)}
+.bh-ai{font-size:clamp(22px,2.4vw,34px)!important;color:#FFE3A8}
+.bh-more{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:10px 18px 10px 20px;border-radius:999px;background:rgba(6,22,48,.35);border:1px solid rgba(255,255,255,.6);color:#fff;text-decoration:none;font:500 15px var(--sans);backdrop-filter:blur(6px)}
+.bh-more:hover{background:rgba(6,22,48,.5)}
+.bh-more:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.bh-hint{display:none}
+
+/* JS layout: banks pinned above the horizon, one on each side */
+@media (min-width:821px){
+  .bh-js .bh-bank{position:absolute;bottom:calc(100% - var(--hz,60%) + 22px);max-width:36%}
+  .bh-js .bh-done{left:max(20px,calc((100% - 1200px) / 2 + 20px))}
+  .bh-js .bh-next{right:max(20px,calc((100% - 1200px) / 2 + 20px));text-align:right}
+  .bh-js .bh-more{position:absolute;bottom:28px;left:max(20px,calc((100% - 1200px) / 2 + 20px))}
+}
+@media (max-width:820px){
+  .bh-copy{gap:16px;padding-block:28px 24px}
+  .bh-bank li{font-size:17px;margin-bottom:3px}
+  .bh-ai{font-size:21px!important}
+}
+
+/* Scroll-driven: the section grows tall and the stage sticks */
+.anim .bh{height:320vh}
+.anim .bh-stage{position:sticky;top:64px}
+.anim .bh-name{animation:bh-in 1s cubic-bezier(.2,.7,.2,1) .15s both}
+.anim .bh-i{--a:clamp(0,(var(--p) - var(--s)) * 12,1);opacity:var(--a);translate:0 calc((1 - var(--a)) * 20px);filter:blur(calc((1 - var(--a)) * 5px))}
+.anim .bh-more svg{animation:bh-bob 1.6s ease-in-out infinite}
+.anim .bh-hint{display:flex;flex-direction:column;align-items:center;gap:8px;position:absolute;left:50%;bottom:28px;translate:-50% 0;z-index:1;color:#fff;font-size:12px;opacity:clamp(0,1 - var(--p) * 12,1)}
+.anim .bh-hint:after{content:"";width:1px;height:40px;background:#fff;animation:bh-line 1.6s ease-in-out infinite}
+@media (max-width:820px){.anim .bh{height:270vh}}
+@keyframes bh-in{from{opacity:0;translate:0 40px;filter:blur(10px)}to{opacity:1;filter:blur(0)}}
+@keyframes bh-bob{50%{transform:translateY(4px)}}
+@keyframes bh-line{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media (prefers-reduced-motion:reduce){.anim .bh-name,.anim .bh-more svg,.anim .bh-hint:after{animation:none}}
