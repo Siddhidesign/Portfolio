@@ -168,3 +168,8 @@
 
 /* Accessibility fixes, Dec 2026 */
 @media (max-width:360px){.ctrls{gap:4px}.ctrls .motion{font-size:0;gap:0;padding:6px}.ctrls .motion i{margin:0}}
+
+/* WAVE: nothing under 12px */
+.print .cap{font-size:12px}
+.case .screen .brief dt{font-size:12px}
+.tagtry,#copied,.hero small,.af small{font-size:12px!important}
