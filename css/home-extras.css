@@ -214,3 +214,10 @@
 .bh-scrim{background:linear-gradient(180deg,rgba(6,22,48,.45) 0%,rgba(6,22,48,.38) 55%,rgba(6,22,48,.2) 72%,rgba(6,22,48,.5) 100%)}
 .anim .bh-bg img{object-position:50% calc(4% + var(--p) * 40%)}
 .bh-cols li,.bh-k{text-shadow:0 1px 3px rgba(6,22,48,.7),0 2px 18px rgba(6,22,48,.55)}
+.anim .bh-cols .bh-l{opacity:1;translate:none;filter:none}
+.anim .bh-i{--a:clamp(0,(var(--p) - var(--s)) * 9,1);opacity:var(--a);translate:0 calc((1 - var(--a)) * 22px);filter:blur(calc((1 - var(--a)) * 5px))}
+.anim .bh-cols .bh-l{border-top-color:rgba(255,255,255,calc(.5 * clamp(0,(var(--p) - .12) * 9,1)))}
+.anim .bh-more{--s:.66}
+.bh-ai{font-size:clamp(22px,2.6vw,34px)!important}
+.bh-ai:after{content:"";display:block;width:2.2em;height:2px;margin-top:4px;background:#fff;transform-origin:left;transform:scaleX(var(--a,1))}
+.bh-l1{max-width:none}
