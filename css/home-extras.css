@@ -165,3 +165,6 @@
 .nextrow p.mid{text-align:center;margin:0}.nextrow p.mid .casebtn{margin-top:0}
 @media (max-width:960px){.nextrow p.mid{text-align:left}}
 .row p:not(.mid) .casebtn{display:flex;width:max-content;margin-top:12px}
+
+/* Accessibility fixes, Dec 2026 */
+@media (max-width:360px){.ctrls{gap:4px}.ctrls .motion{font-size:0;gap:0;padding:6px}.ctrls .motion i{margin:0}}
