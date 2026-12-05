@@ -54,3 +54,13 @@
 @keyframes bh-bob{50%{transform:translateY(4px)}}
 @keyframes bh-line{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 @media (prefers-reduced-motion:reduce){.anim .bh-name,.anim .bh-more svg,.anim .bh-hint:after{animation:none}}
+
+/* First-person story copy */
+.bh-hi{display:block;font:italic 400 .34em/1.1 var(--serif);letter-spacing:0;margin-bottom:.06em}
+.bh-name{line-height:.95}
+.bh-role{max-width:34ch}
+.bh-story{font:400 clamp(16px,1.4vw,21px)/1.5 var(--sans);margin:0;text-shadow:0 1px 3px rgba(6,22,48,.75),0 2px 18px rgba(6,22,48,.6)}
+.bh-story .bh-i{display:inline}
+.bh-ai{font:inherit;font-weight:600;color:#FFE3A8;font-size:inherit!important}
+@media (min-width:821px){.bh-js .bh-bank{max-width:min(40%,470px)}.bh-js .bh-next{max-width:min(34%,400px)}}
+@media (max-width:820px){.bh-story{font-size:15.5px;line-height:1.45}.bh-role{font-size:18px}}
