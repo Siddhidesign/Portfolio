@@ -6,6 +6,110 @@ Tags: [Certain] checked directly, [Likely] strong evidence, [Guessing] judgment 
 
 ---
 
+## 2026-12-07 (week 5)
+
+### The uncomfortable truth first
+
+The hero changed 11 times in one day and none of the five open items closed. Since the 12-04 review there are 21 commits on `main` (PRs #51 to #71). Eleven of them (#61 to #69, all on 12-05) rebuilt the hero around a full-screen bridge photo, including one revert (`5d7d264`). [Certain] The resume is still a 404, JaiHind is still not in Selected work, both AI cases still say "not tested yet", Research Lens still says "Building, deploying next", and `build.py` still holds the retracted JaiHind numbers. [Certain]
+
+Second truth: the new hero quietly moved her away from her own target. "Where I'm headed" now reads "AI experiences people can trust, in retail, finance and e-commerce, where one wrong answer costs someone real money." [Certain] The words "B2B", "workflow" and "tools" appear in the hero only as history ("marketing websites for a B2B label maker"). [Certain] A hiring manager for a B2B workflow or ops-tool role reads this as a consumer AI designer. [Likely] Either the target changed (fine, but then the review brief should change too) or the hero is off-message. Ask her which.
+
+Third truth: the first thing a visitor sees is a photo of a bridge, and the first project is an untested concept. At 1440 px and 390 px the whole first screen is the photo with text over it; the first case card is about two screens down, and it is Fit Check ("CONCEPT ... Not tested yet"). [Certain] In the UXfolio survey of 100+ hiring decision-makers (27 Nov 2026), about a third simply open the first project, 73% open the one closest to the role, and 35% stop reading when a portfolio leans on heavy scroll effects. [Certain that the survey says this] The bridge hero is scroll-driven ("the real arch lights up between them on scroll", `254d663`). [Certain] Whether it counts as "heavy" is a judgment call; it is not heavy at reduced motion. [Guessing]
+
+### What changed since last review (2026-12-04)
+
+21 commits on `main`. Live home page matches `main` byte for byte. [Certain]
+
+- Accessibility pass: 320 px reflow, back-link target size, unique case link names, JaiHind heading order fixed, captions (`.vtt`) on every reel, no text under 12 px (`3b4bf93`, `6dc5439`, 12-04). [Certain]
+- Path section: month and year on every role, FindMe row describes content and design-system work, JaiHind row has a "Read the case study" button, "Next" row added then removed (`a121656` to `881c4f6`, 12-04).
+- Hero rebuilt as a full-screen bridge photo: "Hi, I'm Siddhi. I design and research AI products, starting with the people who'll use them", past work on the left bank, "where I'm headed" on the right, arch lights on scroll; a clickable-story-with-proof-numbers version was added and reverted the same day (`8a8980d` to `953046e`, 12-05). Camera cursor retired. New bridge colour theme.
+- About: selfie replaces the river photo (`f6bda4c`).
+- Fit Check: Kroger added as a fifth retailer. She recorded Kroger's live AI assistant on 7 Dec on "Plan 4 weeknight dinners for 2 under $60, one of them vegetarian"; it asked nothing, planned four vegetarian dinners and hid doubled quantities. The redesign reads the task back first and shows every item and quantity before the cart (`85dda0b`). [Certain] This is the first concrete, dated example on the site of her checking an AI's output against the user's intent. Good work.
+
+### Status of earlier suggestions
+
+| # | Suggestion (first raised) | Status | Evidence |
+|---|---|---|---|
+| 1 | Resume aligned with corrected JaiHind facts, published, linked (11-13) | Still open, week 5, ESCALATED: last call | `resume.pdf` not in repo; live URL 404 today; About, canvas and anchor pages still request it |
+| C | Test one AI concept with 5 people (11-30) | Still open, week 3, ESCALATED | Fit Check and Rewards cards still "not tested yet". Money Anchor (`work/anchor.html`) still unlinked. Kroger audit (`85dda0b`) tests a retailer's AI, not her design with people |
+| F | JaiHind back in Selected work, first (12-04) | Partly done | Hero now names the JaiHind CRM and "22+ of them"; Path row has a case button (`e40a326`). Still not one of the three Selected work cards, and not first |
+| 2+4 | Real AI-checking example; ship or relabel Research Lens (11-13) | Partly done, week 5, ESCALATED | First half done well by the Kroger audit in Fit Check (`85dda0b`). Second half untouched: `work/research-lens.html` still "Building, deploying next", timeline "Nov 2026" |
+| E | Delete or update stale `build.py` / README / `sidi.js` (11-30) | Still open, week 3, ESCALATED | `site-src/v5/build.py` and `site-src/v3/content.py` still contain "35+ contextual inquiries", "27% fewer employee errors", "2-3 → 7-8 orders"; last touched 11-29. `site/api/sidi.js` still says "(part-time)" |
+| x1 | JaiHind heading-level skip | Done | `3b4bf93`; axe clean |
+| x2 | Rewards: say how many friends were interviewed | Still open | Still "friends who shop with rewards cards", no count |
+| x3 | Pause home restyling until items 1 to 3 are done | Not followed | 11 hero commits on 12-05 |
+| x4 | Delete `obm-review-fixes` branch | Still open | Still on remote; there are now about 75 remote branches |
+
+### Site check (2026-12-07)
+
+- Accessibility: axe-core 4.10.2 (WCAG 2 A/AA, 2.1 AA, best practice), reduced motion, after full scroll: 0 violations on all 13 pages tested (home, About, 11 work pages). [Certain] axe cannot measure text contrast over the bridge photo; the text has a shadow and looked readable in screenshots at both widths. [Guessing]
+- Speed and weight (served locally from `main`, identical to live): every page loads in under 0.5 s; home 1.34 MB at 1440 px, heaviest case is EV at 1.39 MB, Fit Check down to 1.11 MB. [Certain] Not a problem.
+- Mobile (390 px): no horizontal scroll on any page. [Certain] The hero splits into two narrow text columns (about 170 px each) over the photo, about 8 words a line. Readable but cramped. [Certain that it splits; Guessing that it hurts]
+- Links: only failure is `resume.pdf` (404 on About, canvas, anchor). [Certain]
+- Facts checked: "Americans lose an estimated $500M in card rewards a year (CFPB)" is real; the CFPB's 2023 card market report says consumers "forfeit about $500 million in rewards each year" ([CFPB Circular 2024-07, note 5](https://www.consumerfinance.gov/compliance/circulars/consumer-financial-protection-circular-2024-07-design-marketing-and-administration-of-credit-card-rewards-programs/)). [Certain] But forfeited rewards (expired, lost on closure) are not the same as money missed by not stacking apps, which is what Rewards fixes. [Likely] Fit Check's "54% of AI shoppers double-check everything" is credited only to "2026 shopper survey", with no name or link. [Certain]
+
+### Top improvements, ranked by impact on getting interviews
+
+**1. Put JaiHind first in Selected work and let the work start on the first screen. (Small. No new info needed.)**
+What: make JaiHind the first card ("Shipped. Bulk-order CRM, order to cash, used by 22+ staff in 2 stores. I owned 15 edge cases."), with one real edge-case screen as the visual. Then shrink the bridge hero so the top of that card shows on the first screen at 1440 px, or add one "Selected work" line with the three case names right under the "Hi, I'm Siddhi" line.
+Why: a third of reviewers open the first project, 73% open the one closest to the role ([UXfolio, 27 Nov 2026](https://blog.uxfol.io/how-hiring-managers-review-ux-portfolios/)). Today the first project is an untested concept two screens down, and her only shipped B2B workflow tool is not a card at all. [Certain] Fin's design hiring post (27 Nov 2026) says B2B teams need to see you are "comfortable with complexity and can think in systems" ([Fin](https://fin.ai/blog/how-we-hire-designers-at-fin)); JaiHind's 7 stages and 15 edge cases are exactly that. [Likely]
+Ask her (optional): Is the JaiHind CRM still in use today? "Still in daily use in 2026" would be a true outcome.
+
+**2. Ship Research Lens this week, or relabel it. (Medium. Needs her.) Week 5, last call.**
+What: if it runs end to end, put a 2 to 3 minute screen recording on the page (synthetic or consented data) that shows one answer with participant-level citations and one "the data can't support this" answer, plus the repo link if it can be public. Change status to "Working, demo below". If it does not run yet, change the status to "In progress" and remove "deploying next" today; after five weeks the promise reads as stale.
+Why: Fin now treats AI fluency as "a baseline expectation" and draws a line between designers who build functional prototypes with tools like Claude Code and those who generate mockups; it says side projects are "strong signal" and it prefers "raw, working files or prototypes over polished decks" ([Fin, 27 Nov 2026](https://fin.ai/blog/how-we-hire-designers-at-fin)). [Certain that Fin says this] A designer who built a working MCP server in TypeScript is that signal, but only if someone can see it run. [Likely] This is now worth more than any home page change.
+Ask her: Does Research Lens answer a question end to end today? Can the repo be public?
+
+**3. Test Rewards or Fit Check with 5 people. (Medium. Needs her.) Week 3, escalated.**
+What: 5 people, one core task each ("find the real price for these AirPods" or "plan 4 dinners for 2 under $60"), record task success and one moment each where they trusted or doubted the assistant. Replace "Not tested yet" with what happened, even if mixed. Rewards' prototype is already clickable, so it is the cheaper one.
+Why: the hero still promises "AI experiences people can trust", and every AI card says untested. [Certain] The Kroger audit shows she can find where an AI misreads intent; a test shows whether her redesign fixes it for people. That is the difference between a concept and evidence. [Likely]
+Ask her: Can you get 5 people through Rewards before 12-14? Was Money Anchor's "6 of 8 trusted" a real study, and why is it off the site?
+
+**4. Decide the resume today. (Small. Needs her.) Week 5, last call: drop next week if unchanged.**
+What: either commit `resume.pdf` to the repo root on `main` (it auto-appears on About, research and canvas, since those pages already link it) and add "Resume" to the home nav, or delete the `fetch("resume.pdf")` checks from About, canvas and research and stop linking it. Before publishing, make sure it says "22+ people", not "35+ contextual inquiries", and has no "7–8 orders a day" or "27% fewer errors".
+Why: five reviews running, 404 every week. [Certain] Recruiters often read on their phones ([UXfolio](https://blog.uxfol.io/how-hiring-managers-review-ux-portfolios/)), where a one-tap resume matters. [Likely] If it is still open on 12-14, I will mark it Dropped (her choice) and stop raising it, because repeating it is not helping.
+Ask her: Do the resume and LinkedIn still carry the old JaiHind numbers?
+
+**5. Settle the positioning in the hero, then freeze the home page. (Small. Needs her.)**
+What: decide whether the target is B2B workflow and ops tools with AI, or consumer AI in retail and finance. If B2B, change "Where I'm headed" to name it (for example "AI that does real work inside the tools teams run on: orders, payments, support"), which also matches the JaiHind case. Then stop changing the home page until items 1 to 3 are done.
+Why: the brief says B2B workflow tools; the hero says retail, finance and e-commerce shoppers. [Certain] Hiring managers sort portfolios by fit in minutes; 65% spend under four minutes on a first look ([UXfolio](https://blog.uxfol.io/how-hiring-managers-review-ux-portfolios/)). [Certain that the survey says this] Eleven hero commits in one day suggests the hero is carrying a decision that has not been made. [Guessing]
+Ask her: Which roles are you applying to this month, B2B tools or consumer AI?
+
+### Smaller fixes (when touching these files)
+
+- Fit Check: name and link the "2026 shopper survey" behind 54% and 78%. [Certain] it has no source.
+- Rewards and home card: say "forfeit about $500M in rewards a year (CFPB 2023)" instead of "lose", or drop it, since the CFPB number is about forfeited rewards, not missed stacking. [Likely]
+- Home card for Fit Check still says "4 retailers" and lists Best Buy, Walmart, Home Depot and Target; the case now has Kroger as the fifth. [Certain]
+- Stale source files (item E, week 3): delete `site-src/v3`, `site-src/v4`, `site-src/v5` or mark them retired in the README, and fix "(part-time)" in `site/api/sidi.js`. [Certain] they still contain retracted numbers. This weekly review's own instructions also still say the site is "built by site-src/v5/build.py"; she may want to update the scheduled task text.
+- Rewards: add how many friends were interviewed.
+- Prune old remote branches (about 75), starting with `obm-review-fixes`.
+
+### Trends that apply to her
+
+1. AI fluency is now a baseline, and building beats mocking. Fin (Intercom's AI agent company), "How we hire designers at Fin", John Moriarty, 27 Nov 2026: "AI fluency ... now it's a baseline expectation"; there is "a meaningful difference between someone using Claude Code (or similar) to build functional prototypes and someone generating mockups"; side projects give "strong signal"; they want designers "comfortable with complexity" who "think in systems". For her: Research Lens (a working MCP server) and JaiHind (systems, edge cases) are her two best answers, and neither is on the first screen. [Fin](https://fin.ai/blog/how-we-hire-designers-at-fin)
+2. Reviewers pick the closest project, skim on phones, and notice AI-written copy. UXfolio, "State of UX Portfolios 2026" (100+ hiring decision-makers, 8 interviews, 27 Nov 2026): 73% open the project closest to the role; 65% spend under four minutes on a first look; 35% stop at heavy animation or scroll effects; 100% have noticed AI use, mostly through "buzzwords without real detail" (68%) and "polished writing with no personal voice" (62%); they advise saying what AI did and what you changed. For her: the Kroger section ("asked for one vegetarian dinner, it planned four") is the kind of specific, personal detail that reads as hers; more of the site should sound like that. [UXfolio](https://blog.uxfol.io/how-hiring-managers-review-ux-portfolios/)
+
+### Status tracker
+
+| # | Suggestion | First raised | Status |
+|---|---|---|---|
+| F | JaiHind first in Selected work; work on first screen | 2026-12-04 | Partly done (in hero and Path, not a card) |
+| 2+4 | Real AI-checking example; ship or relabel Research Lens | 2026-11-13 | Partly done (Kroger audit); Research Lens week 5, last call |
+| C | Test one AI concept with 5 people | 2026-11-30 | Open, week 3, escalated |
+| 1 | Resume: align, publish, link (or remove the dead links) | 2026-11-13 | Open, week 5, last call; Dropped on 12-14 if unchanged |
+| G | Settle positioning (B2B vs consumer AI) in the hero; freeze home page | 2026-12-07 | Open (new) |
+| E | Delete or update stale build.py / README / sidi.js | 2026-11-30 | Open, week 3, moved to smaller fixes |
+| x1 | JaiHind heading order | 2026-12-04 | Done (`3b4bf93`) |
+| A | Honest process images | 2026-11-16 | Done |
+| D | Hero picture matches the words | 2026-11-30 | Done, then replaced by the bridge hero (see G) |
+| B | Contrast; Fit Check weight | 2026-11-16 | Done |
+| s1 | FindMe 28% method | 2026-11-13 | Done (removed) |
+| 3 | Curriculum case | 2026-11-13 | Done (archive) |
+| 5 | Deliberate lead card | 2026-11-13 | Folded into F |
+
+---
+
+
 ## 2026-12-04 (week 4)
 
 ### The uncomfortable truth first
