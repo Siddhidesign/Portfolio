@@ -1,4 +1,4 @@
-/* Bridge design language for the homepage: colors from the hero photo, one gold thread through the page.
+/* Bridge design language for the homepage: colors from the hero photo.
    Sky navy carries text and focus; arch gold is for lines and dots only (it is too light for text on white). */
 :root{--bg:#FFFFFF;--surface:#FFFFFF;--soft:#EEF3F9;--fg:#0E1A2B;--muted:#56657A;--line:#DCE4EE;--accent:#1E4E8C;--hl:#DCE8F7;--gold:#F2B84B;--ink:#0E1A2B;--sky:#1E4E8C;--river:#1F5E66}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1422;--surface:#111D30;--soft:#14223A;--fg:#EEF2F8;--muted:#9AA8BD;--line:#243652;--accent:#8DB8F0;--hl:#1E3A63;--ink:#08101C;color-scheme:dark}}
@@ -28,15 +28,6 @@
 .hello .ring{border-color:color-mix(in srgb,var(--gold) 45%,transparent)}
 .hello .ring:after{border-color:color-mix(in srgb,var(--gold) 30%,transparent)}
 
-/* the gold thread: grows down the left edge as you read, one dot per section */
-#thread{position:fixed;left:max(10px,calc((100vw - 1200px) / 2 - 28px));top:64px;bottom:0;width:2px;z-index:15;pointer-events:none;opacity:0;transition:opacity .4s}
-#thread.on{opacity:1}
-#thread:before{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--gold) 22%,transparent)}
-#thread b{position:absolute;left:0;top:0;width:2px;height:100%;background:var(--gold);transform-origin:top;transform:scaleY(var(--tp,0))}
-#thread i{position:absolute;left:-4px;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2px solid color-mix(in srgb,var(--gold) 45%,transparent);transition:background .3s,border-color .3s}
-#thread i.on{background:var(--gold);border-color:var(--gold)}
-@media (max-width:820px){#thread{left:6px}#thread i{left:-3px;width:8px;height:8px}}
-@media print{#thread{display:none}}
 /* labels on the sky and river cards stay readable (4.5:1) */
 .case:not(.light) .value dt{opacity:.9}
 .case:not(.light) .tagtry{color:rgba(255,255,255,.92)}

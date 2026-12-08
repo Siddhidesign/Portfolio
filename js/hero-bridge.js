@@ -63,23 +63,3 @@
   upd();
 })();
 
-/* Gold thread: after the hero, a line down the left edge fills as you read; each section lights a dot */
-(function () {
-  var th = document.getElementById('thread'), hero = document.getElementById('intro'); if (!th || !hero) return;
-  var secs = [].slice.call(document.querySelectorAll('main > section:not(.bh)')), dots = [], raf = 0;
-  secs.forEach(function () { var d = document.createElement('i'); th.appendChild(d); dots.push(d); });
-  function upd() {
-    raf = 0;
-    var start = hero.offsetTop + hero.offsetHeight - innerHeight * .5, end = document.documentElement.scrollHeight - innerHeight;
-    var y = scrollY, h = th.clientHeight, span = Math.max(1, end - start);
-    th.classList.toggle('on', y > start - innerHeight * .3);
-    th.style.setProperty('--tp', Math.max(0, Math.min(1, (y - start) / span)).toFixed(4));
-    secs.forEach(function (s, k) {
-      var f = Math.max(0, Math.min(1, (s.offsetTop - innerHeight * .5 - start) / span));
-      dots[k].style.top = (f * (h - 10)) + 'px';
-      dots[k].classList.toggle('on', y >= s.offsetTop - innerHeight * .5);
-    });
-  }
-  function q() { if (!raf) raf = requestAnimationFrame(upd); }
-  addEventListener('scroll', q, { passive: true }); addEventListener('resize', q); addEventListener('load', q); upd();
-})();
