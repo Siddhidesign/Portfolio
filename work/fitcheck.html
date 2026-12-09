@@ -12,11 +12,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="../css/case-lite.css?v=1796444421">
+<link rel="stylesheet" href="../css/craft.css?v=1">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body style="--brand:#16296A">
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="in"><a class="back" href="../index.html#work">← <span>All work</span></a><a class="logo" href="../index.html">Siddhi<span>.</span>Manche</a><a class="talk" href="../index.html#contact">Let's talk</a></div></header>
+<header class="pnav-wrap"><nav class="pnav" aria-label="Main" data-base="../" data-case="Fit Check">
+  <div class="pnav-bar">
+    <a class="pnav-logo" href="../index.html" aria-label="Siddhi Manche, home"><span class="full">Siddhi<span>.</span>Manche</span><span class="short" aria-hidden="true">SM</span></a>
+    <span class="pnav-ctx" aria-hidden="true"><b></b><i></i></span>
+    <div class="pnav-links"><span class="pnav-ind" aria-hidden="true"></span><a href="../work.html" class="is-on">Work</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></div>
+    <button class="pnav-menu" type="button" aria-expanded="false"><span>Menu</span><i aria-hidden="true"></i></button>
+  </div>
+</nav></header>
 <main id="main">
 <div class="in">
   <div class="head">
@@ -52,6 +60,18 @@
   <section id="data"><div class="sec"><div class="lbl"><b>04</b><span class="mono">Data check</span></div><div class="body">
     <h2 class="rv">Can real product data back these checks?</h2><p class="rv">Before more polish I checked whether each store's live product pages carry the fields the checks need. Mostly yes. <b>The real risk is data that's missing or contradicts itself</b>, so both became designed states instead of edge cases.</p>
     <div class="tw rv" tabindex="0" role="region" aria-label="Data check table"><table class="tbl"><thead><tr><th scope="col">Store</th><th scope="col">Check</th><th scope="col">On the live page?</th><th scope="col">Design response</th></tr></thead><tbody><tr><td>Best Buy</td><td>TV ports, eARC</td><td>Yes, in the spec table</td><td>Verified</td></tr><tr><td>Walmart</td><td>GPU, RAM, use</td><td>Yes, but a marketplace listing said 256 GB RAM and "Business"</td><td>"Listing contradicts itself" state</td></tr><tr><td>Home Depot</td><td>Wall mount size and weight</td><td>No, not listed for either TV</td><td>"Can't verify" with a next step</td></tr><tr><td>Target</td><td>Age range</td><td>Yes, "Suggested age"</td><td>Verified, rider height can't be</td></tr><tr><td>Kroger</td><td>Vegetarian</td><td>No tag, but ingredients are listed</td><td>Reads the ingredients</td></tr></tbody></table></div>
+  </div></div></section>
+
+  <section id="sketches" class="slot-sec" hidden data-label="Rough to real"><div class="sec"><div class="lbl"><b>+</b><span class="mono">Rough to real</span></div><div class="body">
+    <h2 class="rv">From rough to real</h2>
+    <div class="procs">
+      <!-- SLOT: add a rough visual here, then remove "slot" and "hidden" and fill in the text. Preview empty slots with ?slots -->
+      <div class="proc slot" hidden><figure>Rough visual goes here<br>First chat box sketches, and the move to a task flow</figure>
+        <div class="txt"><span class="k mono">Rough</span><h3>First chat box sketches, and the move to a task flow</h3><p>One or two lines on what this sketch tried, and what changed after it.</p><div class="became"><span>What it became</span>The decision or screen it turned into.</div></div></div>
+      <!-- SLOT: add a rough visual here, then remove "slot" and "hidden" and fill in the text. Preview empty slots with ?slots -->
+      <div class="proc slot" hidden><figure>Rough visual goes here<br>The checked picks card, before the hierarchy pass</figure>
+        <div class="txt"><span class="k mono">Rough</span><h3>The checked picks card, before the hierarchy pass</h3><p>One or two lines on what this sketch tried, and what changed after it.</p><div class="became"><span>What it became</span>The decision or screen it turned into.</div></div></div>
+    </div>
   </div></div></section>
 
   <section id="decisions"><div class="sec"><div class="lbl"><b>05</b><span class="mono">Key decisions</span></div><div class="body">
@@ -101,5 +121,6 @@
 <footer><div class="in">Designed and built by Siddhi Manche, with an AI coding assistant.</div></footer>
 <dialog id="lb" aria-label="Screen, full size"><img alt=""><div class="bar"><span class="cap"></span><button type="button" class="x">Close</button></div></dialog>
 <script src="../js/case-lite.js?v=1796444421" defer></script>
+<script src="../js/craft.js?v=1" defer></script>
 </body>
 </html>

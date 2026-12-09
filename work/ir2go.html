@@ -12,11 +12,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="../css/case-lite.css?v=1796444421">
+<link rel="stylesheet" href="../css/craft.css?v=1">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body style="--brand:#2B3D5C">
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="in"><a class="back" href="../index.html#work">← <span>All work</span></a><a class="logo" href="../index.html">Siddhi<span>.</span>Manche</a><a class="talk" href="../index.html#contact">Let's talk</a></div></header>
+<header class="pnav-wrap"><nav class="pnav" aria-label="Main" data-base="../" data-case="IRS2Go">
+  <div class="pnav-bar">
+    <a class="pnav-logo" href="../index.html" aria-label="Siddhi Manche, home"><span class="full">Siddhi<span>.</span>Manche</span><span class="short" aria-hidden="true">SM</span></a>
+    <span class="pnav-ctx" aria-hidden="true"><b></b><i></i></span>
+    <div class="pnav-links"><span class="pnav-ind" aria-hidden="true"></span><a href="../work.html" class="is-on">Work</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></div>
+    <button class="pnav-menu" type="button" aria-expanded="false"><span>Menu</span><i aria-hidden="true"></i></button>
+  </div>
+</nav></header>
 <main id="main">
 <div class="in">
   <div class="head">
@@ -40,7 +48,17 @@
     <ul class="finds"><li class="rv"><span>1</span><div><p>Tax Year looked like a text box but was a list, and the refund amount had to match to the cent, with no example.</p><small>Task analysis</small></div></li><li class="rv"><span>2</span><div><p>Many people quit at the login screen. They wouldn&#x27;t log in just to check a refund.</p><small>Usability testing</small></div></li><li class="rv"><span>3</span><div><p>Payments sent people out to the website, and some still couldn&#x27;t pay.</p><small>Reviews and task analysis</small></div></li></ul>
   </div></div></section>
 
-  <section id="decisions"><div class="sec"><div class="lbl"><b>03</b><span class="mono">Key decisions</span></div><div class="body">
+  <section id="sketches" data-label="Rough to real"><div class="sec"><div class="lbl"><b>03</b><span class="mono">Rough to real</span></div><div class="body">
+    <h2 class="rv">Three stories, then the new flow in pencil</h2>
+    <div class="procs">
+      <div class="proc rv"><figure><button type="button" data-zoom aria-label="Enlarge: Storyboards of three users: checking a refund status, searching for tax help, and paying a tax amount"><img src="../assets/irs2go/ideation-1.png" alt="Storyboards of three users: checking a refund status, searching for tax help, and paying a tax amount" loading="lazy" decoding="async"></button><figcaption>Storyboards, 3 people</figcaption></figure>
+        <div class="txt"><span class="k mono">Storyboard</span><h3>Drew three people before touching a screen</h3><p>Someone checking their refund, a senior looking for free tax help, and someone paying what they owe. Each storyboard follows one task from the first tap to the end.</p><div class="became"><span>What it became</span>These three tasks became the three flows I rebuilt: <b>refund, payment and tax help</b>.</div></div></div>
+      <div class="proc rv"><figure><button type="button" data-zoom aria-label="Enlarge: Seven lo-fi sketches: welcome, refund status form, refund tracker, choose how to pay, processors side by side, tax help, find free tax prep"><img src="../assets/irs2go/irs2go-sketches-flow.webp" alt="Seven lo-fi sketches: welcome, refund status form, refund tracker, choose how to pay, processors side by side, tax help, find free tax prep" loading="lazy" decoding="async"></button><figcaption>Lo-fi sketches, 7 screens</figcaption></figure>
+        <div class="txt"><span class="k mono">Sketch</span><h3>Sketched the new flow, screen by screen</h3><p>Welcome, refund status form, refund tracker, choose how to pay, processors side by side, tax help, and finding free tax prep nearby.</p><div class="became"><span>What it became</span><b>Skip</b> on the welcome screen became Decision 01, explore as a guest. <b>Processors side by side</b> became Decision 03, pay inside the app.</div></div></div>
+    </div>
+  </div></div></section>
+
+  <section id="decisions"><div class="sec"><div class="lbl"><b>04</b><span class="mono">Key decisions</span></div><div class="body">
     <h2 class="rv">Three decisions that changed the product</h2>
     <div class="dec rv"><span class="mono k">Decision 01</span><h3>Explore as a guest, no account to check a refund</h3>
 <div class="why"><div class="y"><span class="mono">Why</span>People quit at the login screen. &quot;Explore without signing in&quot; became the main button on the home screen.</div><div class="n"><span class="mono">Instead of</span>Log in first, like the old app.</div></div>
@@ -51,7 +69,7 @@
 <figure class="rv"><button type="button" data-zoom aria-label="Enlarge: Payment screen comparing fees by card type"><img src="../assets/v2/ir2go-pay.webp" alt="Payment screen comparing fees by card type" loading="lazy" decoding="async"></button><figcaption>Payment screen comparing fees by card type</figcaption></figure><div class="out">No trips out to the website</div></div>
   </div></div></section>
 
-  <section id="result"><div class="sec"><div class="lbl"><b>04</b><span class="mono">The result</span></div><div class="body">
+  <section id="result"><div class="sec"><div class="lbl"><b>05</b><span class="mono">The result</span></div><div class="body">
     <h2 class="rv">Before and after</h2>
     <div class="tw rv"><table class="tbl"><thead><tr><th scope="col">Measure</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr><td>Usability score (SUS)</td><td>31.3</td><td>78.25</td></tr><tr><td>Screens passing WCAG 2.1 AA</td><td>None</td><td>All</td></tr><tr><td>Account needed to check a refund</td><td>Yes</td><td>No</td></tr><tr><td>Steps to check a refund</td><td>11</td><td>7</td></tr></tbody></table></div>
     <div class="note rv"><span class="mono">What I learned</span>Guests first isn&#x27;t a shortcut. It&#x27;s how people reach the answer.</div>
@@ -67,5 +85,6 @@
 <footer><div class="in">Designed and built by Siddhi Manche, with an AI coding assistant.</div></footer>
 <dialog id="lb" aria-label="Screen, full size"><img alt=""><div class="bar"><span class="cap"></span><button type="button" class="x">Close</button></div></dialog>
 <script src="../js/case-lite.js?v=1796444421" defer></script>
+<script src="../js/craft.js?v=1" defer></script>
 </body>
 </html>

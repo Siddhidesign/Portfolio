@@ -285,47 +285,50 @@ dialog button{font:500 14px var(--sans);background:#F2EEE7;color:#121010;border:
 }
 h1 .verb{display:block;font-size:.6em;line-height:1.15;margin:.08em 0 .32em}
 </style>
-<link rel="stylesheet" href="css/hero-bridge.css?v=1796502233">
 <link rel="stylesheet" href="css/home-extras.css?v=1796500333">
 <link rel="stylesheet" href="css/bridge-theme.css?v=1796765220">
+<link rel="stylesheet" href="css/craft.css?v=1">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <a class="skip" href="#work">Skip to the work</a>
-<header><div class="in">
-  <a class="logo" href="#top">Siddhi<span>.</span>Manche</a>
-  <nav aria-label="Sections"><a href="#path">Path</a><a href="#work">Work</a><a href="#numbers">Numbers</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-  <div class="ctrls"><button class="motion" id="sound" aria-pressed="false" type="button"><i aria-hidden="true"></i>Sound</button><button class="motion" id="motion" aria-pressed="true" type="button"><i aria-hidden="true"></i>Motion</button></div>
-</div></header>
+<header class="pnav-wrap"><nav class="pnav" aria-label="Main" data-base="">
+  <div class="pnav-bar">
+    <a class="pnav-logo" href="index.html" aria-label="Siddhi Manche, home"><span class="full">Siddhi<span>.</span>Manche</span><span class="short" aria-hidden="true">SM</span></a>
+    <span class="pnav-ctx" aria-hidden="true"><b></b><i></i></span>
+    <div class="pnav-links"><span class="pnav-ind" aria-hidden="true"></span><a href="work.html">Work</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+    <button class="pnav-menu" type="button" aria-expanded="false"><span>Menu</span><i aria-hidden="true"></i></button>
+  </div>
+</nav></header>
 
 <main id="top">
-<section class="bh" id="intro" aria-labelledby="bh-name">
-  <div class="bh-stage">
-    <div class="bh-img" aria-hidden="true"><picture><source type="image/webp" srcset="assets/home/bridge-900.webp 900w, assets/home/bridge.webp 1536w" sizes="(max-width:820px) 900px, 1536px"><img src="assets/home/bridge.jpg" alt="" width="1536" height="2048" fetchpriority="high" decoding="async"></picture></div>
-    <div class="bh-scrim" aria-hidden="true"></div>
-    <svg class="bh-svg" aria-hidden="true">
-      <polyline class="bh-arc0"/><polyline class="bh-arc1" pathLength="1"/>
-      <path class="bh-lead bh-lead-a" pathLength="1"/><path class="bh-lead bh-lead-b" pathLength="1"/>
-      <circle class="bh-foot bh-foot-a" r="5"/><circle class="bh-foot bh-foot-b" r="5"/>
-      <circle class="bh-walk" r="8"/>
-    </svg>
-    <div class="bh-copy in">
-      <div class="bh-head">
-        <h1 id="bh-name" class="bh-name"><span class="bh-hi">Hi, I&rsquo;m</span> Siddhi.</h1>
-        <p class="bh-role bh-i" style="--s:.06">I design and research AI products, starting with the people who&rsquo;ll use them.</p>
-      </div>
-      <div class="bh-bank bh-done">
-        <h2 class="bh-k mono bh-i" style="--s:.18">Where I&rsquo;ve been</h2>
-        <p class="bh-story"><span class="bh-i" style="--s:.2">I started out building marketing websites for a B2B label maker.</span> <span class="bh-i" style="--s:.25">At JaiHind, a 10-store retailer, I helped design the CRM their staff use every day, shaped by talking with 22+ of them.</span> <span class="bh-i" style="--s:.31">Most recently, I researched how AI belongs in the university classroom at UM-Dearborn.</span></p>
-      </div>
-      <div class="bh-bank bh-next">
-        <h2 class="bh-k mono bh-i" style="--s:.7">Where I&rsquo;m headed</h2>
-        <p class="bh-story"><span class="bh-i" style="--s:.73">Now I want to design <b class="bh-ai">AI experiences</b> people can trust,</span> <span class="bh-i" style="--s:.79">in retail, finance and e-commerce, where one wrong answer costs someone real money.</span></p>
-      </div>
-      <a class="bh-more bh-i" style="--s:.88" href="#path">Scroll for my path<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 4v15m0 0-6-6m6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    </div>
-    <span class="bh-hint mono" aria-hidden="true">Scroll</span>
+<section class="hi-hero" id="intro" aria-labelledby="hi"><div class="in">
+  <h1 id="hi">Hi, I&rsquo;m Siddhi. I design <em>AI products</em> people can trust.</h1>
+  <p>Product designer and UX researcher. <b>Retail, finance and e-commerce</b>, where one wrong answer costs someone real money. Below is the work, running.</p>
+  <span class="avail mono">Open to AI design and research roles in the US</span>
+</div></section>
+
+<section id="work" style="padding-top:8px"><span id="projects"></span><div class="in">
+  <div class="sh rv">
+    <div><div class="eyebrow mono">Selected work</div><h2>The <em>work.</em></h2></div>
+    <p>Real screens from each prototype, running on a loop. Open one for the sketches, decisions and results behind it.</p>
   </div>
-</section>
+  <div class="mgrid">
+    <a class="mcard wide" href="work/fitcheck.html" data-cur="Open">
+      <span class="mframe bleed" style="--tint:#FFFFFF"><span class="scr"><video data-loop data-src="assets/reels/fitcheck-loop.mp4" poster="assets/reels/fitcheck-loop.jpg" muted loop playsinline preload="none" aria-label="Fit Check prototype: the assistant asks three quick questions, then checks every pick against your TV"></video></span><span class="mlive" aria-hidden="true">Live prototype</span></span>
+      <span class="mmeta"><h3>Fit Check <span class="go" aria-hidden="true">&#8599;</span></h3><span class="mtag">Retail AI &middot; Concept 2026</span><p>A store&rsquo;s AI that checks your setup before it answers, instead of a confident guess.</p></span>
+    </a>
+    <a class="mcard" href="work/rewards.html" data-cur="Open">
+      <span class="mframe bleed" style="--tint:#EEF3EF"><span class="scr"><video data-loop data-src="assets/reels/rewards-loop.mp4" poster="assets/reels/rewards-loop.jpg" muted loop playsinline preload="none" aria-label="Rewards prototype: one search for AirPods returns the real price after sale, Rakuten and your cards"></video></span><span class="mlive" aria-hidden="true">Live prototype</span></span>
+      <span class="mmeta"><h3>Rewards <span class="go" aria-hidden="true">&#8599;</span></h3><span class="mtag">Fintech &middot; Concept 2026</span><p>One search finds the real price after the store&rsquo;s sale, cashback and your own cards.</p></span>
+    </a>
+    <a class="mcard" href="work/ir2go.html" data-cur="Open">
+      <span class="mframe bleed" style="--tint:#F4F6FA"><span class="scr"><video data-loop data-src="assets/reels/irs2go-loop.mp4" poster="assets/reels/irs2go-loop.jpg" muted loop playsinline preload="none" aria-label="IRS2Go prototype: check a refund without an account, then compare payment fees side by side"></video></span><span class="mlive" aria-hidden="true">Live prototype</span></span>
+      <span class="mmeta"><h3>IRS2Go <span class="go" aria-hidden="true">&#8599;</span></h3><span class="mtag">Gov tech &middot; Tested 2025</span><p>Refund, payment and tax help rebuilt so people finish in the app. Usability 31 to 78.</p></span>
+    </a>
+  </div>
+  <div class="mmore rv"><p>Plus the JaiHind CRM, EV charging, Magic Apron, FindMe, Omkar Labels and Research Lens.</p><a class="btn dark" href="work.html">See all work &rarr;</a></div>
+</div></section>
 
 <section id="path"><div class="in">
   <div class="sh rv">
@@ -339,70 +342,16 @@ h1 .verb{display:block;font-size:.6em;line-height:1.15;margin:.08em 0 .32em}
   </div>
 </div></section>
 
-<section id="work" style="padding-top:24px"><span id="projects"></span><div class="in">
-  <div class="sh rv">
-    <div><div class="eyebrow mono">Selected work</div><h2>The <em>work.</em></h2></div>
-    <p>Each one starts with the problem it fixes, or the number it moved. Open a case, or watch the prototype run.</p>
-  </div>
-  <div class="cases">
-    <article class="case rv" style="--c:#1E4E8C">
-      <div class="top"><div class="brand">Fit Check<small>Retail AI · concept</small></div><span class="tagtry">CONCEPT</span></div>
-      <div class="screen reelcard" data-cur="Play"><video class="reelv" src="assets/reels/fitcheck.mp4" poster="assets/reels/fitcheck-card.jpg" playsinline preload="none" aria-label="Fit Check reel, 0:39, with sound"><track kind="captions" srclang="en" label="English" src="assets/reels/fitcheck.vtt"></video><span class="brief" aria-hidden="true"><span class="mono">Fit Check · concept</span><dl><dt>Problem</dt><dd>Store AI says "Yes" before it knows your TV.</dd><dt>Designed</dt><dd>Asks only what changes the answer, checks every pick, shows its proof.</dd><dt>Result</dt><dd>Concept for 4 retailers on one component set. Not tested yet.</dd></dl></span><button type="button" class="playbtn" aria-label="Watch the Fit Check reel, 0:39, with sound"><i aria-hidden="true">▶</i>Watch the reel<small>0:39</small></button></div>
-      <div class="big">“Yes”</div>
-      <h3>What a store's AI answered to “Will it work with my TV?” without knowing the TV. Fit Check checks before it answers.</h3>
-      <dl class="value"><dt>For shoppers</dt><dd>The right fit in 3 questions, with the proof behind every pick, instead of a confident guess.</dd><dt>For the retailer</dt><dd>Fewer wrong-fit purchases and returns, and an assistant shoppers trust enough to buy from. Today 54% double-check everything AI tells them.</dd></dl>
-      <div class="meta">2026 · Best Buy, Walmart, Home Depot and Target · not tested yet</div>
-      <div class="acts"><a class="p" data-cur="Open" href="work/fitcheck.html" aria-label="Open the Fit Check case">Open the case ↗</a></div>
-    </article>
-    <article class="case rv" style="--c:#1F5E66">
-      <div class="top"><div class="brand">Rewards<small>AI assistant · fintech</small></div><span class="tagtry">CONCEPT</span></div>
-      <div class="screen reelcard" data-cur="Play"><video class="reelv" src="assets/reels/rewards.mp4" poster="assets/reels/rewards-card.jpg" playsinline preload="none" aria-label="Rewards reel, 0:35, with sound"><track kind="captions" srclang="en" label="English" src="assets/reels/rewards.vtt"></video><span class="brief" aria-hidden="true"><span class="mono">Rewards · concept</span><dl><dt>Problem</dt><dd>The best price hides in 3 places: the store's sale, Rakuten and your card.</dd><dt>Designed</dt><dd>An AI assistant that checks all three before you pay, then shows the steps.</dd><dt>Result</dt><dd>4 to 5 apps down to 1 search. Read-only by design. Not tested yet.</dd></dl></span><button type="button" class="playbtn" aria-label="Watch the Rewards reel, 0:35, with sound"><i aria-hidden="true">▶</i>Watch the reel<small>0:35</small></button></div>
-      <div class="big">$26.57</div>
-      <h3>Left on the table on one pair of AirPods by skipping the 4 to 5 apps it takes to find the real price. Rewards finds it in one search.</h3>
-      <dl class="value"><dt>For shoppers</dt><dd>One real price after the store's sale, Rakuten and their own cards, with the exact steps to get it.</dd><dt>For the brand</dt><dd>Shoppers who check with you before every purchase. Americans lose an estimated $500M in card rewards a year (CFPB).</dd></dl>
-      <div class="meta">Designed with Claude + Figma MCP · 2026 · not tested yet</div>
-      <div class="acts"><a class="p" data-cur="Open" href="work/rewards.html" aria-label="Open the Rewards case">Open the case ↗</a></div>
-    </article>
-    <article class="case rv light">
-      <div class="top"><div class="brand">IRS2Go<small>Gov tech · accessibility</small></div><span class="tagtry">TESTED</span></div>
-      <div class="screen reelcard" data-cur="Play"><video class="reelv" src="assets/reels/irs2go.mp4" poster="assets/reels/irs2go-card.jpg" playsinline preload="none" aria-label="IRS2Go reel, 0:36, with sound"><track kind="captions" srclang="en" label="English" src="assets/reels/irs2go.vtt"></video><span class="brief" aria-hidden="true"><span class="mono">IRS2Go · redesign</span><dl><dt>Problem</dt><dd>A 2.8-star app. 45% quit in the middle of a task.</dd><dt>Designed</dt><dd>Guest access, forms that explain themselves, payments in the app.</dd><dt>Result</dt><dd>Usability score 31 → 78. Every screen WCAG 2.1 AA.</dd></dl></span><button type="button" class="playbtn" aria-label="Watch the IRS2Go reel, 0:36, with sound"><i aria-hidden="true">▶</i>Watch the reel<small>0:36</small></button></div>
-      <div class="big">31<span class="ar"> → </span>78</div>
-      <h3>Usability score after rebuilding refund, payment and tax-help flows.</h3>
-      <dl class="value"><dt>For taxpayers</dt><dd>Check a refund or pay inside the app, with no account needed.</dd><dt>For the agency</dt><dd>In a 2.8-star app where 45% quit mid-task, every task finished in the app is one less trip to the website or phone call.</dd></dl>
-      <div class="meta">HCI course · 2025 · a 2.8-star app where 45% quit mid-task</div>
-      <div class="acts"><a class="p" data-cur="Open" href="work/ir2go.html" aria-label="Open the IRS2Go case">Open the case ↗</a></div>
-    </article>
-  </div>
-  <div class="archive rv">
-    <div><div class="mono" style="color:var(--muted)">The archive</div><div class="plus">+6</div></div>
-    <div><h3>More projects.</h3><p>Research, side builds and where I started.</p>
-      <div class="chips">
-        <a href="work/ev.html">EV charging · 16,767 reviews</a>
-        <a href="work/research-lens.html">Research Lens · my MCP server</a>
-        <a href="work/magic-apron.html">Magic Apron · AI shopping assistant</a>
-        <a href="work/findme.html">FindMe · portfolio templates</a>
-        <a href="work/omkar.html">Omkar Labels · B2B site and inquiry form</a>
-        <a href="#path">UM-Dearborn · AI in the curriculum</a>
-      </div></div>
-  </div>
-</div></section>
+
 
 
 
 <section id="numbers" style="padding-top:8px"><div class="in">
-  <div class="sh rv">
-    <div><div class="eyebrow mono">Impact</div><h2>In <em>numbers.</em></h2></div>
-    <p>From shipped work, usability tests and research. Team-reported and prototype numbers are labelled.</p>
-  </div>
-  <div class="bento">
-    <div class="tile lead rv"><span class="src mono">JaiHind-India · shipped</span><b>22+ staff</b><p>across 2 stores use the bulk-order CRM I designed, from order to cash</p><div class="viz dots" data-viz="dots" data-n="22" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-    <div class="tile rv"><span class="src mono">JaiHind-India</span><b class="cnt" data-to="20" data-suf="+">20+</b><p>screens for the order-to-cash flow, plus 15+ design system components</p><div class="viz sq" data-viz="sq" data-n="20" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-    <div class="tile rv"><span class="src mono">Omkar Labels · team-reported</span><b>30–40%</b><p>more orders after the new site launched</p><div class="viz minibars" data-viz="bars" aria-hidden="true"><i data-h="40"></i><i data-h="44"></i><i data-h="42"></i><i data-h="58"></i><i data-h="62"></i><i data-h="100"></i></div></div>
-    <div class="tile rv"><span class="src mono">IRS2Go · usability test</span><b>31 → 78</b><p>usability score (SUS), out of 100</p><div class="viz gauge" data-viz="gauge" data-to="78" aria-hidden="true"><span class="fill"></span><span class="from"></span><span class="avg" style="left:68%" data-l="68 avg"></span></div></div>
-    <div class="tile rv"><span class="src mono">EV charging · research</span><b class="cnt" data-to="16767" data-sep="1">16,767</b><p>reviews analysed in Google Colab</p></div>
-    <div class="tile wide rv"><span class="src mono">EV charging · 10 drivers</span><b class="cnt" data-to="78.75" data-dec="2">78.75</b><p>usability score, and 89.5 from people new to EVs</p></div>
-    <div class="tile rv"><span class="src mono">UM-Dearborn · research</span><b class="cnt" data-to="45" data-suf="+">45+</b><p>students' feedback across 2 courses, turned into 5 recommendations a semester</p></div>
-    <div class="tile next rv"><span class="src mono">Your team</span><b>Next</b><p>the number we move together</p></div>
+  <div class="strip rv">
+    <div><b>22+</b><span>staff across 2 stores use the bulk-order CRM I designed</span><small>JaiHind &middot; shipped</small></div>
+    <div><b>31 &rarr; 78</b><span>usability score (SUS) after the IRS2Go redesign</span><small>Usability test</small></div>
+    <div><b>30 to 40%</b><span>more orders after the Omkar Labels site launched</span><small>Team-reported</small></div>
+    <div><b>16,767</b><span>EV charging reviews analysed to shape one app</span><small>Research</small></div>
   </div>
 </div></section>
 
@@ -443,6 +392,7 @@ h1 .verb{display:block;font-size:.6em;line-height:1.15;margin:.08em 0 .32em}
     <h2>Let's <em>talk.</em></h2>
     <p>I'm looking for AI product design and UX research roles in the US. Ask me for a walkthrough of any case, or the research behind it.</p>
     <div class="cta"><button class="btn" type="button" id="mail" data-cur="Copy">manche.siddhi@gmail.com</button><button class="btn ghost" type="button" id="copy" data-cur="Copy">Copy email</button><a class="btn ghost" href="https://www.linkedin.com/in/siddhi-manche" target="_blank" rel="noopener">LinkedIn ↗</a><span class="copied" id="copied" hidden>COPIED</span></div>
+    <div class="ctrls foot"><button class="motion" id="sound" aria-pressed="false" type="button"><i aria-hidden="true"></i>Sound</button><button class="motion" id="motion" aria-pressed="true" type="button"><i aria-hidden="true"></i>Motion</button></div>
   </div>
   <footer><div class="mono">Now<b style="font-family:var(--sans);text-transform:none;letter-spacing:0">Open to AI design and research roles</b></div><div class="mono">Before<b style="font-family:var(--sans);text-transform:none;letter-spacing:0">FindMe · JaiHind-India · Omkar Labels</b></div><div class="mono">Elsewhere<b style="font-family:var(--sans);text-transform:none;letter-spacing:0"><a href="#about">Behind a camera, usually</a></b></div></footer>
 </div></section>
@@ -555,7 +505,7 @@ function copy(){var done=function(){copied.hidden=false;setTimeout(function(){co
 document.getElementById('mail').addEventListener('click',copy);document.getElementById('copy').addEventListener('click',copy);
 })();
 </script>
-<script src="js/hero-bridge.js?v=1796765220" defer></script>
 <script src="js/home-extras.js?v=1796500333" defer></script>
+<script src="js/craft.js?v=1" defer></script>
 </body>
 </html>

@@ -12,11 +12,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="../css/case-lite.css?v=1796444421">
+<link rel="stylesheet" href="../css/craft.css?v=1">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body style="--brand:#7A3410">
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="in"><a class="back" href="../index.html#work">← <span>All work</span></a><a class="logo" href="../index.html">Siddhi<span>.</span>Manche</a><a class="talk" href="../index.html#contact">Let's talk</a></div></header>
+<header class="pnav-wrap"><nav class="pnav" aria-label="Main" data-base="../" data-case="Magic Apron">
+  <div class="pnav-bar">
+    <a class="pnav-logo" href="../index.html" aria-label="Siddhi Manche, home"><span class="full">Siddhi<span>.</span>Manche</span><span class="short" aria-hidden="true">SM</span></a>
+    <span class="pnav-ctx" aria-hidden="true"><b></b><i></i></span>
+    <div class="pnav-links"><span class="pnav-ind" aria-hidden="true"></span><a href="../work.html" class="is-on">Work</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></div>
+    <button class="pnav-menu" type="button" aria-expanded="false"><span>Menu</span><i aria-hidden="true"></i></button>
+  </div>
+</nav></header>
 <main id="main">
 <div class="in">
   <div class="head">
@@ -39,7 +47,15 @@
     <ul class="finds"><li class="rv"><span>1</span><div><p>The same question got different answers at home and in Store Mode.</p><small>Recorded session</small></div></li><li class="rv"><span>2</span><div><p>The no-holes option only appeared after the person knew to type &quot;Adhesive&quot;.</p><small>Recorded session</small></div></li><li class="rv"><span>3</span><div><p>Reporting an empty shelf was a dead end, with no way to still get the item.</p><small>Recorded session</small></div></li></ul>
   </div></div></section>
 
-  <section id="decisions"><div class="sec"><div class="lbl"><b>03</b><span class="mono">Key decisions</span></div><div class="body">
+  <section id="sketches" data-label="Rough to real"><div class="sec"><div class="lbl"><b>03</b><span class="mono">Rough to real</span></div><div class="body">
+    <h2 class="rv">The whole Store Mode flow, wireframed first</h2>
+    <div class="procs">
+      <div class="proc rv"><figure><button type="button" data-zoom aria-label="Enlarge: Six Store Mode wireframes from the first question to checkout, ending with the item not on the shelf"><img src="../assets/magic-apron/wireframes.webp" alt="Six Store Mode wireframes from the first question to checkout, ending with the item not on the shelf" loading="lazy" decoding="async"></button><figcaption>Wireframes, 6 screens</figcaption></figure>
+        <div class="txt"><span class="k mono">Wireframe</span><h3>From the first question to an empty shelf</h3><p>Six screens laid out end to end before any styling: the first question, picks, a product, the cart, checkout, and what happens when the shelf is empty.</p><div class="became"><span>What it became</span>The first question became Decision 01. The <b>empty shelf</b> screen became Decision 03, still get the item.</div></div></div>
+    </div>
+  </div></div></section>
+
+  <section id="decisions"><div class="sec"><div class="lbl"><b>04</b><span class="mono">Key decisions</span></div><div class="body">
     <h2 class="rv">Three decisions that changed the product</h2>
     <div class="dec rv"><span class="mono k">Decision 01</span><h3>Ask how you want to hang it, before showing products</h3>
 <div class="why"><div class="y"><span class="mono">Why</span>One question as a tap would have caught &quot;adhesive&quot; in my interview, instead of a long answer people read past.</div><div class="n"><span class="mono">Instead of</span>A long text answer that assumes nails and hanging kits.</div></div>
@@ -50,7 +66,7 @@
 <figure class="rv"><button type="button" data-zoom aria-label="Enlarge: After reporting, three ways to still get the item, with Undo"><img src="../assets/magic-apron/c7-after.webp" alt="After reporting, three ways to still get the item, with Undo" loading="lazy" decoding="async"></button><figcaption>After reporting, three ways to still get the item, with Undo</figcaption></figure><div class="out">Hypothesis: more reports end in a purchase</div></div>
   </div></div></section>
 
-  <section id="result"><div class="sec"><div class="lbl"><b>04</b><span class="mono">The result</span></div><div class="body">
+  <section id="result"><div class="sec"><div class="lbl"><b>05</b><span class="mono">The result</span></div><div class="body">
     <h2 class="rv">Before and after</h2>
     <div class="tw rv"><table class="tbl"><thead><tr><th scope="col">Measure</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr><td>Options for hanging, in Store Mode</td><td>Hanging kits only</td><td>Asks first, then both</td></tr><tr><td>Empty shelf report</td><td>A dead end</td><td>Similar item, nearby store or delivery</td></tr><tr><td>Changes to Home Depot&#x27;s design</td><td></td><td>Steps only; orange, type and layout kept</td></tr></tbody></table></div>
     <div class="note rv"><span class="mono">What I learned</span>One interview is a signal, not proof. My first redesign changed too much of the app, so I kept the ideas and moved them onto the real screens.</div>
@@ -66,5 +82,6 @@
 <footer><div class="in">Designed and built by Siddhi Manche, with an AI coding assistant.</div></footer>
 <dialog id="lb" aria-label="Screen, full size"><img alt=""><div class="bar"><span class="cap"></span><button type="button" class="x">Close</button></div></dialog>
 <script src="../js/case-lite.js?v=1796444421" defer></script>
+<script src="../js/craft.js?v=1" defer></script>
 </body>
 </html>

@@ -11,6 +11,16 @@ Designed by Siddhi Manche and coded with Claude Code, an AI coding assistant. Sh
 ```
 index.html            Home: photography theme. Hero, about, journey, three featured case studies,
                       more work, how I work, camera roll, contact. Images in assets/home/
+work.html             Work page: every project as a motion card, with filters
+css/craft.css, js/craft.js
+                      Craft layer on the home, Work and work/*.html pages: floating pill nav
+                      (shrinks on scroll, sliding highlight, grows into a menu on phones,
+                      collapsing case title), muted prototype loops, "Rough to real" process blocks.
+                      Empty process slots stay hidden; add ?slots to a case URL to see them.
+assets/reels/*-loop.mp4
+                      Silent 10 s loops for the cards. New ones: 8 to 12 s, muted, H.264,
+                      1280 wide, plus a -loop.jpg poster of the first frame.
+FEEDBACK.md           Designer feedback, round by round, and what changed for each note
 cases/*.html          One case study per project: the whole process step by step, with the
                       key decisions highlighted, results, "what I'd do now with AI", and feedback
 cases/full/*.html     Long versions of each case study, with the interactive coded prototypes

@@ -13,11 +13,19 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="../css/case-lite.css?v=1796444421">
 <link rel="stylesheet" href="../css/case-crm.css?v=1796444421">
+<link rel="stylesheet" href="../css/craft.css?v=1">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body style="--brand:#5A1820">
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="in"><a class="back" href="../index.html#work">← <span>All work</span></a><a class="logo" href="../index.html">Siddhi<span>.</span>Manche</a><a class="talk" href="../index.html#contact">Let's talk</a></div></header>
+<header class="pnav-wrap"><nav class="pnav" aria-label="Main" data-base="../" data-case="JaiHind CRM">
+  <div class="pnav-bar">
+    <a class="pnav-logo" href="../index.html" aria-label="Siddhi Manche, home"><span class="full">Siddhi<span>.</span>Manche</span><span class="short" aria-hidden="true">SM</span></a>
+    <span class="pnav-ctx" aria-hidden="true"><b></b><i></i></span>
+    <div class="pnav-links"><span class="pnav-ind" aria-hidden="true"></span><a href="../work.html" class="is-on">Work</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></div>
+    <button class="pnav-menu" type="button" aria-expanded="false"><span>Menu</span><i aria-hidden="true"></i></button>
+  </div>
+</nav></header>
 
 <main id="main">
 <div class="in">
@@ -33,7 +41,7 @@
   <nav class="jump" aria-label="On this page"><a href="#context">Context</a><a href="#problem">Problem</a><a href="#heard">Research</a><a href="#crm">The CRM</a><a href="#edges">Edge cases</a><a href="#switch">The switch</a><a href="#impact">Impact</a></nav>
 
   <!-- 1. Context -->
-  <section id="context">
+  <section id="context" data-label="Context">
     <h2 class="sh2 rv">First, a little context</h2>
     <div class="ctx rv">
       <div><span class="mono">About JaiHind-India</span><p>A clothing retailer with 10 stores. Besides walk-in shoppers, the stores take <b>bulk orders</b> from schools, colleges, hospitals, hotels and companies: uniforms, scrubs, blazers, chef coats, made to size and delivered in hundreds.</p></div>
@@ -49,7 +57,7 @@
   </section>
 
   <!-- 2. Users -->
-  <section id="users">
+  <section id="users" data-label="People">
     <h2 class="sh2 rv">Three kinds of people run a bulk order</h2>
     <div class="roles rv">
       <div><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="14" r="7"/><path d="M6 36c2-8 8-12 14-12s12 4 14 12"/><path d="M29 6l5 3-5 3"/></svg><b>Sales staff</b><p>Take the inquiry, check if the store can say yes, send the quote, confirm the order and follow it to delivery.</p></div>
@@ -59,7 +67,7 @@
   </section>
 
   <!-- 3. Problem -->
-  <section id="problem">
+  <section id="problem" data-label="Problem">
     <h2 class="sh2 rv">The store said yes first, and checked later</h2>
     <p class="lead rv">A bulk order passed through three tools that didn't talk to each other. Nobody could see the whole order, so problems surfaced late: after the yes, after the cheque.</p>
     <ol class="work rv" aria-label="How a bulk order moved before the CRM">
@@ -76,10 +84,15 @@
       <div class="issue rv"><div class="ill"><span class="row">Excel · row 214 · ₹1,02,060</span><span class="row bad">Bounced?</span></div><b>Bounced cheques were easy to miss</b><p>Staff found them only by searching Excel and Tally manually.</p></div>
       <div class="issue rv"><div class="ill"><span class="row">Namaste, here is our quote…</span><span class="row">Total: ₹ ____</span></div><b>Quotes and follow-ups were written by hand</b><p>Every quote was typed fresh, and every payment reminder was remembered, or not.</p></div>
     </div>
-  </section>
+  
+  <div class="jh-procs procs"><span class="mono">Rough to real</span>
+    <div class="proc wide rv"><figure><button type="button" data-zoom aria-label="Enlarge: Five problems, each with a how might we question: capture gaps, unsafe promises, material and QC gaps, delivery and invoice drift, cash and credit gaps"><img src="../assets/jaihind-process/problems-hmw.webp" alt="Five problems, each with a how might we question: capture gaps, unsafe promises, material and QC gaps, delivery and invoice drift, cash and credit gaps" loading="lazy" decoding="async"></button><figcaption>FigJam, rebuilt from my notes</figcaption></figure>
+      <div class="txt"><span class="k mono">Frame</span><h3>Five problems, each turned into a question</h3><p>I rewrote the pain as five problems, from capture gaps to cash and credit, and gave each a <b>how might we</b> to design against.</p><div class="became"><span>What it became</span>The second one, check fabric, capacity and credit at quote time, became the <b>"Can we say yes?"</b> check on every quote.</div></div></div>
+  </div>
+</section>
 
   <!-- 4. Research -->
-  <section id="heard">
+  <section id="heard" data-label="Research">
     <h2 class="sh2 rv">What we heard from the stores</h2>
     <div class="method rv"><span class="mono">How we found out</span><br>We talked to <b>22+ people</b>: sales staff, store managers, in-store staff and tailors. <b>One-on-ones</b> with store managers, <b>group sessions</b> with the tailors and with in-store staff. We started with one question: <b>what slows you down?</b> Everyone already knew Tally, Excel and the paper book, so we asked them to walk us through a real order in those.</div>
     <p class="cap rv">Synthesised themes from those sessions, not verbatim quotes.</p>
@@ -93,12 +106,26 @@
       <div><b>02</b><h4>Money rules the business already had</h4><p>Advances, discount limits, credit limits and GST had to work the way the stores already ran them, with a manager signing off above a limit.</p></div>
     </div>
     <ol class="prin rv"><li><b>01</b>Check before you say yes.</li><li><b>02</b>One order, one record, from call to cheque.</li><li><b>03</b>Show what needs you, not everything.</li></ol>
-  </section>
+  
+  <div class="jh-procs procs"><span class="mono">Rough to real</span>
+    <div class="proc wide rv"><figure><button type="button" data-zoom aria-label="Enlarge: Affinity board: 12 concerns in four themes, capture, promise, fulfilment and cash"><img src="../assets/jaihind-process/themes.webp" alt="Affinity board: 12 concerns in four themes, capture, promise, fulfilment and cash" loading="lazy" decoding="async"></button><figcaption>FigJam, rebuilt from my notes</figcaption></figure>
+      <div class="txt"><span class="k mono">Sort</span><h3>Twelve concerns, four themes</h3><p>Capture, promise, fulfilment and cash, three concerns each. Every card says whether it is a <b>reconstructed pain or an inferred guess</b>, so a hunch never reads as a finding.</p><div class="became"><span>What it became</span>The four themes set what each stage of the CRM had to catch, from the first call to the final cheque.</div></div></div>
+  </div>
+</section>
 
   <!-- 5. The CRM, stage by stage -->
-  <section id="crm">
+  <section id="crm" data-label="The CRM">
     <h2 class="sh2 rv">The CRM, stage by stage</h2>
     <p class="lead rv">Seven stages, in the order a bulk order moves. Each one answers a problem from the research.</p>
+  <div class="jh-procs procs"><span class="mono">Rough to real</span>
+    <div class="proc wide rv"><figure><button type="button" data-zoom aria-label="Enlarge: Sitemap of the CRM staff portal: ten sections under one navigation, with the 5 new order steps and 7 order detail tabs"><img src="../assets/jaihind-process/sitemap.webp" alt="Sitemap of the CRM staff portal: ten sections under one navigation, with the 5 new order steps and 7 order detail tabs" loading="lazy" decoding="async"></button><figcaption>FigJam, rebuilt from my notes</figcaption></figure>
+      <div class="txt"><span class="k mono">Structure</span><h3>One navigation for every role</h3><p>Ten sections under one left navigation. Each role&rsquo;s dashboard decides what they see first. A new bulk order runs in 5 steps, and every order has the same 7 tabs.</p><div class="became"><span>What it became</span>The 7 stages below, in the order a bulk order moves.</div></div></div>
+    <div class="proc rv"><figure><button type="button" data-zoom aria-label="Enlarge: Two hand-drawn sketches: a stepper with a live check rail, and one long form with a pinned Can we say yes bar"><img src="../assets/jaihind-process/quote-sketches.webp" alt="Two hand-drawn sketches: a stepper with a live check rail, and one long form with a pinned Can we say yes bar" loading="lazy" decoding="async"></button><figcaption>Sketches 1 and 2 of 9</figcaption></figure>
+      <div class="txt"><span class="k mono">Sketch</span><h3>Two ways to ask "Can we say yes?"</h3><p>A 4 step wizard with a live check rail, and one long form with the answer pinned at the bottom. The stepper was clearer. The single form was faster while the client was still on the phone.</p><div class="became"><span>What it became</span>Stage 2: the check runs <b>while the quote is being built</b>, so the answer never scrolls away.</div></div></div>
+    <div class="proc rv"><figure><button type="button" data-zoom aria-label="Enlarge: Grey wireframe of the CRM home: counts per stage, orders at risk with one next action each, quotes needing action, money ageing"><img src="../assets/jaihind-process/home-wireframe.webp" alt="Grey wireframe of the CRM home: counts per stage, orders at risk with one next action each, quotes needing action, money ageing" loading="lazy" decoding="async"></button><figcaption>Wireframe, home</figcaption></figure>
+      <div class="txt"><span class="k mono">Wireframe</span><h3>Home, built around what is at risk</h3><p>Counts for every stage across the top, then the orders at risk, each with an owner and one next action, then money by how late it is.</p><div class="became"><span>What it became</span>The dashboard at the top of this page.</div></div></div>
+  </div>
+
 
     <article class="piece rv">
       <h3 class="ph"><span>1</span>Inquiries: a new lead in under a minute</h3>
@@ -146,9 +173,16 @@
   </section>
 
   <!-- 6. Edge cases -->
-  <section id="edges">
+  <section id="edges" data-label="Edge cases">
     <h2 class="sh2 rv">My part: 15 edge cases</h2>
     <p class="lead rv">As the junior designer I didn't lead the direction. I <b>owned the edge cases</b>: what each stage does when the order doesn't go to plan. Every one follows the same pattern.</p>
+  <div class="jh-procs procs"><span class="mono">Rough to real</span>
+    <div class="proc wide rv"><figure><button type="button" data-zoom aria-label="Enlarge: Fifteen sticky notes, one per edge case, from a duplicate mobile number to a bounced cheque"><img src="../assets/jaihind-process/edge-cases.webp" alt="Fifteen sticky notes, one per edge case, from a duplicate mobile number to a bounced cheque" loading="lazy" decoding="async"></button><figcaption>FigJam, rebuilt from my notes</figcaption></figure>
+      <div class="txt"><span class="k mono">Map</span><h3>Fifteen edge cases, one sticky each</h3><p>Each sticky names the state, message or flow the CRM needs, from a duplicate phone number to part payments and a bounced cheque.</p><div class="became"><span>What it became</span>The 15 screens below, all following the same five rules.</div></div></div>
+    <div class="proc rv"><figure><button type="button" data-zoom aria-label="Enlarge: Flowchart: accounts records a cheque, deposits it, and on a bounce turns the order red, assigns a follow-up and escalates if the replacement is late"><img src="../assets/jaihind-process/bounced-cheque-flow.webp" alt="Flowchart: accounts records a cheque, deposits it, and on a bounce turns the order red, assigns a follow-up and escalates if the replacement is late" loading="lazy" decoding="async"></button><figcaption>FigJam, rebuilt from my notes</figcaption></figure>
+      <div class="txt"><span class="k mono">Flow</span><h3>The bounced cheque, step by step</h3><p>Record, deposit, wait for the bank. A bounce turns the order red, gives the follow-up to a named person, and goes to the store manager if the replacement misses its promised date.</p><div class="became"><span>What it became</span>The <b>Cheque bounced</b> screen: what&rsquo;s owed now, a recovery plan, and rules that switch on for that customer.</div></div></div>
+  </div>
+
     <ol class="pattern rv">
       <li><b>Say what happened</b> in plain words</li>
       <li><b>Show the cost</b> in rupees and days</li>
@@ -188,13 +222,13 @@
   </section>
 
   <!-- 7. The switch -->
-  <section id="switch">
+  <section id="switch" data-label="The switch">
     <h2 class="sh2 rv">Getting staff to switch</h2>
     <p class="body rv">The design was ready before the people were. Staff were used to Tally and the paper book, so moving to the CRM took time. I took charge of explaining it, <b>through real situations instead of features</b>: a school orders 320 uniforms and the trouser fabric is short, so what do you do now? Their feedback was clear: make it simpler. We iterated those screens, and moved bounced-cheque information <b>onto the dashboard itself</b>, so nobody had to go looking for it.</p>
   </section>
 
   <!-- 8. Impact -->
-  <section id="impact">
+  <section id="impact" data-label="Impact">
     <h2 class="sh2 rv">Impact after release</h2>
     <div class="nums rv">
       <div class="num"><b>22+</b><span>staff across 2 stores moved bulk orders into the CRM</span><i class="ok">Shipped</i></div>
@@ -204,7 +238,7 @@
     <p class="cap rv">We didn't measure before and after. These are what the team and the staff saw after release.</p>
   </section>
 
-  <section id="next">
+  <section id="next" data-label="Next time">
     <h2 class="sh2 rv">What I'd do differently next time</h2>
     <ul class="diff rv">
       <li><b>Plan the switch as part of the design.</b> Adoption took longer than the screens did. I'd run trial orders with staff in the CRM before launch, not after.</li>
@@ -221,5 +255,6 @@
 <footer><div class="in">Designed and built by Siddhi Manche, with an AI coding assistant.</div></footer>
 <dialog id="lb" aria-label="Screen, full size"><img alt=""><div class="bar"><span class="cap"></span><button type="button" class="x">Close</button></div></dialog>
 <script src="../js/case-lite.js?v=1796444421" defer></script>
+<script src="../js/craft.js?v=1" defer></script>
 </body>
 </html>
