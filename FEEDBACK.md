@@ -3,6 +3,21 @@
 Each round of feedback from other designers, and what changed because of it. Newest first.
 Add a new round at the top with the date, who said it (or "a designer" if they'd rather not be named), their words, and what we changed.
 
+## Round 5 · December 2026
+
+**What we heard**
+
+1. Add the small details from the reference reel that fit a portfolio: an off-center play button, an undo-style toast, a list bounce and a smart keyboard.
+
+**What changed**
+
+| Change | Where |
+|---|---|
+| Every motion loop has a play/pause button. The play triangle sits 2px right of center so it looks centered. It works from the keyboard, names the project it controls, and hides when motion is off or Reduce Motion is on. | `js/craft.js`, `css/craft.css` |
+| The email is now a real mailto link, so it works without JavaScript. "Copy email" copies it and shows an "Email copied" toast for 2 seconds that screen readers announce. | `index.html` `#contact` |
+| Rows that swipe sideways on phones stretch softly at the ends and spring back: the JaiHind section nav, wide tables and the photo roll. iPhones already do this, so it runs on other phones only. | `js/craft.js` |
+| Smart keyboard: skipped. The site has no contact form, so there is no field to set up. | |
+
 ## Round 4 · December 2026
 
 **What we heard**

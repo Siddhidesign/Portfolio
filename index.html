@@ -242,7 +242,7 @@ h2{margin:0;font-weight:700;font-size:clamp(40px,5vw,64px);line-height:1;letter-
 .hello .cta .btn.ghost{background:transparent;color:#F2EEE7;border-color:rgba(242,238,231,.4)}
 .hello .ring{position:absolute;right:-80px;top:-80px;width:360px;height:360px;border-radius:50%;border:1px solid rgba(242,238,231,.18)}
 .hello .ring:after{content:"";position:absolute;inset:60px;border-radius:50%;border:1px solid rgba(242,238,231,.14)}
-.copied{font:500 11px var(--mono);letter-spacing:.06em;color:#FFD9C9}
+
 footer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-block:32px 56px;color:var(--muted);font-size:14px}
 footer b{display:block;color:var(--fg);font-weight:500;margin-top:6px}
 
@@ -287,7 +287,7 @@ h1 .verb{display:block;font-size:.6em;line-height:1.15;margin:.08em 0 .32em}
 </style>
 <link rel="stylesheet" href="css/home-extras.css?v=1796500333">
 <link rel="stylesheet" href="css/bridge-theme.css?v=1796765220">
-<link rel="stylesheet" href="css/craft.css?v=6">
+<link rel="stylesheet" href="css/craft.css?v=7">
 <script>(function(d){d.classList.add("js");try{if(localStorage.getItem("sm-seen")&&!/[?&]intro\b/.test(location.search))d.classList.add("seen")}catch(e){}})(document.documentElement)</script>
 </head>
 <body>
@@ -465,7 +465,8 @@ h1 .verb{display:block;font-size:.6em;line-height:1.15;margin:.08em 0 .32em}
     <div class="eyebrow mono">Contact</div>
     <h2>Let's <em>talk.</em></h2>
     <p>I'm looking for AI product design and UX research roles in the US. Ask me for a walkthrough of any case, or the research behind it.</p>
-    <div class="cta"><button class="btn" type="button" id="mail" data-cur="Copy">manche.siddhi@gmail.com</button><button class="btn ghost" type="button" id="copy" data-cur="Copy">Copy email</button><a class="btn ghost" href="https://www.linkedin.com/in/siddhi-manche" target="_blank" rel="noopener">LinkedIn ↗</a><span class="copied" id="copied" hidden>COPIED</span></div>
+    <div class="cta"><a class="btn" id="mail" href="mailto:manche.siddhi@gmail.com" data-cur="Email">manche.siddhi@gmail.com</a><button class="btn ghost" type="button" id="copy" data-cur="Copy" hidden>Copy email</button><a class="btn ghost" href="https://www.linkedin.com/in/siddhi-manche" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+    <div class="toast" id="copied" role="status" aria-live="polite"></div>
     <div class="ctrls foot"><button class="motion" id="sound" aria-pressed="false" type="button"><i aria-hidden="true"></i>Sound</button><button class="motion" id="motion" aria-pressed="true" type="button"><i aria-hidden="true"></i>Motion</button></div>
   </div>
   <footer><div class="mono">Now<b style="font-family:var(--sans);text-transform:none;letter-spacing:0">Open to AI design and research roles</b></div><div class="mono">Before<b style="font-family:var(--sans);text-transform:none;letter-spacing:0">FindMe · JaiHind-India · Omkar Labels</b></div><div class="mono">Elsewhere<b style="font-family:var(--sans);text-transform:none;letter-spacing:0"><a href="#about">Behind a camera, usually</a></b></div></footer>
@@ -572,14 +573,16 @@ document.querySelectorAll('.row.haspv').forEach(function(r){var srcs=r.dataset.p
 
 
 // Email: show and copy
-var copied=document.getElementById('copied');
-function copy(){var done=function(){copied.hidden=false;setTimeout(function(){copied.hidden=true},1600)};
-  try{navigator.clipboard.writeText('manche.siddhi@gmail.com').then(done,sel)}catch(e){sel()}
-  function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('mail'));var s=getSelection();s.removeAllRanges();s.addRange(r)}}
-document.getElementById('mail').addEventListener('click',copy);document.getElementById('copy').addEventListener('click',copy);
+var copied=document.getElementById('copied'),copyBtn=document.getElementById('copy'),tt;
+copyBtn.hidden=false;document.body.appendChild(copied);
+function toast(msg){clearTimeout(tt);copied.innerHTML='<i aria-hidden="true">&#10003;</i> '+msg;copied.classList.add('show');tt=setTimeout(function(){copied.classList.remove('show')},2000)}
+function copy(){
+  try{navigator.clipboard.writeText('manche.siddhi@gmail.com').then(function(){toast('Email copied')},sel)}catch(e){sel()}
+  function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('mail'));var s=getSelection();s.removeAllRanges();s.addRange(r);toast('Email selected, press copy')}}
+copyBtn.addEventListener('click',copy);
 })();
 </script>
 <script src="js/home-extras.js?v=1796500333" defer></script>
-<script src="js/craft.js?v=7" defer></script>
+<script src="js/craft.js?v=8" defer></script>
 </body>
 </html>

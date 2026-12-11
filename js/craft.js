@@ -129,13 +129,27 @@
   var loops=[];
   var vids=[].slice.call(document.querySelectorAll('video[data-loop]'));
   function Loop(v){
-    var frame=v.closest('.mframe'),seen=false,self=this;
+    var frame=v.closest('.mframe'),seen=false,self=this,btn=null;
+    /* Play/pause: a button can't live inside the card link, so the card gets a wrapper to hold it */
+    var card=v.closest('.mcard');
+    if(card&&card.parentNode){
+      var cell=document.createElement('div');cell.className='mcell'+(card.classList.contains('wide')?' wide':'');
+      card.parentNode.insertBefore(cell,card);cell.appendChild(card);
+      btn=document.createElement('button');btn.type='button';btn.className='lp';
+      var name=(card.querySelector('h3')||{}).textContent||'project';name=name.replace(/[\u2197\s]+$/,'');
+      var setLabel=function(){var on=!self.held;btn.setAttribute('aria-label',(on?'Pause':'Play')+' the '+name+' loop');btn.classList.toggle('is-paused',!on)};
+      btn.innerHTML='<i class="lp-pause" aria-hidden="true"></i><i class="lp-play" aria-hidden="true"></i>';
+      btn.addEventListener('click',function(){self.held=!self.held;setLabel();self.update()});
+      cell.appendChild(btn);setLabel();
+    }
     v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('muted','');
     v.addEventListener('playing',function(){frame&&frame.classList.add('playing')});
     v.addEventListener('pause',function(){frame&&frame.classList.remove('playing')});
+    this.held=false;
     this.see=function(s){seen=s;self.update()};
     this.update=function(){
-      if(seen&&motionOn()){
+      if(btn)btn.hidden=!motionOn();
+      if(seen&&motionOn()&&!self.held){
         if(!v.getAttribute('src')){v.src=v.getAttribute('data-src');}
         var p=v.play();if(p&&p.catch)p.catch(function(){});
       }else if(!v.paused)v.pause();
@@ -162,7 +176,7 @@
       var b=e.target.closest('button');if(!b)return;
       filt.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
       var f=b.getAttribute('data-f');
-      cards.forEach(function(c){c.hidden=f!=='all'&&(' '+c.getAttribute('data-kind')+' ').indexOf(' '+f+' ')<0});
+      cards.forEach(function(c){var h=f!=='all'&&(' '+c.getAttribute('data-kind')+' ').indexOf(' '+f+' ')<0;c.hidden=h;if(c.parentNode.classList.contains('mcell'))c.parentNode.hidden=h});
       if(vio)vids.forEach(function(v){vio.unobserve(v);vio.observe(v)});
     });
   }
@@ -239,6 +253,26 @@
       g.classList.add('stag');g.querySelectorAll('.mcard').forEach(function(c){cio.observe(c)});
     });
     document.querySelectorAll('.hw').forEach(function(h){h.classList.add('stag');cio.observe(h)});
+  }
+
+  /* ---------- Soft rubber band at the ends of swipe rows (phones; iOS already does this natively) ---------- */
+  var iOS=/iP(hone|ad|od)/.test(navigator.platform)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if(!iOS&&'ontouchstart' in window){
+    document.querySelectorAll('.roll,.jump,.tw').forEach(function(el){
+      var x0=0,y0=0,dir=0,off=0;
+      el.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY;dir=0;off=0;el.style.transition='none'},{passive:true});
+      el.addEventListener('touchmove',function(e){
+        if(!motionOn()||el.scrollWidth<=el.clientWidth+1)return;
+        var dx=e.touches[0].clientX-x0,dy=e.touches[0].clientY-y0;
+        if(!dir){if(Math.abs(dx)<6&&Math.abs(dy)<6)return;dir=Math.abs(dx)>Math.abs(dy)?1:2}
+        if(dir!==1)return;
+        var max=el.scrollWidth-el.clientWidth,atStart=el.scrollLeft<=0&&dx>0,atEnd=el.scrollLeft>=max-1&&dx<0;
+        if(atStart||atEnd){off=Math.sign(dx)*Math.min(64,Math.pow(Math.abs(dx),.8)*.6);el.style.transform='translateX('+off.toFixed(1)+'px)'}
+        else if(off){off=0;el.style.transform=''}
+      },{passive:true});
+      var back=function(){if(!off)return;off=0;el.style.transition='transform .5s cubic-bezier(.2,.9,.25,1.15)';el.style.transform=''};
+      el.addEventListener('touchend',back,{passive:true});el.addEventListener('touchcancel',back,{passive:true});
+    });
   }
 
   /* ---------- Tap the pill to go back to the top of a long page ---------- */
