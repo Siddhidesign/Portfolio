@@ -197,7 +197,7 @@
       cancelAnimationFrame(raf);
       gliding=true;var y0=scrollY,d=y-y0,t0=performance.now(),dur=Math.min(1100,Math.max(650,Math.abs(d)*.9));
       root.style.scrollBehavior='auto';
-      (function step(now){if(!gliding)return;var p=Math.min(1,(now-t0)/dur);scrollTo(0,y0+d*ease(p));if(p<1)raf=requestAnimationFrame(step);else{root.style.scrollBehavior='';gliding=false}})(t0);
+      (function step(now){if(!gliding)return;var p=Math.max(0,Math.min(1,(now-t0)/dur));scrollTo(0,y0+d*ease(p));if(p<1)raf=requestAnimationFrame(step);else{root.style.scrollBehavior='';gliding=false}})(t0);
     }
     /* Interruptible: a new gesture during the glide hands control straight back to the visitor */
     function stopGlide(){if(!gliding)return;cancelAnimationFrame(raf);gliding=false;root.style.scrollBehavior=''}
@@ -252,14 +252,13 @@
   if(nb&&'IntersectionObserver' in window&&motionOn()){
     nb.classList.add('rv2');
     var fmt=function(el,v){var dec=+(el.getAttribute('data-dec')||0),t=v.toFixed(dec);if(el.getAttribute('data-sep'))t=Number(t).toLocaleString('en-US',{minimumFractionDigits:dec});el.textContent=t};
-    nb.querySelectorAll('.cnt').forEach(function(el){fmt(el,+(el.getAttribute('data-from')||0))});
     var count=function(el,delay){
       var to=+el.getAttribute('data-to'),from=+(el.getAttribute('data-from')||0);
-      setTimeout(function(){var t0=performance.now();(function step(now){var p=Math.min(1,(now-t0)/1300),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;fmt(el,from+(to-from)*e);if(p<1)requestAnimationFrame(step)})(t0)},delay);
+      setTimeout(function(){var t0=performance.now();(function step(now){var p=Math.max(0,Math.min(1,(now-t0)/1300)),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;fmt(el,from+(to-from)*e);if(p<1)requestAnimationFrame(step)})(t0)},delay);
     };
     var nio=new IntersectionObserver(function(es){var n=0;es.forEach(function(e){if(!e.isIntersecting)return;nio.unobserve(e.target);
       var k=n++;e.target.style.setProperty('--k',k);e.target.classList.add('is-in');
-      e.target.querySelectorAll('.cnt').forEach(function(c){count(c,k*90+200)});
+      e.target.querySelectorAll('.cnt').forEach(function(c){fmt(c,+(c.getAttribute('data-from')||0));count(c,k*90+200)});
     })},{threshold:.25});
     nb.querySelectorAll('.nt').forEach(function(t){nio.observe(t)});
   }

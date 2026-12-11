@@ -3,6 +3,13 @@
 Each round of feedback from other designers, and what changed because of it. Newest first.
 Add a new round at the top with the date, who said it (or "a designer" if they'd rather not be named), their words, and what we changed.
 
+## Round 3, follow-up · December 2026
+
+**What changed**
+
+- Home page "best 3": the JaiHind CRM (shipped) leads as the wide card, then two personal projects, Fit Check and Rewards. IRS2Go moves to the Work page list. Siddhi picked the pair.
+- Numbers keep their real values in the page until the tile is on screen, so search engines and link previews read the real numbers, and the count-up can no longer dip below zero for a frame.
+
 ## Round 3 · December 2026
 
 **What we heard**
