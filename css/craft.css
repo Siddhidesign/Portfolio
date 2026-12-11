@@ -141,8 +141,8 @@
 
 /* Motion: only with JavaScript, the Motion toggle on, and no Reduce Motion request */
 @media (prefers-reduced-motion:no-preference){
-  .js:not(.no-motion) .hi-hero .w{opacity:0;transform:translateY(.45em);filter:blur(8px);animation:hiRise calc(.5s + .3s*var(--tm,1)) var(--ease) forwards;animation-delay:calc((var(--i)*65ms + 150ms)*var(--tm,1))}
-  .js:not(.no-motion) .hi-hero .fade{opacity:0;animation:hiFade .7s var(--ease) forwards;animation-delay:calc(var(--d)*var(--tm,1))}
+  .js:not(.no-motion) .hi-hero .w{opacity:0;transform:translateY(.5em);filter:blur(10px);animation:hiRise calc(1.3s*var(--tm,1)) cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc((var(--i)*130ms + 250ms)*var(--tm,1))}
+  .js:not(.no-motion) .hi-hero .fade{opacity:0;animation:hiFade calc(1.1s*var(--tm,1)) cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(var(--d)*1.8*var(--tm,1))}
   .js:not(.no-motion) .hi-next span{animation:hiNudge 1.8s var(--ease) 2.2s infinite}
   .js:not(.no-motion) .story .ln{opacity:0;filter:blur(6px);transition:opacity .6s var(--ease),filter .6s var(--ease)}
   .js:not(.no-motion) .story .st-k{opacity:0;transition:opacity .5s var(--ease)}
@@ -276,7 +276,7 @@
 
 /* ---------- Round 3: motion polish ---------- */
 /* Returning visitors get a quicker intro and handoff (set by the inline script on the home page) */
-.seen{--tm:.4}
+.seen{--tm:.7}
 /* A scroll during the handoff finishes it at once */
 .story.fast .ln,.story.fast .st-k,.story.fast .st-bridge i,.story.fast .st-bridge i::after{transition-delay:0s!important;transition-duration:.25s!important}
 
