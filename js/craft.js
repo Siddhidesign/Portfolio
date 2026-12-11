@@ -31,6 +31,18 @@
   if(pill){
     var bar=pill.querySelector('.pnav-bar');
     var links=pill.querySelector('.pnav-links');
+    /* Small icons that move once on hover or tap; labels stay */
+    var ICONS={
+      work:'<svg viewBox="0 0 20 20" aria-hidden="true" class="ni ni-work"><rect class="c1" x="2.5" y="7" width="10.5" height="9" rx="2"/><rect class="c2" x="7" y="4" width="10.5" height="9" rx="2"/></svg>',
+      about:'<svg viewBox="0 0 20 20" aria-hidden="true" class="ni ni-about"><g class="wv"><circle cx="10" cy="7" r="3.2"/><path d="M4 17c.8-3.3 3.2-5 6-5s5.2 1.7 6 5"/></g></svg>',
+      contact:'<svg viewBox="0 0 20 20" aria-hidden="true" class="ni ni-contact"><rect x="3" y="5" width="14" height="11" rx="2.2"/><path class="flap" d="M3.6 6.2 10 11l6.4-4.8"/></svg>'
+    };
+    function iconFor(a){var k=(a.textContent||'').trim().toLowerCase();if(!ICONS[k]||a.querySelector('.ni'))return;
+      a.insertAdjacentHTML('afterbegin',ICONS[k]);a.classList.add('has-ni');
+      var go=function(){if(a.classList.contains('ni-go'))return;a.classList.add('ni-go');setTimeout(function(){a.classList.remove('ni-go')},750)};
+      a.addEventListener('mouseenter',go);a.addEventListener('focus',go);a.addEventListener('pointerdown',go);
+    }
+    if(links)links.querySelectorAll('a').forEach(iconFor);
     var ind=pill.querySelector('.pnav-ind');
     var menuBtn=pill.querySelector('.pnav-menu');
 
@@ -67,6 +79,7 @@
       PROJECTS.forEach(function(p){html+='<a style="--i:'+(i++)+'" href="'+base+p[1]+'"><img src="'+base+p[2]+'" alt="" loading="lazy">'+p[0]+'</a>'});
       html+='</div></div>';
       sheet.innerHTML=html;pill.appendChild(sheet);
+      sheet.querySelectorAll('.sheet-links a').forEach(iconFor);
       menuBtn.setAttribute('aria-controls','pnav-sheet');
       var label=menuBtn.querySelector('span');
       function setOpen(o){

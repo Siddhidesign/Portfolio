@@ -3,6 +3,19 @@
 Each round of feedback from other designers, and what changed because of it. Newest first.
 Add a new round at the top with the date, who said it (or "a designer" if they'd rather not be named), their words, and what we changed.
 
+## Round 6 · December 2026
+
+**What we heard**
+
+1. From a tab bar reference: nav icons that move when tapped, and calmer editorial project cards.
+
+**What changed**
+
+| Change | Where |
+|---|---|
+| Work, About and Contact each have a small icon next to the label. On hover, focus or tap it moves once: Work's cards fan out, About waves, Contact's envelope flap opens. Icons stay still with Reduce Motion or the Motion toggle off, and they show in the phone menu too. | `js/craft.js`, `css/craft.css` |
+| Work page cards are editorial: a small uppercase eyebrow (type, field, year), a big Instrument Serif title and one caption line under a large visual. JaiHind stays first; loops, badges, play buttons and Research + Design tags stay. | `work.html`, `css/craft.css` |
+
 ## Round 5 · December 2026
 
 **What we heard**
