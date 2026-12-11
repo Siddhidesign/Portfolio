@@ -299,6 +299,66 @@
     });
   }
 
+  /* ---------- Lensing: the pill thickens its frost over photos, video and coloured tiles so text stays readable ---------- */
+  if(pill&&wrap){
+    var rgbOf=function(s){var m=s&&s.match(/[\d.]+/g);return m&&m.length>=3?[+m[0],+m[1],+m[2],m.length>3?+m[3]:1]:null};
+    var lumOf=function(c){return c.slice(0,3).reduce(function(a,v,i){v/=255;v=v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);return a+v*[.2126,.7152,.0722][i]},0)};
+    var busyAt=function(x,y){
+      var els=document.elementsFromPoint(x,y);
+      for(var i=0;i<els.length;i++){var el=els[i];
+        if(wrap.contains(el)||el===wrap)continue;
+        if(/^(VIDEO|IMG|CANVAS|PICTURE|IFRAME)$/.test(el.tagName))return true;
+        for(var n=el;n&&n!==document.documentElement;n=n.parentElement){
+          var c=rgbOf(getComputedStyle(n).backgroundColor);
+          if(c&&c[3]>.5){var pb=rgbOf(getComputedStyle(document.body).backgroundColor)||[255,255,255];
+            var a=lumOf(c),b=lumOf(pb);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)>1.6}
+        }
+        return false;
+      }
+      return false;
+    };
+    var lensTick=false;
+    var lens=function(){lensTick=false;var r=pill.getBoundingClientRect();var y=r.top+r.height/2;
+      var busy=busyAt(r.left+r.width*.2,y)||busyAt(r.left+r.width*.5,y)||busyAt(r.left+r.width*.8,y);
+      pill.classList.toggle('over-busy',busy)};
+    addEventListener('scroll',function(){if(!lensTick){lensTick=true;requestAnimationFrame(lens)}},{passive:true});
+    addEventListener('resize',lens);addEventListener('load',lens);lens();
+  }
+
+  /* ---------- Settings popover: Sound, Motion and Dark live behind one gear, so the pill holds only Work, About and Let's talk ---------- */
+  var setBar=pill&&pill.querySelector('.pnav-bar');
+  if(setBar){
+    var gear=document.createElement('button');
+    gear.type='button';gear.className='pnav-set';gear.setAttribute('aria-label','Settings');gear.setAttribute('aria-expanded','false');gear.setAttribute('aria-controls','pnav-pop');
+    gear.innerHTML='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h8M15 6h2M3 14h2M9 14h8"/><circle cx="13" cy="6" r="2"/><circle cx="7" cy="14" r="2"/></svg>';
+    var pop=document.createElement('div');
+    pop.className='pnav-pop';pop.id='pnav-pop';pop.setAttribute('role','group');pop.setAttribute('aria-label','Settings');pop.hidden=true;
+    pop.innerHTML='<span class="pop-k mono">Settings</span>';
+    var mkBtn=function(id,txt){var b=document.createElement('button');b.type='button';b.className='motion';if(id)b.id=id;b.setAttribute('aria-pressed','false');b.innerHTML='<i aria-hidden="true"></i>'+txt;return b};
+    /* Home already has these toggles wired up; move them in. Other pages get their own. */
+    var sBtnEl=document.getElementById('sound');if(sBtnEl)pop.appendChild(sBtnEl);
+    var mBtnEl=document.getElementById('motion');
+    if(mBtnEl)pop.appendChild(mBtnEl);
+    else{
+      var mb=mkBtn('motion-pref','Motion');pop.appendChild(mb);
+      var paintM=function(){mb.setAttribute('aria-pressed',motionOn());
+        if(reduceQ.matches){mb.setAttribute('aria-disabled','true');mb.title='Off because your device asks for reduced motion'}else{mb.removeAttribute('aria-disabled');mb.title=''}};
+      mb.addEventListener('click',function(){if(reduceQ.matches)return;try{localStorage.setItem('sm-motion',motionOn()?'off':'on')}catch(e){}syncMotion();paintM()});
+      reduceQ.addEventListener&&reduceQ.addEventListener('change',paintM);paintM();
+    }
+    var tBtnEl=document.getElementById('theme')||mkBtn('theme','Dark');tBtnEl.hidden=false;pop.appendChild(tBtnEl);
+    var oldCtrls=document.querySelector('.ctrls.foot');if(oldCtrls&&!oldCtrls.children.length)oldCtrls.remove();
+    var menuEl=setBar.querySelector('.pnav-menu');
+    setBar.insertBefore(gear,menuEl||null);pill.appendChild(pop);
+    var setPop=function(o){pop.hidden=!o;gear.setAttribute('aria-expanded',o);pill.classList.toggle('pop-open',o);
+      if(o){if(pill.classList.contains('open')&&menuEl)menuEl.click();var f=pop.querySelector('button');if(f)f.focus({preventScroll:true})}};
+    if(menuEl)menuEl.addEventListener('click',function(){if(!pop.hidden)setPop(false)});
+    gear.addEventListener('click',function(e){e.stopPropagation();setPop(pop.hidden)});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pop.hidden){setPop(false);gear.focus()}});
+    document.addEventListener('click',function(e){if(!pop.hidden&&!pop.contains(e.target)&&e.target!==gear)setPop(false)});
+    pop.addEventListener('focusout',function(e){if(e.relatedTarget&&!pop.contains(e.relatedTarget)&&e.relatedTarget!==gear)setPop(false)});
+  }
+
   /* ---------- Default effect: follow the phone's day or night setting until someone picks one ---------- */
   var tb=document.getElementById('theme');
   if(tb){

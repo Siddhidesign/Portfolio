@@ -575,3 +575,51 @@
 .hw-p{margin-left:2px;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line)}
 .nt.full{grid-column:1/-1}
 .nt.full{min-height:0}
+
+/* ---------- Round 9: Liquid Glass review ---------- */
+/* Lensing: frosted pill with a lit top edge. Link text is darkened inside the pill so it stays at 5:1 or better
+   even over pure black or white; over photos, video and coloured tiles (.over-busy, set by craft.js) the frost thickens. */
+html{scroll-padding-top:92px}
+.pnav{
+  --glass:color-mix(in srgb,var(--bg) 80%,transparent);
+  --edge:rgb(255 255 255/.6);
+  background:var(--glass);
+  -webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);
+  border:1px solid color-mix(in srgb,var(--line) 70%,transparent);
+  box-shadow:inset 0 1px 0 var(--edge),inset 0 -1px 0 rgb(0 0 0/.03),0 1px 2px rgb(0 0 0/.05),0 12px 32px -14px rgb(0 0 0/.28);
+  transition:box-shadow .28s var(--ease),width .28s var(--ease),background-color .3s var(--ease),backdrop-filter .3s var(--ease)}
+.pnav.over-busy{--glass:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(28px) saturate(1.6);backdrop-filter:blur(28px) saturate(1.6);
+  box-shadow:inset 0 1px 0 var(--edge),0 1px 2px rgb(0 0 0/.08),0 14px 36px -14px rgb(0 0 0/.4)}
+.pnav-links a,.pnav-ctx i{color:color-mix(in srgb,var(--fg) 40%,var(--muted))}
+.pnav-links a:hover,.pnav-links a.is-on{color:var(--fg)}
+:root[data-theme="dark"] .pnav{--edge:rgb(255 255 255/.14)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pnav{--edge:rgb(255 255 255/.14)}}
+
+/* Reduce Transparency, or no backdrop-filter support: a solid pill */
+@media (prefers-reduced-transparency:reduce){.pnav,.pnav.over-busy{--glass:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.pnav,.pnav.over-busy{--glass:var(--bg)}}
+
+/* Hierarchy: Sound, Motion and Dark sit behind one settings button */
+.pnav-set{flex:none;display:inline-grid;place-items:center;width:44px;height:44px;border-radius:999px;border:0;background:none;color:color-mix(in srgb,var(--fg) 40%,var(--muted));cursor:pointer;transition:background-color .2s,color .2s,transform .38s cubic-bezier(.34,1.56,.64,1)}
+.pnav-set:hover,.pnav-set[aria-expanded="true"]{background:var(--soft);color:var(--fg)}
+.pnav-set svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.pnav-set svg circle{fill:var(--bg);transition:transform .26s var(--ease)}
+.pnav-set[aria-expanded="true"] svg circle:first-of-type{transform:translateX(-5px)}
+.pnav-set[aria-expanded="true"] svg circle:last-of-type{transform:translateX(5px)}
+.pnav-pop{position:absolute;top:calc(100% + 8px);right:0;z-index:2;display:grid;gap:2px;min-width:200px;padding:8px;border-radius:var(--r-md,16px);
+  background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);
+  border:1px solid color-mix(in srgb,var(--line) 80%,transparent);box-shadow:inset 0 1px 0 var(--edge,transparent),0 18px 44px -16px rgb(0 0 0/.35);
+  transform-origin:top right}
+.pnav-pop[hidden]{display:none}
+.pop-k{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:4px 10px 6px}
+.pnav-pop .motion{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center;gap:16px;width:100%;min-height:44px;padding:0 10px;border:0;border-radius:var(--r-sm,12px);background:none;color:var(--fg);font:500 14.5px/1.2 var(--sans,inherit);cursor:pointer;text-align:left}
+.pnav-pop .motion:hover{background:var(--soft)}
+.pnav-pop .motion i{flex:none;width:32px;height:18px;border-radius:999px;background:var(--fg);position:relative;transition:background .2s}
+.pnav-pop .motion i::after{content:"";position:absolute;top:2px;left:16px;width:14px;height:14px;border-radius:50%;background:var(--bg);transition:left .2s var(--ease)}
+.pnav-pop .motion[aria-pressed="false"] i{background:var(--line)}
+.pnav-pop .motion[aria-pressed="false"] i::after{left:2px}
+.pnav-pop .motion[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
+.pnav-pop .motion:focus-visible,.pnav-set:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){.js:not(.no-motion) .pnav-pop:not([hidden]){animation:popIn .18s var(--ease)}}
+@keyframes popIn{from{opacity:0;transform:scale(.96) translateY(-4px)}to{opacity:1;transform:none}}
+@media (max-width:720px){.pnav-pop{right:0;left:auto;min-width:min(240px,calc(100vw - 24px))}}
