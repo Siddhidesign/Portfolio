@@ -491,8 +491,8 @@
   .reel,.hero:not(.reel ~ .hero){view-transition-name:case-hero}
   .vt-off .reel,.vt-off .hero{view-transition-name:none}
   .pnav{view-transition-name:pnav}
-  ::view-transition-group(case-hero){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
-  ::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
+  ::view-transition-group(case-hero){animation-duration:.3s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
 }
 
 /* ---------- Round 8 ---------- */
@@ -546,3 +546,32 @@
 .brief #heard > :not(h2):not(.i2d){display:none!important}
 .brief #heard .i2d,.brief #decisions .dec,.brief .rv{opacity:1!important;transform:none!important}
 .brief .gl-more{display:none}
+
+/* ---------- UX laws pass (Fitts, Hick, Jakob): 44px targets, 8px gaps ---------- */
+.pnav-links{gap:8px}
+.pnav-links a,.pnav-cta{min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center}
+.pnav-menu{min-height:44px}
+.pnav-logo{min-height:44px;display:inline-flex;align-items:center}
+.is-compact .pnav-links a,.is-compact .pnav-cta{min-height:44px}
+.is-compact .pnav-ind{height:44px;margin-top:-22px}
+.pnav-ind{height:44px;margin-top:-22px}
+/* Hick: Let's talk and Contact went to the same place, so the pill keeps one of them on desktop */
+@media (min-width:721px){.pnav:has(.pnav-cta) .pnav-links a[href$="#contact"]{display:none!important}}
+.hi-next{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+.js .skipwork{min-height:44px}
+.lp{width:44px;height:44px;opacity:1}
+.casebtn{min-height:44px}
+.motion{min-height:44px;padding-inline:14px}
+.ctrls{gap:8px}
+.wk-filter button,.brief-btn,.gl-more{min-height:44px}
+.jump a{display:inline-flex;align-items:center;min-height:44px}
+.hw-foot a{display:inline-flex;align-items:center;min-height:44px}
+.hello .mailline a,footer a{display:inline-flex;align-items:center;min-height:44px}
+/* Fitts: each method row is one big target, not a tiny project tag */
+.hw-step ul{gap:4px}
+.hw-step ul li{font-size:14.5px;line-height:1.4}
+.hw-step ul li a{display:block;font:inherit;font-size:14.5px;line-height:1.4;letter-spacing:normal;text-transform:none;min-height:44px;padding:6px 8px;margin:0 -8px;border-radius:var(--r-sm,12px);color:var(--fg);text-decoration:none;border:0}
+.hw-step ul li a:hover,.hw-step ul li a:focus-visible{background:var(--soft)}
+.hw-p{margin-left:2px;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line)}
+.nt.full{grid-column:1/-1}
+.nt.full{min-height:0}

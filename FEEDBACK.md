@@ -15,10 +15,19 @@ Add a new round at the top with the date, who said it (or "a designer" if they'd
 |---|---|---|
 | Occam's razor | Home trim: the intro paragraph that repeated "Where I'm headed" is gone; the About paragraph no longer retells the path; How I work, Work and In numbers intros are shorter; date ranges and number ranges use "to" instead of dashes. No facts removed. | `index.html`, `work/omkar.html`, `work/rewards.html` |
 | Parkinson's law | Each case study shows its reading time (230 words a minute) and a "2-minute version" button that keeps only At a glance and the insight to decision cards. Without JavaScript the full page shows. | `work/*.html`, `js/craft.js`, `css/craft.css` |
-| Tesler's law | Let's talk opens an email with the subject and a short first line filled in. A Resume button waits on a resume file. | `index.html` |
+| Tesler's law | Let's talk opens an email with the subject and a short first line filled in. | `index.html` |
 | Uniform connectedness | How I work is joined by one line from 01 to 04 that draws in on view. Each insight joins its decision with a short connector. | `css/craft.css` |
 | Default effect | Day or night follows the phone's setting. A Dark toggle next to Sound and Motion overrides it, and the choice carries to every page. | `index.html`, all pages, `js/craft.js` |
 | Prägnanz | One shape language: large surfaces 24px corners, inner cards 16px, pills round, one border and one shadow. | `css/craft.css` |
+
+**UX laws pass** (checked against both UX laws skills Siddhi shared)
+
+- Fitts: every tap target on home, Work and the case pages is now at least 44px with 8px gaps (pill links, Menu, play/pause, Sound/Motion/Dark, filters, section nav). Each How I work method is one whole-row link instead of a tiny project tag.
+- Hick: the desktop pill keeps Let's talk and drops the separate Contact link, since both went to the same place. Contact stays in the phone menu.
+- Miller: In numbers is down to 9 tiles. The "Next / Let's talk" tile is gone because the closing section already does that job.
+- Doherty: the card to case study transition is now 0.3s. The slow intro (1.3s a word) stays because Siddhi asked for it.
+- Jakob, Tesler, Postel: native links and buttons, Escape closes the menu, no scroll hijacking, defaults for theme and motion, and Copy email falls back to selecting the address if copying is blocked.
+
 
 ## Round 7 · December 2026
 
