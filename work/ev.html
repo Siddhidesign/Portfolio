@@ -12,11 +12,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="../css/case-lite.css?v=1796444421">
+<link rel="stylesheet" href="../css/craft.css?v=1">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body style="--brand:#1D4743">
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="in"><a class="back" href="../index.html#work">← <span>All work</span></a><a class="logo" href="../index.html">Siddhi<span>.</span>Manche</a><a class="talk" href="../index.html#contact">Let's talk</a></div></header>
+<header class="pnav-wrap"><nav class="pnav" aria-label="Main" data-base="../" data-case="EV charging">
+  <div class="pnav-bar">
+    <a class="pnav-logo" href="../index.html" aria-label="Siddhi Manche, home"><span class="full">Siddhi<span>.</span>Manche</span><span class="short" aria-hidden="true">SM</span></a>
+    <span class="pnav-ctx" aria-hidden="true"><b></b><i></i></span>
+    <div class="pnav-links"><span class="pnav-ind" aria-hidden="true"></span><a href="../work.html" class="is-on">Work</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></div>
+    <button class="pnav-menu" type="button" aria-expanded="false"><span>Menu</span><i aria-hidden="true"></i></button>
+  </div>
+</nav></header>
 <main id="main">
 <div class="in">
   <div class="head">
@@ -39,7 +47,17 @@
     <ul class="finds"><li class="rv"><span>1</span><div><p>Tesla rated highest (4.26 of 5) because chargers work and payment just happens. Experienced drivers measured every other app against it.</p><small>Review analysis</small></div></li><li class="rv"><span>2</span><div><p>Apps that covered every network had information but no way to pay.</p><small>Competitive audit of 5 apps</small></div></li><li class="rv"><span>3</span><div><p>No app put safety and amenities first, though drivers worried about quiet stations at night.</p><small>Reviews and research sources</small></div></li></ul>
   </div></div></section>
 
-  <section id="decisions"><div class="sec"><div class="lbl"><b>03</b><span class="mono">Key decisions</span></div><div class="body">
+  <section id="sketches" data-label="Rough to real"><div class="sec"><div class="lbl"><b>03</b><span class="mono">Rough to real</span></div><div class="body">
+    <h2 class="rv">From a wall of reviews to seven rough screens</h2>
+    <div class="procs">
+      <div class="proc rv"><figure><button type="button" data-zoom aria-label="Enlarge: Affinity board with four themes: real time data, universal payment and rewards, personalized suggestion, amenities and safety"><img src="../assets/ev/sketches-grouped.png" alt="Affinity board with four themes: real time data, universal payment and rewards, personalized suggestion, amenities and safety" loading="lazy" decoding="async"></button><figcaption>Affinity board, 4 themes</figcaption></figure>
+        <div class="txt"><span class="k mono">Sort</span><h3>Grouped what drivers said into four themes</h3><p>Review quotes and research notes went onto one board, then into four groups: <b>real time data, one payment for every network, personal suggestions, and amenities and safety</b>.</p><div class="became"><span>What it became</span>Each theme became a screen to sketch, so nothing drivers asked for got lost.</div></div></div>
+      <div class="proc rv"><figure><button type="button" data-zoom aria-label="Enlarge: Seven lo-fi sketches: plan my trip, compare routes, chargers on route, check in nearby, station detail, battery health, one payment"><img src="../assets/ev/ev-sketches-flow.webp" alt="Seven lo-fi sketches: plan my trip, compare routes, chargers on route, check in nearby, station detail, battery health, one payment" loading="lazy" decoding="async"></button><figcaption>Lo-fi sketches, 7 screens</figcaption></figure>
+        <div class="txt"><span class="k mono">Sketch</span><h3>Seven screens in boxes and squiggles</h3><p>Plan my trip, compare routes, chargers on route, check in nearby, station detail, battery health and one payment. Kept rough on purpose, so the flow could change cheaply before anything was polished.</p><div class="became"><span>What it became</span><b>One payment</b> became Decision 01. <b>Station detail</b> with what is nearby became Decision 02. <b>Plan my trip</b> became Decision 03.</div></div></div>
+    </div>
+  </div></div></section>
+
+  <section id="decisions"><div class="sec"><div class="lbl"><b>04</b><span class="mono">Key decisions</span></div><div class="body">
     <h2 class="rv">Three decisions that changed the product</h2>
     <div class="dec rv"><span class="mono k">Decision 01</span><h3>Check in and pay once, on any network</h3>
 <div class="why"><div class="y"><span class="mono">Why</span>Drivers carried a card or app per network. Now they pick a station, start charging and pay in one place, with no RFID card.</div><div class="n"><span class="mono">Instead of</span>Paying step by step at every stop. Payment was the slowest step in testing (109.66 s for experienced drivers), so it now uses your default method.</div></div>
@@ -50,7 +68,7 @@
 <div class="out">5.46 s to find a charger for people planning to own an EV</div></div>
   </div></div></section>
 
-  <section id="result"><div class="sec"><div class="lbl"><b>04</b><span class="mono">The result</span></div><div class="body">
+  <section id="result"><div class="sec"><div class="lbl"><b>05</b><span class="mono">The result</span></div><div class="body">
     <h2 class="rv">Before and after</h2>
     <div class="tw rv"><table class="tbl"><thead><tr><th scope="col">Measure</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr><td>Usability score (SUS), everyone</td><td>Not measured</td><td>78.75</td></tr><tr><td>SUS, people new to EVs</td><td>Not measured</td><td>89.5</td></tr><tr><td>SUS, experienced drivers</td><td>Not measured</td><td>68.0</td></tr><tr><td>Time to find a nearby charger</td><td>Not measured</td><td>5.46 to 6.19 s</td></tr></tbody></table></div>
     <div class="note rv"><span class="mono">What I learned</span>Beginners and experts want different things. New drivers loved the simplicity; experienced drivers compared every step to Tesla.</div>
@@ -66,5 +84,6 @@
 <footer><div class="in">Designed and built by Siddhi Manche, with an AI coding assistant.</div></footer>
 <dialog id="lb" aria-label="Screen, full size"><img alt=""><div class="bar"><span class="cap"></span><button type="button" class="x">Close</button></div></dialog>
 <script src="../js/case-lite.js?v=1796444421" defer></script>
+<script src="../js/craft.js?v=1" defer></script>
 </body>
 </html>

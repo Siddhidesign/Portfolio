@@ -1,0 +1,48 @@
+# Designer feedback log
+
+Each round of feedback from other designers, and what changed because of it. Newest first.
+Add a new round at the top with the date, who said it (or "a designer" if they'd rather not be named), their words, and what we changed.
+
+## Round 2 · December 2026
+
+**What we heard**
+
+1. "Hi, my name is Siddhi" should come in with smooth motion.
+2. One scroll down should move smoothly to the next part, without people scrolling too much.
+3. Then the left paragraph should hand off to the right one automatically.
+4. Reference: 20 design laws (aesthetic-usability, progressive disclosure, peak-end, cognitive load and more).
+
+**What changed**
+
+| Feedback | Change | Where |
+|---|---|---|
+| 1 | The name and line rise in word by word on load, then the subline and a Scroll cue. | `index.html` `#intro`, `css/craft.css` |
+| 2 | On the intro, one scroll, swipe or arrow key glides to the story. After that, scrolling is normal. | `js/craft.js` |
+| 3 | The story screen shows "Where I've been" line by line, a line draws across, then "Where I'm headed" appears and the left side dims. The screen holds for about 2.6 seconds, then one more scroll glides to the work. | `index.html` `#story` |
+| 4 | Progressive disclosure and cognitive load: one idea per screen. Peak-end: "Where I'm headed" is the last thing read before the work. Goal-gradient: a hairline at the top fills on the way to the work. Paradox of the active user: a Skip to work link stays visible until the work. | all of the above |
+
+Reduce Motion, the Motion toggle and no-JavaScript all show the same content with no gliding or holding. On phones the two paragraphs stack and the line draws down.
+
+## Round 1 · December 2026
+
+**What we heard**
+
+1. "Based on the landing page thumbnails, I really don't get any idea about your visual design skills or craft."
+2. "Have prototype videos for actual projects."
+3. "Have a Work tab in the navbar."
+4. "Double down on showing simple but elegant, and focus on showcasing your craft and visual design."
+5. "Put rough visuals alongside the explanation in projects."
+
+**What changed**
+
+| Feedback | Change | Where |
+|---|---|---|
+| 1, 2 | The cards with big numbers and text-slide reels are gone. Each project card now plays a muted loop of the real prototype (Fit Check, Rewards, IRS2Go), cut from the existing reels. Projects without a recording show a real screen until one arrives. | `index.html` `#work`, `work.html`, `assets/reels/*-loop.mp4` |
+| 3 | A floating pill nav with **Work · About · Contact**. Work opens a new page with every project. | `css/craft.css`, `js/craft.js`, `work.html` |
+| 4 | A short hero, so the first project shows on the first screen. Quieter cards (screen, title, one line, tag). Numbers became a small strip. Nav motion: shrinks on scroll, sliding highlight, grows into a menu on phones, collapsing case title. All motion is under 300ms and is switched off by Reduce Motion and the Motion toggle. | `index.html`, `css/craft.css`, `js/craft.js` |
+| 5 | A "Rough to real" block on case pages: the sketch or board on one side, the reasoning on the other, and what it became. EV, IRS2Go and Magic Apron use existing sketches. JaiHind uses the FigJam board (problems and HMW, themes, sitemap, quote sketches, home wireframe, edge cases, bounced cheque flow). | `work/*.html`, `assets/jaihind-process/` |
+
+**Still waiting on**
+
+- Loop recordings for JaiHind CRM, EV charging, Magic Apron, FindMe, Omkar Labels and Research Lens. Each card in `work.html` has a `LOOP NEEDED` comment with the exact file name.
+- Rough visuals for Fit Check, Rewards, FindMe, Omkar Labels and Research Lens. Their "Rough to real" sections are hidden until filled. Add `?slots` to a case URL to see where each one goes.
