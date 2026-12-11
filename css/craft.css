@@ -403,3 +403,28 @@
 .i2d-i p{font-style:italic}
 .i2d-ar{color:var(--sky,#1E4E8C);font-size:20px}
 @media (max-width:640px){.i2d li{grid-template-columns:minmax(0,1fr)}.i2d-ar{transform:rotate(90deg);justify-self:start}}
+
+/* ---------- Round 5: small details ---------- */
+.mcell{position:relative;min-width:0}
+.mcell.wide{grid-column:1/-1}
+.mcell[hidden]{display:none}
+.lp{position:absolute;top:14px;right:14px;z-index:3;width:40px;height:40px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:rgb(255 255 255/.88);color:#15120F;box-shadow:0 2px 10px rgb(0 0 0/.12);cursor:pointer;opacity:.0;transition:opacity .25s,transform .2s cubic-bezier(.2,.9,.25,1.2)}
+.mcell:hover .lp,.lp:focus-visible,.lp.is-paused,.mcell:focus-within .lp{opacity:1}
+@media (hover:none){.lp{opacity:1}}
+.lp:active{transform:scale(.92)}
+.lp:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.lp i{grid-area:1/1;display:block}
+.lp-pause{width:10px;height:12px;border-left:3px solid currentColor;border-right:3px solid currentColor;box-sizing:border-box}
+/* Play triangle nudged right so it looks centred: its visual mass sits left of its box */
+.lp-play{width:0;height:0;border-left:11px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent;transform:translateX(2px)}
+.lp .lp-play,.lp.is-paused .lp-pause{display:none}
+.lp.is-paused .lp-play{display:block}
+.lp[hidden]{display:none}
+.toast{position:fixed;left:50%;bottom:24px;z-index:60;display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:999px;background:#15120F;color:#FFFFFF;font:500 14px/1 var(--sans,inherit);box-shadow:0 10px 30px rgb(0 0 0/.25);transform:translate(-50%,140%);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.2,.9,.25,1.15),opacity .2s}
+.toast i{font-style:normal;color:#7FD3A0}
+.toast.show{transform:translate(-50%,0);opacity:1}
+[data-theme="night"] .toast{background:#F4F1EC;color:#15120F}
+[data-theme="night"] .toast i{color:#1F7A4A}
+@media (prefers-reduced-motion:reduce){.toast{transition:opacity .2s}}
+.no-motion .toast{transition:opacity .2s}
+@media (prefers-reduced-motion:no-preference){.js:not(.no-motion) .mgrid.stag .mcell:not(:has(.mcard.is-in)) .lp{opacity:0;pointer-events:none}}
