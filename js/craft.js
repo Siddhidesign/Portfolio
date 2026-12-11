@@ -169,4 +169,64 @@
 
   /* ---------- Process slots: show empty ones with ?slots, to see where a visual goes ---------- */
   if(/[?&]slots\b/.test(location.search))document.querySelectorAll('.proc.slot[hidden],section.slot-sec[hidden]').forEach(function(s){s.hidden=false});
+
+  /* ---------- Home intro: one scroll glides to the story, the story hands off left to right ---------- */
+  var intro=document.getElementById('intro'),story=document.getElementById('story'),work=document.getElementById('work');
+  if(intro&&story&&work){
+    var skip=document.querySelector('.skipwork'),gg=document.querySelector('.gg'),ggi=gg&&gg.querySelector('i');
+    var handoffAt=0,gliding=false,HAND=2600;
+    function navH(){return 76}
+    function topOf(el){return el.getBoundingClientRect().top+scrollY-navH()+ (el===intro?navH():0)}
+    function play(){
+      if(story.classList.contains('go'))return;
+      story.classList.add('go');handoffAt=performance.now();
+      setTimeout(function(){story.classList.add('done')},motionOn()?HAND+400:0);
+    }
+    if(!motionOn())play();
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)play()})},{threshold:.45}).observe(story);
+    }else play();
+
+    function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+    function glideTo(y){
+      gliding=true;var y0=scrollY,d=y-y0,t0=performance.now(),dur=Math.min(1100,Math.max(650,Math.abs(d)*.9));
+      root.style.scrollBehavior='auto';
+      (function step(now){var p=Math.min(1,(now-t0)/dur);scrollTo(0,y0+d*ease(p));if(p<1)requestAnimationFrame(step);else{root.style.scrollBehavior='';setTimeout(function(){gliding=false},180)}})(t0);
+    }
+    /* Which stop are we resting on? The intro at the very top, or the story once it fills the screen */
+    function next(){
+      var y=scrollY,st=topOf(story);
+      if(y<40)return st;
+      if(Math.abs(y-st)<48&&story.offsetHeight<=innerHeight-navH()+12)return topOf(work);
+      return null;
+    }
+    function onDown(e){
+      if(!motionOn())return false;
+      if(gliding){e&&e.cancelable&&e.preventDefault();return true}
+      var to=next();if(to===null)return false;
+      /* Hold on the story for a moment, so the right paragraph gets read */
+      if(to===topOf(work)&&handoffAt&&performance.now()-handoffAt<HAND){e&&e.cancelable&&e.preventDefault();return true}
+      e&&e.cancelable&&e.preventDefault();glideTo(to);return true;
+    }
+    addEventListener('wheel',function(e){if(e.deltaY>4&&!e.ctrlKey)onDown(e);else if(gliding&&e.cancelable)e.preventDefault()},{passive:false});
+    var ty=null;
+    addEventListener('touchstart',function(e){ty=e.touches[0].clientY},{passive:true});
+    addEventListener('touchmove',function(e){if(ty===null)return;var dy=ty-e.touches[0].clientY;if(gliding&&e.cancelable){e.preventDefault();return}if(dy>24){if(onDown(e))ty=null}},{passive:false});
+    addEventListener('keydown',function(e){
+      if(e.target.closest&&e.target.closest('input,textarea,select,button,[contenteditable]'))return;
+      if(['ArrowDown','PageDown',' ','Spacebar'].indexOf(e.key)>-1&&!e.shiftKey)onDown(e);
+    });
+    document.querySelectorAll('a[href="#story"],a[href="#work"]').forEach(function(a){
+      a.addEventListener('click',function(e){if(!motionOn())return;var t=document.querySelector(a.getAttribute('href'));e.preventDefault();if(t===story)play();glideTo(topOf(t));history.replaceState(null,'',a.getAttribute('href'))});
+    });
+    /* Goal-gradient line and the skip link, until the work is on screen */
+    function prog(){
+      var end=topOf(work),p=Math.max(0,Math.min(1,scrollY/(end||1)));
+      if(ggi)ggi.style.setProperty('--p',p.toFixed(3));
+      var past=scrollY>end-40;
+      if(gg)gg.classList.toggle('off',past);
+      if(skip)skip.classList.toggle('off',past);
+    }
+    addEventListener('scroll',prog,{passive:true});addEventListener('resize',prog);prog();
+  }
 })();

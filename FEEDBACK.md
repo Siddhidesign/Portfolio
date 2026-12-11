@@ -3,6 +3,26 @@
 Each round of feedback from other designers, and what changed because of it. Newest first.
 Add a new round at the top with the date, who said it (or "a designer" if they'd rather not be named), their words, and what we changed.
 
+## Round 2 · December 2026
+
+**What we heard**
+
+1. "Hi, my name is Siddhi" should come in with smooth motion.
+2. One scroll down should move smoothly to the next part, without people scrolling too much.
+3. Then the left paragraph should hand off to the right one automatically.
+4. Reference: 20 design laws (aesthetic-usability, progressive disclosure, peak-end, cognitive load and more).
+
+**What changed**
+
+| Feedback | Change | Where |
+|---|---|---|
+| 1 | The name and line rise in word by word on load, then the subline and a Scroll cue. | `index.html` `#intro`, `css/craft.css` |
+| 2 | On the intro, one scroll, swipe or arrow key glides to the story. After that, scrolling is normal. | `js/craft.js` |
+| 3 | The story screen shows "Where I've been" line by line, a line draws across, then "Where I'm headed" appears and the left side dims. The screen holds for about 2.6 seconds, then one more scroll glides to the work. | `index.html` `#story` |
+| 4 | Progressive disclosure and cognitive load: one idea per screen. Peak-end: "Where I'm headed" is the last thing read before the work. Goal-gradient: a hairline at the top fills on the way to the work. Paradox of the active user: a Skip to work link stays visible until the work. | all of the above |
+
+Reduce Motion, the Motion toggle and no-JavaScript all show the same content with no gliding or holding. On phones the two paragraphs stack and the line draws down.
+
 ## Round 1 · December 2026
 
 **What we heard**
