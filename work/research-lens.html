@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="../css/case-lite.css?v=1796444421">
-<link rel="stylesheet" href="../css/craft.css?v=5">
+<link rel="stylesheet" href="../css/craft.css?v=6">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body style="--brand:#2A2340">
@@ -35,6 +35,7 @@
     <div class="glance two" role="group" aria-label="At a glance">
       <div class="gl"><span class="mono">The problem</span><p>AI synthesis can&rsquo;t tell you who said it: the output carries no citations.</p></div>
       <div class="gl gl-out"><span class="mono">The outcome</span><b>5</b><p>tools that answer with every quote traced to a participant</p><i>Built</i><small>Building now, deploying next. The AI writes no findings itself.</small></div>
+      <div class="gl gl-meth"><span class="mono">Methods</span><ul><li>Built from my own interview synthesis (M.S. and UM-Dearborn)</li></ul></div>
       <a class="gl-more mono" href="#problem">Read the full story <span aria-hidden="true">&darr;</span></a>
     </div>
   </div>
@@ -72,9 +73,9 @@
 
   <section id="decisions"><div class="sec"><div class="lbl"><b>03</b><span class="mono">Key decisions</span></div><div class="body">
     <h2 class="rv">Three decisions that changed the product</h2>
-    <div class="dec rv"><span class="mono k">Decision 01</span><h3>Count people, not quotes</h3>
+    <div class="dec rv"><span class="mono k">Decision 01</span><p class="from"><span class="mono">Insight 02</span>Three quotes from one person look like a pattern when you count quotes.</p><h3>Count people, not quotes</h3>
 <div class="why"><div class="y"><span class="mono">Why</span>pattern_frequency counts distinct participants, because three quotes from one person is not a pattern.</div><div class="n"><span class="mono">Instead of</span>Counting every matching quote, which inflates anything one talkative participant said.</div></div>
-<div class="out">Patterns you can defend in a readout</div></div><div class="dec rv"><span class="mono k">Decision 02</span><h3>Say what the data can&#x27;t support</h3>
+<div class="out">Patterns you can defend in a readout</div></div><div class="dec rv"><span class="mono k">Decision 02</span><p class="from"><span class="mono">Insight 03</span>AI summaries sound confident even when the sample is too small to support a claim.</p><h3>Say what the data can&#x27;t support</h3>
 <div class="why"><div class="y"><span class="mono">Why</span>draft_findings ends with a NOT SUPPORTED section that refuses causal claims on a small sample.</div><div class="n"><span class="mono">Instead of</span>A clean summary that reads as more certain than the data is.</div></div>
 <div class="out">No overclaiming</div></div><div class="dec rv"><span class="mono k">Decision 03</span><h3>Retrieve and count, never interpret</h3>
 <div class="why"><div class="y"><span class="mono">Why</span>The server finds and counts. The researcher still writes the finding, so the judgement stays human.</div><div class="n"><span class="mono">Instead of</span>Letting the AI write the findings. It would blur who said what.</div></div>
@@ -97,6 +98,6 @@
 <footer><div class="in">Designed and built by Siddhi Manche, with an AI coding assistant.</div></footer>
 <dialog id="lb" aria-label="Screen, full size"><img alt=""><div class="bar"><span class="cap"></span><button type="button" class="x">Close</button></div></dialog>
 <script src="../js/case-lite.js?v=1796444421" defer></script>
-<script src="../js/craft.js?v=6" defer></script>
+<script src="../js/craft.js?v=7" defer></script>
 </body>
 </html>
