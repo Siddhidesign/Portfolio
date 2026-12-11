@@ -288,6 +288,28 @@
     });
   }
 
+  /* ---------- Parkinson's law: a 2-minute version that keeps only At a glance and insight to decision ---------- */
+  var bb=document.querySelector('.brief-btn');
+  if(bb){
+    bb.hidden=false;
+    bb.addEventListener('click',function(){
+      var on=!root.classList.contains('brief');root.classList.toggle('brief',on);
+      bb.setAttribute('aria-pressed',on);bb.textContent=on?'Show the full story':'2-minute version';
+      var h=document.querySelector('main .head');if(h)h.scrollIntoView({block:'start',behavior:motionOn()?'smooth':'auto'});
+    });
+  }
+
+  /* ---------- Default effect: follow the phone's day or night setting until someone picks one ---------- */
+  var tb=document.getElementById('theme');
+  if(tb){
+    var dq=matchMedia('(prefers-color-scheme: dark)');
+    var isDark=function(){var t=root.getAttribute('data-theme');return t?t==='dark':dq.matches};
+    var paint=function(){tb.setAttribute('aria-pressed',isDark())};
+    tb.hidden=false;paint();
+    tb.addEventListener('click',function(){var t=isDark()?'light':'dark';root.setAttribute('data-theme',t);try{localStorage.setItem('sm-theme',t)}catch(e){}paint()});
+    dq.addEventListener&&dq.addEventListener('change',paint);
+  }
+
   /* ---------- Doherty threshold: fetch the next page as soon as someone shows intent ---------- */
   var fetched={};
   function warm(a){
