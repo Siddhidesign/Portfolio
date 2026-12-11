@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="../css/case-lite.css?v=1796444421">
-<link rel="stylesheet" href="../css/craft.css?v=5">
+<link rel="stylesheet" href="../css/craft.css?v=6">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body style="--brand:#183A2D">
@@ -35,6 +35,7 @@
     <div class="glance two" role="group" aria-label="At a glance">
       <div class="gl"><span class="mono">The problem</span><p>The best price is split across the store&rsquo;s sale, Rakuten and your card, which takes 4 to 5 apps to find.</p></div>
       <div class="gl gl-out"><span class="mono">The outcome</span><b>$219 &rarr; $192.43</b><p>the real price on one AirPods purchase, in four steps</p><i>Prototype example</i><small>Design concept, not tested with users yet.</small></div>
+      <div class="gl gl-meth"><span class="mono">Methods</span><ul><li>Talks with friends who use rewards cards</li><li>6 apps compared</li><li>Public reports</li></ul></div>
       <a class="gl-more mono" href="#problem">Read the full story <span aria-hidden="true">&darr;</span></a>
     </div>
   </div>
@@ -73,10 +74,10 @@
     <div class="dec rv"><span class="mono k">Decision 01</span><h3>Search comes first</h3>
 <div class="why"><div class="y"><span class="mono">Why</span>People open the app right before they buy, so search sits at the top of Home. Paste a link or type a product.</div><div class="n"><span class="mono">Instead of</span>A dashboard of past rewards on Home.</div></div>
 <figure class="rv"><button type="button" data-zoom aria-label="Enlarge: Home with search at the top"><img src="../assets/rewards-v2/home.webp" alt="Home with search at the top, best way to pay at your stores and recent searches" loading="lazy" decoding="async"></button></figure></div>
-    <div class="dec rv"><span class="mono k">Decision 02</span><h3>Show the steps, not just a number</h3>
+    <div class="dec rv"><span class="mono k">Decision 02</span><p class="from"><span class="mono">Insight 02</span>No app I compared showed your real price after your own cards. Price tools stop at the store; card apps come close, but only for their own card.</p><h3>Show the steps, not just a number</h3>
 <div class="why"><div class="y"><span class="mono">Why</span>A price is only real if you can repeat it. Four steps, in order, with the math visible: add the Amex offer, open Best Buy through Rakuten, buy on bestbuy.com, pay with Amex Gold.</div><div class="n"><span class="mono">Instead of</span>A single "you save $26.57" with no way to get it.</div></div>
 <figure class="rv"><button type="button" data-zoom aria-label="Enlarge: Results with the four steps open"><img src="../assets/rewards-v2/steps.webp" alt="Results for AirPods Pro 3: Best Buy at a real price of $192.43, with four numbered steps to get it" loading="lazy" decoding="async"></button></figure></div>
-    <div class="dec rv"><span class="mono k">Decision 03</span><h3>Stop at the store</h3>
+    <div class="dec rv"><span class="mono k">Decision 03</span><p class="from"><span class="mono">Insight 03</span>“I only bought the shoes for the $60 back. The shoes came. The $60 didn't.” A friend chased it by email for weeks.</p><h3>Stop at the store</h3>
 <div class="why"><div class="y"><span class="mono">Why</span>Rakuten has no API, so Roney hands off to Rakuten in Safari and never claims to track what happens next.</div><div class="n"><span class="mono">Instead of</span>Promising "we'll make sure you get paid", which the data can't back.</div></div>
 <figure class="rv"><button type="button" data-zoom aria-label="Enlarge: Opening Best Buy through Rakuten"><img src="../assets/rewards-v2/rakuten.webp" alt="Opening Best Buy through Rakuten, with a note to stay in Safari to check out" loading="lazy" decoding="async"></button></figure></div>
     <div class="dec rv"><span class="mono k">Decision 04</span><h3>Plaid, read-only</h3>
@@ -100,6 +101,6 @@
 <footer><div class="in">Designed and built by Siddhi Manche, with an AI coding assistant.</div></footer>
 <dialog id="lb" aria-label="Screen, full size"><img alt=""><div class="bar"><span class="cap"></span><button type="button" class="x">Close</button></div></dialog>
 <script src="../js/case-lite.js?v=1796444421" defer></script>
-<script src="../js/craft.js?v=6" defer></script>
+<script src="../js/craft.js?v=7" defer></script>
 </body>
 </html>

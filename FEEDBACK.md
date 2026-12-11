@@ -3,6 +3,32 @@
 Each round of feedback from other designers, and what changed because of it. Newest first.
 Add a new round at the top with the date, who said it (or "a designer" if they'd rather not be named), their words, and what we changed.
 
+## Round 4 · December 2026
+
+**What we heard**
+
+1. Make UX research visible across the portfolio, not only the design. Pull from what is already written and don't invent anything.
+
+**What changed**
+
+| Change | Where |
+|---|---|
+| The intro now reads "I research and design AI products people can trust", with a **UX Research · Product Design** tag. Same slow word by word timing. | `index.html` `#intro` |
+| A **How I work** strip on home: Listen, Synthesize, Design, Test. Each line is a method she used, linked to the project it came from, plus a link to Research Lens. | `index.html` `#how` |
+| Two research tiles in **In numbers**: FindMe 10+ user interviews, IRS2Go 350+ reviews and posts analysed. | `index.html` `#numbers` |
+| A **Research + Design** tag on cards where the research is documented: JaiHind, Fit Check, Rewards, IRS2Go, EV, Magic Apron, FindMe. The Work page's "Research and testing" filter now includes them. | `index.html`, `work.html` |
+| A **Methods** row in every At a glance box, condensed from each "How I found out". | `work/*.html` |
+| **Insight to decision**: each key decision now shows the finding it came from. JaiHind gets three rows from what the stores said to the stage that answers it. | `work/*.html` |
+
+**Gaps (nothing was invented to fill them)**
+
+- Omkar Labels has no "How I found out" block, so it gets no Research + Design tag.
+- Fit Check and Rewards are concepts not yet tested with users.
+- Research Lens has not run on a real study yet.
+- Magic Apron rests on one recorded session.
+- No journey maps exist yet. EV and JaiHind already show affinity boards.
+- FindMe's rough visuals are still missing.
+
 ## Round 3, follow-up · December 2026
 
 **What changed**

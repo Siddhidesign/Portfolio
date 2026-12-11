@@ -238,6 +238,7 @@
     document.querySelectorAll('.mgrid').forEach(function(g){
       g.classList.add('stag');g.querySelectorAll('.mcard').forEach(function(c){cio.observe(c)});
     });
+    document.querySelectorAll('.hw').forEach(function(h){h.classList.add('stag');cio.observe(h)});
   }
 
   /* ---------- Tap the pill to go back to the top of a long page ---------- */
