@@ -22,6 +22,10 @@ Design laws from the same reference, applied to the case studies: cognitive load
 | Invisible details | Squircle corners on cards, thumbnails and the case study cards, where the browser supports them (Chrome and Edge today). Other browsers keep normal rounded corners. | `css/craft.css` |
 | Fitts&rsquo;s law, invisible details | Tap the nav pill (anywhere but a link) on a long page to glide back to the top. | `js/craft.js` |
 
+**Also in this round: three more motion loops**
+
+Siddhi asked for JaiHind, Omkar Labels and FindMe loops like Fit Check and Rewards. Each one scrolls through real screens in a browser window, about 10 seconds, muted, 1280 by 720. JaiHind uses her CRM design file, Omkar Labels her website design file (home, the 3 step quote request, the confirmation), and FindMe the live site at fyndme.net. The card badge says "Design screens" or "Live site" so nobody reads them as clickable prototypes.
+
 **Also in this round: numbers are back**
 
 Siddhi asked for the "In numbers" section from before the redesign, made better with the same laws. Same real numbers and labels as before, with "30 to 40%" and "31 to 78" written without dashes or arrows.
