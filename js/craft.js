@@ -288,6 +288,32 @@
     });
   }
 
+  /* ---------- Doherty threshold: fetch the next page as soon as someone shows intent ---------- */
+  var fetched={};
+  function warm(a){
+    var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(mailto|https?):/.test(h)||fetched[h])return;fetched[h]=1;
+    var l=document.createElement('link');l.rel='prefetch';l.href=h;document.head.appendChild(l);
+    var v=a.querySelector('video[data-loop]');if(v&&!v.getAttribute('src')){v.preload='auto';v.src=v.getAttribute('data-src')}
+  }
+  if(window.HTMLScriptElement&&HTMLScriptElement.supports&&HTMLScriptElement.supports('speculationrules')){
+    var sr=document.createElement('script');sr.type='speculationrules';
+    sr.textContent=JSON.stringify({prefetch:[{where:{selector_matches:'.mcard, .upnext, .sheet-proj a'},eagerness:'moderate'}]});
+    document.head.appendChild(sr);
+  }
+  ['pointerenter','focusin','touchstart'].forEach(function(t){
+    document.addEventListener(t,function(e){var a=e.target.closest&&e.target.closest('.mcard,.upnext,.sheet-proj a');if(a)warm(a)},{passive:true,capture:true});
+  });
+
+  /* ---------- Origin awareness: the case study grows out of the card you clicked (View Transitions) ---------- */
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('.mcard,.upnext');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;
+    document.querySelectorAll('[style*="view-transition-name"]').forEach(function(x){x.style.viewTransitionName=''});
+    root.classList.add('vt-off');var fr=a.querySelector('.mframe,.un-img');if(fr&&motionOn())fr.style.viewTransitionName='case-hero';
+  });
+  addEventListener('pageshow',function(){root.classList.remove('vt-off');document.querySelectorAll('.mframe,.un-img').forEach(function(x){x.style.viewTransitionName=''})});
+  addEventListener('pageswap',function(e){if(e.viewTransition&&!motionOn())e.viewTransition.skipTransition()});
+  addEventListener('pagereveal',function(e){if(e.viewTransition&&!motionOn())e.viewTransition.skipTransition()});
+
   /* ---------- Tap the pill to go back to the top of a long page ---------- */
   var pbar=pill&&pill.querySelector('.pnav-bar');
   if(pbar)pbar.addEventListener('click',function(e){
