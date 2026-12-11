@@ -16,6 +16,22 @@ Design laws from the same reference, applied to the case studies: cognitive load
 | Cognitive load, progressive disclosure | An "At a glance" card under each case title with the problem and the outcome (plus my role on JaiHind, which has no facts row). Every line comes from the case itself, with its evidence tag. "Read the full story" jumps to the details. | `work/*.html` `.glance` |
 | Goal-gradient | A thin reading progress bar at the top of every case study, in the case&rsquo;s own color. | `js/craft.js`, `css/craft.css` |
 | Zeigarnik | The end card is now "Up next, project N of 9", following the Work page order, with a row of dots showing how many you have read. | `work/*.html` `.upnext` |
+| Frequency of use | The full intro plays on the first visit only. Returning visitors get a quicker version (about 40% of the timing). Add `?intro` to the URL to see the full one again. | `index.html` head script, `.seen` |
+| Interruptible motion | Scrolling up, clicking, a key or a new touch during the glide stops it straight away. A new scroll during the left to right handoff finishes it at once and moves on, instead of waiting. One gesture moves one stop, so trackpad momentum doesn't skip the story. | `js/craft.js` |
+| Staggering, slow in and slow out | Project cards ease in one after another with an ease-in-out curve. | `.mgrid.stag` |
+| Invisible details | Squircle corners on cards, thumbnails and the case study cards, where the browser supports them (Chrome and Edge today). Other browsers keep normal rounded corners. | `css/craft.css` |
+| Fitts&rsquo;s law, invisible details | Tap the nav pill (anywhere but a link) on a long page to glide back to the top. | `js/craft.js` |
+
+**Also in this round: numbers are back**
+
+Siddhi asked for the "In numbers" section from before the redesign, made better with the same laws. Same real numbers and labels as before, with "30 to 40%" and "31 to 78" written without dashes or arrows.
+
+| Law | Change |
+|---|---|
+| Von Restorff | The shipped JaiHind result is the one large, dark tile. Everything else is quieter. |
+| Proximity, common region | Each number sits in its own tile with its source and label right next to it. |
+| Recognition over recall | Every tile opens the case behind it (UM-Dearborn opens About, "Next" opens Contact). |
+| Staggering, slow in and slow out | Tiles ease in one after another, then each number counts up and its small picture fills in. With Reduce Motion or no JavaScript, the final numbers simply show. |
 
 ## Round 2 · December 2026
 

@@ -174,7 +174,10 @@
   var intro=document.getElementById('intro'),story=document.getElementById('story'),work=document.getElementById('work');
   if(intro&&story&&work){
     var skip=document.querySelector('.skipwork'),gg=document.querySelector('.gg'),ggi=gg&&gg.querySelector('i');
-    var handoffAt=0,gliding=false,HAND=2600;
+    var seen=root.classList.contains('seen');
+    var handoffAt=0,gliding=false,raf=0,HAND=seen?1100:2600;
+    /* Remember the visit, so next time the intro is the quick version */
+    addEventListener('load',function(){try{localStorage.setItem('sm-seen','1')}catch(e){}});
     function navH(){return 76}
     function topOf(el){return el.getBoundingClientRect().top+scrollY-navH()+ (el===intro?navH():0)}
     function play(){
@@ -182,6 +185,8 @@
       story.classList.add('go');handoffAt=performance.now();
       setTimeout(function(){story.classList.add('done')},motionOn()?HAND+400:0);
     }
+    /* The visitor scrolled during the handoff: finish it now instead of making them wait */
+    function finishHandoff(){story.classList.add('go','fast','done');handoffAt=0}
     if(!motionOn())play();
     if('IntersectionObserver' in window){
       new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)play()})},{threshold:.45}).observe(story);
@@ -189,10 +194,13 @@
 
     function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
     function glideTo(y){
+      cancelAnimationFrame(raf);
       gliding=true;var y0=scrollY,d=y-y0,t0=performance.now(),dur=Math.min(1100,Math.max(650,Math.abs(d)*.9));
       root.style.scrollBehavior='auto';
-      (function step(now){var p=Math.min(1,(now-t0)/dur);scrollTo(0,y0+d*ease(p));if(p<1)requestAnimationFrame(step);else{root.style.scrollBehavior='';setTimeout(function(){gliding=false},180)}})(t0);
+      (function step(now){if(!gliding)return;var p=Math.min(1,(now-t0)/dur);scrollTo(0,y0+d*ease(p));if(p<1)raf=requestAnimationFrame(step);else{root.style.scrollBehavior='';gliding=false}})(t0);
     }
+    /* Interruptible: a new gesture during the glide hands control straight back to the visitor */
+    function stopGlide(){if(!gliding)return;cancelAnimationFrame(raf);gliding=false;root.style.scrollBehavior=''}
     /* Which stop are we resting on? The intro at the very top, or the story once it fills the screen */
     function next(){
       var y=scrollY,st=topOf(story);
@@ -200,24 +208,36 @@
       if(Math.abs(y-st)<48&&story.offsetHeight<=innerHeight-navH()+12)return topOf(work);
       return null;
     }
+    /* One gesture moves one stop. Trackpad momentum belongs to the gesture that started it. */
+    var used=false,lastWheel=0;
     function onDown(e){
       if(!motionOn())return false;
-      if(gliding){e&&e.cancelable&&e.preventDefault();return true}
       var to=next();if(to===null)return false;
-      /* Hold on the story for a moment, so the right paragraph gets read */
-      if(to===topOf(work)&&handoffAt&&performance.now()-handoffAt<HAND){e&&e.cancelable&&e.preventDefault();return true}
-      e&&e.cancelable&&e.preventDefault();glideTo(to);return true;
+      if(to===topOf(work)&&handoffAt&&performance.now()-handoffAt<HAND)finishHandoff();
+      e&&e.cancelable&&e.preventDefault();used=true;glideTo(to);return true;
     }
-    addEventListener('wheel',function(e){if(e.deltaY>4&&!e.ctrlKey)onDown(e);else if(gliding&&e.cancelable)e.preventDefault()},{passive:false});
+    addEventListener('wheel',function(e){
+      if(e.ctrlKey)return;
+      var now=performance.now(),fresh=now-lastWheel>160;lastWheel=now;
+      if(fresh)used=false;
+      if(gliding){
+        if(used&&e.deltaY>0){e.cancelable&&e.preventDefault();return}
+        stopGlide();return;
+      }
+      if(used&&e.deltaY>0&&next()!==null){e.cancelable&&e.preventDefault();return}
+      if(e.deltaY>4&&!used)onDown(e);
+    },{passive:false});
     var ty=null;
-    addEventListener('touchstart',function(e){ty=e.touches[0].clientY},{passive:true});
-    addEventListener('touchmove',function(e){if(ty===null)return;var dy=ty-e.touches[0].clientY;if(gliding&&e.cancelable){e.preventDefault();return}if(dy>24){if(onDown(e))ty=null}},{passive:false});
+    addEventListener('touchstart',function(e){stopGlide();used=false;ty=e.touches[0].clientY},{passive:true});
+    addEventListener('touchmove',function(e){if(ty===null)return;var dy=ty-e.touches[0].clientY;if(dy>24){if(onDown(e))ty=null}},{passive:false});
     addEventListener('keydown',function(e){
       if(e.target.closest&&e.target.closest('input,textarea,select,button,[contenteditable]'))return;
-      if(['ArrowDown','PageDown',' ','Spacebar'].indexOf(e.key)>-1&&!e.shiftKey)onDown(e);
+      if(['ArrowDown','PageDown',' ','Spacebar'].indexOf(e.key)>-1&&!e.shiftKey){stopGlide();onDown(e)}
+      else if(['ArrowUp','PageUp','Home','End'].indexOf(e.key)>-1)stopGlide();
     });
+    addEventListener('mousedown',stopGlide);
     document.querySelectorAll('a[href="#story"],a[href="#work"]').forEach(function(a){
-      a.addEventListener('click',function(e){if(!motionOn())return;var t=document.querySelector(a.getAttribute('href'));e.preventDefault();if(t===story)play();glideTo(topOf(t));history.replaceState(null,'',a.getAttribute('href'))});
+      a.addEventListener('click',function(e){if(!motionOn())return;var t=document.querySelector(a.getAttribute('href'));e.preventDefault();if(t===story)play();else finishHandoff();glideTo(topOf(t));history.replaceState(null,'',a.getAttribute('href'))});
     });
     /* Goal-gradient line and the skip link, until the work is on screen */
     function prog(){
@@ -236,5 +256,40 @@
     var rbi=rb.firstChild;
     var rp=function(){var max=document.documentElement.scrollHeight-innerHeight;rbi.style.setProperty('--p',max>0?Math.min(1,scrollY/max).toFixed(4):0)};
     addEventListener('scroll',rp,{passive:true});addEventListener('resize',rp);rp();
+  }
+
+  /* ---------- Project cards ease in one after another ---------- */
+  if('IntersectionObserver' in window){
+    var cio=new IntersectionObserver(function(es){
+      var k=0;
+      es.forEach(function(e){if(e.isIntersecting){e.target.style.setProperty('--k',k++);e.target.classList.add('is-in');cio.unobserve(e.target)}});
+    },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    document.querySelectorAll('.mgrid').forEach(function(g){
+      g.classList.add('stag');g.querySelectorAll('.mcard').forEach(function(c){cio.observe(c)});
+    });
+  }
+
+  /* ---------- Tap the pill to go back to the top of a long page ---------- */
+  var pbar=pill&&pill.querySelector('.pnav-bar');
+  if(pbar)pbar.addEventListener('click',function(e){
+    if(e.target.closest('a,button')||scrollY<innerHeight*.6)return;
+    scrollTo({top:0,behavior:motionOn()?'smooth':'auto'});
+  });
+
+  /* ---------- Numbers: tiles ease in one after another, then each number counts up ---------- */
+  var nb=document.querySelector('.nbento');
+  if(nb&&'IntersectionObserver' in window&&motionOn()){
+    nb.classList.add('rv2');
+    var fmt=function(el,v){var dec=+(el.getAttribute('data-dec')||0),t=v.toFixed(dec);if(el.getAttribute('data-sep'))t=Number(t).toLocaleString('en-US',{minimumFractionDigits:dec});el.textContent=t};
+    nb.querySelectorAll('.cnt').forEach(function(el){fmt(el,+(el.getAttribute('data-from')||0))});
+    var count=function(el,delay){
+      var to=+el.getAttribute('data-to'),from=+(el.getAttribute('data-from')||0);
+      setTimeout(function(){var t0=performance.now();(function step(now){var p=Math.min(1,(now-t0)/1300),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;fmt(el,from+(to-from)*e);if(p<1)requestAnimationFrame(step)})(t0)},delay);
+    };
+    var nio=new IntersectionObserver(function(es){var n=0;es.forEach(function(e){if(!e.isIntersecting)return;nio.unobserve(e.target);
+      var k=n++;e.target.style.setProperty('--k',k);e.target.classList.add('is-in');
+      e.target.querySelectorAll('.cnt').forEach(function(c){count(c,k*90+200)});
+    })},{threshold:.25});
+    nb.querySelectorAll('.nt').forEach(function(t){nio.observe(t)});
   }
 })();
