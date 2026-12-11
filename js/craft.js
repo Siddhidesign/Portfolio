@@ -201,40 +201,11 @@
     }
     /* Interruptible: a new gesture during the glide hands control straight back to the visitor */
     function stopGlide(){if(!gliding)return;cancelAnimationFrame(raf);gliding=false;root.style.scrollBehavior=''}
-    /* Which stop are we resting on? The intro at the very top, or the story once it fills the screen */
-    function next(){
-      var y=scrollY,st=topOf(story);
-      if(y<40)return st;
-      if(Math.abs(y-st)<48&&story.offsetHeight<=innerHeight-navH()+12)return topOf(work);
-      return null;
-    }
-    /* One gesture moves one stop. Trackpad momentum belongs to the gesture that started it. */
-    var used=false,lastWheel=0;
-    function onDown(e){
-      if(!motionOn())return false;
-      var to=next();if(to===null)return false;
-      if(to===topOf(work)&&handoffAt&&performance.now()-handoffAt<HAND)finishHandoff();
-      e&&e.cancelable&&e.preventDefault();used=true;glideTo(to);return true;
-    }
-    addEventListener('wheel',function(e){
-      if(e.ctrlKey)return;
-      var now=performance.now(),fresh=now-lastWheel>160;lastWheel=now;
-      if(fresh)used=false;
-      if(gliding){
-        if(used&&e.deltaY>0){e.cancelable&&e.preventDefault();return}
-        stopGlide();return;
-      }
-      if(used&&e.deltaY>0&&next()!==null){e.cancelable&&e.preventDefault();return}
-      if(e.deltaY>4&&!used)onDown(e);
-    },{passive:false});
-    var ty=null;
-    addEventListener('touchstart',function(e){stopGlide();used=false;ty=e.touches[0].clientY},{passive:true});
-    addEventListener('touchmove',function(e){if(ty===null)return;var dy=ty-e.touches[0].clientY;if(dy>24){if(onDown(e))ty=null}},{passive:false});
-    addEventListener('keydown',function(e){
-      if(e.target.closest&&e.target.closest('input,textarea,select,button,[contenteditable]'))return;
-      if(['ArrowDown','PageDown',' ','Spacebar'].indexOf(e.key)>-1&&!e.shiftKey){stopGlide();onDown(e)}
-      else if(['ArrowUp','PageUp','Home','End'].indexOf(e.key)>-1)stopGlide();
-    });
+    /* Scrolling stays native (Siddhi, round 3: the auto glide felt too fast). The intro and the
+       left to right handoff still animate as they come into view. A wheel, touch or key stops a link glide. */
+    addEventListener('wheel',stopGlide,{passive:true});
+    addEventListener('touchstart',stopGlide,{passive:true});
+    addEventListener('keydown',stopGlide);
     addEventListener('mousedown',stopGlide);
     document.querySelectorAll('a[href="#story"],a[href="#work"]').forEach(function(a){
       a.addEventListener('click',function(e){if(!motionOn())return;var t=document.querySelector(a.getAttribute('href'));e.preventDefault();if(t===story)play();else finishHandoff();glideTo(topOf(t));history.replaceState(null,'',a.getAttribute('href'))});

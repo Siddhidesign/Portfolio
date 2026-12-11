@@ -17,7 +17,7 @@ Design laws from the same reference, applied to the case studies: cognitive load
 | Goal-gradient | A thin reading progress bar at the top of every case study, in the case&rsquo;s own color. | `js/craft.js`, `css/craft.css` |
 | Zeigarnik | The end card is now "Up next, project N of 9", following the Work page order, with a row of dots showing how many you have read. | `work/*.html` `.upnext` |
 | Frequency of use | The full intro plays on the first visit only. Returning visitors get a quicker version (about 40% of the timing). Add `?intro` to the URL to see the full one again. | `index.html` head script, `.seen` |
-| Interruptible motion | Scrolling up, clicking, a key or a new touch during the glide stops it straight away. A new scroll during the left to right handoff finishes it at once and moves on, instead of waiting. One gesture moves one stop, so trackpad momentum doesn't skip the story. | `js/craft.js` |
+| Interruptible motion, then native scroll | First built as an interruptible glide. Siddhi found the first few scrolls too fast, so the scroll glide is gone: scrolling is normal again. The intro and the left to right handoff still animate as they come into view. The "Scroll" link still glides, and any scroll stops it. | `js/craft.js` |
 | Staggering, slow in and slow out | Project cards ease in one after another with an ease-in-out curve. | `.mgrid.stag` |
 | Invisible details | Squircle corners on cards, thumbnails and the case study cards, where the browser supports them (Chrome and Edge today). Other browsers keep normal rounded corners. | `css/craft.css` |
 | Fitts&rsquo;s law, invisible details | Tap the nav pill (anywhere but a link) on a long page to glide back to the top. | `js/craft.js` |
