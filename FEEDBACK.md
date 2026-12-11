@@ -3,6 +3,27 @@
 Each round of feedback from other designers, and what changed because of it. Newest first.
 Add a new round at the top with the date, who said it (or "a designer" if they'd rather not be named), their words, and what we changed.
 
+## Round 9 · December 2026
+
+**What we heard**
+
+1. Review the site against Apple's Liquid Glass principles: hierarchy, lensing, adaptivity, motion and cross-platform consistency. The pill should be a quiet control layer, prove it stays readable over any content, and respect Reduce Transparency.
+
+**What changed**
+
+| Principle | Change |
+| --- | --- |
+| Hierarchy | Sound, Motion and Dark moved into one settings button in the pill. The pill now shows only Work, About and Let's talk, plus the settings button. Motion and Dark now work on every page, not only home. |
+| Lensing | The pill is frosted glass with a lit top edge. Over photos, video and coloured tiles it thickens its frost. Pill text is darkened so it stays at 5:1 contrast or better even over pure black or white. |
+| Adaptivity | With Reduce Transparency on, or in browsers without blur, the pill is solid. Section links now stop below the pill, so it never covers a heading. |
+
+**UX laws pass**
+
+- Fitts: the settings button and every row in it are at least 44px.
+- Hick: three toggles behind one button instead of three always-visible buttons.
+- Jakob: a sliders icon, Escape closes it, a click outside closes it, focus returns to the button.
+- Doherty: the popover opens in 0.18s and is skipped with reduced motion.
+
 ## Round 8 · December 2026
 
 **What we heard**
