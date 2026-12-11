@@ -236,3 +236,40 @@
 @media (max-width:720px){.pnav-bar{justify-content:space-between;padding-left:16px}}
 .sheet-links{align-items:flex-start}
 @media (max-width:720px){.js .pnav-ctx{display:none}.pnav-logo{margin-right:auto}}
+
+/* ---------- Case study: at a glance (progressive disclosure) ---------- */
+.glance{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr);gap:0;margin-top:28px;border:1px solid var(--line);border-radius:18px;background:var(--surface,var(--bg));overflow:hidden;padding:0}
+.glance .gl{padding:20px 22px}
+.glance .gl+.gl{border-left:1px solid var(--line)}
+.glance .gl .mono{display:block;color:var(--muted);margin-bottom:8px}
+.glance .gl p{margin:0;font-size:16px;line-height:1.5}
+.glance .gl-out{background:color-mix(in srgb,var(--brand,var(--fg)) 7%,transparent)}
+.glance .gl-out b{display:block;font-weight:700;font-size:clamp(28px,3vw,38px);letter-spacing:-.035em;line-height:1}
+.glance .gl-out p{margin-top:8px;color:var(--muted);font-size:15px}
+.glance .gl-out i{display:inline-block;margin-top:10px;font:500 10.5px/1 var(--mono);letter-spacing:.06em;font-style:normal;padding:5px 8px;border-radius:999px;background:var(--soft);color:var(--muted);text-transform:uppercase}
+.glance .gl-out small{display:block;margin-top:10px;font-size:13.5px;line-height:1.45;color:var(--muted)}
+.gl-more{grid-column:1/-1;display:flex;justify-content:flex-end;gap:8px;padding:12px 22px;border-top:1px solid var(--line);color:var(--fg);text-decoration:none}
+.gl-more:hover{background:var(--soft)}
+@media (max-width:820px){.glance{grid-template-columns:minmax(0,1fr)}.glance .gl+.gl{border-left:0;border-top:1px solid var(--line)}.gl-more{justify-content:flex-start}}
+
+/* ---------- Case study: reading progress (goal-gradient) ---------- */
+.readbar{position:fixed;left:0;right:0;top:0;height:3px;z-index:41;pointer-events:none}
+.readbar i{display:block;height:100%;background:var(--brand,var(--accent));transform-origin:0 50%;transform:scaleX(var(--p,0))}
+
+/* ---------- Case study: up next (Zeigarnik) ---------- */
+.next{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.upnext{display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:stretch;text-decoration:none;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--surface,var(--bg));transition:border-color .2s,transform .3s var(--ease)}
+.upnext:hover{border-color:var(--fg);transform:translateY(-3px)}
+.upnext .un-img{display:block;background:var(--tint,var(--soft));min-height:200px;overflow:hidden}
+.upnext .un-img img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:top center;transition:transform .5s var(--ease)}
+.upnext .un-img.contain img{object-fit:contain;object-position:center}
+.upnext:hover .un-img img{transform:scale(1.03)}
+.upnext div{display:flex;flex-direction:column;justify-content:center;padding:22px 24px}
+.upnext b{font-size:clamp(24px,2.4vw,30px)!important;letter-spacing:-.025em}
+.upnext .un-t{display:block;margin-top:6px;color:var(--muted);font-size:15.5px;line-height:1.4}
+.un-dots{display:flex;gap:5px;margin-top:18px}
+.un-dots i{width:18px;height:3px;border-radius:2px;background:var(--line)}
+.un-dots i.on{background:var(--brand,var(--fg))}
+@media (max-width:820px){.next{grid-template-columns:minmax(0,1fr)}.upnext{grid-template-columns:minmax(0,1fr)}.upnext .un-img{aspect-ratio:16/9;min-height:0}}
+.glance.two{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+@media (max-width:820px){.glance.two{grid-template-columns:minmax(0,1fr)}}

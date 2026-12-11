@@ -229,4 +229,12 @@
     }
     addEventListener('scroll',prog,{passive:true});addEventListener('resize',prog);prog();
   }
+
+  /* ---------- Case pages: reading progress ---------- */
+  if(caseName){
+    var rb=document.createElement('div');rb.className='readbar';rb.setAttribute('aria-hidden','true');rb.innerHTML='<i></i>';document.body.appendChild(rb);
+    var rbi=rb.firstChild;
+    var rp=function(){var max=document.documentElement.scrollHeight-innerHeight;rbi.style.setProperty('--p',max>0?Math.min(1,scrollY/max).toFixed(4):0)};
+    addEventListener('scroll',rp,{passive:true});addEventListener('resize',rp);rp();
+  }
 })();

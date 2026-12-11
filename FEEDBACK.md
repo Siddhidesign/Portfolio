@@ -3,6 +3,20 @@
 Each round of feedback from other designers, and what changed because of it. Newest first.
 Add a new round at the top with the date, who said it (or "a designer" if they'd rather not be named), their words, and what we changed.
 
+## Round 3 · December 2026
+
+**What we heard**
+
+Design laws from the same reference, applied to the case studies: cognitive load and progressive disclosure, goal-gradient, and the Zeigarnik effect.
+
+**What changed**
+
+| Law | Change | Where |
+|---|---|---|
+| Cognitive load, progressive disclosure | An "At a glance" card under each case title with the problem and the outcome (plus my role on JaiHind, which has no facts row). Every line comes from the case itself, with its evidence tag. "Read the full story" jumps to the details. | `work/*.html` `.glance` |
+| Goal-gradient | A thin reading progress bar at the top of every case study, in the case&rsquo;s own color. | `js/craft.js`, `css/craft.css` |
+| Zeigarnik | The end card is now "Up next, project N of 9", following the Work page order, with a row of dots showing how many you have read. | `work/*.html` `.upnext` |
+
 ## Round 2 · December 2026
 
 **What we heard**
