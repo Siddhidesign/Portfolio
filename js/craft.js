@@ -20,10 +20,10 @@
   var wrap=pill&&pill.closest('.pnav-wrap');
 
   var PROJECTS=[
+    ['JaiHind CRM','work/jaihind.html','assets/reels/jaihind-loop.jpg'],
     ['Fit Check','work/fitcheck.html','assets/reels/fitcheck-loop.jpg'],
     ['Rewards','work/rewards.html','assets/reels/rewards-loop.jpg'],
     ['IRS2Go','work/ir2go.html','assets/reels/irs2go-loop.jpg'],
-    ['JaiHind CRM','work/jaihind.html','assets/jaihind-o2c/s11-dashboard.webp'],
     ['EV charging','work/ev.html','assets/home/cover-ev.jpg'],
     ['Magic Apron','work/magic-apron.html','assets/magic-apron/c1-after.webp']
   ];
