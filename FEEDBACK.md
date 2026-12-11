@@ -3,6 +3,40 @@
 Each round of feedback from other designers, and what changed because of it. Newest first.
 Add a new round at the top with the date, who said it (or "a designer" if they'd rather not be named), their words, and what we changed.
 
+## Round 3 · December 2026
+
+**What we heard**
+
+Design laws from the same reference, applied to the case studies: cognitive load and progressive disclosure, goal-gradient, and the Zeigarnik effect.
+
+**What changed**
+
+| Law | Change | Where |
+|---|---|---|
+| Cognitive load, progressive disclosure | An "At a glance" card under each case title with the problem and the outcome (plus my role on JaiHind, which has no facts row). Every line comes from the case itself, with its evidence tag. "Read the full story" jumps to the details. | `work/*.html` `.glance` |
+| Goal-gradient | A thin reading progress bar at the top of every case study, in the case&rsquo;s own color. | `js/craft.js`, `css/craft.css` |
+| Zeigarnik | The end card is now "Up next, project N of 9", following the Work page order, with a row of dots showing how many you have read. | `work/*.html` `.upnext` |
+| Frequency of use | The full intro plays on the first visit only. Returning visitors get a quicker version (about 40% of the timing). Add `?intro` to the URL to see the full one again. | `index.html` head script, `.seen` |
+| Interruptible motion, then native scroll | First built as an interruptible glide. Siddhi found the first few scrolls too fast, so the scroll glide is gone: scrolling is normal again. The intro and the left to right handoff still animate as they come into view. The "Scroll" link still glides, and any scroll stops it. | `js/craft.js` |
+| Staggering, slow in and slow out | Project cards ease in one after another with an ease-in-out curve. | `.mgrid.stag` |
+| Invisible details | Squircle corners on cards, thumbnails and the case study cards, where the browser supports them (Chrome and Edge today). Other browsers keep normal rounded corners. | `css/craft.css` |
+| Fitts&rsquo;s law, invisible details | Tap the nav pill (anywhere but a link) on a long page to glide back to the top. | `js/craft.js` |
+
+**Also in this round: three more motion loops**
+
+Siddhi asked for JaiHind, Omkar Labels and FindMe loops like Fit Check and Rewards. Each one scrolls through real screens in a browser window, about 10 seconds, muted, 1280 by 720. JaiHind uses her CRM design file, Omkar Labels her website design file (home, the 3 step quote request, the confirmation), and FindMe the live site at fyndme.net. The card badge says "Design screens" or "Live site" so nobody reads them as clickable prototypes.
+
+**Also in this round: numbers are back**
+
+Siddhi asked for the "In numbers" section from before the redesign, made better with the same laws. Same real numbers and labels as before, with "30 to 40%" and "31 to 78" written without dashes or arrows.
+
+| Law | Change |
+|---|---|
+| Von Restorff | The shipped JaiHind result is the one large tile, in the theme blue. Everything else is quieter. |
+| Proximity, common region | Each number sits in its own tile with its source and label right next to it. |
+| Recognition over recall | Every tile opens the case behind it (UM-Dearborn opens About, "Next" opens Contact). |
+| Staggering, slow in and slow out | Tiles ease in one after another, then each number counts up and its small picture fills in. With Reduce Motion or no JavaScript, the final numbers simply show. |
+
 ## Round 2 · December 2026
 
 **What we heard**
