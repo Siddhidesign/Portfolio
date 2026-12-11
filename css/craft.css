@@ -312,8 +312,8 @@
 .nt:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .nt.wide{grid-column:span 2}
 /* Von Restorff: the shipped result stands apart */
-.nt.lead{grid-column:span 2;grid-row:span 2;background:#5A1820;border-color:#5A1820;color:#F2EEE7;padding:28px}
-.nt.lead .nt-src,.nt.lead p{color:rgb(242 238 231/.75)}
+.nt.lead{grid-column:span 2;grid-row:span 2;background:var(--sky,#1E4E8C);border-color:var(--sky,#1E4E8C);color:#FFFFFF;padding:28px}
+.nt.lead .nt-src,.nt.lead p{color:rgb(255 255 255/.82)}
 .nt.lead b{font-size:clamp(58px,7vw,108px)}
 .nt.lead p{font-size:16px;max-width:34ch}
 .nt.next{background:var(--soft);border-style:dashed}
@@ -321,7 +321,7 @@
 /* Small pictures of each number */
 .nv{display:flex;margin-top:12px}
 .nv.dots{flex-wrap:wrap;gap:7px;max-width:300px}
-.nv.dots i{width:13px;height:13px;border-radius:50%;background:#F2EEE7}
+.nv.dots i{width:13px;height:13px;border-radius:50%;background:#FFFFFF}
 .nv.sq{flex-wrap:wrap;gap:4px}
 .nv.sq i{width:10px;height:10px;border-radius:2px;background:color-mix(in srgb,var(--fg) 70%,transparent)}
 .nv.bars{align-items:flex-end;gap:5px;height:44px}

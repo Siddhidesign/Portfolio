@@ -28,7 +28,7 @@ Siddhi asked for the "In numbers" section from before the redesign, made better 
 
 | Law | Change |
 |---|---|
-| Von Restorff | The shipped JaiHind result is the one large, dark tile. Everything else is quieter. |
+| Von Restorff | The shipped JaiHind result is the one large tile, in the theme blue. Everything else is quieter. |
 | Proximity, common region | Each number sits in its own tile with its source and label right next to it. |
 | Recognition over recall | Every tile opens the case behind it (UM-Dearborn opens About, "Next" opens Contact). |
 | Staggering, slow in and slow out | Tiles ease in one after another, then each number counts up and its small picture fills in. With Reduce Motion or no JavaScript, the final numbers simply show. |
