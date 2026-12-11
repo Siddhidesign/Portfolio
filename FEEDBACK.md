@@ -3,6 +3,23 @@
 Each round of feedback from other designers, and what changed because of it. Newest first.
 Add a new round at the top with the date, who said it (or "a designer" if they'd rather not be named), their words, and what we changed.
 
+## Round 7 · December 2026
+
+**What we heard**
+
+1. Use more motion and UX principles: peak-end rule, Fitts's law, origin awareness, secondary action and follow-through, anticipation and squash, Doherty threshold.
+
+**What changed**
+
+| Principle | Change | Where |
+|---|---|---|
+| Peak-end rule | The home page closes on the promise it opens with: "Let's build AI products people can trust." A large Let's talk button, Copy email and LinkedIn, with the address written out below. | `index.html` `#contact` |
+| Fitts's law | The Let's talk button is 60px tall, and a small Let's talk now sits in the pill nav on every page (hidden on phones, where the menu holds Contact). | all pages, `css/craft.css` |
+| Origin awareness | Opening a project grows its case study out of the card you clicked, using View Transitions where the browser supports them. Other browsers load the page normally; Reduce Motion and the Motion toggle skip it. | `js/craft.js`, `css/craft.css` |
+| Secondary action and follow-through | On card hover the screen zooms a little while the title underline slides in and settles with a small overshoot. | `css/craft.css` |
+| Anticipation and squash | Buttons dip to 96% when pressed and spring back on release. | `css/craft.css` |
+| Doherty threshold | The next page starts loading as soon as you hover, focus or touch a card or Up next, along with that card's video. Chrome also prefetches through speculation rules. | `js/craft.js` |
+
 ## Round 6 · December 2026
 
 **What we heard**

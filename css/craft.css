@@ -459,3 +459,38 @@
 .mgrid.ed .mmeta .rd{order:3;margin-top:14px}
 .mgrid.ed .mframe{border-radius:24px}
 @media (max-width:820px){.mgrid.ed{gap:56px}.mgrid.ed .mframe{border-radius:18px}}
+
+/* ---------- Round 7: motion and UX principles ---------- */
+/* Peak-end: the page closes on the same promise it opened with */
+.hello h2.close-h{font-size:clamp(44px,6.4vw,92px);line-height:1;max-width:14ch;text-wrap:balance}
+.hello .cta .btn.talk{padding:20px 30px;font-size:19px;font-weight:600;min-height:60px;gap:12px}
+.hello .cta .btn.talk span{transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.hello .cta .btn.talk:hover span{transform:translateX(4px)}
+.hello .mailline{margin:22px 0 0;font-size:12px;letter-spacing:.06em;color:rgba(242,238,231,.7)}
+.hello .mailline a{color:#F2EEE7;text-underline-offset:3px}
+/* Fitts: a small, always-there Let's talk in the pill */
+.pnav-cta{flex:none;display:inline-flex;align-items:center;padding:9px 15px;border-radius:999px;background:var(--fg);color:var(--bg);font:500 14px/1.2 var(--sans,inherit);text-decoration:none;white-space:nowrap}
+.pnav-cta:hover{opacity:.9}
+.is-compact .pnav-cta{padding:7px 13px}
+@media (max-width:720px){.js .pnav-cta{display:none}}
+/* Anticipation and squash: a small dip on press, a springy release */
+.btn,.pnav-cta,.pnav-menu,.wk-filter button,.lp,.hi-next,.gl-more{transition:transform .38s cubic-bezier(.34,1.56,.64,1),background-color .2s,color .2s,opacity .2s}
+.btn:active,.pnav-cta:active,.pnav-menu:active,.wk-filter button:active,.gl-more:active{transform:scale(.96)!important;transition-duration:.08s}
+/* Secondary action and follow-through on card hover */
+.mmeta h3{background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .5s cubic-bezier(.34,1.4,.64,1);justify-self:start;padding-bottom:2px}
+.mcard:hover .mmeta h3,.mcard:focus-visible .mmeta h3{background-size:100% 1.5px}
+.scr video,.scr img{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.mcard:hover .scr video,.mcard:hover .scr img{transform:scale(1.025)}
+.mcard:hover .scr{transition:transform .55s cubic-bezier(.34,1.56,.64,1)}
+@media (prefers-reduced-motion:reduce){.btn:active,.pnav-cta:active,.pnav-menu:active,.wk-filter button:active,.gl-more:active{transform:none!important}.mcard:hover .scr video,.mcard:hover .scr img{transform:none}}
+.no-motion .btn:active,.no-motion .pnav-cta:active,.no-motion .wk-filter button:active{transform:none!important}
+.no-motion .mcard:hover .scr video,.no-motion .mcard:hover .scr img{transform:none}
+/* Origin awareness: case pages grow out of the card that was clicked */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  .reel,.hero:not(.reel ~ .hero){view-transition-name:case-hero}
+  .vt-off .reel,.vt-off .hero{view-transition-name:none}
+  .pnav{view-transition-name:pnav}
+  ::view-transition-group(case-hero){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
+}
