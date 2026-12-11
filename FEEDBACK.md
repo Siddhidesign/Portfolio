@@ -8,6 +8,8 @@ Add a new round at the top with the date, who said it (or "a designer" if they'd
 **What changed**
 
 - Home page "best 3": the JaiHind CRM (shipped) leads as the wide card, then two personal projects, Fit Check and Rewards. IRS2Go moves to the Work page list. Siddhi picked the pair.
+- Work page and Up next cards now start with JaiHind too.
+- Intro slowed to a calm pace on Siddhi's ask: each word of "Hi, I'm Siddhi" rises over 1.3 s, 130 ms apart, with a soft ease-out. The line under it follows at about 1.9 s. Returning visitors get 70% of that timing, not 40%.
 - Numbers keep their real values in the page until the tile is on screen, so search engines and link previews read the real numbers, and the count-up can no longer dip below zero for a frame.
 
 ## Round 3 · December 2026
