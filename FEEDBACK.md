@@ -3,6 +3,16 @@
 Each round of feedback from other designers, and what changed because of it. Newest first.
 Add a new round at the top with the date, who said it (or "a designer" if they'd rather not be named), their words, and what we changed.
 
+## Round 10 · December 2026
+
+**What we heard**
+
+1. Rewrite "Where I'm headed" in Siddhi's own words: a team building products real people depend on, simple, accessible and trustworthy, across AI assistants, internal tools and customer-facing sites, open to UX, product design and UX research roles across industries.
+
+**What changed**
+
+- "Where I'm headed" now uses her text as written. The first sentence stays at headline size with "simple, accessible and trustworthy" as the serif accent; the rest sits at reading size so the longer text fits the same layout.
+
 ## Round 9 · December 2026
 
 **What we heard**
