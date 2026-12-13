@@ -623,3 +623,7 @@ html{scroll-padding-top:92px}
 @media (prefers-reduced-motion:no-preference){.js:not(.no-motion) .pnav-pop:not([hidden]){animation:popIn .18s var(--ease)}}
 @keyframes popIn{from{opacity:0;transform:scale(.96) translateY(-4px)}to{opacity:1;transform:none}}
 @media (max-width:720px){.pnav-pop{right:0;left:auto;min-width:min(240px,calc(100vw - 24px))}}
+
+/* Where I'm headed: one headline line, then the detail at reading size */
+.st-next p .ln{display:block}
+.st-next p .ln + .ln{margin-top:.9em;font-size:clamp(17px,1.5vw,21px);line-height:1.55;letter-spacing:-.005em;font-weight:400;color:var(--muted);text-wrap:pretty;max-width:46ch}
