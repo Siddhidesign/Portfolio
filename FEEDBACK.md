@@ -3,6 +3,20 @@
 Each round of feedback from other designers, and what changed because of it. Newest first.
 Add a new round at the top with the date, who said it (or "a designer" if they'd rather not be named), their words, and what we changed.
 
+## Round 11 · December 2026
+
+**What we heard**
+
+1. Siddhi's brief: remove template placeholders, match the portfolio to the resume, update FindMe and Omkar with verified facts, widen the homepage status line, add accessibility to every case, and avoid the verbs Led, Built, Planned, Owned, Spearheaded, Drove, Architected, Directed, Managed, Facilitated.
+
+**What changed**
+
+- Removed every hidden "Rough to real" placeholder (FindMe, Omkar, Fit Check, Rewards, Research Lens) and the Magic Apron project.
+- JaiHind: 9 edge cases with 2 to 3 options each, 22+ interviewed and feedback from 30+ staff labelled separately, e-commerce navigation (2 brands, 8 categories), "fewer mistakes" observed by the team.
+- FindMe: 800 portfolios since launch, A/B tests in Maze, services pages, WCAG 2.1 AA line. Omkar: first website, designed and coded, about 20 inquiries a month.
+- Home: new status line, "Where I've been", About 3 years, FindMe featured with JaiHind, Fit Check and Rewards, two new numbers, new title.
+- Rewards: accessibility audit line. Banned verbs replaced across the live pages.
+
 ## Round 10 · December 2026
 
 **What we heard**

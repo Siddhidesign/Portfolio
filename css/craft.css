@@ -627,3 +627,4 @@ html{scroll-padding-top:92px}
 /* Where I'm headed: one headline line, then the detail at reading size */
 .st-next p .ln{display:block}
 .st-next p .ln + .ln{margin-top:.9em;font-size:clamp(17px,1.5vw,21px);line-height:1.55;letter-spacing:-.005em;font-weight:400;color:var(--muted);text-wrap:pretty;max-width:46ch}
+@media (min-width:721px){.nums.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
