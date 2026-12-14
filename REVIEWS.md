@@ -6,6 +6,116 @@ Tags: [Certain] checked directly, [Likely] strong evidence, [Guessing] judgment 
 
 ---
 
+## 2026-12-14 (week 6)
+
+### The uncomfortable truth first
+
+The site looks more finished than ever, and the evidence behind it has not moved in four weeks. On 12-11 alone there were 10 "rounds" (PRs #77 to #85): a Work page, prototype loops, animated nav icons, a copy-email toast, rubber-band swipe rows, press squash, a Liquid Glass settings popover, and a UX-laws pass (Fitts, Hick, Miller, Doherty, Prägnanz). `js/craft.js` and `css/craft.css` are now about 1,050 new lines. [Certain] In the same week: both AI cases still say "not tested", Research Lens still says "Building, deploying next", and no new fact about her work was added except her rewritten "Where I'm headed". [Certain] A hiring manager does not hire for press squash; they hire for evidence that her research changed a decision and that she can judge AI output. [Likely] The craft is good. It is just no longer the bottleneck, and it has not been for three reviews.
+
+Second truth: her repo publicly serves the numbers she retracted. `https://siddhidesign.github.io/Portfolio/site-src/src/data.ts` returns 200 today and says she "interviewed 80+ of about 200 employees across 10 stores" and staff now send "7 or 8 orders a day, 40% faster per order, with 27% fewer errors". `site-src/v5/build.py` (also 200) says "35+ contextual inquiries". [Certain] The live JaiHind case says 22+ people, 2 stores, and "We didn't measure before and after". [Certain] The repo is public. A careful reviewer who looks at the code (some do, because she says she codes) sees two stories. [Guessing] how often that happens; the fix takes five minutes.
+
+Third truth: the home page now aims at three targets at once. Headline: "I research and design AI products people can trust." Status line: "Open to AI design and research roles in the US." "Where I'm headed" (her own words, `ce36636`): "an AI assistant, a complex internal tool or a customer-facing website ... I'm open to UX, product design and UX research roles across industries." [Certain] I disagree with "across industries" (see item 1).
+
+### What changed since last review (2026-12-07)
+
+15 commits on `main` (PRs #72 to #86). Live home page matches `main` byte for byte. [Certain]
+
+- Fit Check: Kroger pesto with animal rennet, now caught by the redesign (`17516f5`); a section on designing inside five retailers' design systems (`290ecbe`); full story from problem to audit (`2f74f0c`); says Claude built Figma layers and "drafted copy", while "the questions, the rules and every keep-or-cut call stayed with me" (`fa3e03c`). [Certain] That disclosure is exactly what reviewers ask for (see trends). Good.
+- Bridge hero and gold scroll thread removed (`5e8f491`, `6ff5e08`). Hero is now plain text on white. [Certain] At 1440 px and 390 px the value line is readable within about 1.5 s. [Certain]
+- JaiHind, Fit Check, Rewards are the three Selected work cards, JaiHind first (`c81b75a`). [Certain]
+- New "How I work" section: Listen, Synthesize, Design, Test, every method linked to the project it came from (`08a8360`). This makes research visible on the home page. [Certain] Good.
+- Every case now has a reading time and a "2-minute version" button (`8d65c0e`). [Certain]
+- Ten craft rounds on 12-11 (`6ff5e08` to `abe5936`) as listed above, logged in a new `FEEDBACK.md`.
+- "Where I'm headed" rewritten in her words (`ce36636`, 12-13).
+
+### Status of earlier suggestions
+
+| # | Suggestion (first raised) | Status | Evidence |
+|---|---|---|---|
+| F | JaiHind first in Selected work (12-04) | Done | `c81b75a`: first card, "Retail · Shipped 2023 to 24", "20+ screens used every day by 22+ staff across 2 stores". Work is still not on the first screen, but the hero no longer uses scroll effects and has a "Skip to work" button, so I am closing it |
+| G | Settle positioning, freeze home page (12-07) | Partly done, I disagree with the decision | She decided and wrote it herself (`ce36636`): "across industries". The headline still says AI, the status line says AI roles. Home page was not frozen (10 rounds on 12-11) |
+| C | Test one AI concept with 5 people (11-30) | Still open, week 4, ESCALATED to item 2 | `work/rewards.html` and `work/fitcheck.html` still "not tested". Rewards now has its own test plan written on the page ("show the results screen for 5 seconds, target 8 of 10 ...") but it has not been run |
+| 2+4 | Ship or relabel Research Lens (11-13) | Dropped as "ship it" (week 6). Relabel folded into item 3 | `work/research-lens.html` still "Building now, deploying next". Five weeks of asking has not moved it, so I stop asking her to ship it. But the home page's only "How I use AI in research" link now points to it (`08a8360`), which raises the cost of the stale label |
+| 1 | Resume: publish or remove dead links (11-13) | Dropped (her choice), as announced on 12-07 | `resume.pdf` still 404; About, canvas, anchor and research still request it. One cleanup line kept in smaller fixes |
+| E | Stale `build.py` / source files (11-30) | Still open, week 4, ESCALATED to item 4 | Now known to be publicly served (200) with retracted numbers, see truth 2 |
+| x2 | Rewards: how many friends interviewed | Still open | Still "Talks with friends who use rewards cards", no count |
+| s-fc | Fit Check: name the "2026 shopper survey" (12-07) | Still open | Still "2026 shopper survey" for 54% and 78%, no name or link, now shown twice on the page |
+| s-cfpb | Rewards "$500M" wording (12-07) | Partly done | Gone from the home page; `work/rewards.html` still says "Americans lose an estimated $500M in credit card rewards every year (CFPB)". CFPB says "forfeit", which is a different thing from missed stacking |
+| s-fc4 | Fit Check home card says 4 retailers (12-07) | Done | Card rewritten (`c81b75a`) |
+| x4 | Prune remote branches | Still open, worse | 94 remote branches (was about 75) |
+
+### Site check (2026-12-14)
+
+- Accessibility: axe-core 4.10.2 (WCAG 2 A/AA, 2.1 AA, 2.2 AA, best practice), reduced motion, after full scroll, 14 pages: 0 violations everywhere except `work.html`, 1 `heading-order` issue (a heading level is skipped on the new Work page). [Certain]
+- Speed: every page loads under 0.7 s locally (2.2 s for FindMe at 390 px, once). [Certain] Weight at 1440 px: home 1.25 MB, Fit Check 3.84 MB, IRS2Go 3.62 MB, EV 2.47 MB. At 390 px the videos make pages heavier: home 3.42 MB, `work.html` 5.24 MB. [Certain] On a phone on cellular that is noticeable but not broken. [Guessing]
+- Mobile (390 px): no horizontal scroll on any page. [Certain] Hero reads cleanly (screenshot). [Certain]
+- Links: only failure is `resume.pdf` 404 (About, canvas, anchor). [Certain]
+- Case depth: JaiHind has role, problem, methods, outcome and "what I'd do differently". Fit Check is now 2,430 words, the longest case; the "2-minute version" button helps. Research Lens is 782 words with no demo. [Certain]
+- New claim to watch: the Kind words cards are stamped "APPROVED MANAGER" and "VERIFIED FOUNDER". [Certain] I cannot check that the quotes and the permission are real, and I did not invent any concern about them. [Guessing] Ask her to confirm both people agreed to be quoted by name.
+
+### Top improvements, ranked by impact on getting interviews
+
+**1. Make the first screen name one target, and let it match the work. (Small. Needs her.)**
+I disagree with "open to UX, product design and UX research roles across industries" because a junior candidate who says "anything" gives the reviewer nothing to match against, and her three best cards already point one way: a shipped internal ops tool (JaiHind) and two AI assistants that check before they answer. Here's what I'd do instead: keep her sentence about products real people depend on, and replace the last line with a named lane, for example "I'm looking for product design and UX research roles on AI assistants and the internal tools teams run on." Then make the status line say the same thing. The risk in her approach is specific: reviewers sort portfolios by fit in a few minutes, and "portfolios aimed at everyone blend in" ([UX Planet, Shai, Staff Product Designer, Jan 2026](https://uxplanet.org/why-good-ux-portfolios-never-get-interviews-in-2026-11-hiring-red-flags-6ea28fb2f9b3)); 73% of hiring decision-makers open the project closest to the role ([UXfolio, 27 Nov 2026](https://blog.uxfol.io/how-hiring-managers-review-ux-portfolios/)). [Certain that the sources say this; Likely that it applies]
+Ask her: Which roles did you actually apply to in the last two weeks? If most were AI or internal-tool roles, the site should say so.
+
+**2. Run the Rewards test she already wrote. (Medium. Needs her.) Week 4, escalated.**
+What: the Rewards page already states the test: show the results screen for 5 seconds (target 8 of 10 name the best store and the real price), then a purchase walkthrough (target 9 of 10 finish in order). Run it with 5 to 10 people this week, even over video calls, and replace "not tested with users yet" with what happened, including misses.
+Why: the headline promises "AI products people can trust" and the two AI cards on the home page both say untested. [Certain] Pretty screens and a textbook process are now the baseline that AI makes cheap; what separates a junior is proof of real product thinking ([Niki Tisza, "How to get interviews as a UX designer in 2027", 13 Dec 2026](https://medium.com/ai-in-design/how-to-get-interviews-as-a-ux-designer-in-2027-new-portfolio-rules-342a08e1fbde)). [Likely] A written test plan that never runs reads worse after four weeks than no plan. [Guessing]
+Ask her: Can you get 5 people by 12-21? Also: Money Anchor ("6 of 8 trusted", IRB) is tested AI work and is still unlinked. Is there a reason it is off the site?
+
+**3. Point "How I use AI in research" at work that exists. (Medium. Needs her.)**
+What: the new How I work section ends with "How I use AI in research: Research Lens", which opens a page that says "Building, deploying next". [Certain] Today, change that status to "In progress" (or "Paused") and drop "deploying next". Then give the link a real target: her UM-Dearborn research (feedback from 45+ students across 2 courses, synthesised with UM-GPT, "5 recommendations each semester, applied the next") has no case page at all, only one row in The path. [Certain] A one-screen case with one block "What UM-GPT said / What I found when I checked the raw feedback / What I changed" would be the strongest AI-judgment evidence on the site, because it has a real outcome (recommendations applied). [Likely]
+Why: Fin says AI fluency is "a baseline expectation" and wants to see how people actually work with it ([Fin, 27 Nov 2026](https://fin.ai/blog/how-we-hire-designers-at-fin)). UXfolio's reviewers want candidates to say what AI did and what they changed ([UXfolio](https://blog.uxfol.io/how-hiring-managers-review-ux-portfolios/)). Fit Check now does this for design (`fa3e03c`); nothing does it for research. [Certain]
+Ask her: Which recommendations were applied, in which course? Can you name one theme UM-GPT produced that you corrected or rejected? Can any student feedback be shown (anonymised), or only summarised?
+
+**4. Remove the retracted numbers from the public repo. (Small. No new info needed.) Week 4, escalated.**
+What: delete `site-src/` (or at least `site-src/src/data.ts`, `site-src/v3`, `v4`, `v5`) and fix "(part-time)" in `site/api/sidi.js`, or move retired code to a private repo. In the same pass, rename `FEEDBACK.md` from "Designer feedback log" to "Change log", or say who gave each round: rounds 8 and 9 read like instructions to an AI ("checked against both UX laws skills Siddhi shared"), not feedback from other designers. [Likely]
+Why: these files are served at her portfolio URL today and contradict her case study (truth 2). [Certain] She corrected JaiHind to be defensible; this finishes the job.
+
+**5. Source or cut the two Fit Check statistics. (Small. No new info needed, unless she has the source.)**
+What: "54% of AI shoppers double-check everything" and "78% assume brands pay their way into AI picks" are credited only to "2026 shopper survey", twice. Name and link the survey, or cut both lines. [Certain] they have no source on the page.
+Why: Fit Check is the second card and its whole argument is trust in AI claims. An unsourced number in a case about checking claims is the easiest thing for a reviewer to catch. [Likely]
+
+### Smaller fixes (when touching these files)
+
+- `work.html`: fix the one skipped heading level (axe `heading-order`). [Certain]
+- Remove the `resume.pdf` checks from About, canvas, anchor and research, or add the file. (Resume item is dropped; this is just the 404 cleanup.) [Certain]
+- Rewards: say how many friends you talked to. [Certain] still missing.
+- Rewards: change "lose an estimated $500M" to "forfeit about $500M (CFPB 2023)", or cut it. [Certain] the page still says "lose".
+- Phones: consider loading card videos only on tap or when in view on 390 px; `work.html` is 5.24 MB on mobile. [Certain about weight; Guessing about impact]
+- Kind words: confirm Priyanka Jain and Shabaan Hossain agreed to be quoted by name; if so, the "VERIFIED" stamps are fine.
+- Prune the 94 remote branches.
+- This review's scheduled task still says the site is "built by site-src/v5/build.py". It is plain HTML with no build step now (README). She may want to update the task text.
+
+### Trends that apply to her
+
+1. "Pretty screens and the textbook process" are now a commodity; juniors need one artifact that proves product thinking. Niki Tisza, "How to get interviews as a UX designer in 2027 (new portfolio rules)", AI in Design on Medium, 13 Dec 2026: "AI just made 'pretty screens and the standard textbook design process' free". It also claims hiring managers filter out 90% of junior portfolios in under 5 seconds; that number has no source, so treat it as opinion. [Certain that it says this; Guessing on the 90%] For her: ten rounds of craft polish are exactly the part that got cheaper. A run test, or a shown AI correction, is the part that did not. [Medium](https://medium.com/ai-in-design/how-to-get-interviews-as-a-ux-designer-in-2027-new-portfolio-rules-342a08e1fbde)
+2. Hiring posts now ask for AI-built prototypes and lightweight testing together. Digify's "Product Designer (AI Prototyping)" posting (Sep 2026, Singapore, so not US and not this month) says "Your portfolio should show AI-built prototypes, not just polished screens" and asks for someone who runs "lightweight user testing". Fin (27 Nov 2026) says the same about prototypes in code. [Certain that they say this] For her: she already builds in code with Claude; the missing half is the lightweight test (item 2). [freehire listing](https://freehire.me/jobs/product-designer-ai-prototyping-202609-digify-ypzwiemt), [Fin](https://fin.ai/blog/how-we-hire-designers-at-fin)
+
+Search note: I found few hiring-manager pieces dated this month; the job-list newsletter for 11 Dec 2026 ([Astrolabium](https://astrolabium.substack.com/p/823-ux-jobs-added-11-december-2026)) lists 823 UX roles but no commentary. [Certain]
+
+### Status tracker
+
+| # | Suggestion | First raised | Status |
+|---|---|---|---|
+| G | One target on the first screen (I disagree with "across industries") | 2026-12-07 | Partly done; item 1 |
+| C | Test one AI concept with 5 people (Rewards) | 2026-11-30 | Open, week 4, escalated; item 2 |
+| H | Point "AI in research" at real work: UM-Dearborn case with an AI-checking block; relabel Research Lens | 2026-12-14 | Open (new); item 3 |
+| E | Remove retracted numbers from public repo; relabel FEEDBACK.md | 2026-11-30 | Open, week 4, escalated; item 4 |
+| s-fc | Source or cut Fit Check 54% / 78% | 2026-12-07 | Open; item 5 |
+| 2+4 | Ship Research Lens | 2026-11-13 | Dropped 12-14 (week 6); relabel lives in H |
+| 1 | Resume | 2026-11-13 | Dropped 12-14 (her choice); 404 cleanup in smaller fixes |
+| F | JaiHind first in Selected work | 2026-12-04 | Done (`c81b75a`) |
+| s-cfpb | Rewards $500M wording | 2026-12-07 | Partly done (home fixed, Rewards page not) |
+| x1 | JaiHind heading order | 2026-12-04 | Done (`3b4bf93`) |
+| A | Honest process images | 2026-11-16 | Done |
+| B | Contrast; Fit Check weight | 2026-11-16 | Done |
+| s1 | FindMe 28% method | 2026-11-13 | Done (removed) |
+
+---
+
+
 ## 2026-12-07 (week 5)
 
 ### The uncomfortable truth first
