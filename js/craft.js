@@ -24,8 +24,7 @@
     ['Fit Check','work/fitcheck.html','assets/reels/fitcheck-loop.jpg'],
     ['Rewards','work/rewards.html','assets/reels/rewards-loop.jpg'],
     ['IRS2Go','work/ir2go.html','assets/reels/irs2go-loop.jpg'],
-    ['EV charging','work/ev.html','assets/home/cover-ev.jpg'],
-    ['Magic Apron','work/magic-apron.html','assets/magic-apron/c1-after.webp']
+    ['EV charging','work/ev.html','assets/home/cover-ev.jpg']
   ];
 
   if(pill){
