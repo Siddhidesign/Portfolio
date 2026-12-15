@@ -16,6 +16,7 @@ Add a new round at the top with the date, who said it (or "a designer" if they'd
 - FindMe: 800 portfolios since launch, A/B tests in Maze, services pages, WCAG 2.1 AA line. Omkar: first website, designed and coded, about 20 inquiries a month.
 - Home: new status line, "Where I've been", About 3 years, FindMe featured with JaiHind, Fit Check and Rewards, two new numbers, new title.
 - Rewards: accessibility audit line. Banned verbs replaced across the live pages.
+- After hiring-manager advice (lead with the result, show the wrong turns): a "The turning point" box near the top of JaiHind, Fit Check, Rewards and IRS2Go, in Siddhi's own framing.
 
 ## Round 10 · December 2026
 
