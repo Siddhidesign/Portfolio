@@ -29,9 +29,9 @@
 <main id="main">
 <div class="in">
   <div class="head">
-    <div class="eyebrow mono"><span>AI assistant</span><span>Grocery concept</span><span class="st">Concept</span></div>
+    <div class="eyebrow mono"><span>AI search and discovery</span><span>Grocery concept</span><span class="st">Concept</span></div>
     <h1>Designing Kroger&rsquo;s AI chat with guardrails and real data</h1>
-    <p class="one">A concept redesign of <b>Kroger&rsquo;s AI Shopping Assistant</b>. The AI only says what Kroger&rsquo;s own data can back up, speaks up when it notices something, and <b>never spends money without a tap</b>. When it can&rsquo;t help, it hands off to a person with the context.</p>
+    <p class="one">A concept redesign of <b>Kroger&rsquo;s AI Shopping Assistant</b> as <b>AI-assisted search and discovery</b>. A vague request becomes editable filters, one follow-up question re-ranks the results, every recommendation says why it&rsquo;s there, and matching deals surface on the list. The AI only says what Kroger&rsquo;s own data can back up and <b>never spends money without a tap</b>. When it can&rsquo;t help, it hands off to a person with the context.</p>
     <div class="facts"><div><span class="mono">Role</span>Product designer, solo: research, AI behavior, UX, UI, prototype</div><div><span class="mono">Timeline</span>Dec 2026, self-initiated</div><div><span class="mono">Built on</span>Kroger&rsquo;s design system measured from kroger.com, Microsoft HAX, WCAG 2.2</div><div><span class="mono">Status</span>Concept, not tested with shoppers</div></div>
     <div class="glance two" role="group" aria-label="At a glance">
       <div class="gl"><span class="mono">The problem</span><p>Kroger&rsquo;s live assistant sounded sure but asked nothing, cited nothing and offered no way to reach a person.</p></div>
@@ -95,7 +95,7 @@
 <div class="out">The AI changes the page, so every change can be seen and undone</div></div>
 
 <div class="dec rv"><span class="mono k">Decision 03</span><p class="from"><span class="mono">What I saw</span>Kroger&rsquo;s assistant asked nothing and guessed. But asking too much turns shopping into a form.</p><h3>Ask, but only what changes the results</h3>
-<div class="why"><div class="y"><span class="mono">Why</span>At most one question at a time, and only when the answer changes the list: how many guests need gluten-free, or whether a bar 10&cent; over budget is OK. Results never wait on the question. The answer re-sorts what&rsquo;s already there.</div><div class="n"><span class="mono">What I gave up</span>Zero-friction answers. Kroger&rsquo;s assistant never asks; mine sometimes asks once.</div></div>
+<div class="why"><div class="y"><span class="mono">Why</span>Follow-up questions work like filters the shopper doesn&rsquo;t have to find. At most one question at a time, and only when the answer changes the list: how many guests need gluten-free, or whether a bar 10&cent; over budget is OK. Results never wait on the question. The answer re-sorts what&rsquo;s already there.</div><div class="n"><span class="mono">What I gave up</span>Zero-friction answers. Kroger&rsquo;s assistant never asks; mine sometimes asks once.</div></div>
 <div class="out">One question, and the list re-sorts by evidence</div></div>
 
 <div class="dec rv"><span class="mono k">Decision 04</span><p class="from"><span class="mono">What I saw</span>In the protein task, a sponsored bar really was the best match.</p><h3>Rank the sponsored bar first, and label it</h3>
@@ -128,7 +128,8 @@
     <h2 class="rv">Why this work matters</h2>
     <p class="rv">There are no metrics yet, because nothing has been tested with shoppers. Here&rsquo;s what the design changes, against my recording of the live assistant.</p>
     <div class="tw rv" tabindex="0" role="region" aria-label="Before and after table"><table class="tbl"><thead><tr><th scope="col">Measure</th><th scope="col">Kroger today</th><th scope="col">Redesign</th></tr></thead><tbody><tr><td>Claims with a source</td><td>0 of 9</td><td>Every claim, graded by evidence</td></tr><tr><td>When the data disagrees</td><td>Missed</td><td>Says &ldquo;can&rsquo;t verify&rdquo; and offers a next step</td></tr><tr><td>Reaching a person</td><td>0 of 4 next steps</td><td>From every dead end, with an editable brief</td></tr><tr><td>The total</td><td>2 different totals, fee left out</td><td>1 live total against the budget</td></tr><tr><td>Sponsored items</td><td>A sponsored item shown first</td><td>Labeled, ranked on merit, never boosted</td></tr></tbody></table></div>
-    <div class="note rv"><span class="mono">How I&rsquo;d measure it</span>A timed brunch task with 3 to 4 people on Kroger&rsquo;s live assistant, then the same task on the prototype. A 20-prompt AI eval run against the rules: banned phrases, unsourced claims, sponsored items above better matches. Proposed metrics, not measured: task time, share of claims with a source, paths to a person used, add-to-cart rate and order value.</div>
+    <div class="note rv"><span class="mono">What I&rsquo;d measure</span>Proposed, not measured: <b>search exit rate, zero-results rate, add-to-cart from search, and order value</b>, plus the share of claims with a source.</div>
+    <div class="note rv"><span class="mono">How I&rsquo;d test it</span>A timed brunch task with 3 to 4 people on Kroger&rsquo;s live assistant, then the same task on the prototype. A 20-prompt AI eval run against the rules: banned phrases, unsourced claims, sponsored items above better matches. I&rsquo;d also track task time and how often shoppers use the path to a person.</div>
     <div class="note rv"><span class="mono">What I couldn&rsquo;t see from the outside</span>Kroger&rsquo;s internal product data and how accurate its allergen fields are, ad deals, legal and medical review of diet wording, engineering cost, real usage data and Kroger&rsquo;s internal staff tools, so the staff screens are concepts. I designed for these gaps with &ldquo;can&rsquo;t verify&rdquo;, handoffs and labeled ads, but a real team would need to check each one.</div>
   </div></div></section>
 
