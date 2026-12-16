@@ -21,7 +21,7 @@
 
   var PROJECTS=[
     ['JaiHind CRM','work/jaihind.html','assets/reels/jaihind-loop.jpg'],
-    ['Fit Check','work/fitcheck.html','assets/reels/fitcheck-loop.jpg'],
+    ['Grocery AI','work/kroger.html','assets/reels/kroger-loop.jpg'],
     ['Rewards','work/rewards.html','assets/reels/rewards-loop.jpg'],
     ['IRS2Go','work/ir2go.html','assets/reels/irs2go-loop.jpg'],
     ['EV charging','work/ev.html','assets/home/cover-ev.jpg'],
