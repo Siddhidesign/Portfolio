@@ -309,6 +309,16 @@ th.newcol{animation:fade .4s,colhl 1.6s}
 .memline{font-size:13px}
 .bk{color:var(--pos)}
 .sumrow.sav{color:var(--pos)}
+
+/* a11y + UX-law pass (Dec 16) */
+.link,.hctl .link,.sugcard .fewer{min-height:24px;display:inline-flex;align-items:center}
+.kw button{min-width:24px;min-height:24px;display:inline-flex;align-items:center;justify-content:center}
+.subs input,.payopt input{width:20px;height:20px;accent-color:var(--brand)}
+.crumb a,.crumb .link{display:inline-block;padding:2px 0;min-height:24px}
+.prompt:focus-visible,.chip:focus-visible,.btn:focus-visible,.slot:focus-visible,.day:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.btn.sec:focus-visible{outline-color:var(--brand)}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.card,.attn,.sugcard,.kw,.agentlog li,.terms span{opacity:1!important}}
+a.sr:focus{position:fixed;left:16px;top:16px;width:auto;height:auto;clip:auto;z-index:100;background:#fff;color:var(--link);padding:12px 16px;border-radius:8px;box-shadow:var(--shadow)}
 .demo-tag{position:fixed;left:50%;transform:translateX(-50%);bottom:8px;font-size:11px;color:var(--text-3);z-index:5}
 .concept-bar{height:36px;display:flex;align-items:center;justify-content:center;gap:16px;padding:0 16px;background:#1D252C;color:#fff;font-size:13px;line-height:1.3;text-align:center}
 .concept-bar b{font-weight:600}.concept-bar a{color:#fff;font-weight:600;white-space:nowrap}
@@ -325,7 +335,7 @@ th.newcol{animation:fade .4s,colhl 1.6s}
   <nav class="main" aria-label="Main"><a href="#">Shop</a><a href="#">Save</a><a href="#">Pickup &amp; Delivery</a><a href="#">Services</a><a href="#">Pharmacy &amp; Health</a></nav>
   <div class="search">
     <label class="sr" for="q">Search Products</label>
-    <input id="q" placeholder="Search Products" autocomplete="off">
+    <input id="q" placeholder="Search Products" autocomplete="off" aria-label="Search products or ask the Shopping Assistant" aria-controls="sugg">
     <span class="icon" aria-hidden="true">⌕</span>
     <div class="sugg" id="sugg" role="listbox" aria-label="Suggestions"></div>
   </div>
@@ -342,7 +352,7 @@ th.newcol{animation:fade .4s,colhl 1.6s}
       <button class="x" id="close" aria-label="Close assistant">×</button></div>
       <div id="steps"></div>
     </div>
-    <div class="pb" id="pb" aria-live="polite"></div>
+    <div class="pb" id="pb" role="log" aria-live="off" aria-label="Conversation"></div><div id="srlive" class="sr" aria-live="polite" aria-atomic="true"></div>
     <div class="composer">
       <div class="pmenu" id="pmenu"></div>
       <div class="heard" id="heard" aria-live="polite"></div>
@@ -382,13 +392,13 @@ const BARS=[
  {n:'think! High Protein Bars, Chunky Peanut Butter',s:'5 ct',p:10.49,per:2.10,pro:20,sug:1,u:'0075365670951',stock:'In stock'},
  {n:'Pure Protein Chocolate Peanut Caramel',s:'4 ct',p:7.99,per:2.00,pro:20,sug:2,u:'0074982600010',stock:'Low stock'}];
 let S={};let abort=false,streaming=false;
-function reset(){S={path:null,steps:null,cart:0,choice:null,brief:[]};CART=[];sayQ=Promise.resolve();abort=true;page.innerHTML='';pb.innerHTML='';heard.innerHTML='';ta.value='';closePanel(true);home();setBadge(0);}
+function reset(){if(typeof GEN!=='undefined')GEN++;S={path:null,steps:null,cart:0,choice:null,brief:[]};CART=[];sayQ=Promise.resolve();abort=true;page.innerHTML='';pb.innerHTML='';heard.innerHTML='';ta.value='';closePanel(true);home();setBadge(0);}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const money=v=>'$'+v.toFixed(2);
 function img(u,alt){return `<img src="${IMG(u)}" alt="${alt}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph-img',textContent:'${alt.replace(/'/g,'')}'}))">`;}
 
 /* ---------- home ---------- */
-function home(){page.className='home';page.innerHTML=`
+function home(){page.className='home';document.title='Kroger concept demo · Shopping Assistant';page.innerHTML=`<h1 class="sr">Kroger home</h1>
  <div class="banner">We'll help make hosting easier - order your holiday meal ahead by 12/22. <b>Place an Order →</b></div>
  <div class="quick"><span>Deals &amp; Savings</span><span>Digital Coupons</span><span>Weekly Ad</span><span>Redeem Points</span><span>Pharmacy &amp; Health</span></div>
  <div class="hero"><h2>99¢/lb Kroger® Hickory Smoked Spiral Ham.</h2><p>Plus, fresh sides and more to complete your holiday meal. Limit 2 at sale price.</p><p>Save on Holiday Meals →</p></div>
@@ -400,13 +410,16 @@ const sugg=$('#sugg'),q=$('#q');
 function promptRows(){return PROMPTS.map(p=>`<button class="prompt" role="option" data-k="${p.k}"><span class="spark">✦</span><span class="t">${p.s}</span><span class="w">${p.w.split(' · ')[1]||''}</span></button>`).join('');}
 sugg.innerHTML=`<h4>✦ Ask the Shopping Assistant</h4>${promptRows()}<div class="foot">Or type what you need and press Enter. The assistant picks it up.</div>`;
 q.addEventListener('focus',()=>sugg.classList.add('open'));q.addEventListener('click',()=>sugg.classList.add('open'));
-q.addEventListener('blur',()=>setTimeout(()=>sugg.classList.remove('open'),150));
-q.addEventListener('keydown',e=>{if(e.key==='Enter'&&q.value.trim()){const v=q.value;q.value='';q.blur();openPanel();typeInto(v);}if(e.key==='Escape')q.blur();});
+q.addEventListener('blur',e=>{if(sugg.contains(e.relatedTarget))return;setTimeout(()=>{if(!sugg.contains(document.activeElement))sugg.classList.remove('open')},150);});
+sugg.addEventListener('focusout',e=>{if(!sugg.contains(e.relatedTarget)&&e.relatedTarget!==q)sugg.classList.remove('open');});
+sugg.addEventListener('keydown',e=>{const bs=[...sugg.querySelectorAll('.prompt')];const i=bs.indexOf(document.activeElement);if(e.key==='ArrowDown'){e.preventDefault();(bs[i+1]||bs[0]).focus();}if(e.key==='ArrowUp'){e.preventDefault();i<=0?q.focus():bs[i-1].focus();}if(e.key==='Escape'){sugg.classList.remove('open');q.focus();}});
+sugg.addEventListener('click',e=>{const b=e.target.closest('.prompt');if(!b||e.detail)return;sugg.classList.remove('open');openPanel();typeInto(PROMPTS.find(p=>p.k===b.dataset.k).t);});
+q.addEventListener('keydown',e=>{if(e.key==='Enter'&&q.value.trim()){const v=q.value;q.value='';q.blur();openPanel();typeInto(v);}if(e.key==='Escape')q.blur();if(e.key==='ArrowDown'){e.preventDefault();sugg.classList.add('open');sugg.querySelector('.prompt')?.focus();}});
 sugg.addEventListener('mousedown',e=>{const b=e.target.closest('.prompt');if(!b)return;e.preventDefault();q.blur();openPanel();typeInto(PROMPTS.find(p=>p.k===b.dataset.k).t);});
 
 /* ---------- panel ---------- */
-function openPanel(){const pl=$('#pill');pl.textContent='✦ Shopping Assistant';pl.classList.remove('nudge');if(panel.classList.contains('open'))return;panel.classList.add('open');$('#pill').style.display='none';if(!pb.children.length)welcome();setTimeout(()=>ta.focus(),260);}
-function closePanel(silent){panel.classList.remove('open');$('#pill').style.display='';$('#pmenu').classList.remove('open');}
+function openPanel(){const pl=$('#pill');pl.textContent='✦ Shopping Assistant';pl.classList.remove('nudge');if(panel.classList.contains('open'))return;panel.inert=false;panel.classList.add('open');$('#pill').style.display='none';if(!pb.children.length)welcome();setTimeout(()=>ta.focus(),260);}
+function closePanel(silent){panel.classList.remove('open');panel.inert=true;$('#pill').style.display='';if(!silent)$('#pill').focus();$('#pmenu').classList.remove('open');}
 $('#pill').onclick=openPanel;$('#close').onclick=()=>closePanel();
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('open')&&document.activeElement!==q)closePanel();});
 $('#logo').onclick=e=>{e.preventDefault();reset();};$('#reset').onclick=reset;
@@ -430,7 +443,7 @@ function add(kind,content){const d=document.createElement('div');
  else d.innerHTML=content;
  pb.appendChild(d);pb.scrollTop=pb.scrollHeight;return d;}
 function setSteps(names,i){S.steps=[names,i];const cur=i>=names.length?'Done':names[i];$('#steps').innerHTML=`<div class="steps1"><span><b>${cur}</b> · ${Math.min(i,names.length)} of ${names.length} done</span><span class="bars">${names.map((n,k)=>`<i class="${k<i?'done':k===i?'now':''}" title="${n}"></i>`).join('')}</span></div>`;}
-function toast(t,undo){$('#toastT').textContent=t;const el=$('#toast');el.classList.add('on');$('#undo').onclick=()=>{undo&&undo();el.classList.remove('on');};setTimeout(()=>el.classList.remove('on'),5000);}
+let toastT=null;function toast(t,undo){$('#toastT').textContent=t;const el=$('#toast');el.classList.add('on');$('#undo').onclick=()=>{undo&&undo();el.classList.remove('on');announce('Undone');};const hide=()=>{clearTimeout(toastT);toastT=setTimeout(()=>{if(!el.matches(':hover,:focus-within'))el.classList.remove('on');else hide();},8000);};hide();}
 
 /* live keywords while typing */
 const KW=[[/brunch/i,'Brunch'],[/\bfor\s*(\d+)|(\d+)\s*(people|guests)/i,m=>`${m[1]||m[2]} people`],[/sunday/i,'Sunday'],[/saturday/i,'Saturday'],[/gluten[- ]?free|\bgf\b|celiac/i,'Gluten-free'],[/about\s*\$\s?(\d+)/i,m=>`About $${m[1]}`],[/under\s*\$\s?(\d+)/i,m=>`Under $${m[1]}`],[/\$\s?(\d+)\s*a bar/i,m=>`$${m[1]} a bar or less`],[/pickup/i,'Pickup'],[/high[- ]?protein|protein bar|protein/i,'High protein'],[/\bbars?\b/i,'Protein bar'],[/gym/i,'After the gym'],[/not too sweet|low sugar/i,'5g sugar or less (my guess)'],[/vegan/i,'Vegan'],[/(\d+)\s?g\s*protein/i,m=>`${m[1]}g+ protein`],[/deliver/i,'Delivery']];
@@ -445,13 +458,15 @@ async function typeInto(text){openPanel();await sleep(300);pmenu.classList.remov
  for(const ch of text){ta.value+=ch;autosize();liveKeywords(ta.value);await sleep(ch===' '?45:22);}
  await sleep(450);submit();}
 
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* streaming */
 async function stream(text,el){streaming=true;abort=false;send.classList.add('stop');send.textContent='■';send.setAttribute('aria-label','Stop');
  const d=el||add('ai','');const t=d.querySelector('.txt');t.textContent='';let bold=false;
  const words=text.split(' ');for(let i=0;i<words.length;i++){if(abort){t.append(' (stopped)');break;}let w=words[i];if(i)t.append(' ');
   const parts=w.split('**');parts.forEach((p,j)=>{if(j>0)bold=!bold;if(!p)return;if(bold){const b=document.createElement('b');b.textContent=p;t.append(b);}else t.append(p);});
-  pb.scrollTop=pb.scrollHeight;await sleep(/[.?!:]\**$/.test(w)?220:55);}
- streaming=false;send.classList.remove('stop');send.textContent='↑';send.setAttribute('aria-label','Send');return !abort;}
+  pb.scrollTop=pb.scrollHeight;if(!RM)await sleep(/[.?!:]\**$/.test(w)?220:55);}
+ streaming=false;send.classList.remove('stop');send.textContent='↑';send.setAttribute('aria-label','Send');announce((d.closest('.sugcard')?'Suggestion: ':'Assistant: ')+t.textContent);return !abort;}
+function announce(x){const r=$('#srlive');r.textContent='';setTimeout(()=>r.textContent=x,60);}
 async function think(terms){const d=add('html',`<div class="status"><span class="dots"><span>•</span><span>•</span><span>•</span></span> Thinking</div>`);await sleep(700);
  if(terms){d.innerHTML=`<div class="status">Searching Rio Hill for: <span class="terms"></span></div>`;const tt=d.querySelector('.terms');for(const x of terms){const s=document.createElement('span');s.textContent=x+' ·';tt.appendChild(s);await sleep(260);} }
  await sleep(400);d.remove();}
@@ -503,15 +518,15 @@ function setQty(id,q,from){const c=inCart(id);const before=units();
  if(q<=0){CART=CART.filter(x=>x.id!==id);}else if(c)c.q=q;else CART.push({id,q});
  if(from&&units()>before)fly(from);else setBadge(units());
  refreshCards();refreshConfirm();if(S.view==='cart')renderCart(true);}
-function fly(fromEl){const im=fromEl.querySelector('img,.ph-img')||fromEl;const r=im.getBoundingClientRect();const t=$('#cartBtn').getBoundingClientRect();
+function fly(fromEl){if(RM){setBadge(units());return;}const im=fromEl.querySelector('img,.ph-img')||fromEl;const r=im.getBoundingClientRect();const t=$('#cartBtn').getBoundingClientRect();
  const g=im.cloneNode(true);g.className='flyer';Object.assign(g.style,{left:r.left+'px',top:r.top+'px',width:Math.min(r.width,150)+'px',height:Math.min(r.height,150)+'px'});document.body.appendChild(g);
  const dx=t.left+t.width/2-(r.left+Math.min(r.width,150)/2),dy=t.top+t.height/2-(r.top+Math.min(r.height,150)/2);
  const a=g.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${dx*.6}px,${dy-80}px) scale(.55)`,opacity:1,offset:.6},{transform:`translate(${dx}px,${dy}px) scale(.12)`,opacity:.6}],{duration:700,easing:'cubic-bezier(.3,0,.2,1)'});
  a.onfinish=()=>{g.remove();setBadge(units());$('#cartBtn').animate([{transform:'rotate(0)'},{transform:'rotate(-12deg)'},{transform:'rotate(8deg)'},{transform:'rotate(0)'}],{duration:350});};}
 function cardHTML(id,extra=''){const it=CAT[id];return `<div class="card" data-id="${id}" style="${extra}">${it.why?`<div class="why">✦ ${it.why}</div>`:'<div class="why">&nbsp;</div>'}<div class="img">${img(it.u,it.n)}</div><div class="price${it.sale?' sale':''}"><span>${money(it.p)}</span>${it.unit||''}</div><div class="name">${it.n}</div><div class="per">${[it.s,it.nosnap?'':'SNAP EBT'].filter(Boolean).join(' · ')}</div>${it.ev>=0?`<div class="ev l${it.ev}">${EV[it.ev]}</div>`:''}<div class="cbtn"></div></div>`;}
 function btnHTML(id){const c=inCart(id);const it=CAT[id];
- return c?`<div class="stepper" role="group" aria-label="Quantity"><button data-a="-" aria-label="One less">−</button><span><b>${c.q}</b> in cart</span><button data-a="+" aria-label="One more">+</button></div>`
- :`<button class="btn sm addc" data-a="add">Add to Cart${it.rq>1?` · ${it.rq}`:''}</button>`;}
+ return c?`<div class="stepper" role="group" aria-label="Quantity of ${short(it.n)}"><button data-a="-" aria-label="${c.q===1?'Remove':'One less'} ${short(it.n)}">−</button><span aria-live="polite"><b>${c.q}</b> in cart</span><button data-a="+" aria-label="One more ${short(it.n)}">+</button></div>`
+ :`<button class="btn sm addc" data-a="add" aria-label="Add ${it.rq>1?it.rq+' of ':''}${short(it.n)} to cart">Add to Cart${it.rq>1?` · ${it.rq}`:''}</button>`;}
 function refreshCards(){document.querySelectorAll('[data-id] > .cbtn, [data-id] .cbtn').forEach(b=>{const id=b.closest('[data-id]').dataset.id;const h=btnHTML(id);if(b.dataset.h!==h){b.innerHTML=h;b.dataset.h=h;}});}
 page.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const host=b.closest('[data-id]');if(!host)return;const id=host.dataset.id;const a=b.dataset.a;const c=inCart(id);
  if(a==='add'){b.disabled=true;b.textContent='Adding…';setTimeout(()=>{setQty(id,CAT[id].rq||1,host);toast(`${short(CAT[id].n)} added to your cart`,()=>setQty(id,0));noticeAdd(id);},350);}
@@ -523,7 +538,7 @@ page.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)ret
 function setBadge(n){const b=$('#badge');S.cart=n;b.textContent=n;b.classList.remove('on');void b.offsetWidth;if(n)b.classList.add('on');}
 let sayQ=Promise.resolve();
 function say(t){sayQ=sayQ.then(()=>stream(t));return sayQ;}
-function go(html,view){S.view=view;page.classList.remove('home');page.scrollTop=0;page.innerHTML=html;page.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:220,easing:'ease-out'});refreshCards();}
+function go(html,view){S.view=view;const hadFocus=page.contains(document.activeElement);page.classList.remove('home');page.scrollTop=0;page.innerHTML=html;page.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:220,easing:'ease-out'});refreshCards();const h=page.querySelector('h1');document.title=(h?h.textContent.trim()+' · ':'')+'Kroger concept demo';if(h){h.tabIndex=-1;if(hadFocus||document.activeElement===document.body)h.focus({preventScroll:true});}}
 const STEPS=['Plan','Check labels','Add','Check out','Pickup'];
 const nowTime=()=>new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
 
@@ -558,7 +573,7 @@ async function answer(g,q,fromMem){if(S.gf)return;S.gf=g;const lab={1:'Just 1 gu
  if(S.loaded){await resort();$('#ptxt').textContent=gfText();attnRow();}
  setSteps(STEPS,1);
  say(g==='1'?"Got it, **1 guest.** I moved the **certified and whole-food items to the front** and marked which are **safe for them.** The hash browns can stay for everyone else.":g==='all'?"**Everyone,** got it. Sorted by evidence. The hash browns now **need a swap or a store check,** since they'd be on everyone's plate.":"Okay, I'll keep shared dishes gluten-free. Sorted by evidence, strongest first.");}
-async function resort(){const g=$('#grid');const cards=[...g.children];const first=new Map(cards.map(c=>[c,c.getBoundingClientRect()]));
+async function resort(){if(RM){const g=$('#grid');[...g.children].sort((a,b)=>CAT[a.dataset.id].ev-CAT[b.dataset.id].ev).forEach(c=>{g.appendChild(c);if(CAT[c.dataset.id].ev<=3&&!c.querySelector('.fit'))c.querySelector('.ev').insertAdjacentHTML('afterend','<div class="fit">Safe for your guest</div>');});$('#sortline').textContent='Sorted by gluten-free evidence, strongest first.';return;}const g=$('#grid');const cards=[...g.children];const first=new Map(cards.map(c=>[c,c.getBoundingClientRect()]));
  cards.sort((a,b)=>CAT[a.dataset.id].ev-CAT[b.dataset.id].ev).forEach(c=>g.appendChild(c));
  cards.forEach(c=>{const f=first.get(c),l=c.getBoundingClientRect();const dx=f.left-l.left,dy=f.top-l.top;if(dx||dy)c.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:550,easing:'cubic-bezier(.2,0,0,1)'});
   if(CAT[c.dataset.id].ev<=3&&!c.querySelector('.fit')){c.querySelector('.ev').insertAdjacentHTML('afterend',`<div class="fit">Safe for your guest</div>`);}});
@@ -605,11 +620,14 @@ function saveMem(){try{localStorage.setItem(MEMK,JSON.stringify(MEM));}catch(e){
 function memBtnLabel(){const b=$('#memBtn');if(b){const n=Object.keys(MEM).length;b.textContent=n?`What I remember (${n})`:'What I remember';}}
 const MEMTXT={gf:v=>v==='1'?'1 guest needs gluten-free':v==='all'?'Everyone eats gluten-free':'Keep shared dishes gluten-free',protein:v=>`Protein bars: ${v}`};
 let QUIET=false;const IMPORTANT=['stock','conflict','memory'];
-function suggest(kind,text,list){if(QUIET&&!IMPORTANT.includes(kind))return sayQ;S.sugSeen=S.sugSeen||{};if(S.sugSeen[kind+text.slice(0,20)])return sayQ;S.sugSeen[kind+text.slice(0,20)]=1;
+let sugQ=Promise.resolve(),GEN=0;
+function retireSuggestions(){pb.querySelectorAll('.sugcard:not(.done):not(.imp)').forEach(c=>{c.querySelector('.chips')?.remove();c.querySelector('.fewer')?.remove();c.classList.add('done');});}
+function suggest(kind,text,list){if(QUIET&&!IMPORTANT.includes(kind))return sayQ;S.sugSeen=S.sugSeen||{};if(S.sugSeen[kind+text.slice(0,20)])return sayQ;S.sugSeen[kind+text.slice(0,20)]=1;const gen=GEN;
+ sugQ=sugQ.then(async()=>{const t0=Date.now();while(!IMPORTANT.includes(kind)&&pb.querySelector('.sugcard:not(.done):not(.imp)')&&Date.now()-t0<20000)await sleep(300);if(GEN!==gen)return;
  sayQ=sayQ.then(async()=>{await sleep(500);const c=add('html',`<div class="sugcard ${IMPORTANT.includes(kind)?'imp':''}"><div class="sl"><span>✦ ${({stock:'Heads up',conflict:'Heads up',memory:'Remember?'})[kind]||'Suggestion'}</span><button class="x2" aria-label="Dismiss">×</button></div><div class="msg ai sm"><span class="txt"></span></div><div class="chips"></div>${IMPORTANT.includes(kind)?'':'<button class="link fewer">Fewer suggestions</button>'}</div>`);
-  const card=c.querySelector('.sugcard');card.querySelector('.x2').onclick=()=>c.remove();const f=card.querySelector('.fewer');if(f)f.onclick=()=>{setQuiet(true);c.remove();};
+  const card=c.querySelector('.sugcard');card.querySelector('.x2').onclick=()=>{card.classList.add('done');c.remove();};const f=card.querySelector('.fewer');if(f)f.onclick=()=>{setQuiet(true);c.remove();};
   nudge();await stream(text,card.querySelector('.msg'));
-  const ch=card.querySelector('.chips');(list||[]).forEach(o=>{const b=document.createElement('button');b.className='chip sm'+(o.plain?' plain':'');b.textContent=(o.plain?'':'✦ ')+o.t;b.onclick=()=>{card.querySelector('.chips').remove();const fw=card.querySelector('.fewer');if(fw)fw.remove();card.classList.add('done');o.go();};ch.appendChild(b);});});return sayQ;}
+  const ch=card.querySelector('.chips');(list||[]).forEach(o=>{const b=document.createElement('button');b.className='chip sm'+(o.plain?' plain':'');b.textContent=(o.plain?'':'✦ ')+o.t;b.onclick=()=>{card.querySelector('.chips').remove();const fw=card.querySelector('.fewer');if(fw)fw.remove();card.classList.add('done');o.go();};ch.appendChild(b);});if(!(list||[]).length)card.classList.add('done');});await sayQ;});return sugQ;}
 function setQuiet(q){QUIET=q;$('#quiet').textContent=q?'Suggestions: only important':'Suggestions: on';add('html',`<div class="muted">${q?"Okay, fewer suggestions. I'll still speak up about allergens, stock and money.":"Suggestions are back on."}</div>`);}
 $('#quiet').onclick=()=>{openPanel();setQuiet(!QUIET);};
 $('#memBtn').onclick=()=>{openPanel();const keys=Object.keys(MEM);const d=add('html',`<div class="block mem"><h3>What I remember</h3>${keys.length?`<ul class="facts">${keys.map(k=>`<li><span>${MEMTXT[k](MEM[k])}</span><button class="link" data-f="${k}">Forget</button></li>`).join('')}</ul><div class="muted">Only used to shop for you. Never for ads.</div>`:'<div class="muted">Nothing yet. I only remember things you say yes to.</div>'}</div>`);
@@ -715,7 +733,7 @@ async function moreLike(it){add('me','Show more like it');await think(['protein 
  await say(`Here are **${list.length} bars close to yours** on the page. **${list.map(b=>`${short(b.n)}: ${b.pro}g, ${b.sug}g sugar, ${money(b.per)}`).join(' · ')}.** Add any, or compare.`);
  chips([{t:'Compare side by side',go:compare},{t:'Check out',go:()=>agentCheckout()}]);}
 
-function afterAddAll(){const sub=subtotal();const ched=inCart('ched')?` You're also saving **${money(.49*inCart('ched').q)}** on the cheddar, which is on sale.`:'';
+function afterAddAll(){if(S.afterDone)return;S.afterDone=1;const sub=subtotal();const ched=inCart('ched')?` You're also saving **${money(.49*inCart('ched').q)}** on the cheddar, which is on sale.`:'';
  suggest('budget',`You're **${money(80-sub)} under** your $80.${ched} You have orange juice, so **mimosas?** La Marca Prosecco is **$17.99.** Or a side: **asparagus, $4.99/lb.**`,[{t:'Add prosecco',go:()=>{add('me','Add prosecco');brunchText('add prosecco');}},{t:'Add asparagus',go:()=>{add('me','Add asparagus');brunchText('add asparagus');}},{t:"I'm good",plain:true,go:()=>{}}]);
  suggest('slot',`**Saturday, Dec 19, 10–11 AM** is open, and pickup is free on your order. Want me to set it for checkout?`,[{t:'Set it',go:async()=>{add('me','Set it');S.day=1;S.slot=1;S.slotSet=true;await say("Set. **Sat 10–11 AM** will be picked when you check out. You can change it there.");}},{t:'Show other times',plain:true,go:()=>{add('me','Show other times');schedulePage();}}]);}
 /* ---------- cart ---------- */
@@ -731,7 +749,7 @@ function renderCart(update){const w=$('#cartwrap');if(!w)return;
  w.innerHTML=`<div class="cbox"><div class="chead"><span class="pick">🚗</span><b style="font-size:20px">Pickup</b><button class="btn sm sec" style="margin-left:auto" id="todel">Change to Delivery</button></div>
   <label class="subs"><input type="checkbox" checked> Allow substitutions for all out-of-stock items</label>${gfIds.length?`<div class="why" style="margin:-4px 0 8px 28px">✦ Except ${gfIds.length} gluten-free items: no substitutes (from your plan)</div>`:''}
   <div id="lines">${CART.map(c=>{const it=CAT[c.id];return `<div class="line" data-id="${c.id}"><div class="img">${img(it.u,it.n)}</div><div class="ld"><div class="name">${it.n}</div><div class="per">${[it.s,money(it.p)+(it.unit||' each')].filter(Boolean).join(' · ')}</div>${it.ev>=0?`<div class="ev l${it.ev}">${EV[it.ev]}</div>`:(it.pro!=null?`<div class="per">${it.pro}g protein · ${it.sug}g sugar</div>`:'')}${c.id==='hash'&&S.note?`<div class="note">Note for your shopper: "${S.note}"</div>`:''}${S.backup&&S.backup[c.id]?`<div class="per bk">↺ Backup: ${CAT[S.backup[c.id]].n}</div>`:''}${S.clip&&S.clip[c.id]?`<div class="per bk">✓ $0.50 offer clipped</div>`:''}<div class="lact"><div class="cbtn"></div><button class="link" data-a="rm">Remove</button><button class="link">Save for Later</button></div></div><div class="lp">${money(it.p*c.q)}</div></div>`;}).join('')}</div></div>
-  <aside class="cside"><h2 class="h2">Pickup Details</h2><div class="sumrow"><span>Subtotal (${nItems(units())})</span><span>${money(sub)}</span></div><div class="sumrow"><span>Pickup fee</span><span>${fee?money(fee):'Free'}</span></div><div class="per" style="margin-top:-4px">Free on orders of $35 or more</div>${savings()?`<div class="sumrow sav"><span>Savings (sale + offers)</span><span>−${money(savings())}</span></div>`:''}<div class="sumrow"><span>Taxes (calculated in checkout)</span><span>TBD</span></div><div class="sumrow tot"><span>Estimated Total</span><span>${money(sub+fee-clips())}</span></div>${S.slotSet?`<div class="why">✦ Pickup set: Sat, Dec 19, 10–11 AM</div>`:''}${S.path==='brunch'?`<div class="why">✦ ${money(80-sub)} under your $80 budget</div>`:''}
+  <aside class="cside" aria-label="Pickup details"><h2 class="h2">Pickup Details</h2><div class="sumrow"><span>Subtotal (${nItems(units())})</span><span>${money(sub)}</span></div><div class="sumrow"><span>Pickup fee</span><span>${fee?money(fee):'Free'}</span></div><div class="per" style="margin-top:-4px">Free on orders of $35 or more</div>${savings()?`<div class="sumrow sav"><span>Savings (sale + offers)</span><span>−${money(savings())}</span></div>`:''}<div class="sumrow"><span>Taxes (calculated in checkout)</span><span>TBD</span></div><div class="sumrow tot"><span>Estimated Total</span><span>${money(sub+fee-clips())}</span></div>${S.slotSet?`<div class="why">✦ Pickup set: Sat, Dec 19, 10–11 AM</div>`:''}${S.path==='brunch'?`<div class="why">✦ ${money(80-sub)} under your $80 budget</div>`:''}
   <div class="loc"><b>Pickup Location</b><div>Kroger Rio Hill · 1980 Rio Hill Ctr</div></div><button class="btn" id="co" style="width:100%">Check Out Pickup</button><div class="per" style="text-align:center;margin-top:8px">Credit, debit and SNAP EBT accepted.</div></aside>`;
  refreshCards();$('#co').onclick=()=>schedulePage();$('#todel').onclick=()=>{openPanel();add('me','Change to Delivery');say("Delivery isn't part of this demo. On kroger.com this switches the cart to delivery and shows its fee and times.");};}
 function clips(){return Object.entries(S.clip||{}).reduce((a,[id,v])=>a+(inCart(id)?v:0),0);}
@@ -746,20 +764,20 @@ function band(i){return `<div class="band"><span class="${i===0?'on':'done'}">${
 function stepCo(i){if(S.path==='brunch')setSteps(STEPS,i);}
 function schedulePage(){if(!S.day)S.day=1;if(S.slot==null)S.slot=1;stepCo(3);
  go(`${band(0)}<div class="cowrap"><div><h1>Schedule your order</h1><div class="sub">Pickup at Kroger Rio Hill · ${nItems(units())}</div>${S.path==='brunch'?'<div class="why">✦ From your plan: pickup Saturday, the day before brunch</div>':''}
-  <div class="days">${DAYS.map((d,i)=>`<button class="day${i===S.day?' sel':''}" data-d="${i}"><b>${d[0]}</b><span>${d[1]}</span></button>`).join('')}</div>
-  <div class="slots">${SLOTS.map((s,i)=>`<button class="slot${i===S.slot?' sel':''}" data-s="${i}">${s}<span style="font-weight:400">${subtotal()>=35?'Free':'$4.95'}</span></button>`).join('')}</div></div>
-  <aside class="cside"><h2 class="h2">Pickup Summary</h2><div class="sumrow"><span>When</span><span id="when">${DAYS[S.day].join(' ')}, ${SLOTS[S.slot]}</span></div><div class="sumrow"><span>Where</span><span>Kroger Rio Hill</span></div><div class="sumrow tot"><span>Estimated Total</span><span>${money(subtotal()+(subtotal()>=35?0:4.95))}</span></div><button class="btn" id="cont" style="width:100%">Continue</button><button class="link" id="cxl" style="margin-top:12px">Cancel checkout</button></aside></div>`,'schedule');
- page.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{S.day=+b.dataset.d;page.querySelectorAll('.day').forEach(x=>x.classList.toggle('sel',x===b));$('#when').textContent=`${DAYS[S.day].join(' ')}, ${SLOTS[S.slot]}`;});
- page.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{S.slot=+b.dataset.s;page.querySelectorAll('.slot').forEach(x=>x.classList.toggle('sel',x===b));$('#when').textContent=`${DAYS[S.day].join(' ')}, ${SLOTS[S.slot]}`;});
+  <div class="days">${DAYS.map((d,i)=>`<button class="day${i===S.day?' sel':''}" aria-pressed="${i===S.day}" data-d="${i}"><b>${d[0]}</b><span>${d[1]}</span></button>`).join('')}</div>
+  <div class="slots">${SLOTS.map((s,i)=>`<button class="slot${i===S.slot?' sel':''}" aria-pressed="${i===S.slot}" data-s="${i}">${s}<span style="font-weight:400">${subtotal()>=35?'Free':'$4.95'}</span></button>`).join('')}</div></div>
+  <aside class="cside" aria-label="Pickup summary"><h2 class="h2">Pickup Summary</h2><div class="sumrow"><span>When</span><span id="when">${DAYS[S.day].join(' ')}, ${SLOTS[S.slot]}</span></div><div class="sumrow"><span>Where</span><span>Kroger Rio Hill</span></div><div class="sumrow tot"><span>Estimated Total</span><span>${money(subtotal()+(subtotal()>=35?0:4.95))}</span></div><button class="btn" id="cont" style="width:100%">Continue</button><button class="link" id="cxl" style="margin-top:12px">Cancel checkout</button></aside></div>`,'schedule');
+ page.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{S.day=+b.dataset.d;page.querySelectorAll('.day').forEach(x=>{x.classList.toggle('sel',x===b);x.setAttribute('aria-pressed',x===b)});$('#when').textContent=`${DAYS[S.day].join(' ')}, ${SLOTS[S.slot]}`;});
+ page.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{S.slot=+b.dataset.s;page.querySelectorAll('.slot').forEach(x=>{x.classList.toggle('sel',x===b);x.setAttribute('aria-pressed',x===b)});$('#when').textContent=`${DAYS[S.day].join(' ')}, ${SLOTS[S.slot]}`;});
  $('#cont').onclick=()=>payPage();$('#cxl').onclick=()=>cancelCheckout();}
 function payPage(){if(S.pay==null)S.pay=0;const sub=subtotal(),fee=sub>=35?0:4.95;
  go(`${band(1)}<div class="cowrap"><div><h1>Payment</h1><div class="sub">Pickup and Delivery coupons are applied during payment.</div>
   <div class="pays">${[['💳','Saved card on your account','Demo: no card number is shown or collected'],['🪪','SNAP EBT card','Pays for eligible food items; a card covers the rest'],['➕','Add a new card','Off in this demo']].map((p,i)=>`<label class="payopt${i===S.pay?' sel':''}${i===2?' dis':''}" data-p="${i}"><input type="radio" name="pay" ${i===S.pay?'checked':''} ${i===2?'disabled':''}><span class="pi">${p[0]}</span><span><b>${p[1]}</b><div class="per">${p[2]}</div></span></label>`).join('')}</div></div>
-  <aside class="cside"><h2 class="h2">Order Summary</h2><div class="sumrow"><span>Subtotal (${nItems(units())})</span><span>${money(sub)}</span></div><div class="sumrow"><span>Pickup fee</span><span>${fee?money(fee):'Free'}</span></div><div class="sumrow"><span>Tax</span><span>Added at checkout</span></div><div class="sumrow tot"><span>Total before tax</span><span>${money(sub+fee)}</span></div>
+  <aside class="cside" aria-label="Order summary"><h2 class="h2">Order Summary</h2><div class="sumrow"><span>Subtotal (${nItems(units())})</span><span>${money(sub)}</span></div><div class="sumrow"><span>Pickup fee</span><span>${fee?money(fee):'Free'}</span></div><div class="sumrow"><span>Tax</span><span>Added at checkout</span></div><div class="sumrow tot"><span>Total before tax</span><span>${money(sub+fee)}</span></div>
   <div class="loc"><b>Pickup</b><div>${DAYS[S.day].join(' ')}, ${SLOTS[S.slot]} · Kroger Rio Hill</div><button class="link" id="chg2">Change time</button></div><button class="btn" id="place" style="width:100%">Place Order</button><button class="link" id="cxl" style="margin-top:12px">Cancel checkout</button></aside></div>`,'pay');
  page.querySelectorAll('.payopt:not(.dis)').forEach(l=>l.onclick=()=>{S.pay=+l.dataset.p;page.querySelectorAll('.payopt').forEach(x=>x.classList.toggle('sel',x===l));});
  $('#place').onclick=()=>placeOrder();$('#cxl').onclick=()=>cancelCheckout();$('#chg2').onclick=()=>schedulePage();}
-async function placeOrder(){const b=$('#place');if(!b||b.disabled)return;S.agent=false;b.disabled=true;b.innerHTML='<span class="spin"></span> Placing order…';await sleep(1500);
+async function placeOrder(){retireSuggestions();const b=$('#place');if(!b||b.disabled)return;S.agent=false;b.disabled=true;b.innerHTML='<span class="spin"></span> Placing order…';await sleep(1500);
  S.order={at:nowTime(),items:units(),tot:subtotal(),when:`${DAYS[S.day][0]}, Dec ${DAYS[S.day][1].split('/')[1]} · ${SLOTS[S.slot].replace(' - ','–')}`};stepCo(4);
  go(`<div class="done-hero"><svg class="okc" viewBox="0 0 52 52" width="64" height="64"><circle cx="26" cy="26" r="24" fill="none" stroke="#275E2D" stroke-width="3"/><path fill="none" stroke="#275E2D" stroke-width="4" stroke-linecap="round" d="M15 27 l7 7 l15 -16"/></svg>
   <h1>Your pickup order is placed</h1><div class="sub" style="margin:0">Placed today at <b>${S.order.at}</b></div>
@@ -778,7 +796,7 @@ function cancelCheckout(typed){S.agentStop=true;S.agent=false;showCart();if(!typ
 
 /* ---------- agent: check out for me ---------- */
 async function agentCheckout(typed){if(S.agent)return;if(!CART.length){say("Your cart is empty, so there's nothing to check out yet.");return;}
- if(!typed)add('me','Check out for me');S.agent=true;S.agentStop=false;const run=S.run=(S.run||0)+1;if(S.path==='brunch')setSteps(STEPS,3);
+ if(!typed)add('me','Check out for me');retireSuggestions();S.agent=true;S.agentStop=false;const run=S.run=(S.run||0)+1;if(S.path==='brunch')setSteps(STEPS,3);
  const log=add('html',`<div class="block agentlog"><h3>✦ Checking out for you</h3><ol id="alog"></ol><button class="link" id="astop">Stop</button></div>`);
  log.querySelector('#astop').onclick=()=>{S.agentStop=true;};
  const step=async(t,fn,ms=900)=>{if(S.agentStop||S.run!==run)throw 0;const li=document.createElement('li');li.innerHTML=`<span class="spin"></span> ${t}`;log.querySelector('#alog').appendChild(li);pb.scrollTop=pb.scrollHeight;const r=await fn();await sleep(ms);li.innerHTML=`<span class="ok">✓</span> ${r||t}`;};
@@ -826,7 +844,7 @@ function heardBlock(){const d=add('html',`<div class="block"><h3>✦ What I hear
   else await stream(`Dropped "${k}". The page is updated.`);});}
 function barId(b){let k=Object.keys(CAT).find(k=>CAT[k].u===b.u);if(!k){k='bx'+b.u;CAT[k]={...b,rq:1,ev:-1};}return k;}
 function cmpTray(){document.querySelectorAll('.cmpt').forEach(b=>{const on=(S.cmp||[]).includes(b.closest('[data-id]').dataset.id);b.textContent=on?'✓ In compare':'＋ Compare';b.classList.toggle('on',on);});let t=$('#ctray');const n=(S.cmp||[]).length;if(S.view==='compare'||!$('.cmpt')){if(t)t.remove();return;}if(!n){if(t)t.remove();return;}if(!t){page.insertAdjacentHTML('beforeend','<div id="ctray" class="ctray"></div>');t=$('#ctray');}t.innerHTML=`<span><b>${n}</b> of 4 in compare</span><button class="btn sm" ${n<2?'disabled':''} id="ctgo">Compare now</button>`;$('#ctgo').onclick=()=>{add('me','Compare now');renderCompare();say(`Comparing **${n} bars** you picked. Remove any, or add one more.`);};}
-function renderBars(list,title,why){page.className='';S.view='results';page.innerHTML=`<div class="crumb"><a href="#">Home</a> › Search results</div><h1>Results for "protein bars"</h1><div class="sub">${list.length} fit what you said, out of 496 · Pickup at Kroger Rio Hill</div>
+function renderBars(list,title,why){page.className='';S.view='results';document.title='Results for protein bars · Kroger concept demo';page.innerHTML=`<div class="crumb"><a href="#">Home</a> › Search results</div><h1>Results for "protein bars"</h1><div class="sub">${list.length} fit what you said, out of 496 · Pickup at Kroger Rio Hill</div>
  <div class="filters"><span class="fp ai">✦ Under $15 ×</span><span class="fp ai">✦ Pickup ×</span><span class="fp">Brands ▾</span><span class="fp">Dietary Preferences ▾</span></div>
  <section class="sec"><h2>${title} <small>${list.length} bars</small></h2><div class="sub" style="margin-bottom:0">${why}</div><div class="grid" id="grid"></div></section>`;
  const g=$('#grid');list.forEach((b,i)=>setTimeout(()=>g.insertAdjacentHTML('beforeend',`<div class="card" data-id="${barId(b)}"><div class="why">✦ ${b.pro}g protein · ${b.sug}g sugar${b.spon?' · Sponsored':''}</div><div class="img">${img(b.u,b.n)}</div><div class="price">${money(b.p)}</div><div class="per">${money(b.per)}/bar</div><div class="name">${b.n}</div><div class="per">${b.s} · ${b.stock}</div><div class="cbtn"></div><button class="link cmpt" data-a="cmp">＋ Compare</button></div>`)||refreshCards()||cmpTray(),i*250));
