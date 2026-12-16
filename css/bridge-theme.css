@@ -32,3 +32,5 @@
 .case:not(.light) .value dt{opacity:.9}
 .case:not(.light) .tagtry{color:rgba(255,255,255,.92)}
 .case:not(.light){--s:rgba(255,255,255,.86)}
+/* Focus rings on the dark contact band: gold reads at 7:1 on ink, the blue accent did not */
+.hello a:focus-visible,.hello button:focus-visible{outline-color:var(--gold)}

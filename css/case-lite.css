@@ -1,7 +1,7 @@
 /* Short case study layout: one line, problem, what I found, 3 decisions, result */
 :root{
   --bg:#FFFFFF;--surface:#FFFFFF;--soft:#EFEBE4;--fg:#15120F;--muted:#615950;--line:#E2DCD2;
-  --accent:#C2462B;--ok:#1D6B42;--brand:#5A1820;
+  --accent:#C2462B;--ok:#1D6B42;--brand:#5A1820;--on-brand:#F7E9D8;
   --sans:'Bricolage Grotesque',system-ui,-apple-system,sans-serif;
   --serif:'Instrument Serif',Georgia,serif;
   --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
@@ -40,6 +40,7 @@ h1{margin:18px 0 0;font-weight:700;font-size:clamp(38px,5.6vw,68px);line-height:
 
 /* Hero */
 .hero{margin-top:8px;border-radius:20px;overflow:hidden;background:var(--brand);padding:clamp(12px,2.5vw,28px)}
+.hero button:focus-visible{outline-color:var(--on-brand)}
 .hero button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:12px;overflow:hidden}
 .hero img{display:block;width:100%;height:auto;max-height:620px;object-fit:contain}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
