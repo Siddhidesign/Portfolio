@@ -1,0 +1,35 @@
+/* Impact shake (see js/impact.js). The number lands, then its card takes the hit.
+   Uses scale, translate and rotate, so hover and reveal transforms on the card still work. */
+@media (prefers-reduced-motion:no-preference){
+  .imp-arm>b{opacity:0}
+  .imp-drop>b,.imp-pop>b{transform-origin:0 85%;will-change:scale}
+  .imp-drop>b{animation:imp-drop .56s both}
+  .imp-pop>b{animation:imp-pop .62s both}
+  .imp-drop{animation:imp-shake .44s .25s both}
+  .imp-pop{animation:imp-shake .44s .3s both}
+}
+/* Falls in fast, hits, settles with one small rebound */
+@keyframes imp-drop{
+  0%{opacity:0;scale:1.8;filter:blur(2px);animation-timing-function:cubic-bezier(.55,0,1,.45)}
+  45%{opacity:1;scale:.94;filter:none;animation-timing-function:cubic-bezier(0,.55,.45,1)}
+  68%{scale:1.025}
+  100%{scale:1}
+}
+/* Already counted up: lifts, then slams down into place */
+@keyframes imp-pop{
+  0%{scale:1;animation-timing-function:cubic-bezier(0,.55,.45,1)}
+  32%{scale:1.1;animation-timing-function:cubic-bezier(.55,0,1,.45)}
+  50%{scale:.95;animation-timing-function:cubic-bezier(0,.55,.45,1)}
+  72%{scale:1.02}
+  100%{scale:1}
+}
+/* A short, decaying jolt: about 6px, under a degree, gone in under half a second */
+@keyframes imp-shake{
+  0%{translate:0 0;rotate:0deg}
+  14%{translate:-6px 3px;rotate:-.6deg}
+  30%{translate:5px -2px;rotate:.45deg}
+  46%{translate:-3px 1px;rotate:-.25deg}
+  64%{translate:2px 0;rotate:.1deg}
+  82%{translate:-1px 0;rotate:0deg}
+  100%{translate:0 0;rotate:0deg}
+}
