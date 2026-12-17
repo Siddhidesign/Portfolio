@@ -38,7 +38,7 @@ header.top{background:var(--brand);color:#fff;height:88px;display:flex;align-ite
 nav.main{display:flex;gap:var(--s-xl);font-weight:700}
 nav.main a{color:#fff;text-decoration:none}
 .search{margin-left:auto;position:relative;width:400px}
-.search input{width:100%;height:40px;border-radius:999px;border:0;padding:0 44px 0 16px;font-size:16px}
+.search input{width:100%;height:40px;border-radius:999px;border:0;padding:0 84px 0 16px;font-size:16px}
 .search input:focus{outline:2px solid #fff;outline-offset:2px}
 .search .icon{position:absolute;right:14px;top:9px;color:var(--text-2)}
 .acct{display:flex;gap:var(--s-l);align-items:center;font-weight:500}
@@ -362,6 +362,53 @@ button.fp:hover{border-color:var(--ai)}
 .pagenote{font-size:13px;text-align:right}
 .zsub{font-size:16px;color:var(--text-2)}
 .zask{display:flex;gap:var(--s-xl);align-items:center;margin:var(--s-l) 0 var(--s-xl)}
+
+/* search 2 (30j) */
+.cam{position:absolute;right:40px;top:4px;width:32px;height:32px;border:0;border-radius:999px;background:none;color:var(--text-2);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.cam:hover{background:var(--bg-3);color:var(--brand)}
+.store{font-size:13px;color:var(--text-2)} .store .ok{color:var(--pos);font-weight:500} .store .lo{color:var(--warn);font-weight:600}
+.pwhy{font-size:13px;color:var(--ai);font-weight:600;line-height:1.35}
+.miss{font-size:14px;color:var(--danger)} .hit{font-size:14px;color:var(--pos)}
+.nfh{font-size:18px;margin:0 0 var(--s-s)}
+.persw{display:inline-flex;align-items:center;gap:8px;margin-right:var(--s-l)}
+.sw{display:inline-flex;align-items:center;gap:8px;background:none;border:0;cursor:pointer;font:inherit;font-size:14px;color:var(--text);min-height:32px;padding:0}
+.sw .tr{width:36px;height:20px;border-radius:999px;background:var(--line-strong);position:relative;transition:background .15s}
+.sw .kn{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}
+.sw[aria-checked=true] .tr{background:var(--action)} .sw[aria-checked=true] .kn{left:18px}
+.persinfo{font-size:14px;color:var(--text-2);margin:0 0 var(--s-m);max-width:820px}
+.relax{display:flex;flex-wrap:wrap;gap:var(--s-s);align-items:center;margin:0 0 var(--s-l)}
+.lbar{display:flex;gap:var(--s-xl);align-items:center;margin:0 0 var(--s-l)}
+.lrows{list-style:none;margin:0;padding:0;max-width:1000px}
+.lrow{display:grid;grid-template-columns:180px 1fr;gap:var(--s-l);padding:var(--s-l) 0;border-top:1px solid var(--line)}
+.lrow:last-child{border-bottom:1px solid var(--line)}
+.lq b{font-size:16px} .ltag{display:inline-block;margin-left:6px;font-size:12px;color:var(--pos);border:1px solid var(--pos);border-radius:999px;padding:0 8px}
+.lmid{display:flex;gap:var(--s-l);align-items:flex-start}
+.lrow.none .lmid{flex-direction:column;gap:var(--s-s);font-size:15px}
+.limg{width:88px;height:88px;flex:none;display:flex;align-items:center;justify-content:center}
+.limg img{max-width:88px;max-height:88px} .limg .ph-img{width:88px;height:88px;font-size:10px;background:var(--bg-3);border-radius:var(--r-s);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--text-3);padding:4px}
+.linfo{flex:1;display:flex;flex-direction:column;gap:2px} .lprice{font-size:15px}
+.lrow .cbtn{flex:none;min-width:180px;display:flex;justify-content:flex-end}
+.lmore{font-size:14px;align-self:flex-start;margin-top:4px}
+.alts{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.alts li{display:flex;align-items:center;gap:var(--s-m);font-size:14px}
+.lacts{display:flex;gap:var(--s-xl);align-items:center}
+dialog#vdlg{border:0;border-radius:var(--r-m);box-shadow:var(--shadow);padding:0;width:520px;max-width:calc(100vw - 32px)}
+dialog#vdlg::backdrop{background:rgba(0,0,0,.45)}
+.vd{padding:var(--s-xl);display:flex;flex-direction:column;gap:var(--s-m)}
+.vd p{margin:0}
+.vdh{display:flex;justify-content:space-between;align-items:center} .vdh h2{margin:0;font-size:22px}
+.vd .btn{display:inline-flex;align-items:center;gap:8px;align-self:flex-start}
+.vsh{font-size:15px;margin:var(--s-s) 0 0}
+.vs{display:flex;gap:var(--s-m)}
+.vsb{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:var(--r-m);padding:var(--s-m);cursor:pointer;font:inherit;font-size:13px}
+.vsb:hover{border-color:var(--action)} .vsb img,.vsb .ph-img{width:72px;height:72px;object-fit:contain} .vsb .ph-img{font-size:0;background:var(--bg-3);border-radius:var(--r-s)}
+.vprev{display:flex;gap:var(--s-l);align-items:flex-start} .vprev img{width:96px;height:96px;object-fit:cover;border-radius:var(--r-s)}
+.vprev input{height:40px;border:1px solid var(--line-strong);border-radius:var(--r-s);padding:0 12px;margin:8px 8px 0 0}
+.vtop{display:flex;gap:var(--s-xl);align-items:center;margin:var(--s-s) 0 var(--s-l)}
+.vph{display:flex;flex-direction:column;align-items:center;gap:4px} .vph img,.vph .ph-img{width:96px;height:96px;object-fit:contain;border:1px solid var(--line);border-radius:var(--r-s);padding:4px;background:#fff}
+.vph .ph-img{font-size:10px;display:flex;align-items:center;justify-content:center;text-align:center}
+.vmatch{font-size:16px;margin:0 0 var(--s-s)}
+.cam:focus-visible,.sw:focus-visible,.vsb:focus-visible{outline:3px solid var(--link);outline-offset:2px}
 .concept-bar{height:36px;display:flex;align-items:center;justify-content:center;gap:16px;padding:0 16px;background:#1D252C;color:#fff;font-size:13px;line-height:1.3;text-align:center}
 .concept-bar b{font-weight:600}.concept-bar a{color:#fff;font-weight:600;white-space:nowrap}
 .shell{height:calc(100% - 164px)!important}
@@ -1003,8 +1050,9 @@ q.setAttribute('role','combobox');q.setAttribute('aria-autocomplete','list');q.s
 q.setAttribute('aria-label','Search products, or ask the Shopping Assistant');q.placeholder='Search Products';
 let taLiveT=null;
 function taBuild(){const v=q.value.trim();const groups=[];
- if(!v){groups.push({h:'Popular searches',rows:['healthy snack','protein bars','strawberries'].map(s=>({k:'search',txt:s,html:`<span class="pn">${esc(s)}</span>`,go:()=>runSearch(s)}))});
+ if(!v){groups.push({h:'Try a search',rows:['healthy snack','vegan 30g protein bar','eggs, OJ, strawberries, bacon, GF sausage'].map(s=>({k:'search',txt:s,html:`<span class="pn">${esc(s)}</span>`,go:()=>runSearch(s)}))});
   groups.push({h:'✦ Ask the Shopping Assistant',ai:true,rows:PROMPTS.map(p=>({k:'ask',txt:'',html:`<span class="spark" aria-hidden="true">✦</span><span class="pn">${esc(p.s)}</span><span class="w">${esc(p.w.split(' · ')[1]||'')}</span>`,label:'Ask the Shopping Assistant: '+p.s,go:()=>{openPanel();typeInto(p.t);}}))});}
+ else if(isList(v)){const n=v.split(/[,;\n]/).filter(s=>s.trim()).length;groups.push({h:'Your list',rows:[{k:'search',txt:'',html:`<span class="pn">Search all <b>${n} items</b> at once</span>`,label:`Search all ${n} items at once`,go:()=>runSearch(v)}]});}
  else{const fx=fix(v);const use=fx||v;const lu=use.toLowerCase();
   const srch=SEARCHES.filter(s=>words(use).every(t=>words(s).some(w=>w.startsWith(t)))).sort((a,b)=>(b.startsWith(lu)?1:0)-(a.startsWith(lu)?1:0)).slice(0,3);
   const rows=srch.map(s=>({k:'search',txt:s,html:`<span class="pn">${hl(s,use)}</span>`,go:()=>runSearch(s)}));
@@ -1072,7 +1120,7 @@ function renderPLP(o){taClose();if(o.q&&!isSnack(o.q))q.value=o.title||o.q;
  ${o.orig?`<div class="corr">Showing results for <b>${esc(o.q)}</b>. <button class="link" id="origQ">Search instead for “${esc(o.orig)}”</button></div>`:''}
  <div class="sub" id="plpCount" tabindex="-1"></div>
  <div class="plpbar"><div class="applied" role="group" aria-label="Applied filters"></div>
-  <div class="sortw"><label for="sortSel">Sort by</label><select id="sortSel">${Object.entries(SORTS).map(([k,t])=>`<option value="${k}">${t}</option>`).join('')}</select></div></div>
+  <div class="sortw">${persHTML()}<label for="sortSel">Sort by</label><select id="sortSel">${Object.entries(SORTS).map(([k,t])=>`<option value="${k}">${t}</option>`).join('')}</select></div></div>
  <details class="morefil"><summary>All filters</summary><fieldset><legend class="sr">Filters</legend>${avail.map(f=>`<label class="fchk"><input type="checkbox" data-fc="${f}"> ${FIL[f].t}</label>`).join('')}</fieldset></details>
  ${o.ai?`<div class="whybox" id="whybox"></div>`:''}
  <section class="sec" aria-labelledby="resH"><h2 class="sr" id="resH">Results</h2><div class="grid" id="plpGrid"></div></section>`,'plp');
@@ -1172,6 +1220,169 @@ async function zeroAI(term){await think();
  const k=/keto|carb|sugar/i.test(term);
  await say(`I couldn't find **“${term}”** at Rio Hill either. ${k?"The closest thing I can check is **low added sugar.** I can't check carbs, so I won't call anything keto.":"Tell me what it's for, and I'll look for something close. Or a person can check the store."}`);
  rchips(k?[{t:'Show low-sugar snacks',go:()=>{add('me','Show low-sugar snacks');snackSearch('healthy snack',true);}},{t:'Talk to a person',plain:true,go:handoff}]:[{t:'Talk to a person',go:handoff}]);}
+
+/* ---------- search 2: list search, store-aware results, smart zero, photo search, personal ranking (30j) ---------- */
+/* more real Rio Hill bars (Dec 14 capture) */
+[{n:'ALOHA Organic Plant-Based Protein Bars, Chocolate Chip Cookie Dough',s:'5 pk',p:11.99,u:'0084209615222',stock:'Low stock'},
+ {n:'Perfect Bar Mini Dark Chocolate Chip Peanut Butter, Organic',s:'8 ct',p:8.99,u:'0085556911035',stock:'',aisle:'Aisle 24 · refrigerated'},
+ {n:'Kroger PB & Dark Chocolate Chewy Protein Bars',s:'5 ct',p:3.29,u:'0001111011125',stock:''}
+].forEach(b=>{const k=barId(b);Object.assign(CAT[k],{dept:'bars',stock:b.stock,aisle:b.aisle});});
+CAT[barId({u:'0069153552701'})].pro=12;
+/* store info read from kroger.com: bars Dec 14 (all Aisle 10 unless noted), brunch items Dec 10 */
+CAT.apple.stock='Low stock';CAT.apple.aisle='Aisle 24';CAT.hash.aisle='Aisle 22';CAT.ched.aisle='Dairy';
+Object.keys(CAT).forEach(k=>{if(CAT[k].dept==='bars'&&!CAT[k].aisle)CAT[k].aisle='Aisle 10';});
+const uniq=ids=>ids.filter((id,i,a)=>a.findIndex(x=>CAT[x].u===CAT[id].u)===i);
+function storeLine(id){const it=CAT[id];
+ const st=it.stock==='Low stock'?'<span class="lo"><span aria-hidden="true">◐ </span>Low stock</span>':(it.dept==='bars'||it.stock==='In stock')?'<span class="ok"><span aria-hidden="true">● </span>In stock</span>':'';
+ return `<div class="store">${[st,it.aisle?esc(it.aisle):'','Pickup'].filter(Boolean).join(' · ')}</div>`;}
+
+/* personal ranking: learns from orders placed in this demo + the diet you saved; never boosts sponsored */
+const PK='krogerDemoHistory';
+let PERS=(()=>{try{return JSON.parse(localStorage.getItem(PK))||{on:true,hist:{},sample:false}}catch(e){return {on:true,hist:{},sample:false}}})();
+const savePers=()=>{try{localStorage.setItem(PK,JSON.stringify(PERS))}catch(e){}};
+const idOfU=u=>Object.keys(CAT).find(k=>CAT[k].u===u);
+const histN=id=>PERS.hist[CAT[id].u]||0;
+const brandOf=n=>n.split(/[ ,]/)[0].toLowerCase();
+const hasHist=()=>Object.keys(PERS.hist).length>0||!!MEM.gf;
+const histBrand=id=>{const it=CAT[id];return Object.keys(PERS.hist).map(idOfU).find(k=>k&&k!==id&&brandOf(CAT[k].n)===brandOf(it.n)&&CAT[k].dept===it.dept);};
+function persScore(id){const it=CAT[id];if(it.spon)return 0;let s=0;const n=histN(id);if(n)s+=10+n;else if(histBrand(id))s+=4;if(MEM.gf&&(it.ev===1||it.ev===2))s+=3;return s;}
+const persOn=()=>PERS.on&&hasHist();
+function persWhy(id){if(!persOn())return '';const it=CAT[id];if(it.spon||!persScore(id))return '';const n=histN(id);
+ if(n)return `Why first: you've bought this ${n===1?'once':n+' times'}`;
+ const b=histBrand(id);if(b)return `Why first: you've bought ${esc(short(CAT[b].n).split(' ')[0])} before`;
+ return 'Why first: matches the gluten-free need you saved';}
+const _plpList=plpList;
+plpList=function(){const L=_plpList();if(!persOn()||!PLP||PLP.sort!=='best')return L;return L.map((id,i)=>[id,persScore(id),i]).sort((a,b)=>b[1]-a[1]||a[2]-b[2]).map(x=>x[0]);};
+plpCard=function(id){const it=CAT[id];const w=PLP.ai?whyLine(id):'';const pw=PLP.sort==='best'?persWhy(id):'';
+ const meta=[it.s,it.per?money(it.per)+'/bar':'',it.spon?'Sponsored':''].filter(Boolean).join(' · ');
+ return `<div class="card" data-id="${id}">${pw?`<div class="pwhy"><span aria-hidden="true">✦ </span>${pw}</div>`:''}<div class="img">${img(it.u,it.n)}</div><div class="price${it.sale?' sale':''}"><span>${money(it.p)}</span>${it.unit||''}${it.was?` <s class="was">${money(it.was)}</s>`:''}</div>${it.deal?`<div class="dtag">${esc(it.deal)}</div>`:''}<div class="name">${esc(it.n)}</div><div class="per">${meta}</div>${storeLine(id)}${w?`<div class="whyl"><span aria-hidden="true">✦ </span><span class="sr">Why this: </span>${w}</div>`:''}${PLP.miss&&PLP.miss[id]?`<div class="miss">${PLP.miss[id]}</div>`:''}<div class="cbtn"></div></div>`;};
+function persHTML(){return `<span class="persw"><button id="persSw" class="sw" role="switch" aria-checked="${persOn()}" ${hasHist()?'':'aria-describedby="persInfo"'}><span class="tr" aria-hidden="true"><span class="kn"></span></span>Personalized</button><button class="link" id="persHow" aria-expanded="false" aria-controls="persInfo">How?</button></span>`;}
+function persInfo(){return hasHist()?`Things you've bought at Rio Hill${MEM.gf?' and the gluten-free need you saved':''} move up in <b>Best match</b>, with a note saying why. Sponsored items never move up.${PERS.sample?' <b>You are using a made-up sample history.</b>':''} <button class="link" id="persForget">Forget my order history</button>`
+ :`Nothing to learn from yet. Place an order in this demo and I'll rank what you buy first. <button class="link" id="persSample">Try a sample shopper</button>`;}
+function bindPers(){const sw=$('#persSw');if(!sw)return;sw.setAttribute('aria-checked',String(persOn()));
+ let box=$('#persInfo');if(!box){page.querySelector('.plpbar').insertAdjacentHTML('afterend','<div id="persInfo" class="persinfo" hidden></div>');box=$('#persInfo');}
+ box.innerHTML=persInfo();
+ sw.onclick=()=>{if(!hasHist()){box.hidden=false;$('#persHow').setAttribute('aria-expanded','true');return;}PERS.on=!PERS.on;savePers();paintPLP();announce(PERS.on?'Personalized ranking on':'Personalized ranking off');$('#persSw').focus();};
+ $('#persHow').onclick=()=>{box.hidden=!box.hidden;$('#persHow').setAttribute('aria-expanded',String(!box.hidden));};
+ if($('#persSample'))$('#persSample').onclick=()=>{PERS={on:true,sample:true,hist:{'0075365670951':2,'0003338320027':3,'0001111089310':1,'0001111019281':1}};savePers();paintPLP();$('#persInfo').hidden=false;$('#persHow').setAttribute('aria-expanded','true');announce('Sample shopper loaded. Results re-ranked.');$('#persSw').focus();};
+ if($('#persForget'))$('#persForget').onclick=()=>{PERS={on:true,hist:{},sample:false};savePers();paintPLP();$('#persInfo').hidden=false;announce('Order history forgotten');$('#persSw').focus();};}
+const _paint=paintPLP;paintPLP=function(a,b){_paint(a,b);if(PLP&&S.view==='plp'){bindPers();const c=$('#plpCount');if(c&&!/as of/.test(c.textContent))c.textContent+=' · stock and aisles as of Dec 10–14';}};
+const _po=placeOrder;placeOrder=async function(){const ok=!!($('#place')&&!$('#place').disabled);const items=CART.map(c=>CAT[c.id].u);await _po();if(ok){if(PERS.sample)PERS.hist={};items.forEach(u=>PERS.hist[u]=(PERS.hist[u]||0)+1);PERS.sample=false;savePers();}};
+
+/* smart zero results inside the results page: show the 2 closest + one-tap relax */
+function noFitHTML(){const F=[...PLP.F];const miss={};
+ const near=PLP.ids.filter(id=>{const m=F.filter(f=>!FIL[f].test(CAT[id]));if(m.length===1){miss[id]=`<span aria-hidden="true">✕ </span>Misses: ${FIL[m[0]].t}`;return true;}return false;});
+ const two=uniq(near).slice(0,2);PLP.miss=miss;
+ const relax=F.filter(f=>f!=='pickup').map(f=>[f,PLP.ids.filter(id=>F.every(g=>g===f||FIL[g].test(CAT[id]))).length]).filter(x=>x[1]);
+ return `<div class="nofit" style="grid-column:1/-1"><h2 class="nfh">Nothing matches all ${F.length} filters${two.length?`, but here ${two.length===1?'is the closest one':'are the 2 closest'}`:''}.</h2>
+ ${relax.length?`<div class="chips" role="group" aria-label="Loosen one filter">${relax.map(([f,n])=>`<button class="chip plain sm" data-rf="${f}">Remove “${FIL[f].t}” · shows ${n}</button>`).join('')}</div>`:''}</div>${two.map(plpCard).join('')}`;}
+const _p2=paintPLP;paintPLP=function(a,b){if(PLP)PLP.miss=null;_p2(a,b);if(!PLP||S.view!=='plp')return;const g=$('#plpGrid');if(g&&g.querySelector('.nofit')){g.innerHTML=noFitHTML();g.querySelectorAll('[data-rf]').forEach(x=>x.onclick=()=>setFilter(x.dataset.rf,false,'page'));refreshCards();g.querySelectorAll('.card').forEach(c=>c.style.opacity=1);}};
+
+/* constraint search: "vegan 30g protein bar" */
+function parseC(v){const t=v.toLowerCase();const c={};if(/vegan/.test(t))c.vegan=1;if(/\bgf\b|gluten[- ]?free/.test(t))c.gf=1;const m=t.match(/(\d+)\s*g\b/);if(m)c.pro=+m[1];const x=t.match(/under\s*\$\s?(\d+(?:\.\d+)?)/);if(x){c.max=+x[1];c.per=/a bar|each|per bar/.test(t);}return c;}
+const CT={vegan:{t:()=>'Vegan',test:it=>/vegan/i.test(it.n),miss:it=>/plant-based/i.test(it.n)?'labeled plant-based, not vegan':'not labeled vegan'},
+ gf:{t:()=>'Gluten-free',test:it=>/gluten free/i.test(it.n)||[1,2].includes(it.ev),miss:()=>'not labeled gluten-free'},
+ pro:{t:v=>`${v}g+ protein`,test:(it,v)=>it.pro!=null&&it.pro>=v,miss:(it,v)=>it.pro==null?'protein not listed':`${it.pro}g protein, not ${v}g`},
+ max:{t:(v,c)=>`Under $${v}${c.per?' a bar':''}`,test:(it,v,c)=>(c.per?(it.per||it.p):it.p)<=v,miss:(it,v,c)=>`${money(c.per?(it.per||it.p):it.p)}${c.per&&it.per?' a bar':''}`}};
+const ckeys=c=>Object.keys(c).filter(k=>CT[k]);
+const passes=(id,c,skip)=>ckeys(c).every(k=>k===skip||CT[k].test(CAT[id],c[k],c));
+function cTitle(c){return `${c.vegan?'vegan ':''}${c.gf?'gluten-free ':''}bars${c.pro?` with ${c.pro}g+ protein`:''}${c.max?` under $${c.max}${c.per?' a bar':''}`:''}`;}
+function smartZero(v,c,pool){taClose();q.value=v;PLP=null;const ks=ckeys(c);
+ const sc=pool.map(id=>{const m=ks.filter(k=>!CT[k].test(CAT[id],c[k],c));return {id,m};}).filter(x=>x.m.length<ks.length||(c.pro&&CAT[x.id].pro!=null&&CAT[x.id].pro>=c.pro*.8))
+  .sort((a,b)=>a.m.length-b.m.length||(c.pro?(CAT[b.id].pro||0)-(CAT[a.id].pro||0):0)||CAT[a.id].p-CAT[b.id].p).slice(0,2);
+ const relax=ks.map(k=>{const ids=pool.filter(id=>passes(id,c,k));return {k,ids,t:`Drop “${CT[k].t(c[k],c)}”`};}).filter(r=>r.ids.length);
+ if(c.pro){const lower=pool.filter(id=>passes(id,c,'pro')&&CAT[id].pro!=null&&CAT[id].pro<c.pro).map(id=>CAT[id].pro);if(lower.length&&relax.every(r=>r.k!=='pro')){const g=Math.max(...lower);relax.push({k:'lower',ids:pool.filter(id=>passes(id,{...c,pro:g})),t:`Lower to ${g}g protein`});}}
+ if(c.pro&&c.vegan){const lo=pool.filter(id=>CAT[id].pro!=null&&CAT[id].pro<c.pro).map(id=>CAT[id].pro);if(lo.length){const g=Math.max(...lo);const ids=pool.filter(id=>passes(id,{...c,vegan:0,pro:g},'vegan'));if(ids.length)relax.push({k:'vegan',ids,t:`${g}g+, not vegan`,title:`Bars with ${g}g+ protein`});}}
+ const okList=id=>ks.filter(k=>CT[k].test(CAT[id],c[k],c)).map(k=>CT[k].t(c[k],c));
+ go(`<div class="crumb"><a href="#" id="zHome">Home</a> › Search results</div>
+ <h1>No ${esc(cTitle(c))} at Rio Hill</h1>
+ <p class="zsub">${sc.length?`But here ${sc.length===1?'is the closest one':'are the 2 closest'}. Each says what it misses.`:'Nothing comes close.'}</p>
+ ${relax.length?`<div class="relax" role="group" aria-labelledby="rlx"><span id="rlx" class="muted">Loosen one thing:</span> ${relax.map((r,i)=>`<button class="chip plain sm" data-r="${i}">${esc(r.t)} · ${r.ids.length} ${r.ids.length===1?'bar':'bars'}</button>`).join('')}</div>`:''}
+ <section class="sec" aria-labelledby="zH"><h2 id="zH" class="sr">Closest matches</h2><div class="grid">${sc.map(x=>{const it=CAT[x.id];return `<div class="card" data-id="${x.id}" style="opacity:1"><div class="img">${img(it.u,it.n)}</div><div class="price${it.sale?' sale':''}"><span>${money(it.p)}</span></div><div class="name">${esc(it.n)}</div><div class="per">${[it.s,it.per?money(it.per)+'/bar':'',it.spon?'Sponsored':''].filter(Boolean).join(' · ')}</div>${storeLine(x.id)}${okList(x.id).map(t=>`<div class="hit"><span aria-hidden="true">✓ </span>${t}</div>`).join('')}${x.m.map(k=>`<div class="miss"><span aria-hidden="true">✕ </span>Misses: ${CT[k].miss(it,c[k],c)}</div>`).join('')}<div class="cbtn"></div></div>`;}).join('')}</div></section>
+ <div class="zask"><button class="btn" id="zAsk"><span aria-hidden="true">✦ </span>Ask the Shopping Assistant</button><button class="link" id="zHuman">Talk to a person</button></div>
+ <p class="muted">Labels and protein come from each product's name and Nutrition Facts on kroger.com (Dec 14).</p>`,'zero');
+ refreshCards();$('#zHome').onclick=e=>{e.preventDefault();reset();};
+ page.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const r=relax[+b.dataset.r];renderPLP({q:r.t.replace(/^Drop /,'Without ').replace(/[“”]/g,''),title:r.title?r.title:r.k==='lower'?cTitle({...c,pro:Math.max(...r.ids.map(id=>CAT[id].pro||0))}).replace(/^./,m=>m.toUpperCase()):cTitle(Object.fromEntries(Object.entries(c).filter(([k])=>k!==r.k))).replace(/^./,m=>m.toUpperCase()),ids:r.ids});});
+ $('#zAsk').onclick=()=>{q.value='';openPanel();typeInto(v.length<60&&/vegan/i.test(v)?'Vegan protein bar with 30g protein, $2 a bar or less':v);};
+ $('#zHuman').onclick=()=>{openPanel();handoff();};}
+
+/* list search: "eggs, OJ, strawberries, bacon, GF sausage" → one row per item with a top pick */
+const SYN={oj:'orange juice',juice:'orange juice',berries:'strawberries',sausage:'breakfast sausage',greens:'spring mix',salad:'spring mix',cheese:'cheddar cheese',potato:'potatoes',bars:'protein bars','protein bar':'protein bars',egg:'eggs'};
+const NEAR={bacon:['apple','stsaus'],ham:['apple','stsaus'],turkey:['apple','stsaus'],bread:[],toast:[],bagel:[],milk:[],butter:[]};
+const isList=v=>/[,;\n]/.test(v)&&v.split(/[,;\n]/).filter(s=>s.trim()).length>=2;
+function parseItem(raw){let t=raw.trim().toLowerCase().replace(/^(and|&)\s+/,'');const c={gf:/\bgf\b|gluten[- ]?free/.test(t),vegan:/vegan/.test(t)};
+ t=t.replace(/\bgf\b|gluten[- ]?free|vegan/g,'').replace(/\s+/g,' ').trim();t=SYN[t]||t;return {raw:raw.trim(),t,c};}
+const gfOk=id=>[1,2,3].includes(CAT[id].ev)||/gluten free/i.test(CAT[id].n);
+function findFor(p){let ids=matchName(p.t);if(!ids.length)ids=matchIds(p.t);if(!ids.length){const fx=fix(p.t);if(fx)ids=matchName(fx);}
+ ids=uniq(ids).filter(id=>(!p.c.gf||gfOk(id))&&(!p.c.vegan||/vegan/i.test(CAT[id].n)));
+ const rank=id=>[-(persOn()?histN(id):0),p.c.gf?CAT[id].ev:0,CAT[id].stock==='Low stock'?1:0,CAT[id].p];
+ return ids.sort((a,b)=>{const x=rank(a),y=rank(b);for(let i=0;i<x.length;i++)if(x[i]!==y[i])return x[i]-y[i];return 0;});}
+function pickWhy(id,p,n){const it=CAT[id];if(persOn()&&histN(id))return `you've bought it ${histN(id)===1?'once':histN(id)+' times'}`;
+ if(p.c.gf)return EV[it.ev].replace(/^✓ /,'').toLowerCase();if(n>1&&it.stock!=='Low stock')return 'lowest price that is in stock';if(n>1)return 'lowest price';return 'the only match here';}
+function renderList(v){taClose();q.value='';const parts=v.split(/[,;\n]/).map(s=>s.trim()).filter(Boolean).slice(0,12).map(parseItem);
+ S.lst=parts.map(p=>{const ids=findFor(p);return {p,ids,top:ids[0]||null};});
+ go(`<div class="crumb"><a href="#" id="lHome">Home</a> › Your list</div><h1>Your list · ${nItems(parts.length)}</h1>
+ <div class="sub" id="lSub"></div><div class="lbar"><button class="btn" id="lAdd"></button><button class="link" id="lEdit">Edit list</button></div>
+ <ol class="lrows" id="lRows"></ol><p class="muted">One pick per item, from real Rio Hill items in this concept. Store info as of Dec 10–14.</p>`,'list');
+ $('#lHome').onclick=e=>{e.preventDefault();reset();};$('#lEdit').onclick=()=>{q.value=parts.map(p=>p.raw).join(', ');q.focus();};
+ $('#lAdd').onclick=()=>{const ids=S.lst.filter(r=>r.top&&!inCart(r.top)).map(r=>r.top);if(!ids.length){showCart();return;}
+  const first=page.querySelector(`.lrow[data-id="${ids[0]}"]`);ids.forEach((id,i)=>setQty(id,CAT[id].rq||1,i===0?first:null));setBadge(units());paintList();toast(`${nItems(ids.length)} added to your cart`,()=>ids.forEach(id=>setQty(id,0)));};
+ paintList();}
+function paintList(){const R=S.lst;const found=R.filter(r=>r.top);const todo=found.filter(r=>!inCart(r.top));const tot=todo.reduce((a,r)=>a+CAT[r.top].p*(CAT[r.top].rq||1),0);
+ $('#lSub').textContent=`${found.length} of ${R.length} found at Rio Hill. I picked one for each; change any pick.`;
+ $('#lAdd').innerHTML=todo.length?`Add ${todo.length} top ${todo.length===1?'pick':'picks'} · ${money(tot)}`:'✓ All added · Go to cart';
+ $('#lRows').innerHTML=R.map((r,i)=>{const tags=[r.p.c.gf?'Gluten-free':'',r.p.c.vegan?'Vegan':''].filter(Boolean).map(t=>`<span class="ltag">${t}</span>`).join('');
+  const head=`<div class="lq"><b>${esc(r.p.raw)}</b>${tags}</div>`;
+  if(!r.top){const near=uniq(NEAR[r.p.t]||[]);return `<li class="lrow none">${head}<div class="lmid"><div><b>No match in this concept's Rio Hill items.</b>${near.length?` Closest: <button class="link" data-near="${i}">${esc(short(CAT[near[0]].n))}</button> (breakfast sausage).`:''}</div><div class="lacts"><button class="link" data-ask="${i}"><span aria-hidden="true">✦ </span>Ask the assistant</button> <button class="link" data-drop="${i}">Remove from list</button></div></div></li>`;}
+  const it=CAT[r.top];const alts=r.ids.filter(x=>x!==r.top);
+  return `<li class="lrow" data-id="${r.top}">${head}<div class="lmid"><div class="limg">${img(it.u,it.n)}</div><div class="linfo"><div class="name">${esc(it.n)}</div><div class="lprice"><b>${money(it.p)}</b>${it.unit||''} ${it.rq>1?`<span class="muted">· ${it.rq} for your list</span>`:''} <span class="muted">${esc(it.s||'')}</span></div>${storeLine(r.top)}<div class="whyl"><span aria-hidden="true">✦ </span>Top pick: ${r.near?`closest thing to ${esc(r.p.raw)} here`:pickWhy(r.top,r.p,r.ids.length)}</div>
+  ${alts.length?`<button class="link lmore" aria-expanded="false" aria-controls="alt${i}" data-more="${i}">${alts.length} more ${alts.length===1?'option':'options'}</button><ul class="alts" id="alt${i}" hidden>${alts.slice(0,4).map(a=>`<li><span>${esc(short(CAT[a].n))} · ${money(CAT[a].p)}${CAT[a].stock==='Low stock'?' · low stock':''}</span><button class="chip plain sm" data-use="${i}" data-u="${a}">Use this</button></li>`).join('')}</ul>`:''}</div><div class="cbtn"></div></div></li>`;}).join('');
+ refreshCards();
+ $('#lRows').querySelectorAll('[data-more]').forEach(b=>b.onclick=()=>{const el=$('#alt'+b.dataset.more);el.hidden=!el.hidden;b.setAttribute('aria-expanded',String(!el.hidden));});
+ $('#lRows').querySelectorAll('[data-use]').forEach(b=>b.onclick=()=>{const r=S.lst[+b.dataset.use];r.top=b.dataset.u;paintList();announce(`Pick changed to ${short(CAT[r.top].n)}`);$('#lRows').children[+b.dataset.use].querySelector('.name')?.setAttribute('tabindex','-1');$('#lRows').children[+b.dataset.use].querySelector('.name')?.focus();});
+ $('#lRows').querySelectorAll('[data-near]').forEach(b=>b.onclick=()=>{const r=S.lst[+b.dataset.near];r.ids=uniq(NEAR[r.p.t]);r.top=r.ids[0];r.near=1;paintList();announce(`Using ${short(CAT[r.top].n)} for ${r.p.raw}`);});
+ $('#lRows').querySelectorAll('[data-ask]').forEach(b=>b.onclick=()=>{const r=S.lst[+b.dataset.ask];openPanel();typeInto(`Do you have ${r.p.raw} at Rio Hill?`);});
+ $('#lRows').querySelectorAll('[data-drop]').forEach(b=>b.onclick=()=>{S.lst.splice(+b.dataset.drop,1);paintList();announce('Removed from list');$('#lAdd').focus();});
+}
+page.addEventListener('click',e=>{if(S.view==='list'&&e.target.closest('.lrow [data-a]'))setTimeout(()=>{if(S.view==='list')paintList();},500);});
+
+/* photo search */
+const CAM='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9 3 7.2 5H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3H9zm3 4.5a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>';
+q.parentElement.insertAdjacentHTML('beforeend',`<button class="cam" id="camBtn" type="button" aria-label="Search with a photo" aria-haspopup="dialog">${CAM}</button>`);
+const VS=[SNKB[1],'straw','hash'];
+document.body.insertAdjacentHTML('beforeend',`<dialog id="vdlg" aria-labelledby="vdH" aria-describedby="vdD"><div class="vd"><div class="vdh"><h2 id="vdH">Search with a photo</h2><button class="rmx" id="vdX" aria-label="Close">×</button></div>
+ <p id="vdD">Take or upload a photo of a product or its label. I'll look for it at Rio Hill, plus similar items.</p>
+ <button class="btn" id="vUp">${CAM} Upload or take a photo</button><input type="file" id="vfile" accept="image/*" capture="environment" hidden>
+ <div id="vres"></div>
+ <h3 class="vsh">Or try a sample photo</h3><div class="vs">${VS.map(id=>`<button class="vsb" data-v="${id}">${img(CAT[id].u,'')}<span>${esc(short(CAT[id].n))}</span></button>`).join('')}</div>
+ <p class="muted">Concept demo: sample photos show how matching works. Your own photo stays on this device and isn't sent anywhere.</p></div></dialog>`);
+const vd=$('#vdlg');
+$('#camBtn').onclick=()=>{taClose();$('#vres').innerHTML='';vd.showModal();$('#vUp').focus();};
+$('#vdX').onclick=()=>vd.close();vd.addEventListener('close',()=>{if(!S.vgo)$('#camBtn').focus();S.vgo=false;});
+vd.addEventListener('click',e=>{if(e.target===vd)vd.close();});
+$('#vUp').onclick=()=>$('#vfile').click();
+$('#vfile').onchange=e=>{const f=e.target.files[0];if(!f)return;const url=URL.createObjectURL(f);
+ $('#vres').innerHTML=`<div class="vprev"><img src="${url}" alt="Your photo"><div><p><b>I can't read photos in this concept yet.</b> What is it? I'll search for it.</p><label class="sr" for="vtxt">Describe the product</label><input id="vtxt" placeholder="e.g. strawberries"><button class="btn sm" id="vgo">Search</button></div></div>`;
+ $('#vtxt').focus();const goT=()=>{const t=$('#vtxt').value.trim();if(!t)return;S.vgo=true;vd.close();runSearch(t);};$('#vgo').onclick=goT;$('#vtxt').onkeydown=e=>{if(e.key==='Enter')goT();};};
+vd.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{S.vgo=true;vd.close();renderVisual(b.dataset.v);});
+function renderVisual(id){const it=CAT[id];PLP=null;
+ const same=id==='hash'?['pot']:uniq(Object.keys(CAT).filter(k=>k!==id&&CAT[k].u!==it.u&&it.dept&&(CAT[k].dept===it.dept||(['fruit','veg'].includes(it.dept)&&['fruit','veg'].includes(CAT[k].dept)))));
+ const sim=same.sort((a,b)=>it.pro!=null?Math.abs((CAT[a].pro??99)-it.pro)-Math.abs((CAT[b].pro??99)-it.pro):(CAT[a].dept===it.dept?0:1)-(CAT[b].dept===it.dept?0:1)).slice(0,3);
+ const simWhy=k=>{const s=CAT[k];if(it.pro!=null&&s.pro!=null)return `${s.pro}g protein vs ${it.pro}g`;if(k==='pot')return 'Fresh potatoes, whole food';return s.dept===it.dept?'Same kind of produce':'Also fresh produce';};
+ const card=(k,w)=>{const s=CAT[k];return `<div class="card" data-id="${k}" style="opacity:1"><div class="img">${img(s.u,s.n)}</div><div class="price${s.sale?' sale':''}"><span>${money(s.p)}</span>${s.unit||''}</div><div class="name">${esc(s.n)}</div><div class="per">${[s.s,s.per?money(s.per)+'/bar':'',s.spon?'Sponsored':''].filter(Boolean).join(' · ')}</div>${storeLine(k)}${s.ev>=1?`<div class="ev l${s.ev}">${EV[s.ev]}</div>`:''}${w?`<div class="whyl"><span aria-hidden="true">✦ </span>${w}</div>`:''}<div class="cbtn"></div></div>`;};
+ go(`<div class="crumb"><a href="#" id="vHome">Home</a> › Photo search</div><h1>Photo search</h1>
+ <div class="vtop"><div class="vph">${img(it.u,'Your photo (sample)')}<span class="muted">Your photo</span></div><div><p class="vmatch"><span aria-hidden="true">✦ </span><b>Looks like ${esc(short(it.n))}.</b> The name and package on the photo match this item at Rio Hill.</p><div class="lacts"><button class="link" id="vRe">Retake photo</button><button class="link" id="vDesc">Not it? Describe it instead</button></div></div></div>
+ <section class="sec" aria-labelledby="vbH"><h2 id="vbH">Best match</h2><div class="grid">${card(id,'')}</div></section>
+ <section class="sec" aria-labelledby="vsH"><h2 id="vsH">Similar at Rio Hill</h2><div class="grid">${sim.map(k=>card(k,simWhy(k))).join('')}</div></section>`,'visual');
+ refreshCards();$('#vHome').onclick=e=>{e.preventDefault();reset();};$('#vRe').onclick=()=>$('#camBtn').click();$('#vDesc').onclick=()=>{q.value='';q.focus();};}
+
+/* routing */
+const _rs=runSearch;
+runSearch=function(raw){const v=(raw||'').trim();if(!v)return;
+ if(isList(v)){q.blur();return renderList(v);}
+ if(!isSentence(v)){const c=parseC(v);if(ckeys(c).length&&/\bbars?\b|protein|snack/i.test(v)){taClose();const pool=uniq(Object.keys(CAT).filter(k=>CAT[k].dept==='bars'));const ok=pool.filter(id=>passes(id,c));
+  if(ok.length)return renderPLP({q:v,ids:ok});return smartZero(v,c,pool);}}
+ return _rs(raw);};
 
 reset();
 </script>
