@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="../css/case-lite.css?v=1796900001">
 <link rel="stylesheet" href="../css/case-crm.css?v=1796444421">
 <link rel="stylesheet" href="../css/craft.css?v=15">
+<link rel="stylesheet" href="../css/scroll.css?v=2">
 <script>document.documentElement.classList.add('js')</script>
 <script>try{var t=localStorage.getItem("sm-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 </head>
@@ -104,6 +105,12 @@
   <section id="heard" data-label="Research">
     <h2 class="sh2 rv">What we heard from the stores</h2>
     <div class="method rv"><span class="mono">How we found out</span><br>We talked to <b>22+ people</b>: sales staff, store managers, in-store staff and tailors. <b>One-on-ones</b> with store managers, <b>group sessions</b> with the tailors and with in-store staff. We started with one question: <b>what slows you down?</b> Everyone already knew Tally, Excel and the paper book, so we asked them to walk us through a real order in those.</div>
+    <ol class="rnarrow rv" aria-label="How the research narrowed into the design">
+      <li style="--w:1"><b data-to="22">22+</b><span>people interviewed</span><i aria-hidden="true"></i></li>
+      <li style="--w:.62"><b data-to="12">12</b><span>concerns from the sessions</span><i aria-hidden="true"></i></li>
+      <li style="--w:.36"><b data-to="4">4</b><span>themes: capture, promise, fulfilment, cash</span><i aria-hidden="true"></i></li>
+      <li style="--w:.22"><b data-to="3">3</b><span>principles the CRM was built on</span><i aria-hidden="true"></i></li>
+    </ol>
     <p class="cap rv">Synthesised themes from those sessions, not verbatim quotes.</p>
     <div class="notes rv">
       <div><span class="mono">Sales and in-store staff</span><blockquote>"We say yes first, then check."</blockquote><blockquote>"Clients send size counts, not measurements."</blockquote><blockquote>"Checks happen one by one, by hand."</blockquote></div>
@@ -132,7 +139,12 @@
       <div class="txt"><span class="k mono">Structure</span><h3>One navigation for every role</h3><p>Ten sections under one left navigation. Each role&rsquo;s dashboard decides what they see first. A new bulk order runs in 5 steps, and every order has the same 7 tabs.</p><div class="became"><span>What it became</span>The 7 stages below, in the order a bulk order moves.</div></div></div>
     <div class="proc rv"><figure><button type="button" data-zoom aria-label="Enlarge: Two hand-drawn sketches: a stepper with a live check rail, and one long form with a pinned Can we say yes bar"><img src="../assets/jaihind-process/quote-sketches.webp" alt="Two hand-drawn sketches: a stepper with a live check rail, and one long form with a pinned Can we say yes bar" loading="lazy" decoding="async"></button><figcaption>Sketches 1 and 2 of 9</figcaption></figure>
       <div class="txt"><span class="k mono">Sketch</span><h3>Two ways to ask "Can we say yes?"</h3><p>A 4 step wizard with a live check rail, and one long form with the answer pinned at the bottom. The stepper was clearer. The single form was faster while the client was still on the phone.</p><div class="became"><span>What it became</span>Stage 2: the check runs <b>while the quote is being built</b>, so the answer never scrolls away.</div></div></div>
-    <div class="proc rv"><figure><button type="button" data-zoom aria-label="Enlarge: Grey wireframe of the CRM home: counts per stage, orders at risk with one next action each, quotes needing action, money ageing"><img src="../assets/jaihind-process/home-wireframe.webp" alt="Grey wireframe of the CRM home: counts per stage, orders at risk with one next action each, quotes needing action, money ageing" loading="lazy" decoding="async"></button><figcaption>Wireframe, home</figcaption></figure>
+    <div class="proc wide rv"><figure class="r2r">
+        <div class="r2r-pair">
+          <div class="r2r-a"><img src="../assets/jaihind-process/home-wireframe.webp" alt="Grey wireframe of the CRM home: counts per stage, orders at risk with one next action each, quotes needing action, money ageing" width="1600" height="1083" loading="lazy" decoding="async"><span class="r2r-tag mono">Wireframe</span></div>
+          <div class="r2r-b"><img src="../assets/jaihind-o2c/s11-dashboard.webp" alt="The shipped CRM dashboard: open inquiries, quotes awaiting answer, orders in progress, money to collect, pipeline, needs you today and orders at risk" width="1376" height="1440" loading="lazy" decoding="async"><span class="r2r-tag mono">Shipped</span></div>
+        </div>
+        <figcaption>Wireframe, home, and the shipped dashboard. Drag to compare</figcaption></figure>
       <div class="txt"><span class="k mono">Wireframe</span><h3>Home, built around what is at risk</h3><p>Counts for every stage across the top, then the orders at risk, each with an owner and one next action, then money by how late it is.</p><div class="became"><span>What it became</span>The dashboard at the top of this page.</div></div></div>
   </div>
 
@@ -266,5 +278,6 @@
 <dialog id="lb" aria-label="Screen, full size"><img alt=""><div class="bar"><span class="cap"></span><button type="button" class="x">Close</button></div></dialog>
 <script src="../js/case-lite.js?v=1796900001" defer></script>
 <script src="../js/craft.js?v=12" defer></script>
+<script src="../js/scroll.js?v=2" defer></script>
 </body>
 </html>

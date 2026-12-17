@@ -1,0 +1,82 @@
+/* Scroll layer: Rough to real compare slider, the research strip that narrows, and the curtain close.
+   Scrolling stays native. Motion plays once when a part comes into view, and is off under
+   prefers-reduced-motion or the Motion toggle. Without JavaScript every part reads in full:
+   the slider is two images side by side and the strip is a plain list with full bars. */
+
+/* ---------- Rough to real: compare slider ---------- */
+.r2r-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.r2r-pair>div{position:relative;border-radius:8px;overflow:hidden;background:#fff}
+.r2r-pair img{display:block;width:100%;height:auto;mix-blend-mode:normal}
+.r2r-tag{position:absolute;top:10px;padding:6px 10px;border-radius:999px;font:500 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;background:rgb(21 18 15/.78);color:#F2EEE7;pointer-events:none}
+.r2r-a .r2r-tag{left:10px}
+.r2r-b .r2r-tag{right:10px}
+
+/* With JS the pair becomes one frame and a range input moves the seam */
+.r2r.live .r2r-pair{display:block;position:relative;aspect-ratio:1600/1083;gap:0;border-radius:8px;overflow:hidden;--p:50%;--pn:.5;touch-action:pan-y}
+.r2r.live .r2r-pair>div{position:absolute;inset:0;border-radius:0}
+.r2r.live .r2r-pair img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.r2r.live .r2r-b{clip-path:inset(0 0 0 var(--p))}
+.r2r.live .r2r-a .r2r-tag{opacity:calc((var(--pn) - .18) * 6)}
+.r2r.live .r2r-b .r2r-tag{opacity:calc((.82 - var(--pn)) * 6)}
+.r2r-seam{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgb(0 0 0/.12);pointer-events:none;z-index:2}
+.r2r-seam::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;box-shadow:0 6px 18px -6px rgb(0 0 0/.45),0 0 0 1px rgb(0 0 0/.1);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2315120F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l-6 6 6 6M15 6l6 6-6 6'/%3E%3C/svg%3E");background-size:20px;background-repeat:no-repeat;background-position:center}
+.r2r-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:3;touch-action:pan-y;-webkit-appearance:none;appearance:none}
+.r2r.live:has(.r2r-range:focus-visible) .r2r-seam::after{outline:3px solid var(--accent,#C2462B);outline-offset:3px}
+@media (prefers-reduced-motion:no-preference){
+  .js:not(.no-motion) .r2r.live .r2r-seam::after{transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
+  .js:not(.no-motion) .r2r.live .r2r-pair:active .r2r-seam::after{transform:scale(.9)}
+}
+@media (max-width:560px){.r2r.live .r2r-seam::after{width:40px;height:40px;margin:-20px 0 0 -20px}}
+
+/* ---------- Research that narrows into a decision ---------- */
+.rnarrow{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:10px;max-width:760px}
+.rnarrow li{display:grid;grid-template-columns:4.2ch 1fr;align-items:center;column-gap:14px;row-gap:6px}
+.rnarrow b{grid-row:span 2;font-weight:700;font-size:clamp(30px,3.4vw,42px);letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.rnarrow span{color:var(--muted);font-size:15px;line-height:1.35}
+.rnarrow i{display:block;height:10px;border-radius:999px;width:calc(var(--w) * 100%);background:color-mix(in srgb,var(--fg) calc(28% + var(--w) * 50%),transparent);transform-origin:0 50%}
+.rnarrow li:last-child i{background:var(--accent,#C2462B)}
+@media (prefers-reduced-motion:no-preference){
+  .js:not(.no-motion) .rnarrow.wait i{transform:scaleX(0)}
+  .js:not(.no-motion) .rnarrow.go i{transform:scaleX(1);transition:transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--k,0) * 220ms)}
+}
+
+/* ---------- Curtain close (home) ---------- */
+/* JS adds .curtain only when the Contact section fits in the window, so nothing is ever cut off */
+.curtain .sheet{position:relative;z-index:1;background:var(--bg);border-radius:0 0 var(--r-lg,28px) var(--r-lg,28px);box-shadow:0 40px 60px -40px rgb(0 0 0/.35),0 1px 0 var(--line)}
+.curtain #contact{position:sticky;bottom:0;z-index:0}
+@media (prefers-reduced-motion:no-preference){
+  .anim.curtain #contact.wait .close-h,.anim.curtain #contact.wait .close-h+p,.anim.curtain #contact.wait .cta{opacity:0;transform:translateY(28px)}
+  .anim.curtain #contact .close-h,.anim.curtain #contact .close-h+p,.anim.curtain #contact .cta{transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1)}
+  .anim.curtain #contact .close-h+p{transition-delay:.12s}
+  .anim.curtain #contact .cta{transition-delay:.22s}
+}
+
+/* ---------- 2-minute version: keep the process visible ----------
+   The short read used to keep only the head and insight to decision. It now walks the process in order:
+   frame the problem, research that narrows, sort, structure, sketch, wireframe to shipped, then impact.
+   Each Rough to real step keeps its label, title and "What it became", and drops the longer paragraph. */
+html.brief.brief.brief body main#main>.in>section#problem:has(.procs),
+html.brief.brief.brief body main#main>.in>section#crm:has(.procs){display:grid!important;grid-template-columns:1fr 1fr;gap:20px 28px;align-items:start}
+html.brief.brief.brief body main#main>.in>section#crm:has(.procs)>:not(.piece){grid-column:1/-1}
+html.brief #main #crm>.piece{display:block!important;opacity:1!important;transform:none!important;margin:0}
+html.brief #main #crm>.piece>dl,html.brief #main #crm>.piece .two>figure+figure{display:none}
+html.brief #main #crm>.piece .two{display:block}
+html.brief #main #crm>.piece h3{font-size:17px}
+html.brief #main #crm>.piece figure{max-width:none;margin-top:10px}
+@media (max-width:720px){html.brief.brief.brief body main#main>.in>section#crm:has(.procs){grid-template-columns:1fr}}
+html.brief #main #edges>:not(h2):not(.lead){display:none!important}
+
+html.brief.brief.brief body main#main>.in>section#impact,
+html.brief.brief.brief body main#main>.in>.hero:not(#none),
+html.brief.brief.brief body main#main>.in>section#edges:not(#none),
+html.brief.brief.brief body main#main>.in>section#next:not(#none){display:block!important}
+html.brief #main .rnarrow i{transform:none!important}
+html.brief #main .in>.hero::before{content:"The final product";display:block;font:500 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--on-brand,#fff);margin:2px 0 12px}
+html.brief #main #problem>:not(.procs),html.brief #main #crm>:not(h2):not(.procs):not(.piece){display:none!important}
+html.brief #main #heard>.rnarrow,html.brief #main #heard>.procs{display:grid!important}
+html.brief #main #heard>.procs,html.brief #main #problem>.procs,html.brief #main #crm>.procs{display:flex!important}
+html.brief #main .procs .txt>p{display:none}
+html.brief #main #impact>.cap{display:block!important}
+html.brief #main .procs{gap:32px;width:100%;max-width:none;grid-column:1/-1}
+html.brief #main #problem>.procs::before{content:"The process, in order";display:block;font:500 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:-12px}
