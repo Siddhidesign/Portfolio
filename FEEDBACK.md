@@ -3,6 +3,22 @@
 Each round of feedback from other designers, and what changed because of it. Newest first.
 Add a new round at the top with the date, who said it (or "a designer" if they'd rather not be named), their words, and what we changed.
 
+## Round 11 · December 2026
+
+**What we heard**
+
+A Hallmark design audit of Home, Work, JaiHind and Fit Check (Dec 16). Siddhi asked to fix the broken items first.
+
+**What changed**
+
+| Finding | Change | Where |
+|---|---|---|
+| Four lines still said AI roles only | The status line, contact paragraph, footer, closing line, meta description and email subject now say UX, product design and UX research roles, matching Where I'm headed. The hero headline waits on Siddhi's pick. | `index.html` |
+| "Built", a verb on the never-use list, was a status label | Now "Designed" (Fit Check, FindMe, Magic Apron) or "Coded" (Research Lens). "Built on" became "Standards", "Built with" became "Made with". | `work/*.html` |
+| Focus rings disappeared on dark bands (2.1:1) | Gold ring on the home contact band, a light ring on the case page hero image. | `css/bridge-theme.css`, `css/case-lite.css` |
+| On a 1280 x 800 laptop the case pages showed no action | The read time and 2-minute version row now sits right under the one-line summary. | `work/*.html` |
+| Case images opened one at a time, with no zoom (idea borrowed from Astryx's Lightbox) | The viewer is now a gallery of every screen on the page: Previous and Next, arrow keys, swipe on phones, a "3 of 12" count, and zoom (tap the image, the Zoom button or +) with drag or arrow keys to pan. Full screen on phones. No animation under Reduce Motion. | `js/case-lite.js`, `css/case-lite.css` |
+
 ## Round 10 · December 2026
 
 **What we heard**
