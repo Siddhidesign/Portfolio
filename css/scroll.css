@@ -30,15 +30,15 @@
 @media (max-width:560px){.r2r.live .r2r-seam::after{width:40px;height:40px;margin:-20px 0 0 -20px}}
 
 /* ---------- Research that narrows into a decision ---------- */
-.narrow{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:10px;max-width:760px}
-.narrow li{display:grid;grid-template-columns:4.2ch 1fr;align-items:center;column-gap:14px;row-gap:6px}
-.narrow b{grid-row:span 2;font-weight:700;font-size:clamp(30px,3.4vw,42px);letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
-.narrow span{color:var(--muted);font-size:15px;line-height:1.35}
-.narrow i{display:block;height:10px;border-radius:999px;width:calc(var(--w) * 100%);background:color-mix(in srgb,var(--fg) calc(28% + var(--w) * 50%),transparent);transform-origin:0 50%}
-.narrow li:last-child i{background:var(--accent,#C2462B)}
+.rnarrow{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:10px;max-width:760px}
+.rnarrow li{display:grid;grid-template-columns:4.2ch 1fr;align-items:center;column-gap:14px;row-gap:6px}
+.rnarrow b{grid-row:span 2;font-weight:700;font-size:clamp(30px,3.4vw,42px);letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.rnarrow span{color:var(--muted);font-size:15px;line-height:1.35}
+.rnarrow i{display:block;height:10px;border-radius:999px;width:calc(var(--w) * 100%);background:color-mix(in srgb,var(--fg) calc(28% + var(--w) * 50%),transparent);transform-origin:0 50%}
+.rnarrow li:last-child i{background:var(--accent,#C2462B)}
 @media (prefers-reduced-motion:no-preference){
-  .js:not(.no-motion) .narrow.wait i{transform:scaleX(0)}
-  .js:not(.no-motion) .narrow.go i{transform:scaleX(1);transition:transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--k,0) * 220ms)}
+  .js:not(.no-motion) .rnarrow.wait i{transform:scaleX(0)}
+  .js:not(.no-motion) .rnarrow.go i{transform:scaleX(1);transition:transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--k,0) * 220ms)}
 }
 
 /* ---------- Curtain close (home) ---------- */
@@ -51,3 +51,32 @@
   .anim.curtain #contact .close-h+p{transition-delay:.12s}
   .anim.curtain #contact .cta{transition-delay:.22s}
 }
+
+/* ---------- 2-minute version: keep the process visible ----------
+   The short read used to keep only the head and insight to decision. It now walks the process in order:
+   frame the problem, research that narrows, sort, structure, sketch, wireframe to shipped, then impact.
+   Each Rough to real step keeps its label, title and "What it became", and drops the longer paragraph. */
+html.brief.brief.brief body main#main>.in>section#problem:has(.procs),
+html.brief.brief.brief body main#main>.in>section#crm:has(.procs){display:grid!important;grid-template-columns:1fr 1fr;gap:20px 28px;align-items:start}
+html.brief.brief.brief body main#main>.in>section#crm:has(.procs)>:not(.piece){grid-column:1/-1}
+html.brief #main #crm>.piece{display:block!important;opacity:1!important;transform:none!important;margin:0}
+html.brief #main #crm>.piece>dl,html.brief #main #crm>.piece .two>figure+figure{display:none}
+html.brief #main #crm>.piece .two{display:block}
+html.brief #main #crm>.piece h3{font-size:17px}
+html.brief #main #crm>.piece figure{max-width:none;margin-top:10px}
+@media (max-width:720px){html.brief.brief.brief body main#main>.in>section#crm:has(.procs){grid-template-columns:1fr}}
+html.brief #main #edges>:not(h2):not(.lead){display:none!important}
+
+html.brief.brief.brief body main#main>.in>section#impact,
+html.brief.brief.brief body main#main>.in>.hero:not(#none),
+html.brief.brief.brief body main#main>.in>section#edges:not(#none),
+html.brief.brief.brief body main#main>.in>section#next:not(#none){display:block!important}
+html.brief #main .rnarrow i{transform:none!important}
+html.brief #main .in>.hero::before{content:"The final product";display:block;font:500 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--on-brand,#fff);margin:2px 0 12px}
+html.brief #main #problem>:not(.procs),html.brief #main #crm>:not(h2):not(.procs):not(.piece){display:none!important}
+html.brief #main #heard>.rnarrow,html.brief #main #heard>.procs{display:grid!important}
+html.brief #main #heard>.procs,html.brief #main #problem>.procs,html.brief #main #crm>.procs{display:flex!important}
+html.brief #main .procs .txt>p{display:none}
+html.brief #main #impact>.cap{display:block!important}
+html.brief #main .procs{gap:32px;width:100%;max-width:none;grid-column:1/-1}
+html.brief #main #problem>.procs::before{content:"The process, in order";display:block;font:500 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:-12px}

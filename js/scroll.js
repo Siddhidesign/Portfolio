@@ -42,7 +42,7 @@
   });
 
   /* ---------- Research that narrows: bars grow in order, numbers count up ---------- */
-  document.querySelectorAll('.narrow').forEach(function(ol){
+  document.querySelectorAll('.rnarrow').forEach(function(ol){
     var items=ol.querySelectorAll('li');
     items.forEach(function(li,k){li.style.setProperty('--k',k)});
     if(!motionOn()||!hasIO)return;
