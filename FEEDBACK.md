@@ -3,6 +3,16 @@
 Each round of feedback from other designers, and what changed because of it. Newest first.
 Add a new round at the top with the date, who said it (or "a designer" if they'd rather not be named), their words, and what we changed.
 
+## Round 13 · December 2026
+
+**Feedback:** Siddhi shared a reel of 20 motion effects and asked for #20, "Impact shake" (a stamp slams onto a receipt, "gives it weight").
+
+**What changed**
+
+| Feedback | Change | Where |
+|---|---|---|
+| Impact shake | One key result per page now lands with weight: the number drops in (or, on home, lifts and slams down once its count ends), then its card takes a short jolt of about 6px and under a degree, gone in under half a second. Plays once, only when it scrolls into view, never moves the page or touches scrolling, and is off with Reduce Motion or the Motion toggle. No stamp badges, since those were removed for looking generated. Opt in with `data-impact`, one per page. | `css/impact.css`, `js/impact.js`, home "22+ staff" tile, Impact numbers on JaiHind, IRS2Go, Omkar, Rewards |
+
 ## Round 12 · December 2026
 
 **What we heard**
