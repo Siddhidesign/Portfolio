@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unofficial concept demo: AI shopping assistant redesign · Siddhi Manche</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Unofficial concept demo by Siddhi Manche. Not affiliated with, endorsed by or connected to Kroger. Scripted answers; nothing is ordered or charged.">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Kroger tokens (from kroger.com CSS, see design.md) */
+:root{
+  --brand:#0E51A1; --action:#2773C0; --action-hover:#0E51A1; --link:#1860AE;
+  --text:#000; --text-2:#525354; --text-3:#707172;
+  --bg:#fff; --bg-3:#F5F6F6; --page-grey:#E7E8E9; --strip:#D3EBFB;
+  --sale:#FED141; --hero-red:#A80000;
+  --pos-bg:#F1F7F2; --pos:#275E2D; --warn-bg:#FEF7D5; --warn:#953000; --warn-line:#C34C00;
+  --danger-bg:#FFF2F2; --danger:#A9011F;
+  --ai-bg:#EFF7FD; --ai:#0E51A1; --ai-line:#1860AE;
+  --line:#C9CACB; --line-strong:#5F6061;
+  --s-xs:4px; --s-s:8px; --s-m:12px; --s-l:16px; --s-xl:24px; --s-xxl:32px;
+  --r-s:8px; --r-m:12px; --r-xl:24px;
+  --shadow:0 2px 8px rgba(0,0,0,.16);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{overflow-x:hidden;font-family:Poppins,Arial,sans-serif;color:var(--text);background:var(--bg);font-size:16px;line-height:1.5}
+button,input,textarea{font:inherit}
+a{color:var(--link)}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* header */
+header.top{background:var(--brand);color:#fff;height:88px;display:flex;align-items:center;gap:var(--s-xl);padding:0 var(--s-xl);position:relative;z-index:30}
+.logo{font-weight:700;font-size:34px;letter-spacing:-1px;color:#fff;text-decoration:none}
+nav.main{display:flex;gap:var(--s-xl);font-weight:700}
+nav.main a{color:#fff;text-decoration:none}
+.search{margin-left:auto;position:relative;width:400px}
+.search input{width:100%;height:40px;border-radius:999px;border:0;padding:0 44px 0 16px;font-size:16px}
+.search input:focus{outline:2px solid #fff;outline-offset:2px}
+.search .icon{position:absolute;right:14px;top:9px;color:var(--text-2)}
+.acct{display:flex;gap:var(--s-l);align-items:center;font-weight:500}
+.cart{position:relative;font-size:22px}
+.badge{position:absolute;top:-8px;right:-12px;background:var(--sale);color:#000;font-size:12px;font-weight:700;border-radius:999px;min-width:20px;height:20px;display:none;align-items:center;justify-content:center;padding:0 5px}
+.badge.on{display:flex;animation:pop .45s ease-in-out}
+@keyframes pop{0%{transform:scale(.4)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+.strip{background:var(--strip);height:40px;display:flex;align-items:center;gap:var(--s-l);padding:0 var(--s-xl);color:var(--brand);font-weight:500;font-size:14px}
+.strip .links{margin-left:auto;display:flex;gap:var(--s-l);font-size:13px;font-weight:400}
+
+/* suggestions dropdown */
+.sugg{position:absolute;top:48px;left:0;width:400px;background:#fff;color:var(--text);border:1px solid var(--line);border-radius:var(--r-m);box-shadow:var(--shadow);padding:var(--s-s);display:none}
+.sugg.open{display:block}
+.sugg h4{margin:4px 12px;font-size:12px;color:var(--ai);font-weight:600}
+.prompt{display:flex;gap:var(--s-s);padding:var(--s-s) var(--s-m);border-radius:var(--r-s);cursor:pointer;text-align:left;background:none;border:0;width:100%}
+.prompt:hover,.prompt:focus-visible{background:var(--bg-3)}
+.prompt .t{font-size:14px}
+.prompt .w{font-size:12px;color:var(--text-2)}
+.spark{color:var(--ai);flex:none}
+.sugg .foot{border-top:1px solid var(--line);margin-top:4px;padding:8px 12px 2px;font-size:12px;color:var(--text-2)}
+
+/* layout */
+.shell{display:flex;height:calc(100% - 128px)}
+main#page{flex:1;overflow:auto;padding:var(--s-xl)}
+aside#panel{width:0;overflow:hidden;border-left:1px solid var(--line);display:flex;flex-direction:column;transition:width .25s cubic-bezier(.2,0,0,1);background:#fff}
+aside#panel.open{width:380px}
+.pill{position:fixed;right:40px;bottom:32px;background:var(--action);color:#fff;border:0;border-radius:999px;padding:10px 22px;font-weight:600;font-size:18px;box-shadow:var(--shadow);cursor:pointer;z-index:20}
+.pill:hover{background:var(--action-hover)}
+
+/* panel */
+.ph{padding:var(--s-l);border-bottom:1px solid var(--line);min-width:380px}
+.ph .row{display:flex;justify-content:space-between;align-items:flex-start}
+.ph h2{margin:0;font-size:18px;font-weight:700}
+.ph small{color:var(--text-2);font-size:13px}
+.x{background:none;border:0;font-size:22px;cursor:pointer;width:44px;height:44px;margin:-10px -10px 0 0}
+.steps{display:flex;gap:6px;align-items:center;font-size:13px;margin-top:var(--s-m);color:var(--text-2);flex-wrap:wrap}
+.steps .st.done{color:var(--pos)}
+.steps .st.now{color:var(--text);font-weight:600}
+.bars{display:flex;gap:4px;margin-top:6px}
+.bars i{flex:1;height:4px;border-radius:2px;background:var(--line);transition:background .3s}
+.bars i.done{background:var(--pos)} .bars i.now{background:var(--action)}
+.pb{flex:1;overflow:auto;padding:var(--s-l);min-width:380px;display:flex;flex-direction:column;gap:var(--s-l)}
+.msg{font-size:16px;line-height:24px}
+.msg.ai{display:flex;gap:var(--s-s)}
+.msg.me{align-self:flex-end;background:var(--ai-bg);border-radius:var(--r-m);padding:var(--s-s) var(--s-m);max-width:85%}
+.msg.staff{border-left:3px solid var(--pos);padding-left:var(--s-m)}
+.msg.staff b{display:block;font-size:13px;color:var(--pos)}
+.muted{color:var(--text-2);font-size:14px}
+.status{font-size:14px;color:var(--text-2)}
+.dots span{animation:blink 1.2s infinite;display:inline-block}
+.dots span:nth-child(2){animation-delay:.2s}.dots span:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.2}40%{opacity:1}}
+.terms span{display:inline-block;margin:2px 4px 2px 0;opacity:0;animation:fade .3s forwards}
+@keyframes fade{to{opacity:1}}
+.chips{display:flex;flex-wrap:wrap;gap:var(--s-s)}
+.chip{background:var(--ai-bg);color:var(--ai);border:0;border-radius:999px;padding:8px 16px;font-weight:500;font-size:15px;cursor:pointer}
+.chip:hover{background:#dcebf8}
+.chip.plain{background:#fff;border:1px solid var(--line-strong);color:var(--text)}
+.kw{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--ai-line);color:var(--ai);border-radius:999px;padding:3px 10px;font-size:13px;animation:fade .25s forwards;opacity:0}
+.kw button{background:none;border:0;color:inherit;cursor:pointer;padding:0;font-size:14px}
+.block h3{margin:0 0 6px;font-size:16px;font-weight:600}
+.facts{list-style:none;margin:0;padding:0;font-size:14px}
+.facts li{display:flex;justify-content:space-between;padding:3px 0}
+.facts li span:last-child{color:var(--text-2)}
+.confirm .btn{width:100%}
+.btn{background:var(--action);color:#fff;border:0;border-radius:999px;height:48px;padding:0 24px;font-weight:600;font-size:16px;cursor:pointer}
+.btn:hover{background:var(--action-hover)}
+.btn.sec{background:#fff;color:var(--action);border:1px solid var(--action)}
+.btn.sm{height:40px;font-size:15px}
+.link{background:none;border:0;color:var(--link);text-decoration:underline;cursor:pointer;padding:0;font-size:15px}
+.cmp .ph-img{display:none}
+.feedback{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--text-2)}
+.feedback button:not(.link){width:36px;height:36px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.brief{border-left:3px solid var(--ai-line);padding-left:var(--s-m)}
+.brief li{display:flex;justify-content:space-between;align-items:center;font-size:14px;padding:2px 0}
+
+.composer{border-top:1px solid var(--line);padding:var(--s-m) var(--s-l) var(--s-l);min-width:380px}
+.heard{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;min-height:0}
+.heard .lab{font-size:12px;color:var(--text-2);width:100%}
+.box{display:flex;align-items:flex-end;gap:8px;border:1px solid var(--line-strong);border-radius:var(--r-xl);padding:8px 8px 8px 16px}
+.box:focus-within{border:2px solid var(--link);padding:7px 7px 7px 15px}
+.box textarea{flex:1;border:0;resize:none;outline:none;font-size:16px;line-height:24px;max-height:120px;min-height:24px}
+.send{width:44px;height:44px;border-radius:999px;border:0;background:var(--action);color:#fff;font-size:18px;cursor:pointer;flex:none}
+.send.stop{background:#000}
+.hint{font-size:12px;color:var(--text-2);margin-top:6px;display:flex;justify-content:space-between}
+.pmenu{display:none;border:1px solid var(--line);border-radius:var(--r-m);box-shadow:var(--shadow);background:#fff;padding:var(--s-s);margin-bottom:var(--s-s)}
+.pmenu.open{display:block}
+.pmenu h4{margin:4px 12px;font-size:12px;color:var(--text-2);font-weight:600}
+
+/* page pieces */
+.crumb{font-size:14px;color:var(--text-2)} .crumb a{text-decoration:none}
+h1{font-size:28px;margin:8px 0 0;line-height:1.2}
+.sub{color:var(--text-2);font-size:14px;margin:4px 0 var(--s-xl)}
+.progress{margin-bottom:var(--s-l)}
+.progress .bar{height:8px;background:var(--bg-3);border-radius:4px;width:360px;margin:6px 0}
+.progress .bar i{display:block;height:8px;border-radius:4px;background:var(--pos);width:0;transition:width .4s}
+.changes{font-size:15px;display:flex;gap:8px;align-items:center}
+.filters{display:flex;gap:var(--s-s);flex-wrap:wrap;margin:var(--s-l) 0 var(--s-xl)}
+.fp{border:1px solid var(--line-strong);border-radius:999px;padding:6px 16px;background:#fff;font-size:15px}
+.fp.ai{border-color:var(--ai-line);color:var(--ai);background:var(--ai-bg);animation:fade .3s}
+section.sec{border-top:1px solid #000;padding-top:var(--s-l);margin-top:var(--s-xl)}
+section.sec h2{font-size:24px;margin:0;display:flex;gap:8px;align-items:baseline}
+section.sec h2 small{font-size:16px;font-weight:400;color:var(--text-2)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s-xl);margin-top:var(--s-l)}
+.card{display:flex;flex-direction:column;gap:4px;animation:fade .35s forwards;opacity:0}
+.card .img{height:150px;display:flex;align-items:center;justify-content:center;background:#fff}
+.card img{max-height:150px;max-width:100%}
+.card .ph-img{width:100%;height:150px;background:var(--bg-3);border-radius:var(--r-s);display:flex;align-items:center;justify-content:center;color:var(--text-3);font-size:12px;text-align:center;padding:8px}
+.price{font-size:22px;font-weight:700}
+.price.sale span{background:var(--sale);padding:0 4px}
+.per{font-size:12px;color:var(--text-2)}
+.name{font-size:15px}
+.why{font-size:14px;color:var(--ai)}
+.ev{font-size:14px;font-weight:600;display:flex;gap:6px;align-items:center}
+.ev.l1,.ev.l2,.ev.l3{color:var(--pos)} .ev.l4{color:var(--text-2)}
+.ev.l5{color:var(--warn);background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:4px;padding:2px 8px;width:max-content}
+.qty{margin-top:6px;background:var(--action);color:#fff;border-radius:999px;display:flex;justify-content:space-between;padding:6px 14px;font-size:14px}
+.addc{margin-top:6px}
+.skel{height:300px;background:linear-gradient(90deg,var(--bg-3),#fff,var(--bg-3));background-size:200% 100%;animation:sh 1.2s infinite;border-radius:var(--r-s)}
+@keyframes sh{to{background-position:-200% 0}}
+.attn{border:1px solid var(--warn-line);border-radius:var(--r-m);padding:var(--s-xl);display:flex;gap:var(--s-xl);margin-top:var(--s-l);animation:fade .35s forwards;opacity:0}
+.attn.ok{border-color:var(--line)}
+.attn .img{width:112px;flex:none}
+.attn .img img{max-width:112px}
+.attn .d{flex:1;display:flex;flex-direction:column;gap:8px}
+.attn .acts{display:flex;gap:var(--s-m);align-items:center;flex-wrap:wrap}
+.attn .pr{text-align:right;font-weight:700;font-size:18px}
+.note{color:var(--text-2);font-size:14px}
+table.cmp{width:100%;border-collapse:collapse;margin-top:var(--s-l);font-size:15px}
+table.cmp th,table.cmp td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+table.cmp th{font-weight:600}
+.home .banner{background:var(--sale);text-align:center;padding:12px;margin:calc(-1*var(--s-xl)) calc(-1*var(--s-xl)) var(--s-xl)}
+.home .hero{background:var(--hero-red);color:#fff;border-radius:var(--r-m);padding:32px;min-height:200px}
+.home .hero h2{font-size:32px;margin:0 0 8px}
+.home .quick{display:flex;gap:var(--s-xl);margin-bottom:var(--s-xl);font-size:15px}
+.toast{position:fixed;left:24px;bottom:24px;background:#000;color:#fff;border-radius:var(--r-s);padding:12px 20px;display:none;gap:24px;z-index:40}
+.toast.on{display:flex}
+.toast button{background:none;border:0;color:#fff;text-decoration:underline;font-weight:600;cursor:pointer}
+.slots{display:flex;flex-direction:column;gap:var(--s-s);max-width:640px;margin-top:var(--s-l)}
+.slot{border:1px solid var(--line-strong);border-radius:var(--r-s);padding:14px 16px;display:flex;justify-content:space-between;font-weight:600;background:#fff;cursor:pointer;font-size:16px}
+.slot.sel{border:2px solid var(--brand);background:var(--ai-bg)}
+.done-hero{display:flex;flex-direction:column;gap:8px;max-width:720px}
+.done-hero h1{color:var(--pos)}
+
+/* v2: cart, motion, checkout */
+button.cart{background:none;border:0;color:#fff;cursor:pointer;width:44px;height:44px;border-radius:999px}
+button.cart:hover{background:rgba(255,255,255,.15)}
+.flyer{position:fixed;z-index:60;pointer-events:none;object-fit:contain;background:#fff;border-radius:12px;box-shadow:var(--shadow)}
+.stepper{margin-top:6px;display:flex;align-items:center;justify-content:space-between;border:1px solid var(--action);border-radius:999px;height:40px;padding:0 4px;color:var(--action);animation:fade .25s}
+.stepper button{width:32px;height:32px;border-radius:999px;border:0;background:var(--action);color:#fff;font-size:18px;cursor:pointer}
+.stepper span{font-size:14px;color:var(--text)}
+.addc:disabled{opacity:.7;cursor:default}
+.fit{font-size:13px;color:var(--pos);animation:fade .3s}
+.card.new{outline:2px solid var(--ai-line);outline-offset:6px;border-radius:4px;animation:fade .35s forwards,glow 2.2s .4s forwards}
+@keyframes glow{to{outline-color:transparent}}
+.budget{margin-left:auto;align-self:center;font-size:14px;color:var(--text-2)} .budget b{color:var(--pos)}
+.h2{font-size:24px;margin:0} .h2 small{font-size:16px;font-weight:400;color:var(--text-2)}
+.question .qchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.answered{margin-top:8px;font-size:14px;color:var(--pos);font-weight:600}
+.row2{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.cartwrap,.cowrap{display:grid;grid-template-columns:1fr 340px;gap:var(--s-xl);margin-top:var(--s-l);align-items:start}
+.cbox{border:1px solid var(--line);border-radius:var(--r-m);padding:var(--s-xl)}
+.cbox.empty{grid-column:1/-1;text-align:center}
+.chead{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.pick{width:40px;height:40px;border-radius:999px;background:var(--ai-bg);display:flex;align-items:center;justify-content:center}
+.subs{display:flex;gap:8px;align-items:center;font-size:15px;margin:8px 0}
+.line{display:grid;grid-template-columns:88px 1fr auto;gap:var(--s-l);padding:var(--s-l) 0;border-top:1px solid var(--line);overflow:hidden}
+.line .img img,.line .ph-img{max-width:88px;max-height:88px}
+.line .ph-img{width:88px;height:88px;background:var(--bg-3);font-size:10px;color:var(--text-3);display:flex;align-items:center;justify-content:center;text-align:center;border-radius:8px}
+.line .lact{display:flex;gap:16px;align-items:center;margin-top:6px}
+.line .lact .cbtn{width:180px}
+.line .lact .stepper{margin-top:0}
+.lp{font-weight:700;font-size:18px}
+.cside{border:1px solid var(--line);border-radius:var(--r-m);padding:var(--s-xl);display:flex;flex-direction:column;gap:10px;position:sticky;top:0;background:#fff}
+.sumrow{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.sumrow.tot{font-weight:700;font-size:20px;border-top:1px solid var(--line);padding-top:10px}
+.loc{font-size:14px;border-top:1px solid var(--line);padding-top:10px}
+.band{background:var(--brand);color:#fff;margin:calc(-1*var(--s-xl)) calc(-1*var(--s-xl)) var(--s-xl);padding:14px var(--s-xl);display:flex;gap:16px;align-items:center;font-weight:600}
+.band span{opacity:.7} .band .on{opacity:1;text-decoration:underline;text-underline-offset:6px} .band .done{opacity:1}
+.band .sep{flex:0 0 60px;height:2px;background:rgba(255,255,255,.5)}
+.days{display:flex;gap:var(--s-s);margin-top:var(--s-l)}
+.day{border:1px solid var(--line-strong);border-radius:var(--r-s);background:#fff;padding:8px 20px;display:flex;flex-direction:column;align-items:center;cursor:pointer;font-size:14px;transition:all .2s}
+.day.sel,.slot.sel{border:2px solid var(--brand);background:var(--ai-bg)}
+.slot{transition:all .2s}
+.pays{display:flex;flex-direction:column;gap:var(--s-s);max-width:640px;margin-top:var(--s-l)}
+.payopt{display:flex;gap:14px;align-items:center;border:1px solid var(--line-strong);border-radius:var(--r-s);padding:14px 16px;cursor:pointer;transition:all .2s}
+.payopt.sel{border:2px solid var(--brand);background:var(--ai-bg)} .payopt.dis{opacity:.5;cursor:not-allowed}
+.pi{font-size:22px}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:rot .7s linear infinite;vertical-align:-2px}
+@keyframes rot{to{transform:rotate(360deg)}}
+.okc circle{stroke-dasharray:151;stroke-dashoffset:151;animation:draw .6s ease-out forwards}
+.okc path{stroke-dasharray:40;stroke-dashoffset:40;animation:draw .4s .5s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.sumbox{border:1px solid var(--line);border-radius:var(--r-m);padding:var(--s-l);display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.tl{list-style:none;padding:0;margin:8px 0;border-left:2px solid var(--line);font-size:15px}
+.tl li{padding:4px 0 8px 16px;position:relative}
+.tl li:before{content:'';position:absolute;left:-7px;top:10px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--line-strong)}
+.tl li.done:before{background:var(--pos);border-color:var(--pos)}
+.cxl{border:1px solid var(--line-strong);border-radius:var(--r-m);padding:var(--s-l);margin-top:var(--s-l);animation:fade .25s}
+.agentlog ol{list-style:none;padding:0;margin:0;font-size:14px;display:flex;flex-direction:column;gap:6px}
+.agentlog li{animation:fade .25s forwards;opacity:0} .agentlog .ok{color:var(--pos);font-weight:700}
+.agentbar{background:var(--ai-bg);color:var(--ai);border-radius:var(--r-s);padding:10px 16px;margin-bottom:var(--s-l);font-size:15px;font-weight:500;animation:fade .3s}
+.agentbar.wait{background:var(--warn-bg);color:var(--warn)}
+.agent-hl{outline:3px solid var(--ai-line)!important;outline-offset:4px;animation:hl 1s ease-in-out infinite;border-radius:8px}
+@keyframes hl{50%{outline-color:rgba(24,96,174,.25)}}
+.toast{animation:fade .2s}
+
+.ph{padding:10px var(--s-l) 8px}
+.ph h2{font-size:17px}
+.ph small{font-size:12px}
+.x{width:36px;height:36px;margin:-6px -8px 0 0}
+.steps1{display:flex;align-items:center;gap:12px;font-size:12px;color:var(--text-2);margin-top:6px}
+.steps1 b{color:var(--text);font-weight:600}
+.steps1 .bars{flex:1;margin:0;display:flex;gap:3px}
+.steps1 .bars i{height:3px}
+.starters{display:flex;flex-direction:column;gap:6px}
+.starters .muted{font-size:13px}
+.chip.sm{padding:6px 12px;font-size:14px}
+.composer{padding:var(--s-s) var(--s-l) var(--s-m)}
+.box{align-items:center;padding:4px 4px 4px 14px;border-radius:22px}
+.box:focus-within{padding:3px 3px 3px 13px}
+.box textarea{padding:4px 0}
+.send{width:32px;height:32px;font-size:15px}
+.hint{margin-top:4px}
+.sugg .prompt{align-items:center;gap:10px}
+.sugg .prompt .t{font-weight:500}
+.sugg .prompt .w{margin-left:auto;font-size:12px;color:var(--text-2)}
+.msg.ai .txt b{font-weight:600}
+.pill.nudge{animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{0%,100%{box-shadow:0 0 0 0 rgba(39,115,192,.6)}50%{box-shadow:0 0 0 10px rgba(39,115,192,0)}}
+.home .why{visibility:hidden}
+
+.cmpwrap{overflow-x:auto}
+table.cmp.v2{width:auto}
+table.cmp.v2 th,table.cmp.v2 td{min-width:180px;max-width:200px}
+table.cmp.v2 tr>td:first-child,table.cmp.v2 tr>th:first-child{min-width:110px}
+table.cmp.v2 th{position:relative;vertical-align:bottom}
+table.cmp.v2 td .addc{width:100%}
+table.cmp.v2 .cimg{height:96px;display:flex;align-items:center;justify-content:center}
+table.cmp.v2 .cimg img{max-height:96px;max-width:100%}
+table.cmp.v2 .cimg .ph-img{display:flex!important;height:96px;width:100%;background:var(--bg-3);font-size:11px;color:var(--text-3);align-items:center;justify-content:center;text-align:center;border-radius:8px;padding:6px}
+table.cmp.v2 .cn{font-size:14px;font-weight:600;margin-top:6px}
+.rmx{position:absolute;top:4px;right:4px;width:32px;height:32px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:18px;line-height:1}
+.rmx:hover{border-color:var(--line-strong)}
+td.best{color:var(--pos);font-weight:600}
+.bt{font-size:11px;background:var(--pos-bg);color:var(--pos);border-radius:4px;padding:1px 6px;margin-left:4px;font-weight:600}
+th.addcol{background:var(--bg-3);border-radius:var(--r-m);vertical-align:top!important;min-width:220px!important;max-width:240px!important}
+.addbox{display:flex;flex-direction:column;gap:8px;font-weight:400}
+.addbox select{height:40px;border:1px solid var(--line-strong);border-radius:var(--r-s);padding:0 8px;font:inherit;font-size:14px;background:#fff}
+th.newcol{animation:fade .4s,colhl 1.6s}
+@keyframes colhl{0%{background:var(--ai-bg)}100%{background:transparent}}
+.cmpt{margin-top:6px;font-size:14px;text-align:left}
+.cmpt.on{color:var(--pos);text-decoration:none;font-weight:600}
+.ctray{position:sticky;bottom:12px;margin:24px auto 0;width:max-content;display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:999px;padding:6px 6px 6px 20px;animation:fade .25s}
+.ctray .btn:disabled{opacity:.5}
+
+.hctl{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--text-3);margin-top:2px}
+.hctl .link{font-size:12px}
+.sugcard{border:1px solid var(--ai-line);border-radius:var(--r-m);padding:10px 12px;display:flex;flex-direction:column;gap:8px;background:#fff;animation:fade .3s forwards;opacity:0}
+.sugcard.imp{border-color:var(--warn-line);background:var(--warn-bg)}
+.sugcard.done{border-color:var(--line);background:#fff}
+.sugcard .sl{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600;color:var(--ai)}
+.sugcard.imp .sl{color:var(--warn)}
+.x2{background:none;border:0;font-size:18px;cursor:pointer;width:28px;height:28px;color:var(--text-2)}
+.msg.ai.sm{font-size:15px;line-height:22px}
+.msg.ai.sm .spark{display:none}
+.sugcard .fewer{font-size:12px;align-self:flex-start;color:var(--text-2)}
+.memline{font-size:13px}
+.bk{color:var(--pos)}
+.sumrow.sav{color:var(--pos)}
+
+/* a11y + UX-law pass (Dec 16) */
+.link,.hctl .link,.sugcard .fewer{min-height:24px;display:inline-flex;align-items:center}
+.kw button{min-width:24px;min-height:24px;display:inline-flex;align-items:center;justify-content:center}
+.subs input,.payopt input{width:20px;height:20px;accent-color:var(--brand)}
+.crumb a,.crumb .link{display:inline-block;padding:2px 0;min-height:24px}
+.prompt:focus-visible,.chip:focus-visible,.btn:focus-visible,.slot:focus-visible,.day:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.btn.sec:focus-visible{outline-color:var(--brand)}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.card,.attn,.sugcard,.kw,.agentlog li,.terms span{opacity:1!important}}
+a.sr:focus{position:fixed;left:16px;top:16px;width:auto;height:auto;clip:auto;z-index:100;background:#fff;color:var(--link);padding:12px 16px;border-radius:8px;box-shadow:var(--shadow)}
+.demo-tag{position:fixed;left:50%;transform:translateX(-50%);bottom:8px;font-size:11px;color:var(--text-3);z-index:5}
+.concept-bar{height:36px;display:flex;align-items:center;justify-content:center;gap:16px;padding:0 16px;background:#1D252C;color:#fff;font-size:13px;line-height:1.3;text-align:center}
+.concept-bar b{font-weight:600}.concept-bar a{color:#fff;font-weight:600;white-space:nowrap}
+.shell{height:calc(100% - 164px)!important}
+.cb-m{display:none}
+@media (max-width:900px){.cb-m{display:inline}.concept-bar{height:auto;min-height:36px;padding:6px 12px;font-size:12px;flex-wrap:wrap;gap:4px 12px}}
+</style>
+</head>
+<body>
+<div class="concept-bar" role="note"><span><b>Unofficial concept by Siddhi Manche.</b> Not affiliated with, endorsed by or connected to Kroger. Scripted answers; nothing is ordered or charged.<span class="cb-m"> Best on a laptop or desktop.</span></span><a href="kroger.html">&larr; Back to the case study</a></div>
+<a class="sr" href="#page">Skip to content</a>
+<header class="top">
+  <a class="logo" href="#" id="logo" aria-label="Home">Kroger</a>
+  <nav class="main" aria-label="Main"><a href="#">Shop</a><a href="#">Save</a><a href="#">Pickup &amp; Delivery</a><a href="#">Services</a><a href="#">Pharmacy &amp; Health</a></nav>
+  <div class="search">
+    <label class="sr" for="q">Search Products</label>
+    <input id="q" placeholder="Search Products" autocomplete="off" aria-label="Search products or ask the Shopping Assistant" aria-controls="sugg">
+    <span class="icon" aria-hidden="true">⌕</span>
+    <div class="sugg" id="sugg" role="listbox" aria-label="Suggestions"></div>
+  </div>
+  <div class="acct"><span>👤 My Account</span><button class="cart" id="cartBtn" aria-label="Cart, open your cart">🛒<span class="badge" id="badge">0</span></button></div>
+</header>
+<div class="strip"><span>Pickup at Rio Hill ▾</span><span>|</span><span>1980 Rio Hill Ctr</span>
+  <span class="links"><span>Digital Coupons</span><span>Weekly Ad</span><span>Holiday Meal</span><span>Meal Planning &amp; Recipes</span><span>Store Locator</span></span></div>
+
+<div class="shell">
+  <main id="page" tabindex="-1"></main>
+  <aside id="panel" aria-label="Shopping Assistant">
+    <div class="ph">
+      <div class="row"><div><h2><span class="spark">✦</span> Shopping Assistant</h2><small>Pickup at Rio Hill · AI, can make mistakes</small><div class="hctl"><button class="link" id="quiet">Suggestions: on</button><span>·</span><button class="link" id="memBtn">What I remember</button></div></div>
+      <button class="x" id="close" aria-label="Close assistant">×</button></div>
+      <div id="steps"></div>
+    </div>
+    <div class="pb" id="pb" role="log" aria-live="off" aria-label="Conversation"></div><div id="srlive" class="sr" aria-live="polite" aria-atomic="true"></div>
+    <div class="composer">
+      <div class="pmenu" id="pmenu"></div>
+      <div class="heard" id="heard" aria-live="polite"></div>
+      <div class="box"><label class="sr" for="ta">Message the Shopping Assistant</label>
+        <textarea id="ta" rows="1" placeholder="What are you shopping for?"></textarea>
+        <button class="send" id="send" aria-label="Send">↑</button></div>
+      <div class="hint"><span>Enter to send</span><button class="link" id="human" style="font-size:12px">Talk to a person</button></div>
+    </div>
+  </aside>
+</div>
+<button class="pill" id="pill">✦ Shopping Assistant</button>
+<div class="toast" id="toast" role="status"><span id="toastT"></span><button id="undo">Undo</button></div>
+<div class="demo-tag">Concept demo · scripted answers · real Rio Hill products and prices (Dec 2026) · names illustrative · <button class="link" id="reset" style="font-size:11px">Start over</button></div>
+
+<script>
+const IMG=u=>`https://www.kroger.com/product/images/large/front/${u}`;
+const $=s=>document.querySelector(s);
+const page=$('#page'),panel=$('#panel'),pb=$('#pb'),ta=$('#ta'),send=$('#send'),heard=$('#heard');
+const PROMPTS=[
+ {k:'brunch',s:'Brunch for 6',t:'Planning brunch for 6 on Sunday. Need some gluten-free stuff. About $80, pickup Saturday.',w:'Brunch for 6 · full flow to pickup'},
+ {k:'protein',s:'Protein bar',t:'High-protein bar for after the gym, not too sweet, under $15',w:'Protein bar · it learns as you narrow'},
+ {k:'vegan',s:'Vegan bar, 30g',t:'Vegan protein bar with 30g protein, $2 a bar or less',w:'Nothing fits · hands you to a person'},
+ {k:'deliver',s:'Sunday delivery?',t:'Can you deliver it Sunday morning?',w:'Outside what it does · says so plainly'}];
+const BRUNCH=[
+ {n:'Applegate Naturals Chicken & Sage Breakfast Sausage',s:'7 oz',p:5.99,q:2,u:'0002531700697',ev:1,why:'2 packs for 6 people'},
+ {n:'Kroger Mild Cheddar Shredded Cheese',s:'8 oz',p:2.00,q:1,u:'0001111050170',ev:4,sale:true},
+ {n:'Kroger 100% Orange Juice',s:'1/2 gal',p:4.49,q:1,u:'0001111048482',ev:4},
+ {n:'Simple Truth Cage Free Large Brown Eggs',s:'12 ct',p:5.49,q:2,u:'0001111089310',ev:3,why:'2 cartons for 6 people'},
+ {n:'Fresh Strawberries',s:'1 lb',p:4.99,q:2,u:'0003338320027',ev:3,why:'2 for 6 people'},
+ {n:'Seedless Red Grapes',s:'2 lb',p:4.38,q:1,u:'0000000004023',ev:3},
+ {n:'Kroger Baby Spring Mix',s:'10 oz',p:3.99,q:1,u:'0001111091052',ev:3},
+ {n:'Kroger Grape Tomatoes',s:'10 oz',p:2.49,q:1,u:'0001111091686',ev:3}];
+const HASH={n:'Kroger Country Style Frozen Hash Browns',s:'30 oz',p:3.79,u:'0001111084416'};
+const EV={1:'✓ Certified gluten-free',2:'✓ Labeled gluten-free',3:'✓ Whole food',4:'ⓘ No gluten in listed ingredients',5:"⚠ Can't verify · Kroger's page disagrees with itself"};
+const BARS=[
+ {n:'David High Protein Bars, Blueberry Pie',s:'4 ct',p:12.49,per:3.12,pro:28,sug:0,u:'0085006430362',stock:'Low stock',spon:true},
+ {n:'think! High Protein Bars, Chunky Peanut Butter',s:'5 ct',p:10.49,per:2.10,pro:20,sug:1,u:'0075365670951',stock:'In stock'},
+ {n:'Pure Protein Chocolate Peanut Caramel',s:'4 ct',p:7.99,per:2.00,pro:20,sug:2,u:'0074982600010',stock:'Low stock'}];
+let S={};let abort=false,streaming=false;
+function reset(){if(typeof GEN!=='undefined')GEN++;S={path:null,steps:null,cart:0,choice:null,brief:[]};CART=[];sayQ=Promise.resolve();abort=true;page.innerHTML='';pb.innerHTML='';heard.innerHTML='';ta.value='';closePanel(true);home();setBadge(0);}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const money=v=>'$'+v.toFixed(2);
+function img(u,alt){return `<img src="${IMG(u)}" alt="${alt}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph-img',textContent:'${alt.replace(/'/g,'')}'}))">`;}
+
+/* ---------- home ---------- */
+function home(){page.className='home';document.title='Kroger concept demo · Shopping Assistant';page.innerHTML=`<h1 class="sr">Kroger home</h1>
+ <div class="banner">We'll help make hosting easier - order your holiday meal ahead by 12/22. <b>Place an Order →</b></div>
+ <div class="quick"><span>Deals &amp; Savings</span><span>Digital Coupons</span><span>Weekly Ad</span><span>Redeem Points</span><span>Pharmacy &amp; Health</span></div>
+ <div class="hero"><h2>99¢/lb Kroger® Hickory Smoked Spiral Ham.</h2><p>Plus, fresh sides and more to complete your holiday meal. Limit 2 at sale price.</p><p>Save on Holiday Meals →</p></div>
+ <section class="sec"><h2>Popular this week</h2><div class="grid" id="hg"></div></section>`;
+ $('#hg').innerHTML=['pros','carrot','asp','pot'].map(id=>cardHTML(id,'opacity:1')).join('');S.view='home';refreshCards();}
+
+/* ---------- search suggestions ---------- */
+const sugg=$('#sugg'),q=$('#q');
+function promptRows(){return PROMPTS.map(p=>`<button class="prompt" role="option" data-k="${p.k}"><span class="spark">✦</span><span class="t">${p.s}</span><span class="w">${p.w.split(' · ')[1]||''}</span></button>`).join('');}
+sugg.innerHTML=`<h4>✦ Ask the Shopping Assistant</h4>${promptRows()}<div class="foot">Or type what you need and press Enter. The assistant picks it up.</div>`;
+q.addEventListener('focus',()=>sugg.classList.add('open'));q.addEventListener('click',()=>sugg.classList.add('open'));
+q.addEventListener('blur',e=>{if(sugg.contains(e.relatedTarget))return;setTimeout(()=>{if(!sugg.contains(document.activeElement))sugg.classList.remove('open')},150);});
+sugg.addEventListener('focusout',e=>{if(!sugg.contains(e.relatedTarget)&&e.relatedTarget!==q)sugg.classList.remove('open');});
+sugg.addEventListener('keydown',e=>{const bs=[...sugg.querySelectorAll('.prompt')];const i=bs.indexOf(document.activeElement);if(e.key==='ArrowDown'){e.preventDefault();(bs[i+1]||bs[0]).focus();}if(e.key==='ArrowUp'){e.preventDefault();i<=0?q.focus():bs[i-1].focus();}if(e.key==='Escape'){sugg.classList.remove('open');q.focus();}});
+sugg.addEventListener('click',e=>{const b=e.target.closest('.prompt');if(!b||e.detail)return;sugg.classList.remove('open');openPanel();typeInto(PROMPTS.find(p=>p.k===b.dataset.k).t);});
+q.addEventListener('keydown',e=>{if(e.key==='Enter'&&q.value.trim()){const v=q.value;q.value='';q.blur();openPanel();typeInto(v);}if(e.key==='Escape')q.blur();if(e.key==='ArrowDown'){e.preventDefault();sugg.classList.add('open');sugg.querySelector('.prompt')?.focus();}});
+sugg.addEventListener('mousedown',e=>{const b=e.target.closest('.prompt');if(!b)return;e.preventDefault();q.blur();openPanel();typeInto(PROMPTS.find(p=>p.k===b.dataset.k).t);});
+
+/* ---------- panel ---------- */
+function openPanel(){const pl=$('#pill');pl.textContent='✦ Shopping Assistant';pl.classList.remove('nudge');if(panel.classList.contains('open'))return;panel.inert=false;panel.classList.add('open');$('#pill').style.display='none';if(!pb.children.length)welcome();setTimeout(()=>ta.focus(),260);}
+function closePanel(silent){panel.classList.remove('open');panel.inert=true;$('#pill').style.display='';if(!silent)$('#pill').focus();$('#pmenu').classList.remove('open');}
+$('#pill').onclick=openPanel;$('#close').onclick=()=>closePanel();
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('open')&&document.activeElement!==q)closePanel();});
+$('#logo').onclick=e=>{e.preventDefault();reset();};$('#reset').onclick=reset;
+function welcome(){pb.innerHTML='';const mk=Object.keys(MEM);add('ai',mk.length?"Hi again! What are you shopping for?":"Hi! What are you shopping for?");
+ if(mk.length)add('html',`<div class="muted memline">✦ I remember: ${mk.map(k=>MEMTXT[k](MEM[k])).join(' · ')}</div>`);
+ const d=add('html',`<div class="starters"><div class="muted">Try one</div><div class="chips">${PROMPTS.map(p=>`<button class="chip sm" data-k="${p.k}">✦ ${p.s}</button>`).join('')}</div></div>`);
+ d.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{d.remove();typeInto(PROMPTS.find(p=>p.k===b.dataset.k).t);});}
+const pmenu=$('#pmenu');pmenu.innerHTML=`<h4>Pick one to try, or type your own</h4>${promptRows()}`;
+
+ta.addEventListener('blur',()=>setTimeout(()=>pmenu.classList.remove('open'),150));
+pmenu.addEventListener('mousedown',e=>{const b=e.target.closest('.prompt');if(!b)return;e.preventDefault();pmenu.classList.remove('open');typeInto(PROMPTS.find(p=>p.k===b.dataset.k).t);});
+ta.addEventListener('input',()=>{const st=pb.querySelector('.starters');if(st)st.style.display=ta.value?'none':'';autosize();liveKeywords(ta.value);});
+ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();submit();}});
+send.onclick=()=>{if(streaming){abort=true;return;}submit();};
+$('#human').onclick=()=>{openPanel();handoff();};
+function autosize(){ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,120)+'px';}
+function add(kind,content){const d=document.createElement('div');
+ if(kind==='me'){if(echoOff){echoOff=false;return d;}d.className='msg me';d.textContent=content;}
+ else if(kind==='ai'){d.className='msg ai';d.innerHTML=`<span class="spark" aria-hidden="true">✦</span><span class="txt"></span>`;d.querySelector('.txt').textContent=content;}
+ else if(kind==='staff'){d.className='msg staff';d.innerHTML=content;}
+ else d.innerHTML=content;
+ pb.appendChild(d);pb.scrollTop=pb.scrollHeight;return d;}
+function setSteps(names,i){S.steps=[names,i];const cur=i>=names.length?'Done':names[i];$('#steps').innerHTML=`<div class="steps1"><span><b>${cur}</b> · ${Math.min(i,names.length)} of ${names.length} done</span><span class="bars">${names.map((n,k)=>`<i class="${k<i?'done':k===i?'now':''}" title="${n}"></i>`).join('')}</span></div>`;}
+let toastT=null;function toast(t,undo){$('#toastT').textContent=t;const el=$('#toast');el.classList.add('on');$('#undo').onclick=()=>{undo&&undo();el.classList.remove('on');announce('Undone');};const hide=()=>{clearTimeout(toastT);toastT=setTimeout(()=>{if(!el.matches(':hover,:focus-within'))el.classList.remove('on');else hide();},8000);};hide();}
+
+/* live keywords while typing */
+const KW=[[/brunch/i,'Brunch'],[/\bfor\s*(\d+)|(\d+)\s*(people|guests)/i,m=>`${m[1]||m[2]} people`],[/sunday/i,'Sunday'],[/saturday/i,'Saturday'],[/gluten[- ]?free|\bgf\b|celiac/i,'Gluten-free'],[/about\s*\$\s?(\d+)/i,m=>`About $${m[1]}`],[/under\s*\$\s?(\d+)/i,m=>`Under $${m[1]}`],[/\$\s?(\d+)\s*a bar/i,m=>`$${m[1]} a bar or less`],[/pickup/i,'Pickup'],[/high[- ]?protein|protein bar|protein/i,'High protein'],[/\bbars?\b/i,'Protein bar'],[/gym/i,'After the gym'],[/not too sweet|low sugar/i,'5g sugar or less (my guess)'],[/vegan/i,'Vegan'],[/(\d+)\s?g\s*protein/i,m=>`${m[1]}g+ protein`],[/deliver/i,'Delivery']];
+function extract(t){const out=[];for(const [re,lab] of KW){const m=t.match(re);if(m){const l=typeof lab==='function'?lab(m):lab;if(!out.includes(l))out.push(l);}}
+ if(out.includes('30g+ protein'))out.splice(out.indexOf('High protein'),out.includes('High protein')?1:0);return out;}
+let shown=[];
+function liveKeywords(t){const k=extract(t);if(!k.length){heard.innerHTML='';shown=[];return;}
+ if(!heard.querySelector('.lab'))heard.innerHTML='<span class="lab">✦ I\'m hearing (updates as you type)</span>';
+ [...heard.querySelectorAll('.kw')].forEach(e=>{if(!k.includes(e.dataset.k))e.remove();});
+ k.forEach(l=>{if(!heard.querySelector(`[data-k="${CSS.escape(l)}"]`)){const s=document.createElement('span');s.className='kw';s.dataset.k=l;s.textContent='✦ '+l;heard.appendChild(s);}});shown=k;}
+async function typeInto(text){openPanel();await sleep(300);pmenu.classList.remove('open');ta.value='';ta.focus();
+ for(const ch of text){ta.value+=ch;autosize();liveKeywords(ta.value);await sleep(ch===' '?45:22);}
+ await sleep(450);submit();}
+
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* streaming */
+async function stream(text,el){streaming=true;abort=false;send.classList.add('stop');send.textContent='■';send.setAttribute('aria-label','Stop');
+ const d=el||add('ai','');const t=d.querySelector('.txt');t.textContent='';let bold=false;
+ const words=text.split(' ');for(let i=0;i<words.length;i++){if(abort){t.append(' (stopped)');break;}let w=words[i];if(i)t.append(' ');
+  const parts=w.split('**');parts.forEach((p,j)=>{if(j>0)bold=!bold;if(!p)return;if(bold){const b=document.createElement('b');b.textContent=p;t.append(b);}else t.append(p);});
+  pb.scrollTop=pb.scrollHeight;if(!RM)await sleep(/[.?!:]\**$/.test(w)?220:55);}
+ streaming=false;send.classList.remove('stop');send.textContent='↑';send.setAttribute('aria-label','Send');announce((d.closest('.sugcard')?'Suggestion: ':'Assistant: ')+t.textContent);return !abort;}
+function announce(x){const r=$('#srlive');r.textContent='';setTimeout(()=>r.textContent=x,60);}
+async function think(terms){const d=add('html',`<div class="status"><span class="dots"><span>•</span><span>•</span><span>•</span></span> Thinking</div>`);await sleep(700);
+ if(terms){d.innerHTML=`<div class="status">Searching Rio Hill for: <span class="terms"></span></div>`;const tt=d.querySelector('.terms');for(const x of terms){const s=document.createElement('span');s.textContent=x+' ·';tt.appendChild(s);await sleep(260);} }
+ await sleep(400);d.remove();}
+function chips(list){const d=add('html',`<div class="chips">${list.map((c,i)=>`<button class="chip${c.plain?' plain':''}" data-i="${i}">${c.plain?'':'✦ '}${c.t}</button>`).join('')}</div>`);
+ d.querySelectorAll('button').forEach(b=>b.onclick=()=>{d.remove();list[+b.dataset.i].go();});return d;}
+function feedback(){add('html',`<div class="feedback">Is this helpful? <button aria-label="Yes">👍</button><button aria-label="No">👎</button> <button class="link" style="font-size:13px">Report a wrong answer</button></div>`);}
+
+async function submit(){const v=ta.value.trim();if(!v)return;add('me',v);ta.value='';autosize();const k=extract(v);heard.innerHTML='';const st=pb.querySelector('.starters');if(st)st.remove();
+ while(streaming)await sleep(80);
+ if(S.path==='vegan-care'&&!/^(start over|reset|restart)\b/i.test(v)){return careReply(v);}
+ if(await intent(v))return;
+ if(S.path==='brunch'&&brunchText(v))return;
+ if(CART.length&&/check ?out|\bcart\b/i.test(v)){if(/check ?out/i.test(v))agentCheckout(true);else showCart();return;}
+ if(/deliver/i.test(v))return deliver();
+ if(/vegan/i.test(v)&&/protein|bar/i.test(v))return vegan(k);
+ if(/protein|bar\b|bars/i.test(v))return protein(k);
+ if(/brunch|breakfast|party|people|guests|dinner|meal/i.test(v))return brunch(k);
+ if(/person|human|agent|help me/i.test(v))return handoff();
+ await think();await stream("I can help you shop at Kroger Rio Hill: build a list for a meal, compare products, and check labels. I can't answer that one well. Try one of these:");
+ chips(PROMPTS.map(p=>({t:p.w.split(' · ')[0],go:()=>typeInto(p.t)})));}
+
+/* ---------- brunch ---------- */
+/* ---------- catalog + cart (shared by all paths) ---------- */
+const CAT={
+ oj:{n:'Kroger 100% Orange Juice',s:'1/2 gal',p:4.49,rq:1,u:'0001111048482',ev:4},
+ eggs:{n:'Simple Truth Cage Free Large Brown Eggs',s:'12 ct',p:5.49,rq:2,u:'0001111089310',ev:3,why:'2 cartons for 6 people'},
+ apple:{n:'Applegate Naturals Chicken & Sage Breakfast Sausage',s:'7 oz',p:5.99,rq:2,u:'0002531700697',ev:1,why:'2 packs for 6 people'},
+ ched:{n:'Kroger Mild Cheddar Shredded Cheese',s:'8 oz',p:2.00,rq:1,u:'0001111050170',ev:4,sale:true},
+ straw:{n:'Fresh Strawberries',s:'1 lb',p:4.99,rq:2,u:'0003338320027',ev:3,why:'2 for 6 people'},
+ grapes:{n:'Seedless Red Grapes',s:'2 lb',p:4.38,rq:1,u:'0000000004023',ev:3},
+ mix:{n:'Kroger Baby Spring Mix',s:'10 oz',p:3.99,rq:1,u:'0001111091052',ev:3},
+ tom:{n:'Kroger Grape Tomatoes',s:'10 oz',p:2.49,rq:1,u:'0001111091686',ev:3},
+ hash:{n:'Kroger Country Style Frozen Hash Browns',s:'30 oz',p:3.79,rq:1,u:'0001111084416',ev:5},
+ pot:{n:'Private Selection Petite Gold Potatoes',s:'',p:3.99,rq:1,u:'0001111079542',ev:3,why:'Roast instead of hash browns'},
+ stsaus:{n:'Simple Truth Country Style Chicken Breakfast Sausage',s:'7 ct · 8 oz',p:3.99,rq:1,u:'0001111019281',ev:2,why:'$2 less than Applegate'},
+ asp:{n:'Green Asparagus',s:'about 1 lb',p:4.99,rq:1,u:'0000000004080',ev:3,unit:'/lb'},
+ carrot:{n:'Kroger Baby Carrots',s:'',p:1.29,rq:1,u:'0001111091620',ev:3},
+ pros:{n:'La Marca Prosecco',s:'',p:17.99,rq:1,u:'0008500001773',ev:0,nosnap:true,why:'For mimosas with the OJ'}};
+BARS.forEach((b,i)=>CAT['bar'+i]={...b,rq:1,ev:-1});
+EV[0]='ⓘ Not checked for gluten';
+const KEYS={oj:/orange|juice|\boj\b/i,eggs:/egg/i,apple:/applegate|sausage/i,ched:/cheddar|cheese/i,straw:/strawberr/i,grapes:/grape(?! tomato)s?\b/i,mix:/spring mix|greens|salad/i,tom:/tomato/i,hash:/hash/i,pot:/potato/i,stsaus:/simple truth sausage|cheaper sausage/i,asp:/asparagus/i,carrot:/carrot/i,pros:/prosecco|mimosa|bubbly|champagne/i};
+let CART=[];
+const inCart=id=>CART.find(c=>c.id===id);
+const nItems=n=>n+(n===1?' item':' items');
+const units=()=>CART.reduce((a,c)=>a+c.q,0);
+const subtotal=()=>CART.reduce((a,c)=>a+CAT[c.id].p*c.q,0);
+const short=n=>n.replace(/^(Kroger|Simple Truth|Private Selection|Applegate Naturals) /,'').split(',')[0];
+function setQty(id,q,from){const c=inCart(id);const before=units();
+ if(q<=0){CART=CART.filter(x=>x.id!==id);}else if(c)c.q=q;else CART.push({id,q});
+ if(from&&units()>before)fly(from);else setBadge(units());
+ refreshCards();refreshConfirm();if(S.view==='cart')renderCart(true);}
+function fly(fromEl){if(RM){setBadge(units());return;}const im=fromEl.querySelector('img,.ph-img')||fromEl;const r=im.getBoundingClientRect();const t=$('#cartBtn').getBoundingClientRect();
+ const g=im.cloneNode(true);g.className='flyer';Object.assign(g.style,{left:r.left+'px',top:r.top+'px',width:Math.min(r.width,150)+'px',height:Math.min(r.height,150)+'px'});document.body.appendChild(g);
+ const dx=t.left+t.width/2-(r.left+Math.min(r.width,150)/2),dy=t.top+t.height/2-(r.top+Math.min(r.height,150)/2);
+ const a=g.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${dx*.6}px,${dy-80}px) scale(.55)`,opacity:1,offset:.6},{transform:`translate(${dx}px,${dy}px) scale(.12)`,opacity:.6}],{duration:700,easing:'cubic-bezier(.3,0,.2,1)'});
+ a.onfinish=()=>{g.remove();setBadge(units());$('#cartBtn').animate([{transform:'rotate(0)'},{transform:'rotate(-12deg)'},{transform:'rotate(8deg)'},{transform:'rotate(0)'}],{duration:350});};}
+function cardHTML(id,extra=''){const it=CAT[id];return `<div class="card" data-id="${id}" style="${extra}">${it.why?`<div class="why">✦ ${it.why}</div>`:'<div class="why">&nbsp;</div>'}<div class="img">${img(it.u,it.n)}</div><div class="price${it.sale?' sale':''}"><span>${money(it.p)}</span>${it.unit||''}</div><div class="name">${it.n}</div><div class="per">${[it.s,it.nosnap?'':'SNAP EBT'].filter(Boolean).join(' · ')}</div>${it.ev>=0?`<div class="ev l${it.ev}">${EV[it.ev]}</div>`:''}<div class="cbtn"></div></div>`;}
+function btnHTML(id){const c=inCart(id);const it=CAT[id];
+ return c?`<div class="stepper" role="group" aria-label="Quantity of ${short(it.n)}"><button data-a="-" aria-label="${c.q===1?'Remove':'One less'} ${short(it.n)}">−</button><span aria-live="polite"><b>${c.q}</b> in cart</span><button data-a="+" aria-label="One more ${short(it.n)}">+</button></div>`
+ :`<button class="btn sm addc" data-a="add" aria-label="Add ${it.rq>1?it.rq+' of ':''}${short(it.n)} to cart">Add to Cart${it.rq>1?` · ${it.rq}`:''}</button>`;}
+function refreshCards(){document.querySelectorAll('[data-id] > .cbtn, [data-id] .cbtn').forEach(b=>{const id=b.closest('[data-id]').dataset.id;const h=btnHTML(id);if(b.dataset.h!==h){b.innerHTML=h;b.dataset.h=h;}});}
+page.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const host=b.closest('[data-id]');if(!host)return;const id=host.dataset.id;const a=b.dataset.a;const c=inCart(id);
+ if(a==='add'){b.disabled=true;b.textContent='Adding…';setTimeout(()=>{setQty(id,CAT[id].rq||1,host);toast(`${short(CAT[id].n)} added to your cart`,()=>setQty(id,0));noticeAdd(id);},350);}
+ if(a==='+')setQty(id,(c?c.q:0)+1);
+ if(a==='-')setQty(id,(c?c.q:0)-1);
+ if(a==='rm')removeLine(id,host);
+ if(a==='x')cmpRemove(id);
+ if(a==='cmp'){S.cmp=S.cmp||[];if(S.cmp.includes(id)){S.cmp=S.cmp.filter(x=>x!==id);}else if(S.cmp.length<4)S.cmp.push(id);cmpTray();}});
+function setBadge(n){const b=$('#badge');S.cart=n;b.textContent=n;b.classList.remove('on');void b.offsetWidth;if(n)b.classList.add('on');}
+let sayQ=Promise.resolve();
+function say(t){sayQ=sayQ.then(()=>stream(t));return sayQ;}
+function go(html,view){S.view=view;const hadFocus=page.contains(document.activeElement);page.classList.remove('home');page.scrollTop=0;page.innerHTML=html;page.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:220,easing:'ease-out'});refreshCards();const h=page.querySelector('h1');document.title=(h?h.textContent.trim()+' · ':'')+'Kroger concept demo';if(h){h.tabIndex=-1;if(hadFocus||document.activeElement===document.body)h.focus({preventScroll:true});}}
+const STEPS=['Plan','Check labels','Add','Check out','Pickup'];
+const nowTime=()=>new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+
+/* ---------- brunch ---------- */
+const ORDER0=['oj','eggs','apple','ched','straw','grapes','mix','tom'];
+async function brunch(k){S.path='brunch';S.list=['oj','eggs','apple','ched','straw','grapes','mix','tom','hash'];S.gf=null;S.hash='open';S.loaded=false;setSteps(STEPS,0);
+ await think(['bacon or sausage','eggs','fruit','potatoes','juice','cheese','greens']);
+ go(`<div class="crumb"><a href="#">Home</a> › Your brunch list</div><h1>Your brunch list</h1><div class="sub" id="bsub">For 6 people · built by the Shopping Assistant · pickup Sat, Dec 19</div>
+  <div class="progress"><div id="ptxt">Building your list…</div><div class="bar"><i id="pbar"></i></div><div class="changes" id="chg"></div></div>
+  <div class="filters" id="filt"><span class="fp">Dietary ▾</span><span class="fp">Price Range ▾</span><span class="fp">Brand ▾</span><span class="fp">Pickup ▾</span><span class="budget" id="bud"></span></div>
+  <div id="attn"></div><section class="sec"><h2 id="rh">Ready for your brunch <small id="rc"></small></h2><div class="sub" style="margin-bottom:0" id="sortline">In the order I found them.</div><div class="grid" id="grid">${'<div class="skel"></div>'.repeat(4)}</div></section>
+  <section class="sec" id="more" style="display:none"><h2>Add more to your brunch <small>from Rio Hill</small></h2><div class="sub" style="margin-bottom:0">Not in your list yet. Add any of these, or ask in the chat, like "add asparagus".</div><div class="grid" id="mgrid"></div></section>`,'list');
+ loadCards();
+ await say("**Brunch for 6** on Sunday, **about $80,** pickup **Saturday** at Rio Hill. Building the list on the page now.");
+ setSteps(STEPS,1);
+ const q=add('html',`<div class="block question"><h3>How many of the 6 need gluten-free?</h3><div class="muted">Optional. The list keeps loading; I'll re-sort when you answer.</div><div class="qchips"><button class="chip sm" data-g="1">✦ Just 1 guest</button><button class="chip sm" data-g="all">✦ Everyone</button><button class="chip sm plain" data-g="skip">Skip</button></div></div>`);
+ q.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>answer(b.dataset.g,q));
+ if(MEM.gf)setTimeout(()=>answer(MEM.gf,q,true),900);}
+async function loadCards(){const g=$('#grid');let n=0;await sleep(600);g.innerHTML='';
+ for(const id of ORDER0){if(S.view!=='list')return;n++;$('#ptxt').textContent=`Checking labels… ${n} of 9`;$('#pbar').style.width=(n/9*100)+'%';g.insertAdjacentHTML('beforeend',cardHTML(id));refreshCards();budget();await sleep(520);}
+ S.loaded=true;$('#rc').textContent='8 items';$('#ptxt').textContent=S.gf?gfText():'8 of 9 checked · 1 needs your choice';$('#pbar').style.width='89%';
+ attnRow();moreRow();budget();
+ if(S.gf)await resort();
+ say("**8 of 9 are checked** and on the page. **1 needs your choice: Kroger Country Style Hash Browns.** The ingredients list no gluten, but the allergen line says **\"Contains Wheat\",** so I **can't call it gluten-free.** Choose on the page or here.").then(showConfirm);
+ suggest('stock',"**Applegate sausage is low stock** at Rio Hill. Want me to set **Simple Truth sausage** (labeled gluten-free, $3.99) as the backup? Then your shopper won't pick a substitute your guest can't eat.",[{t:'Set Simple Truth as backup',go:async()=>{add('me','Set Simple Truth as backup');if(!S.list.includes('apple')&&!inCart('apple')){await say("Applegate isn't in your list anymore, so **no backup is needed.**");return;}setBackup('apple','stsaus');await say("Done. **Backup: Simple Truth sausage.** If Applegate runs out, your shopper picks that, not a random swap.");}},{t:'No backup',plain:true,go:()=>{}}]);}
+function setBackup(id,bk){S.backup=S.backup||{};S.backup[id]=bk;page.querySelectorAll(`[data-id="${id}"]`).forEach(c=>{if(!c.querySelector('.bk'))(c.querySelector('.cbtn')||c).insertAdjacentHTML('beforebegin',`<div class="per bk">↺ Backup: ${CAT[bk].n}</div>`);});}
+const gfText=()=>({1:'Checked for 1 gluten-free guest',all:'Checked for everyone eating gluten-free',skip:'Shared dishes kept gluten-free'})[S.gf];
+async function answer(g,q,fromMem){if(S.gf)return;S.gf=g;const lab={1:'Just 1 guest',all:'Everyone',skip:'Skip'}[g];
+ q.querySelector('.qchips').outerHTML=`<div class="answered">✓ ${lab}${fromMem?' · remembered from last time':''}</div>`;if(fromMem){setSteps(STEPS,1);$('#filt').insertAdjacentHTML('afterbegin',`<span class="fp ai">✦ Gluten Free${g==='1'?' · 1 guest':''} ×</span>`);if(S.loaded){await resort();$('#ptxt').textContent=gfText();attnRow();}say(`I remember **${MEMTXT.gf(g)}** from last time, so I kept that on. Tap "What I remember" to change it.`);return;}add('me',lab==='Skip'?'Skip':lab+' needs gluten-free');
+ $('#filt').insertAdjacentHTML('afterbegin',`<span class="fp ai">✦ Gluten Free${g==='1'?' · 1 guest':''} ×</span>`);
+ $('#chg').innerHTML=`<span class="spark">✦</span> ${S.loaded?'Re-sorted':'Will sort'} by gluten-free evidence, strongest first. <button class="link">Undo</button>`;
+ if(S.loaded){await resort();$('#ptxt').textContent=gfText();attnRow();}
+ setSteps(STEPS,1);
+ say(g==='1'?"Got it, **1 guest.** I moved the **certified and whole-food items to the front** and marked which are **safe for them.** The hash browns can stay for everyone else.":g==='all'?"**Everyone,** got it. Sorted by evidence. The hash browns now **need a swap or a store check,** since they'd be on everyone's plate.":"Okay, I'll keep shared dishes gluten-free. Sorted by evidence, strongest first.");}
+async function resort(){if(RM){const g=$('#grid');[...g.children].sort((a,b)=>CAT[a.dataset.id].ev-CAT[b.dataset.id].ev).forEach(c=>{g.appendChild(c);if(CAT[c.dataset.id].ev<=3&&!c.querySelector('.fit'))c.querySelector('.ev').insertAdjacentHTML('afterend','<div class="fit">Safe for your guest</div>');});$('#sortline').textContent='Sorted by gluten-free evidence, strongest first.';return;}const g=$('#grid');const cards=[...g.children];const first=new Map(cards.map(c=>[c,c.getBoundingClientRect()]));
+ cards.sort((a,b)=>CAT[a.dataset.id].ev-CAT[b.dataset.id].ev).forEach(c=>g.appendChild(c));
+ cards.forEach(c=>{const f=first.get(c),l=c.getBoundingClientRect();const dx=f.left-l.left,dy=f.top-l.top;if(dx||dy)c.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:550,easing:'cubic-bezier(.2,0,0,1)'});
+  if(CAT[c.dataset.id].ev<=3&&!c.querySelector('.fit')){c.querySelector('.ev').insertAdjacentHTML('afterend',`<div class="fit">Safe for your guest</div>`);}});
+ $('#sortline').textContent='Sorted by gluten-free evidence, strongest first.';await sleep(560);}
+function budget(){const t=S.list.filter(id=>id!=='hash'||S.hash!=='out').reduce((a,id)=>a+CAT[id].p*CAT[id].rq,0);const b=$('#bud');if(b)b.innerHTML=`List ${money(t)} · <b>${money(80-t)} under your $80</b>`;}
+function attnRow(){const a=$('#attn');if(!a)return;const id=S.list.includes('hash')?'hash':null;
+ if(S.hash==='open'){const opts=S.gf==='all'||S.gf==='skip'
+  ?`<button class="btn sm" data-h="swap">Swap to potatoes</button><button class="btn sm sec" data-h="store">Ask the store to check</button><button class="link" data-h="drop">Remove it</button>`
+  :`<button class="btn sm" data-h="store">Ask the store to check</button><button class="btn sm sec" data-h="swap">Swap to potatoes</button><button class="link" data-h="keep">Keep it, not for the guest</button>`;
+  a.innerHTML=`<section style="margin-top:0"><h2 class="h2">Needs your choice <small>1 item</small></h2><div class="attn" data-id="hash"><div class="img">${img(CAT.hash.u,CAT.hash.n)}</div><div class="d"><b>${CAT.hash.n}</b><span class="note">30 oz · $0.13/oz · SNAP EBT</span><span class="ev l5">${EV[5]}</span><span>The ingredients list no gluten, but the allergen line on the same page says "Contains Wheat".</span><div class="acts">${opts}</div></div><div class="pr">${money(CAT.hash.p)}</div></div></section>`;
+  a.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>hashDo(b.dataset.h));return;}
+ if(S.hash==='store'||S.hash==='keep'){a.innerHTML=`<section style="margin-top:0"><h2 class="h2">${S.hash==='store'?'Store will check':'Kept, not for your guest'} <small>1 item</small></h2><div class="attn ok" data-id="hash"><div class="img">${img(CAT.hash.u,CAT.hash.n)}</div><div class="d"><b>${CAT.hash.n}</b><span class="ev l5">${EV[5]}</span>
+  <span>${S.hash==='store'?`Your shopper checks the package while picking. If it doesn't say gluten-free, it's left out and you're not charged.</span><span class="note">Note for your shopper: "${S.note}"`:'Serve these separately from the gluten-free dishes.'}</span><div class="cbtn"></div></div><div class="pr">${money(CAT.hash.p)}</div></div></section>`;refreshCards();return;}
+ a.innerHTML='';}
+function moreRow(){const m=$('#more');if(!m)return;m.style.display='';const ids=['pot','stsaus','asp','pros','carrot'].filter(id=>!S.list.includes(id));$('#mgrid').innerHTML=ids.map(id=>cardHTML(id,'opacity:1')).join('');refreshCards();}
+async function hashDo(h){const lab={store:'Ask the store to check',swap:'Swap to potatoes',keep:'Keep it, not for the guest',drop:'Remove the hash browns'}[h];add('me',lab);await think(h==='swap'?['potatoes','gluten-free','Rio Hill']:null);
+ if(h==='store'){S.hash='store';S.note='Guest is gluten-free. Please check this package says gluten-free. If it does not, leave it out.';attnRow();say("Done. I **added a note for your shopper** on the hash browns and **turned substitutions off** for the gluten-free items. You can add them now; if the label doesn't say gluten-free, they're left out and you're not charged.");}
+ if(h==='keep'){S.hash='keep';attnRow();say("Kept. I marked the hash browns \"not for your gluten-free guest\" so you'll know to serve them separately.");}
+ if(h==='drop'){S.hash='out';S.list=S.list.filter(x=>x!=='hash');if(inCart('hash'))setQty('hash',0);attnRow();say("Removed the hash browns from your list.");}
+ if(h==='swap'){S.hash='out';S.list=S.list.filter(x=>x!=='hash').concat('pot');if(inCart('hash')){setQty('hash',0);}attnRow();
+  $('#grid').insertAdjacentHTML('beforeend',cardHTML('pot'));const c=$('#grid').lastElementChild;c.classList.add('new');refreshCards();$('#rc').textContent='9 items';moreRow();c.scrollIntoView({behavior:'smooth',block:'center'});
+  say("Rio Hill doesn't list a frozen hash brown labeled gluten-free, so I **swapped in Private Selection Petite Gold Potatoes:** a **whole food,** $3.99, **20¢ more.** Roast them and everyone can eat them.");}
+ $('#ptxt').textContent=(S.gf?gfText()+' · ':'')+'every item has a plan';$('#pbar').style.width='100%';budget();refreshConfirm();}
+/* live "add" block in the chat */
+function showConfirm(){if(S.cf&&S.cf.isConnected)return;S.cf=add('html',`<div class="block confirm" id="cf"></div>`);refreshConfirm();}
+function refreshConfirm(){const d=S.cf&&S.cf.querySelector('#cf');if(!d||S.path!=='brunch')return;
+ const ready=S.list.filter(id=>id!=='hash'||S.hash==='store'||S.hash==='keep');const left=ready.filter(id=>!inCart(id));const tot=left.reduce((a,id)=>a+CAT[id].p*CAT[id].rq,0);
+ const hashWait=S.list.includes('hash')&&S.hash==='open';
+ if(!CART.length){d.innerHTML=`<h3>Your brunch list is ready</h3><div class="muted">${ready.length} items · ${money(tot)}${hashWait?' · hash browns wait for your choice':''}. Add them one by one on the page, or all at once.</div><button class="btn" id="addAll">Add ${ready.length} items · ${money(tot)}</button>`;}
+ else if(left.length){d.innerHTML=`<h3>${units()} in your cart · ${money(subtotal())}</h3><div class="muted">${left.length} more from your list${hashWait?' (hash browns wait for your choice)':''}.</div><button class="btn" id="addAll">Add the other ${left.length} · ${money(tot)}</button><div class="row2"><button class="link" data-c="cart">Review cart</button><button class="link" data-c="agent">✦ Check out for me</button></div>`;}
+ else{d.innerHTML=`<h3>✓ Everything from your list is in your cart</h3><div class="muted">${nItems(units())} · ${money(subtotal())} · ${money(80-subtotal())} under your $80${hashWait?' · hash browns still wait for your choice':''}</div><button class="btn" data-c="agent">✦ Check out for me</button><div class="row2"><button class="link" data-c="cart">Review cart myself</button></div>`;}
+ const aa=d.querySelector('#addAll');if(aa)aa.onclick=()=>addAll(left);
+ d.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>b.dataset.c==='cart'?showCart():agentCheckout());}
+async function addAll(ids){add('me',`Add ${ids.length} items`);setSteps(STEPS,2);if(S.view!=='list'){await say("Adding them now.");}
+ for(const id of ids){const host=page.querySelector(`[data-id="${id}"]`);if(host)host.scrollIntoView({block:'nearest',behavior:'smooth'});const b=host&&host.querySelector('.addc');if(b){b.disabled=true;b.textContent='Adding…';}await sleep(260);setQty(id,CAT[id].rq||1,host);await sleep(160);}
+ toast(`${ids.length} items added to your cart`,()=>{ids.forEach(id=>setQty(id,0));});
+ setSteps(STEPS,3);if(S.path==='brunch')setTimeout(afterAddAll,50);say(`**Your whole list is in your cart** (${nItems(units())}, **${money(subtotal())}**) and saved to My Lists as "Brunch for 6 · Dec 19". Review the cart yourself, or I can check out for you. I'll stop before anything is placed.`);}
+
+
+/* ---------- agentic layer: suggestions, memory, quiet mode ---------- */
+const MEMK='krogerDemoMemory';
+const MEM=(()=>{try{return JSON.parse(localStorage.getItem(MEMK))||{}}catch(e){return {}}})();
+function saveMem(){try{localStorage.setItem(MEMK,JSON.stringify(MEM));}catch(e){}memBtnLabel();}
+function memBtnLabel(){const b=$('#memBtn');if(b){const n=Object.keys(MEM).length;b.textContent=n?`What I remember (${n})`:'What I remember';}}
+const MEMTXT={gf:v=>v==='1'?'1 guest needs gluten-free':v==='all'?'Everyone eats gluten-free':'Keep shared dishes gluten-free',protein:v=>`Protein bars: ${v}`};
+let QUIET=false;const IMPORTANT=['stock','conflict','memory'];
+let sugQ=Promise.resolve(),GEN=0;
+function retireSuggestions(){pb.querySelectorAll('.sugcard:not(.done):not(.imp)').forEach(c=>{c.querySelector('.chips')?.remove();c.querySelector('.fewer')?.remove();c.classList.add('done');});}
+function suggest(kind,text,list){if(QUIET&&!IMPORTANT.includes(kind))return sayQ;S.sugSeen=S.sugSeen||{};if(S.sugSeen[kind+text.slice(0,20)])return sayQ;S.sugSeen[kind+text.slice(0,20)]=1;const gen=GEN;
+ sugQ=sugQ.then(async()=>{const t0=Date.now();while(!IMPORTANT.includes(kind)&&pb.querySelector('.sugcard:not(.done):not(.imp)')&&Date.now()-t0<20000)await sleep(300);if(GEN!==gen)return;
+ sayQ=sayQ.then(async()=>{await sleep(500);const c=add('html',`<div class="sugcard ${IMPORTANT.includes(kind)?'imp':''}"><div class="sl"><span>✦ ${({stock:'Heads up',conflict:'Heads up',memory:'Remember?'})[kind]||'Suggestion'}</span><button class="x2" aria-label="Dismiss">×</button></div><div class="msg ai sm"><span class="txt"></span></div><div class="chips"></div>${IMPORTANT.includes(kind)?'':'<button class="link fewer">Fewer suggestions</button>'}</div>`);
+  const card=c.querySelector('.sugcard');card.querySelector('.x2').onclick=()=>{card.classList.add('done');c.remove();};const f=card.querySelector('.fewer');if(f)f.onclick=()=>{setQuiet(true);c.remove();};
+  nudge();await stream(text,card.querySelector('.msg'));
+  const ch=card.querySelector('.chips');(list||[]).forEach(o=>{const b=document.createElement('button');b.className='chip sm'+(o.plain?' plain':'');b.textContent=(o.plain?'':'✦ ')+o.t;b.onclick=()=>{card.querySelector('.chips').remove();const fw=card.querySelector('.fewer');if(fw)fw.remove();card.classList.add('done');o.go();};ch.appendChild(b);});if(!(list||[]).length)card.classList.add('done');});await sayQ;});return sugQ;}
+function setQuiet(q){QUIET=q;$('#quiet').textContent=q?'Suggestions: only important':'Suggestions: on';add('html',`<div class="muted">${q?"Okay, fewer suggestions. I'll still speak up about allergens, stock and money.":"Suggestions are back on."}</div>`);}
+$('#quiet').onclick=()=>{openPanel();setQuiet(!QUIET);};
+$('#memBtn').onclick=()=>{openPanel();const keys=Object.keys(MEM);const d=add('html',`<div class="block mem"><h3>What I remember</h3>${keys.length?`<ul class="facts">${keys.map(k=>`<li><span>${MEMTXT[k](MEM[k])}</span><button class="link" data-f="${k}">Forget</button></li>`).join('')}</ul><div class="muted">Only used to shop for you. Never for ads.</div>`:'<div class="muted">Nothing yet. I only remember things you say yes to.</div>'}</div>`);
+ d.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{delete MEM[b.dataset.f];saveMem();b.closest('li').remove();say('Forgotten. I won\'t use that again.');});};
+memBtnLabel();
+function askRemember(key,val,label){if(MEM[key]===val)return;suggest('memory',`Want me to **remember "${label}"** for next time? I'll only use it to shop for you, and you can forget it any time.`,[{t:'Remember it',go:async()=>{MEM[key]=val;saveMem();add('me','Remember it');await say(`Saved. Next time I'll start with **${label}.** It's under "What I remember" at the top.`);}},{t:'No thanks',plain:true,go:async()=>{add('me','No thanks');await say('Okay, nothing saved.');}}]);}
+function lineUp(a,b){const A=CAT[a],B=CAT[b],n=x=>short(x.n);const pro=A.pro===B.pro?`Same protein, **${A.pro}g.**`:`**${n(A.pro>B.pro?A:B)}** has more protein (${Math.max(A.pro,B.pro)}g).`;const sug=A.sug===B.sug?'':` **${n(A.sug<B.sug?A:B)}** has less sugar (${Math.min(A.sug,B.sug)}g).`;const per=A.per===B.per?'':` **${n(A.per<B.per?A:B)}** costs less a bar (${money(Math.min(A.per,B.per))}).`;return `Here they are side by side. ${pro}${sug}${per}`;}
+/* hesitation: lingering on one card, or going back and forth between two */
+let hov={id:null,t:0,timer:null},hovHist=[];
+page.addEventListener('mouseover',e=>{const c=e.target.closest('.card[data-id]');if(!c||c.dataset.id===hov.id)return;hov={id:c.dataset.id,t:Date.now()};clearTimeout(hov.timer);
+ hovHist=hovHist.filter(h=>Date.now()-h.t<10000);hovHist.push({id:c.dataset.id,t:Date.now()});const ids=[...new Set(hovHist.map(h=>h.id))];
+ if(S.view==='results'&&ids.length===2&&hovHist.length>=3&&!S.hesitated){S.hesitated=1;const [a,b]=ids;suggest('hover',`Going back and forth between **${short(CAT[a].n)}** and **${short(CAT[b].n)}?** I can line them up side by side.`,[{t:'Line them up',go:()=>{add('me','Line them up');S.cmp=[a,b];renderCompare();say(lineUp(a,b));}},{t:'No thanks',plain:true,go:()=>{}}]);return;}
+ const id=c.dataset.id;hov.timer=setTimeout(()=>{if(hov.id!==id||S.view!=='list'||S.hoverTold)return;const it=CAT[id];if(!(it.ev>=1))return;S.hoverTold=1;
+  suggest('hover',`Looking at **${short(it.n)}?** Its gluten-free evidence: **${EV[it.ev].replace(/^[^A-Za-z]+/,'')},** from Kroger's product page${it.ev===4?'. That means no gluten in the ingredients, but no gluten-free label.':'.'}`,[]);},3500);});
+page.addEventListener('mouseleave',()=>{hov.id=null;clearTimeout(hov.timer);});
+
+function clearChips(){pb.querySelectorAll('.chips').forEach(c=>{if(!c.closest('.block')&&!c.closest('.sugcard'))c.parentElement.remove();});}
+/* ---------- typed replies: understand free text, not only taps ---------- */
+let echoOff=false;
+const YES=/^(yes|yeah|yep|yup|sure|ok|okay|do it|go ahead|please|sounds good|y|add them|let'?s do it)\b/i,NO=/^(no|nope|nah|not now|no thanks|skip|never ?mind)\b/i;
+const norm=t=>t.toLowerCase().replace(/[✦✓·•,.!?'"’]/g,' ').replace(/\s+/g,' ').trim();
+function chipSets(){return [...pb.querySelectorAll('.chips,.qchips')].filter(c=>c.querySelector('button')&&c.isConnected).reverse().slice(0,3);}
+function press(b){echoOff=true;setTimeout(()=>echoOff=false,0);b.click();return true;}
+function matchChip(v){const n=norm(v);for(const c of chipSets())for(const b of c.querySelectorAll('button')){const l=norm(b.textContent);if(!l)continue;if(n===l||(l.length>3&&n.includes(l))||(n.length>5&&l.includes(n)))return press(b);}return false;}
+function yesNo(v){const c=chipSets()[0];if(!c)return false;const bs=[...c.querySelectorAll('button')];
+ if(YES.test(v)){const b=bs.find(b=>!b.classList.contains('plain'))||bs[0];return press(b);}
+ if(NO.test(v)){const b=bs.find(b=>b.classList.contains('plain'));if(b)return press(b);const card=c.closest('.sugcard');if(card){card.querySelector('.x2').click();}else c.remove();say('Okay.');return true;}return false;}
+function pageAdd(v){const cards=[...page.querySelectorAll('[data-id]')];const n=norm(v).replace(/^(add|get|buy|put)\s+/,'');if(n.length<3)return false;
+ const c=cards.find(c=>{const nm=norm(CAT[c.dataset.id]?.n||'');return n.split(' ').filter(w=>w.length>2&&!['the','one','bar','bars','protein','cart','to','my','please'].includes(w)).some(w=>nm.includes(w));});
+ if(!c)return false;const b=c.querySelector('.addc');if(b){b.click();return true;}const plus=c.querySelector('[data-a="+"]');if(plus){plus.click();say(`Added one more **${short(CAT[c.dataset.id].n)}.**`);return true;}return false;}
+async function intent(v){const t=v.toLowerCase();
+ /* global */
+ if(/^(start over|reset|restart)\b/.test(t)){reset();openPanel();return true;}
+ if(/fewer suggestions|be quiet|stop suggesting|less suggestions/.test(t)){setQuiet(true);return true;}
+ if(/more suggestions|suggestions on/.test(t)){setQuiet(false);return true;}
+ if(/what do you (remember|know)|forget (me|that|it)|my memory/.test(t)){$('#memBtn').click();return true;}
+ if(/\b(budget|total|how much|spent)\b/.test(t)&&CART.length){await say(`Your cart is **${money(subtotal())}** for ${nItems(units())}${S.path==='brunch'?`, **${money(80-subtotal())} ${subtotal()>80?'over':'under'}** your $80`:''}. Pickup is ${subtotal()>=35?'**free**':'**$4.95** (free over $35)'}.`);return true;}
+ if(/\b(cancel|stop|don'?t|do not|undo)\b/.test(t)&&/check ?out|order|stop|cancel/.test(t)){if(S.agent&&!S.agentStop&&/stop/.test(t)){S.agentStop=true;return true;}if(['schedule','pay'].includes(S.view)||S.agent){cancelCheckout(true);return true;}if(S.view==='done'&&$('#modify')){$('#modify').click();await say('Want to cancel? Confirm on the page with **Yes, cancel order.** Nothing is canceled until you do.');return true;}}
+ if(/check ?out|place (the |my )?order|pay now/.test(t)&&CART.length){if(S.view==='pay'&&$('#aplace')){press($('#aplace'));return true;}agentCheckout(true);return true;}
+ if(/\b(show|open|see|review)\b.*\bcart\b|^cart$/.test(t)){showCart();say("Here's your cart.");return true;}
+ if(/customer care|talk to (a |someone|a person)|human|real person/.test(t)&&S.path!=='vegan-care'){handoff();return true;}
+ /* brunch */
+ if(S.path==='brunch'&&S.list){
+  const q=pb.querySelector('.question');
+  if(!S.gf&&q&&q.querySelector('.qchips')){if(/\b(1|one|single|just one|a guest|only one)\b/.test(t)){answer('1',q);return true;}if(/everyone|all of|all 6|whole|every guest|all six/.test(t)){answer('all',q);return true;}if(/^skip|not sure|don'?t know/.test(t)){answer('skip',q);return true;}}
+  if(S.hash==='open'&&/hash|store|swap|potato|keep it|remove it/.test(t)&&!/^add\b/.test(t)){const h=/store|check/.test(t)?'store':/swap|potato/.test(t)?'swap':/keep/.test(t)?'keep':/remove|drop/.test(t)?'drop':null;if(h){echoOff=true;setTimeout(()=>echoOff=false,0);hashDo(h);return true;}}
+  if(/\badd\b.*\b(all|everything|the rest|rest|other|others|remaining|them|list|items?)\b|^(add )?(all|everything)$/.test(t)&&!Object.keys(KEYS).some(id=>KEYS[id].test(v))){const ready=S.list.filter(id=>id!=='hash'||S.hash==='store'||S.hash==='keep');const left=ready.filter(id=>!inCart(id));
+   if(!left.length){await say(S.hash==='open'?'Everything that\'s ready is in your cart. **The hash browns still need your choice** first.':'**Everything from your list is already in your cart.**');return true;}
+   echoOff=true;setTimeout(()=>echoOff=false,0);clearChips();addAll(left);return true;}
+  if(/backup/.test(t)&&!(S.backup&&S.backup.apple)){setBackup('apple','stsaus');await say("Done. **Backup: Simple Truth sausage** if Applegate runs out.");return true;}
+ }
+ /* protein */
+ if(S.path==='protein'){
+  if(/price per bar|cheapest|cheaper|lowest price/.test(t)){echoOff=true;setTimeout(()=>echoOff=false,0);sortBy('per');return true;}
+  if(/most protein|highest protein|more protein/.test(t)&&!/like/.test(t)){echoOff=true;setTimeout(()=>echoOff=false,0);sortBy('pro');return true;}
+  if(/more like|similar/.test(t)){echoOff=true;setTimeout(()=>echoOff=false,0);moreLike(S.pick||CAT[barId(BARS[2])]);return true;}
+  if(/remove .* from (the )?compar|take .* out of (the )?compar/.test(t)&&S.cmp){const id=S.cmp.find(id=>norm(CAT[id].n).split(' ').some(w=>w.length>3&&t.includes(w)));if(id){cmpRemove(id);return true;}}
+  if(/compar/.test(t)&&!/add/.test(t)){echoOff=true;setTimeout(()=>echoOff=false,0);compare();return true;}
+ }
+ /* chips on screen, then yes/no, then "add X" from the page */
+ if(matchChip(v))return true;
+ if(yesNo(v))return true;
+ if(S.path!=='brunch'&&/^(add|get|buy|put)\b/.test(t)&&pageAdd(v))return true;
+ return false;}
+
+/* ---------- agent notices what the shopper does on the page ---------- */
+let noticeT=null,noticed=[];
+function noticeAdd(id){noticed.push(id);clearTimeout(noticeT);noticeT=setTimeout(()=>{const ids=noticed.splice(0);react(ids);},900);}
+function nudge(){if(panel.classList.contains('open'))return;const p=$('#pill');p.textContent='✦ I noticed something';p.classList.add('nudge');}
+function rchips(l){if(S.rc&&S.rc.isConnected)S.rc.remove();S.rc=chips(l);return S.rc;}
+async function react(ids){const id=ids[ids.length-1];const it=CAT[id];nudge();
+ if(!pb.children.length)welcome();const st=pb.querySelector('.starters');if(st)st.remove();
+ const think2=async()=>{const d=add('html',`<div class="status"><span class="dots"><span>•</span><span>•</span><span>•</span></span> Looking at what you added</div>`);await sleep(700);d.remove();};
+ await think2();
+ /* protein bars */
+ if(it.pro!=null&&S.path==='protein'){const per=it.per?money(it.per)+' a bar':money(it.p);
+  await say(`I saw you added **${short(it.n)}: ${it.pro}g protein, ${it.sug}g sugar, ${per}.** Is that the range you want? I can find more like it, or compare it with the others.`);
+  if(it.stock==='Low stock'){const alt=id===barId(BARS[2])?barId(BARS[1]):barId(BARS[2]);suggest('stock',`**${short(it.n)} is low stock** at Rio Hill. If it runs out, want **${short(CAT[alt].n)}** (${CAT[alt].pro}g, ${CAT[alt].sug}g sugar, ${money(CAT[alt].per)} a bar) as the backup instead of the store's pick?`,[{t:'Set backup',go:async()=>{add('me','Set backup');setBackup(id,alt);await say(`Done. **Backup: ${short(CAT[alt].n)}.**`);}},{t:'No backup',plain:true,go:()=>{}}]);}
+  S.pick=it;rchips([{t:'Show more like it',go:()=>moreLike(it)},{t:'Compare with my pick',go:()=>compare(id)},{t:'Check out',go:()=>agentCheckout()},{t:"That's all",plain:true,go:async()=>{add('me',"That's all");await say("Okay. It's in your cart. Tell me if you want anything else.");}}]);return;}
+ /* vegan bars */
+ if(S.path==='vegan'||S.path==='vegan-care'){const nugo=/NuGo/.test(it.n);
+  await say(nugo?`I saw you added **NuGo: vegan, 12g protein, $1.49.** That's **18g short of your 30g.** Two bars get you to 24g for $2.98. Want a second one, or should I still ask Customer Care about a 30g vegan bar?`:`I saw you added **ALOHA: plant-based, $2.40 a bar,** which is **40¢ over your $2.** Kroger's page doesn't list its protein, so I can't say if it reaches 30g. Want me to ask Customer Care?`);
+  if(nugo&&!(S.clip&&S.clip[id]))suggest('deal',"Kroger's page shows a **$0.50 offer** on NuGo. Want me to clip it? I'll always ask before clipping.",[{t:'Clip it',go:async()=>{add('me','Clip it');S.clip=S.clip||{};S.clip[id]=.5;await say('Clipped. **−$0.50** shows in your cart.');}},{t:'No thanks',plain:true,go:()=>{}}]);
+  rchips([nugo?{t:'Add a second NuGo',go:async()=>{add('me','Add a second NuGo');setQty(id,(inCart(id)?.q||0)+1,page.querySelector(`[data-id="${id}"]`));await say(`Done, **2 NuGo bars · 24g protein · $2.98.**`);}}:{t:'Remove it',go:async()=>{add('me','Remove it');setQty(id,0);await say('Removed. Nothing else changed.');}},{t:'Ask Customer Care',go:handoff},{t:'Keep it',plain:true,go:async()=>{add('me','Keep it');await say("Kept. I'll stay here if you need more.");}}]);return;}
+ /* brunch list */
+ if(S.path==='brunch'&&S.list){const inList=S.list.includes(id);const sub=subtotal();
+  if(id==='stsaus'&&(inCart('apple')||S.list.includes('apple'))){await say(`I saw you added **Simple Truth sausage ($3.99, labeled gluten-free).** You also have **Applegate ×2 ($11.98)** in your list. Want me to drop Applegate and use **3 packs of Simple Truth for $11.97,** about the same price? Or keep both.`);
+   rchips([{t:'Use Simple Truth only',go:async()=>{add('me','Use Simple Truth only');pb.querySelectorAll('.sugcard').forEach(c=>{if(/Applegate sausage is low stock/.test(c.textContent)&&c.querySelector('.chips'))c.parentElement.remove();});setQty('apple',0);setQty('stsaus',3);S.list=S.list.filter(x=>x!=='apple').concat(S.list.includes('stsaus')?[]:['stsaus']);await say(`Done. **Applegate is out, Simple Truth ×3 is in.** Your cart is **${money(subtotal())}.**`);}},{t:'Keep both',plain:true,go:async()=>{add('me','Keep both');await say(`Kept both. Cart is **${money(subtotal())}, ${money(80-subtotal())} under your $80.**`);}}]);return;}
+  if(inList){const left=S.list.filter(x=>(x!=='hash'||S.hash==='store'||S.hash==='keep')&&!inCart(x));
+   await say(`Added **${ids.map(i=>short(CAT[i].n)).join(' and ')}.** ${left.length?`**${left.length} more** from your list aren't in your cart yet.`:'**Your whole list is in your cart.**'} Cart: **${money(sub)}, ${money(80-sub)} under your $80.**`);
+   if(left.length)rchips([{t:`Add the other ${left.length}`,go:()=>{clearChips();addAll(left);}},{t:'Just these for now',plain:true,go:async()=>{add('me','Just these for now');await say("Okay. I'll keep the rest on the page.");}}]);
+   else rchips([{t:'Check out for me',go:()=>agentCheckout()},{t:'Review cart',plain:true,go:showCart}]);return;}
+  const extra={pot:"They're a **whole food, safe for your guest.** If you roast these, you could **drop the hash browns** and skip the store check.",asp:"Asparagus is a **whole food, safe for your guest.** Roasted or in a frittata with the eggs you have.",carrot:"A **whole food, safe for your guest.**",pros:"With the OJ in your list, that's **mimosas.** Heads up: **I didn't check it for gluten,** and **alcohol needs an ID at pickup.**",stsaus:"It's **labeled gluten-free** and $2 less than Applegate."}[id]||'';
+  await say(`I saw you added **${short(it.n)}.** ${extra} Cart: **${money(sub)}, ${money(80-sub)} under your $80.**${sub>80?' **That\'s over your budget.**':''}`);
+  const ch=[];if(id==='pot'&&S.list.includes('hash'))ch.push({t:'Drop the hash browns',go:()=>{clearChips();hashDo('drop');}});
+  ch.push({t:'Show more like this',go:async()=>{add('me','Show more like this');moreRow();$('#more').scrollIntoView({behavior:'smooth'});await say("They're in **Add more to your brunch** on the page.");}});ch.push({t:'Looks good',plain:true,go:async()=>{add('me','Looks good');await say("Great. I'm here when you want to check out.");}});rchips(ch);return;}
+ /* nothing started yet (home page) */
+ await say(`I saw you added **${short(it.n)}.** Planning something? I can build the rest of the list around it and check labels as I go.`);
+ rchips(PROMPTS.slice(0,2).map(p=>({t:p.s,go:()=>typeInto(p.t)})).concat([{t:'Just browsing',plain:true,go:async()=>{add('me','Just browsing');await say("No problem. I'm here if you need me.");}}]));}
+async function moreLike(it){add('me','Show more like it');await think(['protein bars',`${it.pro}g+ protein`,`${it.sug}g sugar or less`]);
+ const list=[...BARS,{n:'CLIF BUILDERS Crispy PB Chocolate Reduced Sugar',s:'6 ct',p:11.49,per:1.92,pro:16,sug:5,u:'0072225206954',stock:'In stock'}].filter(b=>b.u!==it.u&&Math.abs(b.pro-it.pro)<=4&&b.sug<=it.sug+3);
+ renderBars(list,'Like your pick',`Within 4g of protein and 3g of sugar of ${short(it.n)}. Your pick is in your cart.`);
+ await say(`Here are **${list.length} bars close to yours** on the page. **${list.map(b=>`${short(b.n)}: ${b.pro}g, ${b.sug}g sugar, ${money(b.per)}`).join(' · ')}.** Add any, or compare.`);
+ chips([{t:'Compare side by side',go:compare},{t:'Check out',go:()=>agentCheckout()}]);}
+
+function afterAddAll(){if(S.afterDone)return;S.afterDone=1;const sub=subtotal();const ched=inCart('ched')?` You're also saving **${money(.49*inCart('ched').q)}** on the cheddar, which is on sale.`:'';
+ suggest('budget',`You're **${money(80-sub)} under** your $80.${ched} You have orange juice, so **mimosas?** La Marca Prosecco is **$17.99.** Or a side: **asparagus, $4.99/lb.**`,[{t:'Add prosecco',go:()=>{add('me','Add prosecco');brunchText('add prosecco');}},{t:'Add asparagus',go:()=>{add('me','Add asparagus');brunchText('add asparagus');}},{t:"I'm good",plain:true,go:()=>{}}]);
+ suggest('slot',`**Saturday, Dec 19, 10–11 AM** is open, and pickup is free on your order. Want me to set it for checkout?`,[{t:'Set it',go:async()=>{add('me','Set it');S.day=1;S.slot=1;S.slotSet=true;await say("Set. **Sat 10–11 AM** will be picked when you check out. You can change it there.");}},{t:'Show other times',plain:true,go:()=>{add('me','Show other times');schedulePage();}}]);}
+/* ---------- cart ---------- */
+$('#cartBtn').onclick=()=>showCart();
+function showCart(){if(!panel.classList.contains('open'))openPanel();go(`<div class="crumb"><a href="#" data-nav="back">Home</a> › Shopping Cart</div><h1>Your Cart</h1><div class="cartwrap" id="cartwrap"></div>`,'cart');
+ $('.crumb [data-nav]').onclick=e=>{e.preventDefault();backToList();};renderCart();
+ if(!S.cartSeen&&CART.length&&!S.agent){S.cartSeen=true;say("This is your cart. Change amounts or remove anything; I'll keep an eye on the budget. When you're ready, check out yourself or ask me to do it.");}}
+function backToList(){if(S.path==='brunch'&&S.list){S.view='list';brunchPage();}else home();}
+function brunchPage(){go(`<div class="crumb"><a href="#">Home</a> › Your brunch list</div><h1>Your brunch list</h1><div class="sub">For 6 people · built by the Shopping Assistant · pickup Sat, Dec 19</div><div class="filters" id="filt">${S.gf?'<span class="fp ai">✦ Gluten Free ×</span>':''}<span class="fp">Dietary ▾</span><span class="fp">Price Range ▾</span><span class="budget" id="bud"></span></div><div id="attn"></div><section class="sec"><h2>Ready for your brunch <small>${S.list.filter(x=>x!=='hash').length} items</small></h2><div class="grid" id="grid">${S.list.filter(x=>x!=='hash').sort((a,b)=>S.gf?CAT[a].ev-CAT[b].ev:0).map(id=>cardHTML(id,'opacity:1')).join('')}</div></section><section class="sec" id="more"><h2>Add more to your brunch <small>from Rio Hill</small></h2><div class="grid" id="mgrid"></div></section>`,'list');attnRow();moreRow();budget();refreshCards();}
+function renderCart(update){const w=$('#cartwrap');if(!w)return;
+ if(!CART.length){w.innerHTML=`<div class="cbox empty"><h2 class="h2">Let's start your order!</h2><p class="muted">Your cart is empty.</p>${S.list?'<button class="btn sm" id="tolist">Back to your brunch list</button>':''}</div>`;const t=$('#tolist');if(t)t.onclick=backToList;return;}
+ const sub=subtotal(),fee=sub>=35?0:4.95,gfIds=CART.filter(c=>CAT[c.id].ev>=1&&CAT[c.id].ev<=4);
+ w.innerHTML=`<div class="cbox"><div class="chead"><span class="pick">🚗</span><b style="font-size:20px">Pickup</b><button class="btn sm sec" style="margin-left:auto" id="todel">Change to Delivery</button></div>
+  <label class="subs"><input type="checkbox" checked> Allow substitutions for all out-of-stock items</label>${gfIds.length?`<div class="why" style="margin:-4px 0 8px 28px">✦ Except ${gfIds.length} gluten-free items: no substitutes (from your plan)</div>`:''}
+  <div id="lines">${CART.map(c=>{const it=CAT[c.id];return `<div class="line" data-id="${c.id}"><div class="img">${img(it.u,it.n)}</div><div class="ld"><div class="name">${it.n}</div><div class="per">${[it.s,money(it.p)+(it.unit||' each')].filter(Boolean).join(' · ')}</div>${it.ev>=0?`<div class="ev l${it.ev}">${EV[it.ev]}</div>`:(it.pro!=null?`<div class="per">${it.pro}g protein · ${it.sug}g sugar</div>`:'')}${c.id==='hash'&&S.note?`<div class="note">Note for your shopper: "${S.note}"</div>`:''}${S.backup&&S.backup[c.id]?`<div class="per bk">↺ Backup: ${CAT[S.backup[c.id]].n}</div>`:''}${S.clip&&S.clip[c.id]?`<div class="per bk">✓ $0.50 offer clipped</div>`:''}<div class="lact"><div class="cbtn"></div><button class="link" data-a="rm">Remove</button><button class="link">Save for Later</button></div></div><div class="lp">${money(it.p*c.q)}</div></div>`;}).join('')}</div></div>
+  <aside class="cside" aria-label="Pickup details"><h2 class="h2">Pickup Details</h2><div class="sumrow"><span>Subtotal (${nItems(units())})</span><span>${money(sub)}</span></div><div class="sumrow"><span>Pickup fee</span><span>${fee?money(fee):'Free'}</span></div><div class="per" style="margin-top:-4px">Free on orders of $35 or more</div>${savings()?`<div class="sumrow sav"><span>Savings (sale + offers)</span><span>−${money(savings())}</span></div>`:''}<div class="sumrow"><span>Taxes (calculated in checkout)</span><span>TBD</span></div><div class="sumrow tot"><span>Estimated Total</span><span>${money(sub+fee-clips())}</span></div>${S.slotSet?`<div class="why">✦ Pickup set: Sat, Dec 19, 10–11 AM</div>`:''}${S.path==='brunch'?`<div class="why">✦ ${money(80-sub)} under your $80 budget</div>`:''}
+  <div class="loc"><b>Pickup Location</b><div>Kroger Rio Hill · 1980 Rio Hill Ctr</div></div><button class="btn" id="co" style="width:100%">Check Out Pickup</button><div class="per" style="text-align:center;margin-top:8px">Credit, debit and SNAP EBT accepted.</div></aside>`;
+ refreshCards();$('#co').onclick=()=>schedulePage();$('#todel').onclick=()=>{openPanel();add('me','Change to Delivery');say("Delivery isn't part of this demo. On kroger.com this switches the cart to delivery and shows its fee and times.");};}
+function clips(){return Object.entries(S.clip||{}).reduce((a,[id,v])=>a+(inCart(id)?v:0),0);}
+function savings(){return (inCart('ched')?.49*inCart('ched').q:0)+clips();}
+function removeLine(id,el){const old=inCart(id);if(!old)return;const q=old.q;const h=el.offsetHeight;
+ el.animate([{opacity:1,height:h+'px'},{opacity:0,height:'0px',paddingTop:0,paddingBottom:0}],{duration:280,easing:'ease-in'}).onfinish=()=>{setQty(id,0);toast(`Item removed from cart: ${short(CAT[id].n)}`,()=>setQty(id,q));
+  if(S.path==='brunch'&&S.list&&S.list.includes(id))say(`Removed ${short(CAT[id].n)}. Your cart is ${money(subtotal())}${subtotal()<35&&subtotal()>0?', under $35, so pickup would be $4.95':''}. Undo is at the bottom if that was a mistake.`);};}
+
+/* ---------- checkout ---------- */
+const DAYS=[['Fri','12/18'],['Sat','12/19'],['Sun','12/20']];const SLOTS=['9:00 - 10:00 AM','10:00 - 11:00 AM','11:00 AM - 12:00 PM','12:00 - 1:00 PM'];
+function band(i){return `<div class="band"><span class="${i===0?'on':'done'}">${i>0?'✓ ':''}1 Schedule</span><span class="sep"></span><span class="${i===1?'on':''}">2 Pay</span></div>`;}
+function stepCo(i){if(S.path==='brunch')setSteps(STEPS,i);}
+function schedulePage(){if(!S.day)S.day=1;if(S.slot==null)S.slot=1;stepCo(3);
+ go(`${band(0)}<div class="cowrap"><div><h1>Schedule your order</h1><div class="sub">Pickup at Kroger Rio Hill · ${nItems(units())}</div>${S.path==='brunch'?'<div class="why">✦ From your plan: pickup Saturday, the day before brunch</div>':''}
+  <div class="days">${DAYS.map((d,i)=>`<button class="day${i===S.day?' sel':''}" aria-pressed="${i===S.day}" data-d="${i}"><b>${d[0]}</b><span>${d[1]}</span></button>`).join('')}</div>
+  <div class="slots">${SLOTS.map((s,i)=>`<button class="slot${i===S.slot?' sel':''}" aria-pressed="${i===S.slot}" data-s="${i}">${s}<span style="font-weight:400">${subtotal()>=35?'Free':'$4.95'}</span></button>`).join('')}</div></div>
+  <aside class="cside" aria-label="Pickup summary"><h2 class="h2">Pickup Summary</h2><div class="sumrow"><span>When</span><span id="when">${DAYS[S.day].join(' ')}, ${SLOTS[S.slot]}</span></div><div class="sumrow"><span>Where</span><span>Kroger Rio Hill</span></div><div class="sumrow tot"><span>Estimated Total</span><span>${money(subtotal()+(subtotal()>=35?0:4.95))}</span></div><button class="btn" id="cont" style="width:100%">Continue</button><button class="link" id="cxl" style="margin-top:12px">Cancel checkout</button></aside></div>`,'schedule');
+ page.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{S.day=+b.dataset.d;page.querySelectorAll('.day').forEach(x=>{x.classList.toggle('sel',x===b);x.setAttribute('aria-pressed',x===b)});$('#when').textContent=`${DAYS[S.day].join(' ')}, ${SLOTS[S.slot]}`;});
+ page.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{S.slot=+b.dataset.s;page.querySelectorAll('.slot').forEach(x=>{x.classList.toggle('sel',x===b);x.setAttribute('aria-pressed',x===b)});$('#when').textContent=`${DAYS[S.day].join(' ')}, ${SLOTS[S.slot]}`;});
+ $('#cont').onclick=()=>payPage();$('#cxl').onclick=()=>cancelCheckout();}
+function payPage(){if(S.pay==null)S.pay=0;const sub=subtotal(),fee=sub>=35?0:4.95;
+ go(`${band(1)}<div class="cowrap"><div><h1>Payment</h1><div class="sub">Pickup and Delivery coupons are applied during payment.</div>
+  <div class="pays">${[['💳','Saved card on your account','Demo: no card number is shown or collected'],['🪪','SNAP EBT card','Pays for eligible food items; a card covers the rest'],['➕','Add a new card','Off in this demo']].map((p,i)=>`<label class="payopt${i===S.pay?' sel':''}${i===2?' dis':''}" data-p="${i}"><input type="radio" name="pay" ${i===S.pay?'checked':''} ${i===2?'disabled':''}><span class="pi">${p[0]}</span><span><b>${p[1]}</b><div class="per">${p[2]}</div></span></label>`).join('')}</div></div>
+  <aside class="cside" aria-label="Order summary"><h2 class="h2">Order Summary</h2><div class="sumrow"><span>Subtotal (${nItems(units())})</span><span>${money(sub)}</span></div><div class="sumrow"><span>Pickup fee</span><span>${fee?money(fee):'Free'}</span></div><div class="sumrow"><span>Tax</span><span>Added at checkout</span></div><div class="sumrow tot"><span>Total before tax</span><span>${money(sub+fee)}</span></div>
+  <div class="loc"><b>Pickup</b><div>${DAYS[S.day].join(' ')}, ${SLOTS[S.slot]} · Kroger Rio Hill</div><button class="link" id="chg2">Change time</button></div><button class="btn" id="place" style="width:100%">Place Order</button><button class="link" id="cxl" style="margin-top:12px">Cancel checkout</button></aside></div>`,'pay');
+ page.querySelectorAll('.payopt:not(.dis)').forEach(l=>l.onclick=()=>{S.pay=+l.dataset.p;page.querySelectorAll('.payopt').forEach(x=>x.classList.toggle('sel',x===l));});
+ $('#place').onclick=()=>placeOrder();$('#cxl').onclick=()=>cancelCheckout();$('#chg2').onclick=()=>schedulePage();}
+async function placeOrder(){retireSuggestions();const b=$('#place');if(!b||b.disabled)return;S.agent=false;b.disabled=true;b.innerHTML='<span class="spin"></span> Placing order…';await sleep(1500);
+ S.order={at:nowTime(),items:units(),tot:subtotal(),when:`${DAYS[S.day][0]}, Dec ${DAYS[S.day][1].split('/')[1]} · ${SLOTS[S.slot].replace(' - ','–')}`};stepCo(4);
+ go(`<div class="done-hero"><svg class="okc" viewBox="0 0 52 52" width="64" height="64"><circle cx="26" cy="26" r="24" fill="none" stroke="#275E2D" stroke-width="3"/><path fill="none" stroke="#275E2D" stroke-width="4" stroke-linecap="round" d="M15 27 l7 7 l15 -16"/></svg>
+  <h1>Your pickup order is placed</h1><div class="sub" style="margin:0">Placed today at <b>${S.order.at}</b></div>
+  <div class="sumbox"><div class="sumrow"><span>Pickup</span><b>${S.order.when}</b></div><div class="sumrow"><span>Where</span><span>Kroger Rio Hill · 1980 Rio Hill Ctr</span></div><div class="sumrow"><span>Items</span><span>${nItems(S.order.items)} · ${money(S.order.tot)} + tax</span></div><div class="sumrow"><span>Payment</span><span>${['Saved card','SNAP EBT + card'][S.pay]||'Saved card'}</span></div></div>
+  <ol class="tl"><li class="done"><b>${S.order.at} today</b> · Order received</li><li><b>${DAYS[S.day][0]} morning</b> · Your shopper picks it${S.hash==='store'?' and checks the hash browns label':''}</li>${S.backup&&Object.keys(S.backup).some(inCart)?`<li><b>If something is out</b> · ${Object.keys(S.backup).filter(inCart).map(k=>`${short(CAT[k].n)} → ${CAT[S.backup[k]].n}`).join(', ')}, your backups</li>`:''}<li><b>${SLOTS[S.slot].replace(' - ','–')}</b> · Park in a pickup spot and check in</li></ol>
+  ${S.path==='brunch'?`<div class="why">✦ Substitutions are off for your gluten-free items.</div>`:''}
+  <div class="row2" style="margin-top:8px"><button class="btn sm sec" id="modify">Change or cancel order</button><button class="link" id="shop">Keep shopping</button></div><div id="cxlbox"></div></div>`,'done');
+ const t=CART.slice();CART=[];setBadge(0);S.lastCart=t;
+ $('#shop').onclick=()=>home();$('#modify').onclick=()=>{$('#cxlbox').innerHTML=`<div class="cxl"><b>Cancel this order?</b><div class="muted">The items go back to your cart. Nothing is charged.</div><div class="row2"><button class="btn sm" id="yes">Yes, cancel order</button><button class="btn sm sec" id="no">Keep order</button></div></div>`;$('#yes').onclick=cancelOrder;$('#no').onclick=()=>$('#cxlbox').innerHTML='';};
+ openPanel();say(`**Order placed at ${S.order.at}.** Pickup is **${S.order.when}** at Rio Hill. I'll message you here if the store check or stock changes anything. You can still change or cancel it from this page.`).then(feedback);
+ if(S.path==='brunch'&&S.gf&&S.gf!=='skip')askRemember('gf',S.gf,MEMTXT.gf(S.gf));}
+function cancelOrder(){const at=nowTime();CART=S.lastCart||[];setBadge(units());stepCo(3);
+ go(`<div class="done-hero"><h1 style="color:var(--text)">Order canceled</h1><div class="sub" style="margin:0">Canceled today at <b>${at}</b>. Nothing is charged.</div><p>Your ${nItems(units())} are back in your cart.</p><div class="row2"><button class="btn sm" id="tocart">Go to cart</button></div></div>`,'canceled');
+ $('#tocart').onclick=showCart;say(`Canceled at ${at}. Your items are back in your cart, so you can change anything and check out again whenever you're ready.`);}
+function cancelCheckout(typed){S.agentStop=true;S.agent=false;showCart();if(!typed)add('me','Cancel checkout');say("Stopped. Nothing was placed and your cart is saved. Pick up where you left off any time.");}
+
+/* ---------- agent: check out for me ---------- */
+async function agentCheckout(typed){if(S.agent)return;if(!CART.length){say("Your cart is empty, so there's nothing to check out yet.");return;}
+ if(!typed)add('me','Check out for me');retireSuggestions();S.agent=true;S.agentStop=false;const run=S.run=(S.run||0)+1;if(S.path==='brunch')setSteps(STEPS,3);
+ const log=add('html',`<div class="block agentlog"><h3>✦ Checking out for you</h3><ol id="alog"></ol><button class="link" id="astop">Stop</button></div>`);
+ log.querySelector('#astop').onclick=()=>{S.agentStop=true;};
+ const step=async(t,fn,ms=900)=>{if(S.agentStop||S.run!==run)throw 0;const li=document.createElement('li');li.innerHTML=`<span class="spin"></span> ${t}`;log.querySelector('#alog').appendChild(li);pb.scrollTop=pb.scrollHeight;const r=await fn();await sleep(ms);li.innerHTML=`<span class="ok">✓</span> ${r||t}`;};
+ const ribbon=()=>{if(!$('.agentbar'))($('.band')||{insertAdjacentHTML:(w,h)=>page.insertAdjacentHTML('afterbegin',h)}).insertAdjacentHTML('afterend',`<div class="agentbar"><span class="dots"><span>•</span><span>•</span><span>•</span></span> The assistant is filling this in. Stop it any time, or change anything yourself.</div>`);};
+ const hl=async el=>{if(!el)return;el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('agent-hl');await sleep(650);el.classList.remove('agent-hl');};
+ try{
+  await step('Opening your cart',async()=>{showCart();ribbon();await hl($('.cside'));return `Checked your cart: ${nItems(units())}, ${money(subtotal())}${subtotal()>=35?', free pickup':''}`;});
+  await step('Skipping the sponsored "Recommended items" page',async()=>'Skipped the sponsored "Recommended items" page',500);
+  await step('Picking your pickup time',async()=>{S.day=1;S.slot=1;schedulePage();ribbon();await hl($('[data-d="1"]'));await hl($('[data-s="1"]'));return S.path==='brunch'?'Picked Sat, Dec 19, 10–11 AM (from your plan)':'Picked Sat, Dec 19, 10–11 AM. Change it on the page if you like';});
+  await step('Choosing how to pay',async()=>{S.pay=0;payPage();ribbon();await hl($('.payopt[data-p="0"]'));return 'Chose the saved card on your account';});
+ }catch(e){if(S.run!==run)return;S.agent=false;$('.agentbar')&&$('.agentbar').remove();log.querySelector('#astop')?.remove();say("Stopped. You're on this page, so take it from here or ask me to keep going.");return;}
+ if(S.run!==run||S.agentStop||S.view!=='pay')return;log.querySelector('#astop')?.remove();if(!$('.agentbar'))page.insertAdjacentHTML('afterbegin','<div class="agentbar"></div>');$('.agentbar').innerHTML='✦ Ready for your OK. The assistant won\'t place the order without it.';$('.agentbar').classList.add('wait');$('#place')?.classList.add('agent-hl');
+ const c=add('html',`<div class="block confirm"><h3>Place your order?</h3><ul class="facts"><li><span>Pickup</span><span>Sat, Dec 19 · 10–11 AM</span></li><li><span>Items</span><span>${units()} · ${money(subtotal())} + tax</span></li><li><span>Pickup fee</span><span>${subtotal()>=35?'Free':'$4.95'}</span></li><li><span>Pay with</span><span>Saved card</span></li></ul><button class="btn" id="aplace">Place order · ${money(subtotal()+(subtotal()>=35?0:4.95))} + tax</button><div class="row2"><button class="link" id="achg">Change pickup time</button><button class="link" id="acxl">Cancel checkout</button></div></div>`);
+ say("Everything's filled in on the page. Check it over, then place the order here or on the page.");
+ c.querySelector('#aplace').onclick=()=>{c.remove();add('me','Place order');placeOrder();};
+ c.querySelector('#achg').onclick=()=>{c.remove();S.agent=false;add('me','Change pickup time');schedulePage();say("Pick any day and time on the page, then Continue. I'll wait.");};
+ c.querySelector('#acxl').onclick=()=>{c.remove();cancelCheckout();};}
+
+/* free text while a list or cart is open */
+function brunchText(v){if(/check ?out|place (the )?order|pay/i.test(v)){agentCheckout(true);return true;}
+ if(/\bcart\b/i.test(v)&&!/add|remove/i.test(v)){showCart();say("Here's your cart.");return true;}
+ const m=v.match(/\b(add|remove|delete|take out)\b/i);if(!m)return false;const rm=/remove|delete|take out/i.test(m[1]);
+ const ids=Object.keys(KEYS).filter(id=>KEYS[id].test(v));
+ if(!ids.length){say(rm?"I couldn't find that in your cart.":"I can't find that at Rio Hill in this demo. On the live site I'd search the store and show options on the page.");return true;}
+ if(!rm&&ids.includes('hash')&&(S.gf==='all'||S.gf==='skip')&&!S.hashOk){suggest('conflict',"Kroger's hash brown page says **Contains Wheat,** and you said **everyone eats gluten-free.** Add them anyway?",[{t:'Swap to potatoes',go:()=>{add('me','Swap to potatoes');brunchText('add potatoes');}},{t:'Add anyway',plain:true,go:()=>{add('me','Add anyway');S.hashOk=1;brunchText(v);}},{t:'Skip them',plain:true,go:()=>{}}]);return true;}
+ (async()=>{await think(rm?null:ids.map(id=>short(CAT[id].n).toLowerCase()));
+  for(const id of ids){if(rm){if(inCart(id))setQty(id,0);}else{if(!S.list.includes(id)&&S.view==='list'){S.list.push(id);$('#grid').insertAdjacentHTML('beforeend',cardHTML(id));const c=$('#grid').lastElementChild;c.classList.add('new');moreRow();}
+   const host=page.querySelector(`[data-id="${id}"]`);setQty(id,(inCart(id)?.q||0)+(CAT[id].rq||1),host);}}
+  const names=ids.map(id=>short(CAT[id].n)).join(' and ');
+  say(rm?`Removed ${names}. Your cart is ${money(subtotal())}.`:`Added ${names} to your list and cart. ${ids.includes('pros')?'Prosecco wasn\'t checked for gluten, and alcohol needs an ID at pickup. ':''}Your cart is ${money(subtotal())}, ${money(80-subtotal())} under your $80.`);})();
+ return true;}
+
+/* ---------- protein ---------- */
+async function protein(k){S.path='protein';setSteps(['Ask','Narrow','Compare','Add'],0);if(MEM.protein)say(`I remember: bars for **${MEM.protein}.** Using that again.`);
+ await think(['protein bars','20g+ protein','5g sugar or less','under $15','pickup Rio Hill']);
+ S.heard=['Protein bar','20g+ protein','5g sugar or less','Under $15','Pickup · Rio Hill'];
+ renderBars(BARS,'Best matches for you','Why these: 20g+ protein and 5g sugar or less on the Nutrition Facts, under $15 a box, pickup at Rio Hill. Sorted by protein. Sponsored items keep their label and get no boost.');
+ await stream("Here's what I heard. I read the Nutrition Facts on every bar at Rio Hill and took \"not too sweet\" as 5g of sugar or less. Tap × on any chip to change it.");
+ heardBlock();setSteps(['Ask','Narrow','Compare','Add'],1);
+ add('html',`<div class="block"><h3>One question: what matters more?</h3></div>`);
+ chips([{t:'Price per bar',go:()=>sortBy('per')},{t:'Most protein',go:()=>sortBy('pro')}]);}
+function heardBlock(){const d=add('html',`<div class="block"><h3>✦ What I heard</h3><div class="chips" id="hb">${S.heard.map(h=>`<span class="kw" style="opacity:1">${h} <button aria-label="Remove ${h}">×</button></span>`).join('')}</div></div>`);
+ d.querySelectorAll('.kw button').forEach(b=>b.onclick=async()=>{const k=b.parentElement.textContent.replace('×','').trim();b.parentElement.remove();add('me',`Drop "${k}"`);await think();
+  if(/sugar/.test(k)){renderBars([...BARS,{n:'CLIF BUILDERS Crispy PB Chocolate Reduced Sugar',s:'6 ct',p:11.49,per:1.92,pro:16,sug:5,u:'0072225206954',stock:'In stock'}].filter(x=>x.pro>=16),'Best matches for you','Sugar limit removed. Still 16g+ protein, under $15, pickup at Rio Hill.');await stream("Dropped the sugar limit. CLIF BUILDERS Reduced Sugar is back: 16g protein, $1.92 a bar.");}
+  else await stream(`Dropped "${k}". The page is updated.`);});}
+function barId(b){let k=Object.keys(CAT).find(k=>CAT[k].u===b.u);if(!k){k='bx'+b.u;CAT[k]={...b,rq:1,ev:-1};}return k;}
+function cmpTray(){document.querySelectorAll('.cmpt').forEach(b=>{const on=(S.cmp||[]).includes(b.closest('[data-id]').dataset.id);b.textContent=on?'✓ In compare':'＋ Compare';b.classList.toggle('on',on);});let t=$('#ctray');const n=(S.cmp||[]).length;if(S.view==='compare'||!$('.cmpt')){if(t)t.remove();return;}if(!n){if(t)t.remove();return;}if(!t){page.insertAdjacentHTML('beforeend','<div id="ctray" class="ctray"></div>');t=$('#ctray');}t.innerHTML=`<span><b>${n}</b> of 4 in compare</span><button class="btn sm" ${n<2?'disabled':''} id="ctgo">Compare now</button>`;$('#ctgo').onclick=()=>{add('me','Compare now');renderCompare();say(`Comparing **${n} bars** you picked. Remove any, or add one more.`);};}
+function renderBars(list,title,why){page.className='';S.view='results';document.title='Results for protein bars · Kroger concept demo';page.innerHTML=`<div class="crumb"><a href="#">Home</a> › Search results</div><h1>Results for "protein bars"</h1><div class="sub">${list.length} fit what you said, out of 496 · Pickup at Kroger Rio Hill</div>
+ <div class="filters"><span class="fp ai">✦ Under $15 ×</span><span class="fp ai">✦ Pickup ×</span><span class="fp">Brands ▾</span><span class="fp">Dietary Preferences ▾</span></div>
+ <section class="sec"><h2>${title} <small>${list.length} bars</small></h2><div class="sub" style="margin-bottom:0">${why}</div><div class="grid" id="grid"></div></section>`;
+ const g=$('#grid');list.forEach((b,i)=>setTimeout(()=>g.insertAdjacentHTML('beforeend',`<div class="card" data-id="${barId(b)}"><div class="why">✦ ${b.pro}g protein · ${b.sug}g sugar${b.spon?' · Sponsored':''}</div><div class="img">${img(b.u,b.n)}</div><div class="price">${money(b.p)}</div><div class="per">${money(b.per)}/bar</div><div class="name">${b.n}</div><div class="per">${b.s} · ${b.stock}</div><div class="cbtn"></div><button class="link cmpt" data-a="cmp">＋ Compare</button></div>`)||refreshCards()||cmpTray(),i*250));
+ S.list=list;}
+async function sortBy(kind){add('me',kind==='per'?'Price per bar':'Most protein');await think();
+ const l=[...BARS].sort((a,b)=>kind==='per'?a.per-b.per:b.pro-a.pro);renderBars(l,'Best matches for you',kind==='per'?'Sorted by price per bar. Still 20g+ protein, 5g sugar or less, under $15.':'Sorted by protein per bar.');setSteps(['Ask','Narrow','Compare','Add'],2);
+ await stream(kind==='per'?"Sorted by price per bar. Pure Protein is lowest at $2.00 a bar but it's low stock at Rio Hill. think! is 10¢ more and in stock.":"Sorted by protein. David has 28g but is sponsored and $3.12 a bar. think! and Pure Protein have 20g for about $2.");
+ chips([{t:'Compare side by side',go:compare},{t:'Add think!',go:()=>addBar(1)},{t:'Add Pure Protein',go:()=>addBar(2)}]);}
+const CLIFRS={n:'CLIF BUILDERS Crispy PB Chocolate Reduced Sugar',s:'6 ct',p:11.49,per:1.92,pro:16,sug:5,u:'0072225206954',stock:'In stock'};
+const POOL=()=>[...BARS,CLIFRS].map(barId);
+async function compare(pick){add('me',pick?'Compare with my pick':'Compare side by side');await think();
+ const base=[barId(BARS[2]),barId(BARS[1])];S.cmp=pick&&!base.includes(pick)?[pick,...base]:base;setSteps(['Ask','Narrow','Compare','Add'],2);renderCompare();
+ await say(`Here they are **side by side** on the page. **Pure Protein** fits everything but is **low stock.** **think!** is in stock for **10¢ more a bar.** Remove any, add one I suggest, or pick your own.`);
+ chips([{t:'Add think!',go:()=>addBar(1)},{t:'Add Pure Protein',go:()=>addBar(2)}]);}
+function cmpSuggest(){const rest=POOL().filter(id=>!S.cmp.includes(id));const fit=rest.filter(id=>CAT[id].sug<=5&&CAT[id].pro>=16).sort((x,y)=>CAT[x].per-CAT[y].per);return fit[0]||rest[0];}
+function renderCompare(){S.view='compare';const L=S.cmp.map(id=>[id,CAT[id]]);const rest=POOL().filter(id=>!S.cmp.includes(id));const sg=cmpSuggest();
+ const best=(f,dir)=>L.length>1?(dir>0?Math.max:Math.min)(...L.map(([,b])=>f(b))):null;
+ const mark=(v,bv,txt)=>`<td class="${v===bv?'best':''}">${txt}${v===bv?' <span class="bt">Best</span>':''}</td>`;
+ const pB=best(b=>b.pro,1),sB=best(b=>b.sug,-1),cB=best(b=>b.per,-1);
+ const addCol=rest.length&&L.length<4?`<th class="addcol" rowspan="7"><div class="addbox"><b>＋ Add a bar</b>${sg?`<button class="chip sm" id="sugAdd">✦ ${short(CAT[sg].n)} · ${CAT[sg].pro}g · ${money(CAT[sg].per)}</button><div class="per">${CAT[sg].sug<=5&&CAT[sg].per<=2?'Suggested: fits what you asked':'Next closest: '+(CAT[sg].per>2?'over $2 a bar':'more sugar')}</div>`:''}<label class="per" for="pickAdd">Or pick your own</label><select id="pickAdd"><option value="">Choose a bar…</option>${rest.map(id=>`<option value="${id}">${short(CAT[id].n)} (${CAT[id].pro}g, ${money(CAT[id].per)}/bar)</option>`).join('')}</select></div></th>`:'';
+ const html=`<div class="crumb"><a href="#" id="backRes">Search results</a> › Compare</div><h1>Compare protein bars</h1><div class="sub">${L.length} of 4 · per bar · Pickup at Kroger Rio Hill</div>
+ ${L.length?`<div class="cmpwrap"><table class="cmp v2"><tr><th></th>${L.map(([id,b])=>`<th data-id="${id}"><button class="rmx" data-a="x" aria-label="Remove ${short(b.n)} from compare">×</button><div class="cimg">${img(b.u,b.n)}</div><div class="cn">${b.n}</div></th>`).join('')}${addCol}</tr>
+ <tr><td>Protein</td>${L.map(([,b])=>mark(b.pro,pB,b.pro+'g')).join('')}</tr><tr><td>Sugar</td>${L.map(([,b])=>mark(b.sug,sB,b.sug+'g')).join('')}</tr><tr><td>Per bar</td>${L.map(([,b])=>mark(b.per,cB,money(b.per))).join('')}</tr><tr><td>Box</td>${L.map(([,b])=>`<td>${b.s} · ${money(b.p)}</td>`).join('')}</tr><tr><td>At Rio Hill</td>${L.map(([,b])=>`<td>${b.stock}</td>`).join('')}</tr>
+ <tr><td></td>${L.map(([id])=>`<td data-id="${id}"><div class="cbtn"></div></td>`).join('')}</tr></table></div>`:`<div class="cbox empty" style="margin-top:16px"><b>Nothing to compare yet.</b><p class="muted">Add a bar to start.</p></div>`}
+ ${!L.length?`<div class="row2"><button class="btn sm" id="sugAdd2">✦ Add ${short(CAT[sg].n)}</button></div>`:''}
+ <p class="muted">From the Nutrition Facts on each kroger.com product page and Rio Hill stock, Dec 14. Per bar = box price ÷ bars. "Best" is per row, not an overall pick.</p>`;
+ go(html,'compare');
+ $('#backRes').onclick=e=>{e.preventDefault();renderBars([...BARS],'Best matches for you','Back to your results.');};
+ const sa=$('#sugAdd')||$('#sugAdd2');if(sa)sa.onclick=()=>cmpAdd(sg,true);
+ const pa=$('#pickAdd');if(pa)pa.onchange=()=>{if(pa.value)cmpAdd(pa.value,false);};}
+function cmpAdd(id,sugg){if(!id||S.cmp.includes(id))return;S.cmp.push(id);renderCompare();const th=page.querySelector(`th[data-id="${id}"]`);if(th)th.classList.add('newcol');
+ const b=CAT[id];say(sugg?`Added **${short(b.n)}: ${b.pro}g protein, ${b.sug}g sugar, ${money(b.per)} a bar.** ${b.per<=2?'**Under $2 a bar.** ':''}${b.sug<=5?'Fits "not too sweet." ':''}${b.spon?'It\'s **sponsored**; I don\'t rank it higher for that.':''}`:`Added **${short(b.n)}** to the table. ${b.sug>5?`Heads up: **${b.sug}g sugar** is over the 5g I took as "not too sweet."`:b.per>2?`It's **${money(b.per)} a bar,** over $2.`:'It fits what you asked.'}`);}
+function cmpRemove(id){const b=CAT[id];S.cmp=S.cmp.filter(x=>x!==id);renderCompare();say(S.cmp.length<2?`Removed **${short(b.n)}.** Add one more to compare, or add ${S.cmp.length?short(CAT[S.cmp[0]].n):'a bar'} to your cart.`:`Removed **${short(b.n)}** from the table. It's still in your results.`);}
+async function addBar(i){const b=BARS[i];add('me','Add '+b.n.split(' ')[0]);await think();setQty(barId(b),(inCart(barId(b))?.q||0)+1,page.querySelector(`[data-id="${barId(b)}"]`));toast(`${b.n.split(',')[0]} added to your cart`,()=>setQty(barId(b),0));setSteps(['Ask','Narrow','Compare','Add'],4);
+ await stream(`Added ${b.n.split(',')[0]} (${b.s}, ${money(b.p)}). Want me to remember "after the gym, not too sweet" for next time? It's only used for this order unless you say yes.`);
+ chips([{t:'Remember it',go:async()=>{add('me','Remember it');MEM.protein='after the gym, not too sweet (5g sugar or less)';saveMem();await stream("Saved. It's under **What I remember** at the top, and you can forget it any time.");feedback();}},{t:'No thanks',plain:true,go:async()=>{add('me','No thanks');await stream("Got it. Nothing is saved.");feedback();}}]);}
+
+/* ---------- vegan → person ---------- */
+async function vegan(k){S.path='vegan';setSteps(['Ask','Narrow','Person'],0);
+ await think(['vegan protein bars','30g+ protein','$2 a bar or less','pickup Rio Hill']);
+ page.className='';page.innerHTML=`<div class="crumb"><a href="#">Home</a> › Search results</div><h1>Results for "vegan protein bars"</h1><div class="sub">No bar at Rio Hill fits all 3 · 2 come closest</div>
+ <div class="filters"><span class="fp ai">✦ $2 a bar or less ×</span><span class="fp ai">✦ Pickup ×</span><span class="fp">Dietary Preferences ▾</span></div>
+ <section class="sec"><h2>Closest, not a match <small>2 bars</small></h2><div class="sub" style="margin-bottom:0">NuGo is vegan and $1.49 but has 12g protein. ALOHA is plant-based at $2.40 a bar. Neither has 30g.</div><div class="grid" id="grid"></div></section>`;
+ const cl=[{n:'NuGo Dark Chocolate Peanut Butter Cup, Vegan Protein Bar',u:'0069153552701',p:1.49,why:'Vegan · 12g protein · under $2'},{n:'ALOHA Organic Plant-Based Protein Bar, Chocolate Chip Cookie Dough',u:'0084209615222',p:11.99,why:'Plant-based · 40¢ over a bar',extra:'5 pk · $2.40/bar · Low stock'}];
+ cl.forEach((b,i)=>setTimeout(()=>$('#grid').insertAdjacentHTML('beforeend',`<div class="card" data-id="${barId(b)}"><div class="why">✦ ${b.why}</div><div class="img">${img(b.u,b.n)}</div><div class="price">${money(b.p)}</div><div class="name">${b.n}</div>${b.extra?`<div class="per">${b.extra}</div>`:''}<div class="cbtn"></div></div>`)||refreshCards(),i*300));
+ S.brief=['Vegan protein bar','30g+ protein','$2 a bar or less','Pickup at Rio Hill','Closest I found: NuGo (12g), ALOHA ($2.40/bar)'];
+ await stream("I checked every bar at Rio Hill. None is vegan with 30g protein for $2 a bar or less. The two closest are on the page. A person at Kroger Customer Care may know about items that aren't listed online.");
+ setSteps(['Ask','Narrow','Person'],1);
+ chips([{t:'Talk to Customer Care',go:handoff},{t:'Show all vegan bars',plain:true,go:async()=>{add('me','Show all vegan bars');await stream("In this demo I only have the two closest. On the live site this would drop the 30g and $2 limits and list every vegan bar at Rio Hill.");}}]);}
+async function handoff(){if(!S.brief||!S.brief.length)S.brief=['What you asked: '+([...pb.querySelectorAll('.msg.me')].map(m=>m.textContent).pop()||'(nothing yet)'),'Store: Pickup at Rio Hill'];
+ add('me','Talk to a person');setSteps(['Ask','Narrow','Person'],2);
+ const d=add('html',`<div class="block brief"><h3>I'll share this with Kroger Customer Care</h3><ul class="facts">${S.brief.map((b,i)=>`<li data-i="${i}"><span>${b}</span><button class="link" style="font-size:13px">Remove</button></li>`).join('')}</ul>
+ <div class="muted" style="margin:6px 0 10px">Only what's listed here is shared. Nothing else from your account.</div><button class="btn sm" id="sendCare">Send to Customer Care</button></div>`);
+ d.querySelectorAll('li button').forEach(b=>b.onclick=()=>b.parentElement.remove());
+ d.querySelector('#sendCare').onclick=async()=>{d.querySelector('#sendCare').remove();S.path='vegan-care';
+  await stream("Sent. Customer Care will answer right here, and you'll get a notification. I'm still here too, so keep shopping or ask me anything while you wait.");
+  const t=add('html',`<div class="status"><span class="dots"><span>•</span><span>•</span><span>•</span></span> Jordan from Kroger Customer Care is typing</div>`);await sleep(2600);t.remove();
+  const m=add('staff',`<b>Jordan · Kroger Customer Care</b><span class="txt"></span>`);
+  await stream("Hi, I'm Jordan. I can see your search and the two closest bars, so no need to repeat anything. I'm asking the Rio Hill team whether they carry a 30g vegan bar that isn't listed online, and I'll reply here.",m);
+  add('html','<div class="muted">You can reply to Jordan below. The assistant stays in this chat.</div>');};}
+async function careReply(v){const t=add('html',`<div class="status"><span class="dots"><span>•</span><span>•</span><span>•</span></span> Jordan is typing</div>`);await sleep(1800);t.remove();
+ const m=add('staff',`<b>Jordan · Kroger Customer Care</b><span class="txt"></span>`);await stream("Thanks, noted. I've added that to the request for the Rio Hill team. You'll get a notification when they answer.",m);}
+
+/* ---------- delivery ---------- */
+async function deliver(){S.path='deliver';await think();
+ await stream("I can't set up delivery from here. This order is pickup at Rio Hill. You can switch to delivery at checkout, where Kroger shows the delivery times and fees for your address.");
+ chips([{t:'Find a pickup time',go:async()=>{add('me','Find a pickup time');S.day=1;S.slot=1;S.slotSet=true;await stream("**Saturday, Dec 19, 10–11 AM** is open at Rio Hill. I set it for checkout, so you can change it there. What are you shopping for?");}},{t:'Keep pickup',go:async()=>{add('me','Keep pickup');await stream("Okay, staying with pickup at Rio Hill. What are you shopping for?");}},{t:'Talk to a person',plain:true,go:handoff}]);}
+
+reset();
+</script>
+</body>
+</html>

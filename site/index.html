@@ -216,10 +216,10 @@ gsap.registerPlugin(ScrollTrigger);
 const CASE='https://siddhidesign.github.io/Portfolio/work/';
 const EMAIL='manche.siddhi@gmail.com';
 const PROJECTS=[
- {id:'fitcheck',name:'Fit Check',kind:'Retail AI',year:'2026',status:'Concept',
-  problem:'The store’s AI said yes, it fits, without knowing my TV.',
-  solution:'An assistant that asks only the three questions that change the answer, shows the checks behind each pick, and says “can’t verify” instead of guessing.',
-  result:'3 questions, not a retyped wishlist',why:'54% of AI shoppers double-check everything the assistant says, and 78% assume brands pay their way into AI picks. A wrong “yes” costs a return and the shopper’s trust.',url:CASE+'fitcheck.html'},
+ {id:'kroger',name:'Grocery AI assistant',kind:'Retail AI',year:'2026',status:'Concept',
+  problem:'Kroger’s AI assistant sounded sure, but linked 0 of 9 claims to a source.',
+  solution:'An assistant that works on the store page, claims only what the product data shows, says “can’t verify” with a next step, and never spends money without a tap.',
+  result:'Every claim graded by its source',why:'When a grocery AI guesses, the shoppers who pay are the ones with a real need, like a guest’s diet.',url:CASE+'kroger.html'},
  {id:'rewards',name:'Rewards',kind:'Fintech AI agent',year:'2026',status:'Prototype',
   problem:'A friend was promised $60 cashback. The shoes arrived. The $60 never did.',
   solution:'An AI agent that shows your real price after your own cards and offers, then watches until the reward actually lands.',
@@ -247,10 +247,10 @@ const PROCESS=[
  ['004','Prototype and test','Evidence, not opinions','I put a working prototype in front of real people on real tasks, measuring what changed, like a usability score that moved from 31 to 78.'],
  ['005','Refine and hand off','Work a team can keep using','I tighten the decisions, document the components, and hand off work a team can build and keep using.']];
 const ASK={
- retail:{q:'What retail experience does she have?',a:'At JaiHind, a 10-store retailer, she designed the bulk-order CRM from order to cash: 20+ screens used by 22+ staff across 2 stores. Her Fit Check concept redesigns the AI shopping assistants of Best Buy, Walmart, Home Depot and Target.',link:['fitcheck','Fit Check']},
+ retail:{q:'What retail experience does she have?',a:'At JaiHind, a 10-store retailer, she designed the bulk-order CRM from order to cash: 20+ screens used by 22+ staff across 2 stores. Her grocery AI concept redesigns Kroger’s AI Shopping Assistant around guardrails and real product data.',link:['kroger','Grocery AI assistant']},
  fintech:{q:'Show me her fintech work',a:'Rewards is an AI agent that shows your real price after your own cards and offers, then watches until the cashback lands. IRS2Go rebuilt refund and payment flows, and its usability score went from 31 to 78.',link:['rewards','Rewards']},
- tests:{q:'Has she run usability tests?',a:'Yes. IRS2Go went from 31 to 78 on the usability scale with the same tasks, and her EV charging app scored 78.75 with 10 drivers. Fit Check and Rewards are not tested with users yet, and she says so.',link:['ir2go','IRS2Go']},
- ai:{q:'Why hire her for AI design?',a:'She designs AI that asks only what changes the answer, shows its evidence, and says “I can’t verify that” instead of guessing. With no coding background, she also built her own MCP tool for UX research with Claude.',link:['fitcheck','Fit Check']}};
+ tests:{q:'Has she run usability tests?',a:'Yes. IRS2Go went from 31 to 78 on the usability scale with the same tasks, and her EV charging app scored 78.75 with 10 drivers. The grocery AI concept and Rewards are not tested with users yet, and she says so.',link:['ir2go','IRS2Go']},
+ ai:{q:'Why hire her for AI design?',a:'She designs AI that asks only what changes the answer, shows its evidence, and says “I can’t verify that” instead of guessing. With no coding background, she also built her own MCP tool for UX research with Claude.',link:['kroger','Grocery AI assistant']}};
 
 function Panel({onClose,children}){
   const ref=useRef(null);
