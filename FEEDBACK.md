@@ -3,6 +3,21 @@
 Each round of feedback from other designers, and what changed because of it. Newest first.
 Add a new round at the top with the date, who said it (or "a designer" if they'd rather not be named), their words, and what we changed.
 
+## Round 12 · December 2026
+
+**What we heard**
+
+A design critique of the live site on Dec 17 (heuristics, UX laws, WCAG 2.2 and a 2-minute hiring manager skim). Siddhi asked to fix the top four findings.
+
+**What changed**
+
+| Finding | Change | Where |
+|---|---|---|
+| The first project started 2.7 screens down on a laptop and 4.2 on a phone | The home page now runs Hero, The work, Where I've been and Where I'm headed, How I work. The hero no longer fills the screen, so the top of the JaiHind card shows on the first screen (775px on 1440 x 900, 739px on a phone). "Scroll" became "See the work". The Skip to work button and the top progress line are gone, since the work is now right there. Project cards start easing in as soon as any part is on screen. | `index.html`, `css/craft.css`, `js/craft.js` |
+| "Where I've been" faded to 1.9:1 contrast after the handoff | It stays at the muted text color: 5.9:1 in light mode, 7.7:1 in dark. The handoff still shows through the line and the larger right side. | `css/craft.css` |
+| The headline said AI products while the line under it said roles across industries | The headline now reads "I research and design products people can trust.", Siddhi's pick on Dec 17. | `index.html` |
+| The Grocery AI case read as Kroger work at a glance, used "Built" as a label and gave "Playable" as the outcome | The Status row now says "Not affiliated with Kroger". The labels "Built" became Designed or Measured, "Built on" became "Based on". The outcome is now "0 of 9 → all": claims that show a source, from Kroger's live assistant today to the redesign. | `work/kroger.html` |
+
 ## Round 11 · December 2026
 
 **What we heard**

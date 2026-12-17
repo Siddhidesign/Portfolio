@@ -261,7 +261,7 @@
     var cio=new IntersectionObserver(function(es){
       var k=0;
       es.forEach(function(e){if(e.isIntersecting){e.target.style.setProperty('--k',k++);e.target.classList.add('is-in');cio.unobserve(e.target)}});
-    },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    },{threshold:0,rootMargin:'0px'});
     document.querySelectorAll('.mgrid').forEach(function(g){
       g.classList.add('stag');g.querySelectorAll('.mcard').forEach(function(c){cio.observe(c)});
     });
