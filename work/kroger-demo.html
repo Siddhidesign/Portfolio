@@ -320,6 +320,48 @@ th.newcol{animation:fade .4s,colhl 1.6s}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.card,.attn,.sugcard,.kw,.agentlog li,.terms span{opacity:1!important}}
 a.sr:focus{position:fixed;left:16px;top:16px;width:auto;height:auto;clip:auto;z-index:100;background:#fff;color:var(--link);padding:12px 16px;border-radius:8px;box-shadow:var(--shadow)}
 .demo-tag{position:fixed;left:50%;transform:translateX(-50%);bottom:8px;font-size:11px;color:var(--text-3);z-index:5}
+
+/* search: typeahead + results page (30i) */
+.sugg{width:480px;max-height:calc(100vh - 140px);overflow:auto;padding:var(--s-s) 0}
+.sugg .tg{padding:0 var(--s-s)} .sugg .tg+.tg{border-top:1px solid var(--line);margin-top:var(--s-xs);padding-top:var(--s-xs)}
+.sugg .gh{font-size:12px;font-weight:600;color:var(--text-2);margin:8px 12px 4px}
+.sugg .tg.ai .gh{color:var(--ai)}
+.opt{display:flex;align-items:center;gap:10px;min-height:40px;padding:6px 12px;border-radius:var(--r-s);cursor:pointer;font-size:15px}
+.opt b{font-weight:600}
+.opt:hover{background:var(--bg-3)}
+.opt[aria-selected=true]{background:var(--ai-bg);box-shadow:inset 3px 0 0 var(--link)}
+.opt .in{color:var(--text-2);font-size:13px}
+.opt .w{margin-left:auto;color:var(--text-2);font-size:13px;white-space:nowrap;padding-left:8px}
+.opt .th,.opt .ph-img{width:32px;height:32px;object-fit:contain;flex:none}
+.opt .ph-img{font-size:0;background:var(--bg-3);border-radius:4px;padding:0}
+.opt .pn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.opt .spark{color:var(--ai)}
+.dtag{display:inline-block;background:var(--sale);color:#000;font-size:12px;font-weight:600;border-radius:4px;padding:1px 6px;white-space:nowrap;flex:none}
+.card .dtag{align-self:flex-start}
+s.was,.opt s{color:var(--text-2);font-size:14px;font-weight:400}
+.corr{font-size:15px;margin:4px 0}
+.plpbar{display:flex;justify-content:space-between;align-items:center;gap:var(--s-l);flex-wrap:wrap;margin:var(--s-s) 0}
+.applied{display:flex;gap:var(--s-s);flex-wrap:wrap;align-items:center}
+button.fp{cursor:pointer;min-height:36px;font:inherit;font-size:15px}
+button.fp.ai{color:var(--ai)}
+button.fp:hover{border-color:var(--ai)}
+.sortw{display:flex;align-items:center;gap:8px;font-size:14px}
+.sortw select{height:40px;border:1px solid var(--line-strong);border-radius:var(--r-s);padding:0 12px;background:#fff;font:inherit;font-size:14px;color:var(--text)}
+.morefil{margin:0 0 var(--s-l)} .morefil summary{cursor:pointer;color:var(--link);font-size:15px;min-height:24px}
+.morefil fieldset{border:0;padding:var(--s-s) 0 0;margin:0;display:flex;gap:var(--s-l);flex-wrap:wrap}
+.fchk{display:flex;align-items:center;gap:6px;font-size:14px;min-height:32px;cursor:pointer}
+.fchk input{width:24px;height:24px;margin:0;accent-color:var(--action)}
+.whybox{font-size:14px;color:var(--text-2);margin:0 0 var(--s-s);max-width:820px}
+.whybox b:first-child{color:var(--ai);margin-right:6px}
+.whyl{font-size:14px;color:var(--ai);line-height:1.4}
+.nofit{padding:var(--s-xl) 0;font-size:15px}
+.nofit .chips{margin-top:var(--s-s)}
+.sync{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 0 2px;font-size:13px}
+.sync .kw{opacity:1;animation:none;cursor:pointer;font:inherit;font-size:13px;min-height:28px}
+.sync .muted{font-size:13px}
+.pagenote{font-size:13px;text-align:right}
+.zsub{font-size:16px;color:var(--text-2)}
+.zask{display:flex;gap:var(--s-xl);align-items:center;margin:var(--s-l) 0 var(--s-xl)}
 .concept-bar{height:36px;display:flex;align-items:center;justify-content:center;gap:16px;padding:0 16px;background:#1D252C;color:#fff;font-size:13px;line-height:1.3;text-align:center}
 .concept-bar b{font-weight:600}.concept-bar a{color:#fff;font-weight:600;white-space:nowrap}
 .shell{height:calc(100% - 164px)!important}
@@ -392,7 +434,7 @@ const BARS=[
  {n:'think! High Protein Bars, Chunky Peanut Butter',s:'5 ct',p:10.49,per:2.10,pro:20,sug:1,u:'0075365670951',stock:'In stock'},
  {n:'Pure Protein Chocolate Peanut Caramel',s:'4 ct',p:7.99,per:2.00,pro:20,sug:2,u:'0074982600010',stock:'Low stock'}];
 let S={};let abort=false,streaming=false;
-function reset(){if(typeof GEN!=='undefined')GEN++;S={path:null,steps:null,cart:0,choice:null,brief:[]};CART=[];sayQ=Promise.resolve();abort=true;page.innerHTML='';pb.innerHTML='';heard.innerHTML='';ta.value='';closePanel(true);home();setBadge(0);}
+function reset(){if(typeof GEN!=='undefined')GEN++;if(typeof PLP!=='undefined')PLP=null;q.value='';S={path:null,steps:null,cart:0,choice:null,brief:[]};CART=[];sayQ=Promise.resolve();abort=true;page.innerHTML='';pb.innerHTML='';heard.innerHTML='';ta.value='';closePanel(true);home();setBadge(0);}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const money=v=>'$'+v.toFixed(2);
 function img(u,alt){return `<img src="${IMG(u)}" alt="${alt}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph-img',textContent:'${alt.replace(/'/g,'')}'}))">`;}
@@ -408,14 +450,6 @@ function home(){page.className='home';document.title='Kroger concept demo · Sho
 /* ---------- search suggestions ---------- */
 const sugg=$('#sugg'),q=$('#q');
 function promptRows(){return PROMPTS.map(p=>`<button class="prompt" role="option" data-k="${p.k}"><span class="spark">✦</span><span class="t">${p.s}</span><span class="w">${p.w.split(' · ')[1]||''}</span></button>`).join('');}
-sugg.innerHTML=`<h4>✦ Ask the Shopping Assistant</h4>${promptRows()}<div class="foot">Or type what you need and press Enter. The assistant picks it up.</div>`;
-q.addEventListener('focus',()=>sugg.classList.add('open'));q.addEventListener('click',()=>sugg.classList.add('open'));
-q.addEventListener('blur',e=>{if(sugg.contains(e.relatedTarget))return;setTimeout(()=>{if(!sugg.contains(document.activeElement))sugg.classList.remove('open')},150);});
-sugg.addEventListener('focusout',e=>{if(!sugg.contains(e.relatedTarget)&&e.relatedTarget!==q)sugg.classList.remove('open');});
-sugg.addEventListener('keydown',e=>{const bs=[...sugg.querySelectorAll('.prompt')];const i=bs.indexOf(document.activeElement);if(e.key==='ArrowDown'){e.preventDefault();(bs[i+1]||bs[0]).focus();}if(e.key==='ArrowUp'){e.preventDefault();i<=0?q.focus():bs[i-1].focus();}if(e.key==='Escape'){sugg.classList.remove('open');q.focus();}});
-sugg.addEventListener('click',e=>{const b=e.target.closest('.prompt');if(!b||e.detail)return;sugg.classList.remove('open');openPanel();typeInto(PROMPTS.find(p=>p.k===b.dataset.k).t);});
-q.addEventListener('keydown',e=>{if(e.key==='Enter'&&q.value.trim()){const v=q.value;q.value='';q.blur();openPanel();typeInto(v);}if(e.key==='Escape')q.blur();if(e.key==='ArrowDown'){e.preventDefault();sugg.classList.add('open');sugg.querySelector('.prompt')?.focus();}});
-sugg.addEventListener('mousedown',e=>{const b=e.target.closest('.prompt');if(!b)return;e.preventDefault();q.blur();openPanel();typeInto(PROMPTS.find(p=>p.k===b.dataset.k).t);});
 
 /* ---------- panel ---------- */
 function openPanel(){const pl=$('#pill');pl.textContent='✦ Shopping Assistant';pl.classList.remove('nudge');if(panel.classList.contains('open'))return;panel.inert=false;panel.classList.add('open');$('#pill').style.display='none';if(!pb.children.length)welcome();setTimeout(()=>ta.focus(),260);}
@@ -477,10 +511,13 @@ function feedback(){add('html',`<div class="feedback">Is this helpful? <button a
 async function submit(){const v=ta.value.trim();if(!v)return;add('me',v);ta.value='';autosize();const k=extract(v);heard.innerHTML='';const st=pb.querySelector('.starters');if(st)st.remove();
  while(streaming)await sleep(80);
  if(S.path==='vegan-care'&&!/^(start over|reset|restart)\b/i.test(v)){return careReply(v);}
+ if(snackText(v))return;
+ const zm=v.match(/^I searched for "(.+)" and found nothing/);if(zm)return zeroAI(zm[1]);
  if(await intent(v))return;
  if(S.path==='brunch'&&brunchText(v))return;
  if(CART.length&&/check ?out|\bcart\b/i.test(v)){if(/check ?out/i.test(v))agentCheckout(true);else showCart();return;}
  if(/deliver/i.test(v))return deliver();
+ if(isSnack(v))return snackSearch(v,true);
  if(/vegan/i.test(v)&&/protein|bar/i.test(v))return vegan(k);
  if(/protein|bar\b|bars/i.test(v))return protein(k);
  if(/brunch|breakfast|party|people|guests|dinner|meal/i.test(v))return brunch(k);
@@ -702,6 +739,7 @@ async function react(ids){const id=ids[ids.length-1];const it=CAT[id];nudge();
  if(!pb.children.length)welcome();const st=pb.querySelector('.starters');if(st)st.remove();
  const think2=async()=>{const d=add('html',`<div class="status"><span class="dots"><span>•</span><span>•</span><span>•</span></span> Looking at what you added</div>`);await sleep(700);d.remove();};
  await think2();
+ if(S.path==='snack'&&S.view==='plp')return snackReact(id);
  /* protein bars */
  if(it.pro!=null&&S.path==='protein'){const per=it.per?money(it.per)+' a bar':money(it.p);
   await say(`I saw you added **${short(it.n)}: ${it.pro}g protein, ${it.sug}g sugar, ${per}.** Is that the range you want? I can find more like it, or compare it with the others.`);
@@ -912,6 +950,228 @@ async function careReply(v){const t=add('html',`<div class="status"><span class=
 async function deliver(){S.path='deliver';await think();
  await stream("I can't set up delivery from here. This order is pickup at Rio Hill. You can switch to delivery at checkout, where Kroger shows the delivery times and fees for your address.");
  chips([{t:'Find a pickup time',go:async()=>{add('me','Find a pickup time');S.day=1;S.slot=1;S.slotSet=true;await stream("**Saturday, Dec 19, 10–11 AM** is open at Rio Hill. I set it for checkout, so you can change it there. What are you shopping for?");}},{t:'Keep pickup',go:async()=>{add('me','Keep pickup');await stream("Okay, staying with pickup at Rio Hill. What are you shopping for?");}},{t:'Talk to a person',plain:true,go:handoff}]);}
+
+/* ---------- search: typeahead, results page (PLP), zero results ---------- */
+/* Nutrition Facts per bar read from kroger.com product pages (Dec 14, 2026). Prices and stock: Kroger Rio Hill. */
+const SNKB=[
+ {n:'Pure Protein Chocolate Peanut Caramel',s:'4 ct',p:7.99,per:2.00,pro:20,sug:2,add:1,cal:190,fib:1,u:'0074982600010',stock:'Low stock'},
+ {n:'think! High Protein Bars, Chunky Peanut Butter',s:'5 ct',p:10.49,per:2.10,pro:20,sug:1,add:0,cal:250,fib:1,u:'0075365670951',stock:'In stock'},
+ {n:'David High Protein Bars, Blueberry Pie',s:'4 ct',p:12.49,per:3.12,pro:28,sug:0,add:0,cal:150,fib:2,u:'0085006430362',stock:'Low stock',spon:true},
+ {n:'Atkins Caramel Chocolate Nut Roll',s:'5 ct',p:8.49,per:1.70,pro:7,sug:2,add:0,cal:180,fib:7,u:'0063748002553',stock:''},
+ {n:'Special K Chocolate PB Protein Energy',s:'6 ct',p:6.99,per:1.17,pro:12,sug:7,add:6,cal:190,fib:5,u:'0003800029172',stock:''},
+ {n:'CLIF BUILDERS Crispy PB Chocolate Reduced Sugar',s:'6 ct',p:11.49,per:1.92,pro:16,sug:5,add:4,cal:270,fib:3,u:'0072225206954',stock:'In stock'},
+ {n:'CLIF BUILDERS Chocolatey Peanut Butter',s:'6 ct',p:11.49,per:1.92,pro:20,sug:18,add:17,cal:290,fib:2,u:'0072225216850',stock:'Low stock'}
+].map(b=>{const k=barId(b);Object.assign(CAT[k],{pro:b.pro,sug:b.sug,add:b.add,cal:b.cal,fib:b.fib,per:b.per,stock:b.stock,dept:'bars'});return k;});
+const DEALS=[
+ {n:'Nature Valley Protein PB Dark Chocolate',s:'5 ct',p:3.99,was:4.79,u:'0001600045723',deal:'Sale, plus a $1 off offer'},
+ {n:'RXBAR Chocolate Sea Salt',s:'9.1 oz',p:8.99,was:10.49,u:'0085803000841',deal:'Sale'},
+ {n:'NuGo Dark Choc PB Cup, Vegan, Gluten Free',s:'1.76 oz',p:1.49,u:'0069153552701',deal:'Sale, plus a $0.50 off offer'},
+ {n:'Built Cookie Dough Chunk Puff',s:'1.55 oz',p:2.50,was:2.89,u:'0084022930333',deal:'2 for $5.00'}
+].map(b=>{const k=barId({...b,stock:''});Object.assign(CAT[k],{deal:b.deal,was:b.was,sale:true,dept:'bars'});return k;});
+CAT.ched.deal='Sale';
+const WHOLE={carrot:'veg',tom:'veg',grapes:'fruit',straw:'fruit'};
+Object.entries(WHOLE).forEach(([k,d])=>Object.assign(CAT[k],{whole:true,add:0,dept:d}));
+['mix','asp','pot'].forEach(k=>CAT[k].dept='veg');
+const SNACKS=['carrot','straw','grapes','tom',SNKB[3],SNKB[2],SNKB[1],SNKB[0],SNKB[4],SNKB[5],SNKB[6]];
+const CATS=[
+ {k:'bars',t:'Snack bars',path:'Snacks',tags:'snack bars protein bars granola healthy snacks',ids:()=>Object.keys(CAT).filter(k=>CAT[k].dept==='bars')},
+ {k:'fruit',t:'Fresh fruit',path:'Produce',tags:'fresh fruit berries strawberries grapes healthy snacks produce',ids:()=>['straw','grapes']},
+ {k:'veg',t:'Fresh vegetables',path:'Produce',tags:'fresh vegetables veggies carrots tomatoes salad greens asparagus potatoes healthy snacks produce',ids:()=>['carrot','tom','mix','asp','pot']},
+ {k:'dairy',t:'Eggs & cheese',path:'Dairy & Eggs',tags:'eggs cheese cheddar dairy',ids:()=>['eggs','ched']},
+ {k:'meat',t:'Breakfast sausage',path:'Meat & Seafood',tags:'breakfast sausage meat',ids:()=>['apple','stsaus']},
+ {k:'bev',t:'Juice',path:'Beverages',tags:'juice orange juice drinks',ids:()=>['oj']},
+ {k:'frozen',t:'Frozen potatoes',path:'Frozen',tags:'frozen hash browns potatoes',ids:()=>['hash']},
+ {k:'wine',t:'Sparkling wine',path:'Beer, Wine & Liquor',tags:'sparkling wine prosecco mimosa',ids:()=>['pros']}];
+const SEARCHES=['healthy snack','healthy snacks for work','snack bars','protein bars','low sugar snacks','fresh fruit','fresh vegetables','baby carrots','strawberries','grapes','grape tomatoes','eggs','orange juice','cheddar cheese','breakfast sausage','asparagus','potatoes','hash browns','prosecco','spring mix'];
+const stem=w=>w.toLowerCase().replace(/[^a-z0-9!]/g,'').replace(/(ies)$/,'y').replace(/(es|s)$/,'');
+const words=t=>t.toLowerCase().split(/[^a-z0-9!']+/).filter(Boolean);
+const hay=id=>{const it=CAT[id];const c=CATS.find(c=>c.ids().includes(id));return words(it.n+' '+(c?c.tags:'')+(it.deal?' deal sale':'')).map(stem);};
+function matchIds(v){const ts=words(v).map(stem).filter(t=>t&&!['for','the','a','and','with','of'].includes(t));if(!ts.length)return [];
+ return Object.keys(CAT).filter(id=>{const h=hay(id);return ts.every(t=>h.some(w=>w.startsWith(t)));}).filter((id,i,a)=>a.findIndex(x=>CAT[x].u===CAT[id].u)===i);}
+function lev(a,b){const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t;}}return d[b.length];}
+const VOCAB=[...new Set([...SEARCHES.join(' ').split(' '),...Object.values(CAT).flatMap(it=>words(it.n)),...CATS.flatMap(c=>words(c.tags)),'healthy','snack','protein','keto'])].filter(w=>w.length>2);
+function fix(v){let changed=false;const out=words(v).map(w=>{if(VOCAB.some(x=>x.startsWith(w)))return w;let best=null,bd=9;for(const x of VOCAB){const d=lev(w,x.slice(0,Math.max(w.length,x.length)));if(d<bd){bd=d;best=x;}}if(best&&bd<=(w.length>5?2:1)){changed=true;return best;}return w;}).join(' ');return changed?out:null;}
+function matchName(v){const ts=words(v).map(stem).filter(t=>t.length>1);if(!ts.length)return [];return Object.keys(CAT).filter(id=>{const h=words(CAT[id].n).map(stem);return ts.every(t=>h.some(w=>w.startsWith(t)));}).filter((id,i,a)=>a.findIndex(x=>CAT[x].u===CAT[id].u)===i);}
+const isSnack=v=>/\bsnack/i.test(v)&&!/\bbars?\b/i.test(v);
+const isSentence=v=>words(v).length>=6||/\?|^(i|i'm|im|we|planning|can you|could you|help|what|which|how|need)\b/i.test(v.trim());
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function hl(text,v){const ts=words(v);if(!ts.length)return esc(text);return text.split(/(\s+)/).map(w=>{const lw=w.toLowerCase();const t=ts.find(t=>lw.startsWith(t));return t?esc(w.slice(0,t.length))+(w.length>t.length?`<b>${esc(w.slice(t.length))}</b>`:''):(w.trim()?`<b>${esc(w)}</b>`:w);}).join('');}
+
+/* typeahead: ARIA 1.2 combobox, focus stays in the field */
+let TA={opts:[],ai:-1,typed:''};
+q.setAttribute('role','combobox');q.setAttribute('aria-autocomplete','list');q.setAttribute('aria-expanded','false');q.setAttribute('aria-haspopup','listbox');
+q.setAttribute('aria-label','Search products, or ask the Shopping Assistant');q.placeholder='Search Products';
+let taLiveT=null;
+function taBuild(){const v=q.value.trim();const groups=[];
+ if(!v){groups.push({h:'Popular searches',rows:['healthy snack','protein bars','strawberries'].map(s=>({k:'search',txt:s,html:`<span class="pn">${esc(s)}</span>`,go:()=>runSearch(s)}))});
+  groups.push({h:'✦ Ask the Shopping Assistant',ai:true,rows:PROMPTS.map(p=>({k:'ask',txt:'',html:`<span class="spark" aria-hidden="true">✦</span><span class="pn">${esc(p.s)}</span><span class="w">${esc(p.w.split(' · ')[1]||'')}</span>`,label:'Ask the Shopping Assistant: '+p.s,go:()=>{openPanel();typeInto(p.t);}}))});}
+ else{const fx=fix(v);const use=fx||v;const lu=use.toLowerCase();
+  const srch=SEARCHES.filter(s=>words(use).every(t=>words(s).some(w=>w.startsWith(t)))).sort((a,b)=>(b.startsWith(lu)?1:0)-(a.startsWith(lu)?1:0)).slice(0,3);
+  const rows=srch.map(s=>({k:'search',txt:s,html:`<span class="pn">${hl(s,use)}</span>`,go:()=>runSearch(s)}));
+  const c0=srch[0]&&CATS.filter(c=>c.ids().some(id=>matchIds(srch[0]).includes(id))).slice(0,1);
+  if(c0&&c0.length&&!isSnack(srch[0])){rows.splice(2);rows.push({k:'scope',txt:srch[0],html:`<span class="pn">${esc(srch[0])} <span class="in">in ${esc(c0[0].t)}</span></span>`,label:srch[0]+' in '+c0[0].t,go:()=>renderPLP({q:srch[0],title:c0[0].t,ids:matchIds(srch[0]).filter(id=>c0[0].ids().includes(id))})});}
+  if(fx&&rows.length)groups.push({h:`Did you mean “${fx}”?`,rows});else if(rows.length)groups.push({h:'Searches',rows});
+  const cats=CATS.filter(c=>words(use).every(t=>words(c.t+' '+c.tags).some(w=>w.startsWith(t)))).slice(0,2);
+  if(cats.length)groups.push({h:'Categories',rows:cats.map(c=>({k:'cat',txt:c.t,html:`<span class="pn">${hl(c.t,use)} <span class="in">${esc(c.path)}</span></span>`,label:c.t+', in '+c.path,go:()=>renderPLP({q:c.t,title:c.t,crumb:c.path,ids:c.ids()})}))});
+  const prods=(matchName(use).length?matchName(use):isSnack(use)?SNACKS.slice(0,3):[]).slice(0,3);
+  if(prods.length)groups.push({h:'Products',rows:prods.map(id=>{const it=CAT[id];return {k:'prod',txt:it.n,html:`${img(it.u,'').replace('alt=""','alt="" class="th"')}<span class="pn">${hl(it.n,use)}</span><span class="w">${money(it.p)}</span>`,label:`${it.n}, ${money(it.p)}`,go:()=>renderPLP({q:short(it.n),ids:[id,...(CATS.find(c=>c.ids().includes(id))?.ids()||[]).filter(x=>x!==id)],focus:id})};})});
+  const dpool=DEALS.concat('ched');const dl=dpool.filter(id=>hay(id).some(w=>words(use).some(t=>w.startsWith(stem(t))))||(isSnack(use)&&CAT[id].dept==='bars')).slice(0,/deal|sale|coupon/i.test(use)?4:1);
+  if(dl.length)groups.push({h:'Deals',rows:dl.map(id=>{const it=CAT[id];return {k:'deal',txt:it.n,html:`<span class="dtag">${esc(it.deal)}</span><span class="pn">${esc(short(it.n))}</span><span class="w">${money(it.p)}${it.was?` <s>${money(it.was)}</s>`:''}</span>`,label:`Deal: ${it.n}, ${money(it.p)}${it.was?', was '+money(it.was):''}, ${it.deal}`,go:()=>renderPLP({q:'deals',title:'Deals in Snacks',ids:[id,...DEALS.filter(x=>x!==id)],focus:id})};})});
+  if(!groups.length&&/keto|carb|sugar|diet/i.test(v))groups.push({h:'Try instead',rows:[{k:'search',txt:'low sugar snacks',html:'<span class="pn">low sugar snacks</span>',go:()=>runSearch('healthy snack')}]});
+  groups.push({h:'✦ Ask the Shopping Assistant',ai:true,rows:[{k:'ask',txt:'',html:`<span class="spark" aria-hidden="true">✦</span><span class="pn">Ask about “${esc(v)}”</span>`,label:`Ask the Shopping Assistant about ${v}`,go:()=>{q.value='';openPanel();typeInto(v);}}]});}
+ TA.opts=groups.flatMap(g=>g.rows);let n=0;
+ sugg.innerHTML=groups.map((g,gi)=>`<div role="group" aria-labelledby="tag${gi}" class="tg${g.ai?' ai':''}"><div class="gh" id="tag${gi}" role="presentation">${esc(g.h)}</div>${g.rows.map(r=>`<div class="opt k-${r.k}" role="option" id="tao${n}" data-n="${n++}" aria-selected="false"${r.label?` aria-label="${esc(r.label)}"`:''}>${r.html}</div>`).join('')}</div>`).join('')
+  +(v?'':`<div class="foot">Type to search, or ask in your own words.</div>`);
+ TA.ai=-1;q.removeAttribute('aria-activedescendant');
+ clearTimeout(taLiveT);taLiveT=setTimeout(()=>{if(sugg.classList.contains('open'))announce(`${TA.opts.length} suggestions. Use up and down arrows to review.`);},700);}
+function taOpen(){taBuild();sugg.classList.add('open');q.setAttribute('aria-expanded','true');}
+function taClose(){sugg.classList.remove('open');q.setAttribute('aria-expanded','false');q.removeAttribute('aria-activedescendant');TA.ai=-1;}
+function taMove(d){if(!sugg.classList.contains('open'))taOpen();const n=TA.opts.length;if(!n)return;
+ if(TA.ai===-1)TA.typed=q.value;let i=TA.ai+d;if(i>=n)i=-1;if(i<-1)i=n-1;TA.ai=i;
+ sugg.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-selected',String(+o.dataset.n===i)));
+ if(i===-1){q.value=TA.typed;q.removeAttribute('aria-activedescendant');return;}
+ const o=$('#tao'+i);q.setAttribute('aria-activedescendant',o.id);o.scrollIntoView({block:'nearest'});
+ q.value=TA.opts[i].txt||TA.typed;}
+q.addEventListener('focus',taOpen);q.addEventListener('click',()=>{if(!sugg.classList.contains('open'))taOpen();});
+q.addEventListener('input',()=>{TA.typed=q.value;taOpen();});
+q.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==q)taClose();},120));
+q.addEventListener('keydown',e=>{
+ if(e.key==='ArrowDown'){e.preventDefault();taMove(1);}
+ else if(e.key==='ArrowUp'){e.preventDefault();taMove(-1);}
+ else if(e.key==='Enter'){e.preventDefault();const o=TA.opts[TA.ai];if(o){taClose();o.go();}else if(q.value.trim())runSearch(q.value);}
+ else if(e.key==='Escape'){e.stopPropagation();if(TA.ai>=0){taMove(-TA.ai-1);}else if(sugg.classList.contains('open'))taClose();else q.value='';}
+ else if(e.key==='Tab')taClose();});
+sugg.addEventListener('mousedown',e=>e.preventDefault());
+sugg.addEventListener('click',e=>{const o=e.target.closest('.opt');if(!o)return;const r=TA.opts[+o.dataset.n];if(r.txt)q.value=r.txt;taClose();r.go();});
+
+/* results page */
+const FIL={
+ add2:{t:'2g added sugar or less',test:it=>it.add!=null&&it.add<=2},
+ cal200:{t:'Under 200 calories',test:it=>it.cal!=null?it.cal<200:!!(PLP&&PLP.keepWhole&&it.whole)},
+ pro10:{t:'10g+ protein',test:it=>it.pro!=null&&it.pro>=10},
+ fresh:{t:'Fresh fruit & veg',test:it=>!!it.whole},
+ bars:{t:'Snack bars',test:it=>it.dept==='bars'},
+ instock:{t:'Hide low stock',test:it=>it.stock!=='Low stock'},
+ pickup:{t:'Pickup at Rio Hill',test:()=>true}};
+const SORTS={best:'Best match',price:'Price: low to high',pro:'Protein: high to low',cal:'Calories: low to high'};
+let PLP=null;
+function plpList(){const base=PLP.ids.filter(id=>[...PLP.F].every(f=>FIL[f].test(CAT[id])));const s=PLP.sort;const last=v=>v==null?1e9:v;
+ if(s==='price')base.sort((a,b)=>CAT[a].p-CAT[b].p);if(s==='pro')base.sort((a,b)=>last(-CAT[a].pro||null)-last(-CAT[b].pro||null));if(s==='cal')base.sort((a,b)=>last(CAT[a].cal)-last(CAT[b].cal));return base;}
+function whyLine(id){const it=CAT[id];const F=PLP.F;
+ if(it.whole)return F.has('cal200')?'Whole food · Kroger lists no calories for it':F.has('pro10')?'':'Whole food · no added sugar';
+ if(it.cal!=null){const parts=[`${it.add}g added sugar`,`${it.pro}g protein`,`${it.cal} cal`];if(it.fib>=5)parts.push(`${it.fib}g fiber`);
+  const order=F.has('pro10')?[1,0,2,3]:F.has('cal200')?[2,0,1,3]:[0,1,2,3];return order.map(i=>parts[i]).filter(Boolean).join(' · ');}
+ return it.deal?'':'';}
+function plpCard(id){const it=CAT[id];const w=PLP.ai?whyLine(id):'';const meta=[it.s,it.per?money(it.per)+'/bar':'',it.stock==='Low stock'?'Low stock':'',it.spon?'Sponsored':''].filter(Boolean).join(' · ');
+ return `<div class="card" data-id="${id}"><div class="img">${img(it.u,it.n)}</div><div class="price${it.sale?' sale':''}"><span>${money(it.p)}</span>${it.unit||''}${it.was?` <s class="was">${money(it.was)}</s>`:''}</div>${it.deal?`<div class="dtag">${esc(it.deal)}</div>`:''}<div class="name">${esc(it.n)}</div><div class="per">${meta}</div>${w?`<div class="whyl"><span aria-hidden="true">✦ </span><span class="sr">Why this: </span>${w}</div>`:''}<div class="cbtn"></div></div>`;}
+function renderPLP(o){taClose();if(o.q&&!isSnack(o.q))q.value=o.title||o.q;
+ PLP={q:o.q,title:o.title,crumb:o.crumb,ids:o.ids,F:new Set(o.F||[]),sort:'best',ai:!!o.ai,orig:o.orig,keepWhole:false};
+ const avail=Object.keys(FIL).filter(f=>f==='pickup'||o.ids.some(id=>FIL[f].test(CAT[id]))&&o.ids.some(id=>!FIL[f].test(CAT[id])));
+ go(`<div class="crumb"><a href="#" id="plpHome">Home</a> › ${o.crumb?esc(o.crumb)+' › ':''}${o.title?esc(o.title):'Search results'}</div>
+ <h1>${o.title?esc(o.title):`Results for “${esc(o.q)}”`}</h1>
+ ${o.orig?`<div class="corr">Showing results for <b>${esc(o.q)}</b>. <button class="link" id="origQ">Search instead for “${esc(o.orig)}”</button></div>`:''}
+ <div class="sub" id="plpCount" tabindex="-1"></div>
+ <div class="plpbar"><div class="applied" role="group" aria-label="Applied filters"></div>
+  <div class="sortw"><label for="sortSel">Sort by</label><select id="sortSel">${Object.entries(SORTS).map(([k,t])=>`<option value="${k}">${t}</option>`).join('')}</select></div></div>
+ <details class="morefil"><summary>All filters</summary><fieldset><legend class="sr">Filters</legend>${avail.map(f=>`<label class="fchk"><input type="checkbox" data-fc="${f}"> ${FIL[f].t}</label>`).join('')}</fieldset></details>
+ ${o.ai?`<div class="whybox" id="whybox"></div>`:''}
+ <section class="sec" aria-labelledby="resH"><h2 class="sr" id="resH">Results</h2><div class="grid" id="plpGrid"></div></section>`,'plp');
+ $('#plpHome').onclick=e=>{e.preventDefault();reset();};
+ if($('#origQ'))$('#origQ').onclick=()=>zero(o.orig,true);
+ $('#sortSel').onchange=e=>setSort(e.target.value,'page');
+ page.querySelectorAll('[data-fc]').forEach(c=>c.onchange=()=>setFilter(c.dataset.fc,c.checked,'page'));
+ paintPLP(true);}
+function paintPLP(first,focusIdx){if(!PLP||S.view!=='plp')return;const L=plpList();const F=[...PLP.F];
+ $('#plpCount').textContent=`${L.length} ${L.length===1?'result':'results'} · Pickup at Kroger Rio Hill`;
+ const ap=page.querySelector('.applied');ap.innerHTML=F.map(f=>`<button class="fp${PLP.ai?' ai':''} rmf" data-f="${f}" aria-label="Remove filter: ${FIL[f].t}">${PLP.ai?'<span aria-hidden="true">✦ </span>':''}${FIL[f].t} <span aria-hidden="true">×</span></button>`).join('')+(F.length>1?`<button class="link clr" id="clrF">Clear all</button>`:'')+(F.length?'':'<span class="muted">No filters</span>');
+ ap.querySelectorAll('.rmf').forEach((b,i)=>b.onclick=()=>setFilter(b.dataset.f,false,'page',i));
+ if($('#clrF'))$('#clrF').onclick=()=>clearFilters('page');
+ page.querySelectorAll('[data-fc]').forEach(c=>c.checked=PLP.F.has(c.dataset.fc));$('#sortSel').value=PLP.sort;
+ const wb=$('#whybox');if(wb)wb.innerHTML=`<b>✦ Why these</b> You searched “${esc(PLP.q)}”. Healthy means different things to different people, so I started with <b>low added sugar</b>. Each card says why it's here, from Nutrition Facts on kroger.com. <button class="link" id="wbChange">Change this in the assistant</button>`;
+ if($('#wbChange'))$('#wbChange').onclick=()=>{openPanel();};
+ const g=$('#plpGrid');
+ if(!L.length){g.innerHTML=`<div class="nofit" style="grid-column:1/-1"><b>Nothing matches all ${F.length} filters.</b> Remove one to see more:<div class="chips">${F.filter(f=>f!=='pickup').map(f=>`<button class="chip plain sm" data-rf="${f}">Remove “${FIL[f].t}”</button>`).join('')}</div></div>`;g.querySelectorAll('[data-rf]').forEach(b=>b.onclick=()=>setFilter(b.dataset.rf,false,'page'));}
+ else{g.innerHTML=L.map(plpCard).join('');[...g.children].forEach((c,i)=>c.style.animationDelay=(RM?0:Math.min(i,8)*40)+'ms');refreshCards();}
+ if(focusIdx!=null){const bs=ap.querySelectorAll('.rmf');(bs[focusIdx]||bs[focusIdx-1]||$('#plpCount')).focus();}
+ if(!first)announce(`${L.length} results`);syncBar();}
+function syncBar(){let el=$('#sync');const on=PLP&&PLP.ai&&S.view==='plp'&&S.path==='snack';
+ if(!on){if(el)el.remove();return;}
+ if(!el){$('#steps').insertAdjacentHTML('afterend','<div id="sync" class="sync" role="group" aria-label="Filters the assistant is using on the page"></div>');el=$('#sync');}
+ const F=[...PLP.F];el.innerHTML=`<span class="muted">On the page:</span> ${F.map(f=>`<button class="kw rmk" data-f="${f}" aria-label="Remove filter: ${FIL[f].t}">${FIL[f].t} <span aria-hidden="true">×</span></button>`).join('')} <span class="muted">· ${plpList().length} results · ${SORTS[PLP.sort]}</span>`;
+ el.querySelectorAll('.rmk').forEach(b=>b.onclick=()=>setFilter(b.dataset.f,false,'panel'));}
+new MutationObserver(()=>{if(S.view!=='plp')syncBar();}).observe(page,{childList:true});
+function setSort(k,src){if(!PLP)return;PLP.sort=k;paintPLP();if(src==='page')echo(`Sorted by ${SORTS[k].toLowerCase()}`,sortMsg());}
+function sortMsg(){const L=plpList();const a=CAT[L[0]];if(!a)return '';
+ return PLP.sort==='price'?`Lowest price first. **${short(a.n)}** is **${money(a.p)}**.`:PLP.sort==='pro'?`Most protein first. **${short(a.n)}** has **${a.pro}g**${a.spon?', and it is a **sponsored** product':''}.`:PLP.sort==='cal'?`Fewest calories first. **${short(a.n)}** has **${a.cal}**. Fresh produce goes last because Kroger lists no calories for it.`:'Back to best match.';}
+const FMSG={pro10:"Fresh produce doesn't list protein, so it dropped out.",cal200:"Kroger doesn't list calories for fresh produce, so I took it out.",fresh:'Only whole fruit and veg now.',bars:'Only snack bars now.',instock:'I hid anything low stock at Rio Hill.',add2:'',pickup:''};
+function setFilter(f,on,src,idx){if(!PLP)return;on?PLP.F.add(f):PLP.F.delete(f);if(f==='cal200'&&!on)PLP.keepWhole=false;paintPLP(false,src==='page'&&!on?idx:null);
+ const n=plpList().length;const msg=on?`Added **${FIL[f].t}.** **${n} ${n===1?'result':'results'}** now. ${FMSG[f]}`:`Removed **${FIL[f].t}.** **${n} results** now.`;
+ if(src==='page')echo((on?'Added filter: ':'Removed filter: ')+FIL[f].t,msg);else if(src==='ai')return msg;
+ if(src==='panel')say(msg);
+ if(src==='page'&&!panel.classList.contains('open'))return;
+ if(on&&f==='cal200'&&PLP.ids.some(id=>CAT[id].whole))rchips([{t:'Keep fruit & veg',go:async()=>{add('me','Keep fruit & veg');PLP.keepWhole=true;paintPLP();await say(`Okay. Fruit and veg are back, marked **“Kroger lists no calories for it.”** **${plpList().length} results.**`);}}]);
+ if(!n)rchips(PLP.F.size?[...PLP.F].filter(x=>x!=='pickup').map(x=>({t:`Drop “${FIL[x].t}”`,go:()=>{add('me',`Drop ${FIL[x].t}`);setFilter(x,false,'panel');}})):[]);}
+function clearFilters(src){if(!PLP)return;PLP.F.clear();PLP.keepWhole=false;paintPLP();const m=`Cleared all filters. **${plpList().length} results.**`;if(src==='page')echo('Cleared all filters',m);else say(m);}
+/* page action → the assistant hears it (only if it's part of this search) */
+function echo(note,msg){if(!PLP||!PLP.ai||S.path!=='snack'||!panel.classList.contains('open'))return;add('html',`<div class="muted pagenote">You on the page: ${esc(note)}</div>`);if(msg&&!QUIET)say(msg);}
+
+async function snackSearch(v,fromPanel,orig){const qv=words(v).length<=4?v.toLowerCase():'healthy snack';
+ S.path='snack';setSteps(['Search','Narrow','Add'],1);q.value=qv;
+ renderPLP({q:qv,ids:SNACKS,F:['add2','pickup'],ai:true,orig});
+ if(!fromPanel){pb.querySelector('.starters')?.remove();if(!pb.children.length)add('html',`<div class="muted pagenote">You searched “${esc(qv)}”</div>`);openPanel();setTimeout(()=>{if(document.activeElement===ta)$('#plpCount')?.focus();},300);}
+ else page.querySelector('h1')?.focus({preventScroll:true});
+ await think(['healthy snack','low added sugar','Rio Hill']);
+ const n=plpList().length;
+ await say(`“Healthy” means different things, so I started with **2g added sugar or less.** That leaves **${n} snacks** on the page. What matters most to you?`);
+ rchips([{t:'More protein',go:()=>pickF('pro10','More protein')},{t:'Under 200 calories',go:()=>pickF('cal200','Under 200 calories')},{t:'Fruit & veg only',go:()=>pickF('fresh','Fruit & veg only')},{t:'Cheapest first',go:async()=>{add('me','Cheapest first');PLP.sort='price';paintPLP();await say(sortMsg());}}]);}
+async function pickF(f,label){add('me',label);await think();const m=setFilter(f,true,'ai');syncBar();await say(m);afterF(f);}
+function afterF(f){
+ if(f==='cal200'&&PLP.ids.some(id=>CAT[id].whole))rchips([{t:'Keep fruit & veg',go:async()=>{add('me','Keep fruit & veg');PLP.keepWhole=true;paintPLP();await say(`Okay. Fruit and veg are back, marked **“Kroger lists no calories for it.”** **${plpList().length} results.**`);}}]);
+ else if(!plpList().length)rchips([...PLP.F].filter(x=>x!=='pickup').map(x=>({t:`Drop “${FIL[x].t}”`,go:()=>{add('me',`Drop ${FIL[x].t}`);setFilter(x,false,'panel');}})));}
+function snackText(v){if(S.path!=='snack'||!PLP)return false;const t=v.toLowerCase();
+ if(/clear (all|filters)|reset filters|remove all/.test(t)){clearFilters('panel');return true;}
+ const off=/\b(remove|drop|no|without|don't|dont|undo|take off)\b/.test(t);
+ const map=[[/protein/,'pro10'],[/calor/,'cal200'],[/fruit|veg|fresh|produce/,'fresh'],[/\bbars?\b/,'bars'],[/sugar/,'add2'],[/stock/,'instock']];
+ const hit=map.find(([re])=>re.test(t));
+ if(hit&&!/cheap|price|sort/.test(t)){const f=hit[1];if(off)setFilter(f,false,'panel');else if(PLP.F.has(f))say(`**${FIL[f].t}** is already on. **${plpList().length} results.**`);else{const m=setFilter(f,true,'ai');say(m).then(()=>afterF(f));}return true;}
+ if(/cheap|lowest price|price/.test(t)){PLP.sort='price';paintPLP();say(sortMsg());return true;}
+ if(/most protein|sort by protein/.test(t)){PLP.sort='pro';paintPLP();say(sortMsg());return true;}
+ return false;}
+async function snackReact(id){const it=CAT[id];
+ const facts=it.whole?'whole food, no added sugar':it.cal!=null?`${it.add}g added sugar, ${it.pro}g protein, ${it.cal} cal`:money(it.p);
+ await say(`I saw you added **${short(it.n)}** (${facts}). Want more like it?`);
+ const d=it.dept;rchips([{t:d==='bars'?'Only show bars':'Only fruit & veg',go:()=>pickF(d==='bars'?'bars':'fresh',d==='bars'?'Only show bars':'Only fruit & veg')},{t:'Check out',go:()=>agentCheckout()},{t:"That's all",plain:true,go:async()=>{add('me',"That's all");await say("Okay. It's in your cart.");}}]);}
+
+/* search routing + zero results */
+function runSearch(raw){const v=raw.trim();if(!v)return;taClose();
+ if(isSentence(v)){q.value='';q.blur();openPanel();return typeInto(v);}
+ const direct=matchIds(v);const fx=direct.length||isSnack(v)?null:fix(v);const use=fx||v;
+ if(isSnack(use))return snackSearch(use,false,fx?v:null);
+ const ids=matchIds(use);if(ids.length)return renderPLP({q:use,ids,orig:fx?v:null});
+ zero(v);}
+function zero(v,forced){taClose();q.value=v;PLP=null;const fx=forced?null:fix(v);const ws=words(v);
+ let near=[],why='';
+ const partial=Object.keys(CAT).filter(id=>ws.some(t=>t.length>2&&hay(id).some(w=>w.startsWith(stem(t))))).filter((id,i,a)=>a.findIndex(x=>CAT[x].u===CAT[id].u)===i);
+ if(/keto|low ?carb|sugar ?free|diabetic|low ?sugar/i.test(v)){near=SNKB.filter(id=>CAT[id].add<=2).slice(0,4);why="These are low in added sugar, from Nutrition Facts on kroger.com. I can't check carbs, so I won't call them keto.";}
+ else if(partial.length){near=partial.slice(0,4);why=`These match part of what you typed.`;}
+ else if(/chip|cookie|donut|doughnut|candy|cracker|snack|treat|bar/i.test(v)){near=SNACKS.slice(0,4);why='Other snacks at Rio Hill.';}
+ else{near=['straw','carrot','eggs','oj'];why='Popular at Rio Hill this week.';}
+ go(`<div class="crumb"><a href="#" id="zHome">Home</a> › Search results</div>
+ <h1>No results for “${esc(v)}”</h1>
+ <p class="zsub">Check the spelling, or try fewer or more general words.${fx?` Did you mean <button class="link" id="zFix">${esc(fx)}</button>?`:''}</p>
+ <div class="zask"><button class="btn" id="zAsk"><span aria-hidden="true">✦ </span>Ask the Shopping Assistant</button><button class="link" id="zHuman">Talk to a person</button></div>
+ <section class="sec" aria-labelledby="zH"><h2 id="zH">Nearby matches</h2><div class="sub">${esc(why)}</div><div class="grid">${near.map(id=>cardHTML(id,'opacity:1')).join('')}</div></section>
+ <p class="muted">This concept searches a small set of real Rio Hill items.</p>`,'zero');
+ page.querySelectorAll('.card .why').forEach(w=>w.remove());refreshCards();
+ $('#zHome').onclick=e=>{e.preventDefault();reset();};if($('#zFix'))$('#zFix').onclick=()=>{q.value=fx;runSearch(fx);};
+ $('#zAsk').onclick=()=>{q.value='';openPanel();typeInto(`I searched for "${v}" and found nothing. What's close?`);};
+ $('#zHuman').onclick=()=>{openPanel();handoff();};
+ const pl=$('#pill');if(!panel.classList.contains('open')){pl.textContent="✦ Can't find it? Ask me";}}
+
+async function zeroAI(term){await think();
+ const k=/keto|carb|sugar/i.test(term);
+ await say(`I couldn't find **“${term}”** at Rio Hill either. ${k?"The closest thing I can check is **low added sugar.** I can't check carbs, so I won't call anything keto.":"Tell me what it's for, and I'll look for something close. Or a person can check the store."}`);
+ rchips(k?[{t:'Show low-sugar snacks',go:()=>{add('me','Show low-sugar snacks');snackSearch('healthy snack',true);}},{t:'Talk to a person',plain:true,go:handoff}]:[{t:'Talk to a person',go:handoff}]);}
 
 reset();
 </script>
