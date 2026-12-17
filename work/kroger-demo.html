@@ -86,6 +86,19 @@ aside#panel.open{width:380px}
 .msg.me{align-self:flex-end;background:var(--ai-bg);border-radius:var(--r-m);padding:var(--s-s) var(--s-m);max-width:85%}
 .msg.staff{border-left:3px solid var(--pos);padding-left:var(--s-m)}
 .msg.staff b{display:block;font-size:13px;color:var(--pos)}
+.pb[hidden],.ptabs[hidden]{display:none}
+.ptabs{display:flex;border-bottom:1px solid var(--line);min-width:380px}
+.ptab{flex:1;min-height:44px;background:none;border:0;border-bottom:3px solid transparent;font:inherit;font-size:14px;font-weight:600;color:var(--text-2);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.ptab[aria-selected="true"]{color:var(--text);border-bottom-color:var(--action)}
+.ptab:focus-visible{outline:2px solid var(--action);outline-offset:-2px}
+.ptab .who{font-size:12px;font-weight:600;color:var(--pos);background:var(--pos-bg);border-radius:var(--r-s);padding:1px 6px}
+.ptab .unread{width:8px;height:8px;border-radius:50%;background:var(--action)}
+.carehead{font-size:14px;line-height:20px;color:var(--text-2);background:var(--pos-bg);border-radius:var(--r-m);padding:var(--s-s) var(--s-m)}
+.carehead b{color:var(--pos)}
+.coask{border:1px solid var(--line);border-radius:var(--r-m);padding:var(--s-m);display:flex;flex-direction:column;gap:var(--s-s)}
+.coask h3{margin:0;font-size:16px}
+.coask.done{border:0;padding:0}
+.coask .row2{display:flex;gap:var(--s-s);flex-wrap:wrap}
 .muted{color:var(--text-2);font-size:14px}
 .status{font-size:14px;color:var(--text-2)}
 .dots span{animation:blink 1.2s infinite;display:inline-block}
@@ -461,11 +474,12 @@ dialog#vdlg::backdrop{background:rgba(0,0,0,.45)}
       <button class="x" id="close" aria-label="Close assistant">×</button></div>
       <div id="steps"></div>
     </div>
-    <div class="pb" id="pb" role="log" aria-live="off" aria-label="Conversation"></div><div id="srlive" class="sr" aria-live="polite" aria-atomic="true"></div>
+    <div class="ptabs" id="ptabs" role="tablist" aria-label="Chats" hidden><button class="ptab" role="tab" id="tabAi" aria-selected="true" aria-controls="pb"><span class="spark" aria-hidden="true">✦</span> Assistant</button><button class="ptab" role="tab" id="tabCare" aria-selected="false" aria-controls="pbc" tabindex="-1">Jordan <span class="who">Person</span></button></div>
+    <div class="pb" id="pb" role="log" aria-live="off" aria-label="Conversation with the assistant"></div><div class="pb" id="pbc" role="log" aria-live="off" aria-label="Chat with Jordan, Kroger Customer Care" hidden></div><div id="srlive" class="sr" aria-live="polite" aria-atomic="true"></div>
     <div class="composer">
       <div class="pmenu" id="pmenu"></div>
       <div class="heard" id="heard" aria-live="polite"></div>
-      <div class="box"><label class="sr" for="ta">Message the Shopping Assistant</label>
+      <div class="box"><label class="sr" for="ta" id="sr-ta">Message the Shopping Assistant</label>
         <textarea id="ta" rows="1" placeholder="What are you shopping for?"></textarea>
         <button class="send" id="send" aria-label="Send">↑</button></div>
       <div class="hint"><span>Enter to send</span><button class="link" id="human" style="font-size:12px">Talk to a person</button></div>
@@ -480,7 +494,7 @@ dialog#vdlg::backdrop{background:rgba(0,0,0,.45)}
 <script>
 const IMG=u=>`https://www.kroger.com/product/images/large/front/${u}`;
 const $=s=>document.querySelector(s);
-const page=$('#page'),panel=$('#panel'),pb=$('#pb'),ta=$('#ta'),send=$('#send'),heard=$('#heard');
+const page=$('#page'),panel=$('#panel'),pb=$('#pb'),pbc=$('#pbc'),ta=$('#ta'),send=$('#send'),heard=$('#heard');
 const PROMPTS=[
  {k:'brunch',s:'Brunch for 6',t:'Planning brunch for 6 on Sunday. Need some gluten-free stuff. About $80, pickup Saturday.',w:'Brunch for 6 · full flow to pickup'},
  {k:'protein',s:'Protein bar',t:'High-protein bar for after the gym, not too sweet, under $15',w:'Protein bar · it learns as you narrow'},
@@ -502,7 +516,7 @@ const BARS=[
  {n:'think! High Protein Bars, Chunky Peanut Butter',s:'5 ct',p:10.49,per:2.10,pro:20,sug:1,u:'0075365670951',stock:'In stock'},
  {n:'Pure Protein Chocolate Peanut Caramel',s:'4 ct',p:7.99,per:2.00,pro:20,sug:2,u:'0074982600010',stock:'Low stock'}];
 let S={};let abort=false,streaming=false;
-function reset(){if(typeof GEN!=='undefined')GEN++;if(typeof PLP!=='undefined')PLP=null;q.value='';S={path:null,steps:null,cart:0,choice:null,brief:[]};CART=[];sayQ=Promise.resolve();abort=true;page.innerHTML='';pb.innerHTML='';heard.innerHTML='';ta.value='';closePanel(true);home();setBadge(0);}
+function reset(){if(typeof GEN!=='undefined')GEN++;if(typeof PLP!=='undefined')PLP=null;q.value='';S={path:null,steps:null,cart:0,choice:null,brief:[]};CART=[];sayQ=Promise.resolve();abort=true;page.innerHTML='';pb.innerHTML='';pbc.innerHTML='';showTab('ai');$('#ptabs').hidden=true;heard.innerHTML='';ta.value='';closePanel(true);home();setBadge(0);}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const money=v=>'$'+v.toFixed(2);
 function img(u,alt){return `<img src="${IMG(u)}" alt="${alt}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph-img',textContent:'${alt.replace(/'/g,'')}'}))">`;}
@@ -536,14 +550,14 @@ pmenu.addEventListener('mousedown',e=>{const b=e.target.closest('.prompt');if(!b
 ta.addEventListener('input',()=>{const st=pb.querySelector('.starters');if(st)st.style.display=ta.value?'none':'';autosize();liveKeywords(ta.value);});
 ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();submit();}});
 send.onclick=()=>{if(streaming){abort=true;return;}submit();};
-$('#human').onclick=()=>{openPanel();handoff();};
+$('#human').onclick=()=>{openPanel();if(S.care)return showTab('care');handoff();};
 function autosize(){ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,120)+'px';}
 function add(kind,content){const d=document.createElement('div');
  if(kind==='me'){if(echoOff){echoOff=false;return d;}d.className='msg me';d.textContent=content;}
  else if(kind==='ai'){d.className='msg ai';d.innerHTML=`<span class="spark" aria-hidden="true">✦</span><span class="txt"></span>`;d.querySelector('.txt').textContent=content;}
  else if(kind==='staff'){d.className='msg staff';d.innerHTML=content;}
  else d.innerHTML=content;
- pb.appendChild(d);pb.scrollTop=pb.scrollHeight;return d;}
+ pb.appendChild(d);pb.scrollTop=pb.scrollHeight;if(S.tab==='care'&&kind!=='me')markUnread('ai');return d;}
 function setSteps(names,i){S.steps=[names,i];const cur=i>=names.length?'Done':names[i];$('#steps').innerHTML=`<div class="steps1"><span><b>${cur}</b> · ${Math.min(i,names.length)} of ${names.length} done</span><span class="bars">${names.map((n,k)=>`<i class="${k<i?'done':k===i?'now':''}" title="${n}"></i>`).join('')}</span></div>`;}
 let toastT=null;function toast(t,undo){$('#toastT').textContent=t;const el=$('#toast');el.classList.add('on');$('#undo').onclick=()=>{undo&&undo();el.classList.remove('on');announce('Undone');};const hide=()=>{clearTimeout(toastT);toastT=setTimeout(()=>{if(!el.matches(':hover,:focus-within'))el.classList.remove('on');else hide();},6000);};hide();}
 
@@ -566,8 +580,8 @@ async function stream(text,el){streaming=true;abort=false;send.classList.add('st
  const d=el||add('ai','');const t=d.querySelector('.txt');t.textContent='';let bold=false;
  const words=text.split(' ');for(let i=0;i<words.length;i++){if(abort){t.append(' (stopped)');break;}let w=words[i];if(i)t.append(' ');
   const parts=w.split('**');parts.forEach((p,j)=>{if(j>0)bold=!bold;if(!p)return;if(bold){const b=document.createElement('b');b.textContent=p;t.append(b);}else t.append(p);});
-  pb.scrollTop=pb.scrollHeight;if(!RM)await sleep(/[.?!:]\**$/.test(w)?220:55);}
- streaming=false;send.classList.remove('stop');send.textContent='↑';send.setAttribute('aria-label','Send');announce((d.closest('.sugcard')?'Suggestion: ':'Assistant: ')+t.textContent);return !abort;}
+  (d.closest('.pb')||pb).scrollTop=1e6;if(!RM)await sleep(/[.?!:]\**$/.test(w)?220:55);}
+ streaming=false;send.classList.remove('stop');send.textContent='↑';send.setAttribute('aria-label','Send');announce((d.classList.contains('staff')?'Jordan, Customer Care: ':d.closest('.sugcard')?'Suggestion: ':'Assistant: ')+t.textContent);return !abort;}
 function announce(x){const r=$('#srlive');r.textContent='';setTimeout(()=>r.textContent=x,60);}
 async function think(terms){const d=add('html',`<div class="status"><span class="dots"><span>•</span><span>•</span><span>•</span></span> Thinking</div>`);await sleep(700);
  if(terms){d.innerHTML=`<div class="status">Searching Rio Hill for: <span class="terms"></span></div>`;const tt=d.querySelector('.terms');for(const x of terms){const s=document.createElement('span');s.textContent=x+' ·';tt.appendChild(s);await sleep(260);} }
@@ -576,9 +590,8 @@ function chips(list){const d=add('html',`<div class="chips">${list.map((c,i)=>`<
  d.querySelectorAll('button').forEach(b=>b.onclick=()=>{d.remove();list[+b.dataset.i].go();});return d;}
 function feedback(){add('html',`<div class="feedback">Is this helpful? <button aria-label="Yes">👍</button><button aria-label="No">👎</button> <button class="link" style="font-size:13px">Report a wrong answer</button></div>`);}
 
-async function submit(){const v=ta.value.trim();if(!v)return;add('me',v);ta.value='';autosize();const k=extract(v);heard.innerHTML='';const st=pb.querySelector('.starters');if(st)st.remove();
+async function submit(){const v=ta.value.trim();if(!v)return;if(S.tab==='care'){if(S.care!=='on')return;addC('me',v);ta.value='';autosize();heard.innerHTML='';return careReply(v);}add('me',v);ta.value='';autosize();const k=extract(v);heard.innerHTML='';const st=pb.querySelector('.starters');if(st)st.remove();
  while(streaming)await sleep(80);
- if(S.path==='vegan-care'&&!/^(start over|reset|restart)\b/i.test(v)){return careReply(v);}
  if(snackText(v))return;
  const zm=v.match(/^I searched for "(.+)" and found nothing/);if(zm)return zeroAI(zm[1]);
  if(await intent(v))return;
@@ -728,7 +741,7 @@ const MEMTXT={gf:v=>v==='1'?'1 guest needs gluten-free':v==='all'?'Everyone eats
 let QUIET=false;const IMPORTANT=['stock','conflict','memory'];
 let sugQ=Promise.resolve(),GEN=0;
 function retireSuggestions(){pb.querySelectorAll('.sugcard:not(.done):not(.imp)').forEach(c=>{c.querySelector('.chips')?.remove();c.querySelector('.fewer')?.remove();c.classList.add('done');});}
-function suggest(kind,text,list){if(QUIET&&!IMPORTANT.includes(kind))return sayQ;S.sugSeen=S.sugSeen||{};if(S.sugSeen[kind+text.slice(0,20)])return sayQ;S.sugSeen[kind+text.slice(0,20)]=1;const gen=GEN;
+function suggest(kind,text,list){if((QUIET||S.tab==='care')&&!IMPORTANT.includes(kind))return sayQ;S.sugSeen=S.sugSeen||{};if(S.sugSeen[kind+text.slice(0,20)])return sayQ;S.sugSeen[kind+text.slice(0,20)]=1;const gen=GEN;
  sugQ=sugQ.then(async()=>{const t0=Date.now();while(!IMPORTANT.includes(kind)&&pb.querySelector('.sugcard:not(.done):not(.imp)')&&Date.now()-t0<20000)await sleep(300);if(GEN!==gen)return;
  sayQ=sayQ.then(async()=>{await sleep(500);const c=add('html',`<div class="sugcard ${IMPORTANT.includes(kind)?'imp':''}"><div class="sl"><span>✦ ${({stock:'Heads up',conflict:'Heads up',memory:'Remember?',auto:'Ask less?'})[kind]||'Suggestion'}</span><button class="x2" aria-label="Dismiss">×</button></div><div class="msg ai sm"><span class="txt"></span></div><div class="chips"></div>${IMPORTANT.includes(kind)?'':'<button class="link fewer">Fewer suggestions</button>'}</div>`);
   const card=c.querySelector('.sugcard');card.querySelector('.x2').onclick=()=>{card.classList.add('done');c.remove();};const f=card.querySelector('.fewer');if(f)f.onclick=()=>{setQuiet(true);c.remove();};
@@ -774,7 +787,7 @@ async function intent(v){const t=v.toLowerCase();
  if(/\b(cancel|stop|don'?t|do not|undo)\b/.test(t)&&/check ?out|order|stop|cancel/.test(t)){if(S.agent&&!S.agentStop&&/stop/.test(t)){S.agentStop=true;return true;}if(['schedule','pay'].includes(S.view)||S.agent){cancelCheckout(true);return true;}if(S.view==='done'&&$('#modify')){$('#modify').click();await say('Want to cancel? Confirm on the page with **Yes, cancel order.** Nothing is canceled until you do.');return true;}}
  if(/check ?out|place (the |my )?order|pay now/.test(t)&&CART.length){if(S.view==='pay'&&$('#aplace')){press($('#aplace'));return true;}agentCheckout(true);return true;}
  if(/\b(show|open|see|review)\b.*\bcart\b|^cart$/.test(t)){showCart();say("Here's your cart.");return true;}
- if(/customer care|talk to (a |someone|a person)|human|real person/.test(t)&&S.path!=='vegan-care'){handoff();return true;}
+ if(/customer care|talk to (a |someone|a person)|human|real person|jordan/.test(t)){if(S.care){showTab('care');return true;}handoff();return true;}
  /* brunch */
  if(S.path==='brunch'&&S.list){
   const q=pb.querySelector('.question');
@@ -847,6 +860,7 @@ function afterAddAll(){if(S.afterDone)return;S.afterDone=1;const sub=subtotal();
 $('#cartBtn').onclick=()=>showCart();
 function showCart(){if(!panel.classList.contains('open'))openPanel();go(`<div class="crumb"><a href="#" data-nav="back">Home</a> › Shopping Cart</div><h1>Your Cart</h1><div class="cartwrap" id="cartwrap"></div>`,'cart');
  $('.crumb [data-nav]').onclick=e=>{e.preventDefault();backToList();};renderCart();
+ if(careAsk()||S.tab==='care')return;
  if(!S.cartSeen&&CART.length&&!S.agent){S.cartSeen=true;say("This is your cart. Change amounts or remove anything; I'll keep an eye on the budget. When you're ready, check out yourself or ask me to do it.");}}
 function backToList(){if(S.path==='brunch'&&S.list){S.view='list';brunchPage();}else home();}
 function brunchPage(){go(`<div class="crumb"><a href="#">Home</a> › Your brunch list</div><h1>Your brunch list</h1><div class="sub">For 6 people · built by the Shopping Assistant · pickup Sat, Dec 19</div><div class="filters" id="filt">${S.gf?'<span class="fp ai">✦ Gluten Free ×</span>':''}<span class="fp">Dietary ▾</span><span class="fp">Price Range ▾</span><span class="budget" id="bud"></span></div><div id="attn"></div><section class="sec"><h2>Ready for your brunch <small>${S.list.filter(x=>x!=='hash').length} items</small></h2><div class="grid" id="grid">${S.list.filter(x=>x!=='hash').sort((a,b)=>S.gf?CAT[a].ev-CAT[b].ev:0).map(id=>cardHTML(id,'opacity:1')).join('')}</div></section><section class="sec" id="more"><h2>Add more to your brunch <small>from Rio Hill</small></h2><div class="grid" id="mgrid"></div></section>`,'list');attnRow();moreRow();budget();refreshCards();}
@@ -869,7 +883,7 @@ function removeLine(id,el){const old=inCart(id);if(!old)return;const q=old.q;con
 const DAYS=[['Fri','12/18'],['Sat','12/19'],['Sun','12/20']];const SLOTS=['9:00 - 10:00 AM','10:00 - 11:00 AM','11:00 AM - 12:00 PM','12:00 - 1:00 PM'];
 function band(i){return `<div class="band"><span class="${i===0?'on':'done'}">${i>0?'✓ ':''}1 Schedule</span><span class="sep"></span><span class="${i===1?'on':''}">2 Pay</span></div>`;}
 function stepCo(i){if(S.path==='brunch')setSteps(STEPS,i);}
-function schedulePage(){if(!S.day)S.day=1;if(S.slot==null)S.slot=1;stepCo(3);
+function schedulePage(){if(!S.agent)careAsk();if(!S.day)S.day=1;if(S.slot==null)S.slot=1;stepCo(3);
  go(`${band(0)}<div class="cowrap"><div><h1>Schedule your order</h1><div class="sub">Pickup at Kroger Rio Hill · ${nItems(units())}</div>${S.path==='brunch'?'<div class="why">✦ From your plan: pickup Saturday, the day before brunch</div>':''}
   <div class="days">${DAYS.map((d,i)=>`<button class="day${i===S.day?' sel':''}" aria-pressed="${i===S.day}" data-d="${i}"><b>${d[0]}</b><span>${d[1]}</span></button>`).join('')}</div>
   <div class="slots">${SLOTS.map((s,i)=>`<button class="slot${i===S.slot?' sel':''}" aria-pressed="${i===S.slot}" data-s="${i}">${s}<span style="font-weight:400">${subtotal()>=35?'Free':'$4.95'}</span></button>`).join('')}</div></div>
@@ -1007,14 +1021,35 @@ async function handoff(){if(!S.brief||!S.brief.length)S.brief=['What you asked: 
  const d=add('html',`<div class="block brief"><h3>I'll share this with Kroger Customer Care</h3><ul class="facts">${S.brief.map((b,i)=>`<li data-i="${i}"><span>${b}</span><button class="link" style="font-size:13px">Remove</button></li>`).join('')}</ul>
  <div class="muted" style="margin:6px 0 10px">Only what's listed here is shared. Nothing else from your account.</div><button class="btn sm" id="sendCare">Send to Customer Care</button></div>`);
  d.querySelectorAll('li button').forEach(b=>b.onclick=()=>b.parentElement.remove());
- d.querySelector('#sendCare').onclick=async()=>{d.querySelector('#sendCare').remove();S.path='vegan-care';
-  await stream("Sent. Customer Care will answer right here, and you'll get a notification. I'm still here too, so keep shopping or ask me anything while you wait.");
-  const t=add('html',`<div class="status"><span class="dots"><span>•</span><span>•</span><span>•</span></span> Jordan from Kroger Customer Care is typing</div>`);await sleep(2600);t.remove();
-  const m=add('staff',`<b>Jordan · Kroger Customer Care</b><span class="txt"></span>`);
+ d.querySelector('#sendCare').onclick=async()=>{d.querySelector('#sendCare').remove();if(S.path==='vegan')S.path='vegan-care';
+  await stream("Sent. Jordan from Customer Care will talk with you in their own chat, so you always know when it's a person. I'll stay quiet there. Switch back to this tab any time.");
+  const shared=[...d.querySelectorAll('li span')].map(x=>x.textContent);
+  S.care='on';$('#ptabs').hidden=false;showTab('care');
+  addC('html',`<div class="carehead"><b>You're chatting with a person.</b> Jordan works at Kroger Customer Care. The assistant doesn't answer in this chat.<br>Shared with Jordan: ${shared.map(esc).join(' · ')||'nothing'}</div>`);
+  const t=addC('html',`<div class="status"><span class="dots"><span>•</span><span>•</span><span>•</span></span> Jordan is typing</div>`);await sleep(2600);t.remove();
+  const m=addC('staff',`<b>Jordan · Kroger Customer Care</b><span class="txt"></span>`);
   await stream("Hi, I'm Jordan. I can see your search and the two closest bars, so no need to repeat anything. I'm asking the Rio Hill team whether they carry a 30g vegan bar that isn't listed online, and I'll reply here.",m);
-  add('html','<div class="muted">You can reply to Jordan below. The assistant stays in this chat.</div>');};}
-async function careReply(v){const t=add('html',`<div class="status"><span class="dots"><span>•</span><span>•</span><span>•</span></span> Jordan is typing</div>`);await sleep(1800);t.remove();
- const m=add('staff',`<b>Jordan · Kroger Customer Care</b><span class="txt"></span>`);await stream("Thanks, noted. I've added that to the request for the Rio Hill team. You'll get a notification when they answer.",m);}
+  addC('html','<div class="muted">Reply to Jordan below, or keep shopping. <button class="link" id="endCare" style="font-size:14px">End chat</button></div>');$('#endCare').onclick=endCare;};}
+function addC(kind,content){const d=document.createElement('div');
+ if(kind==='me'){d.className='msg me';d.textContent=content;}else if(kind==='staff'){d.className='msg staff';d.innerHTML=content;}else d.innerHTML=content;
+ pbc.appendChild(d);pbc.scrollTop=pbc.scrollHeight;if(S.tab!=='care')markUnread('care');return d;}
+function markUnread(t){const b=$(t==='care'?'#tabCare':'#tabAi');if(!b.querySelector('.unread'))b.insertAdjacentHTML('beforeend','<span class="unread" aria-label="new messages"></span>');}
+function showTab(t){S.tab=t;const care=t==='care';pb.hidden=care;pbc.hidden=!care;
+ [['#tabAi',!care],['#tabCare',care]].forEach(([id,on])=>{const b=$(id);b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(on)b.querySelector('.unread')?.remove();});
+ ta.placeholder=care?(S.care==='on'?'Message Jordan (a person)':'This chat has ended'):'What are you shopping for?';ta.disabled=care&&S.care!=='on';
+ $('#sr-ta')&&($('#sr-ta').textContent=care?'Message Jordan, Kroger Customer Care':'Message the Shopping Assistant');
+ heard.innerHTML='';$('#human').hidden=care;(care?pbc:pb).scrollTop=1e6;}
+$('#tabAi').onclick=()=>showTab('ai');$('#tabCare').onclick=()=>showTab('care');
+$('#ptabs').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;const n=S.tab==='care'?'ai':'care';showTab(n);$(n==='care'?'#tabCare':'#tabAi').focus();});
+function careAsk(){if(S.care!=='on'||S.tab!=='care'||!CART.length||S.coAsked)return false;S.coAsked=true;
+ const c=addC('html',`<div class="coask"><h3>You're heading to checkout</h3><div class="muted">Jordan is still here. Where do you want to go on?</div><div class="row2"><button class="btn sm sec" data-k>Keep talking to Jordan</button><button class="btn sm" data-a>✦ Check out with the assistant</button></div></div>`).firstChild;
+ c.querySelector('[data-k]').onclick=()=>{c.classList.add('done');c.innerHTML='<div class="muted">Staying with Jordan. Check out on the page whenever you like; the assistant stays out of this chat.</div>';ta.focus();};
+ c.querySelector('[data-a]').onclick=()=>{c.classList.add('done');c.innerHTML="<div class=\"muted\">You went on with the assistant. Jordan's chat stays open in its tab.</div>";showTab('ai');add('me','Check out with the assistant');S.cartSeen=true;
+  say(`Back with you. Your cart is **${nItems(units())} · ${money(subtotal())}**${subtotal()>=35?', free pickup':''}. Jordan's chat stays open in its tab. I can fill in checkout for you, or you can do it on the page.`).then(()=>rchips([{t:'Check out for me',go:()=>agentCheckout()},{t:'I\'ll do it myself',plain:true,go:async()=>{add('me',"I'll do it myself");await say("Okay. The page is all yours.");}}]));};
+ return true;}
+function endCare(){if(S.care!=='on')return;S.care='ended';$('#endCare')?.parentElement.remove();addC('html','<div class="muted">You ended the chat. If Jordan hears back from the store, it comes to your Kroger messages.</div>');$('#tabCare').firstChild.textContent='Jordan (ended) ';showTab('ai');add('html','<div class="muted">Your chat with Jordan ended. It stays readable in its tab.</div>');}
+async function careReply(v){if(/^end( the)? chat$/i.test(v))return endCare();const t=addC('html',`<div class="status"><span class="dots"><span>•</span><span>•</span><span>•</span></span> Jordan is typing</div>`);await sleep(1800);t.remove();
+ const m=addC('staff',`<b>Jordan · Kroger Customer Care</b><span class="txt"></span>`);await stream("Thanks, noted. I've added that to the request for the Rio Hill team. You'll get a notification when they answer.",m);}
 
 /* ---------- delivery ---------- */
 async function deliver(){S.path='deliver';await think();
