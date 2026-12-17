@@ -3,6 +3,19 @@
 Each round of feedback from other designers, and what changed because of it. Newest first.
 Add a new round at the top with the date, who said it (or "a designer" if they'd rather not be named), their words, and what we changed.
 
+## Round 14 · December 2026
+
+**Feedback:** Siddhi shared a second reel, "13 UI motion patterns: same design, same layout, only motion changes".
+
+**What changed**
+
+| Pattern | Change | Where |
+|---|---|---|
+| Tab indicator, slide direction, animated sorting | Work filter: one dark highlight slides between filters. Cards that stay glide to their new spot, and cards that appear slide in from the side you moved toward. | `css/interact.css`, `js/interact.js`, `work.html` |
+| Magnetic button | The big Let's talk button on home leans up to 10px toward the pointer and springs back. Mouse only. | same files, `index.html` |
+
+Already on the site, so left as is: button press (squash), tab indicator in the pill, number counter, icon morphing (menu and nav icons), expanding cards (case cover grows into the case page), interruptible animations (home glide). Left out: mouse spotlight (reads as a template effect), expanding buttons (Copy email already has a toast), drag and drop (Rough to real slider already covers it), animated undo (nothing on the site can be undone). All motion is off with Reduce Motion or the Motion toggle; the filter still works without JS motion.
+
 ## Round 13 · December 2026
 
 **Feedback:** Siddhi shared a reel of 20 motion effects and asked for #20, "Impact shake" (a stamp slams onto a receipt, "gives it weight").

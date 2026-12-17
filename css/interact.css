@@ -1,0 +1,10 @@
+/* Interaction motion (see js/interact.js) */
+/* Work filter: one highlight that slides between filters */
+.wk-filter.has-ind{position:relative;isolation:isolate}
+.wk-ind{position:absolute;left:0;top:0;z-index:-1;border-radius:999px;background:var(--fg);pointer-events:none;transition:transform .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1)}
+.wk-filter.has-ind button[aria-pressed="true"]{background:transparent;border-color:transparent}
+.no-motion .wk-ind{transition:none}
+@media (prefers-reduced-motion:reduce){.wk-ind{transition:none}}
+/* Magnetic button: spring back when the pointer leaves */
+.hello .cta .btn.talk{transition-property:translate,transform,background-color,color,box-shadow;transition-duration:.6s,.38s,.2s,.2s,.3s;transition-timing-function:cubic-bezier(.34,1.56,.64,1)}
+.hello .cta .btn.talk.mag{transition-duration:.18s,.38s,.2s,.2s,.3s;transition-timing-function:ease-out}
