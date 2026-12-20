@@ -3,108 +3,443 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>One search, one real price · Siddhi Manche</title>
-<meta name="description" content="Rewards is an iOS concept where an AI assistant, Roney, checks the store's sale, Rakuten and your own cards before you pay, then shows the real price and the steps to get it. Design concept, not tested with users yet.">
-<meta property="og:title" content="One search, one real price · Siddhi Manche">
-<meta property="og:description" content="Rewards is an iOS concept where an AI assistant checks the store's sale, Rakuten and your own cards before you pay. Design concept, not tested with users yet.">
-<meta property="og:image" content="../assets/reels/rewards.jpg">
+<title>Rewards · One search, one real price | Siddhi Manche</title>
+<meta name="description" content="An iOS concept by Siddhi Manche. Explore how Roney compares store prices, card offers and cashback before checkout, and try the AirPods price breakdown.">
+<meta property="og:title" content="Rewards · One search, one real price">
+<meta property="og:description" content="How I designed a shopping assistant that shows the math behind an estimated price and leaves the purchase to you.">
+<meta property="og:image" content="https://siddhidesign.github.io/Portfolio/assets/reels/rewards.jpg">
 <link rel="icon" href="../assets/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="../css/case-lite.css?v=1796900001">
-<link rel="stylesheet" href="../css/craft.css?v=16">
-<link rel="stylesheet" href="../css/impact.css?v=1">
-<script>document.documentElement.classList.add('js')</script>
+<link rel="preload" href="../assets/rewards-v2/steps.webp" as="image">
 <script>try{var t=localStorage.getItem("sm-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="../css/bridge-theme.css?v=1796900000">
+
+<style>
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;padding:14px 0 7px;pointer-events:none}
+header>div.wrap{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;width:fit-content;max-width:calc(100% - 32px);gap:18px;padding:5px 5px 5px 26px;border-radius:32px;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);border:1px solid color-mix(in srgb,var(--line) 85%,transparent);box-shadow:0 1px 2px rgb(0 0 0/.04),0 10px 30px -14px rgb(0 0 0/.22)}
+.brand{display:inline-flex;align-items:center;min-height:44px;font:700 15.5px/1.55 var(--sans);letter-spacing:-.01em;color:var(--accent);white-space:nowrap}
+nav{display:flex;align-items:center;font-size:14.5px;font-weight:400}
+header nav{gap:2px;color:var(--muted)}
+header nav a{display:flex;align-items:center;padding:9px clamp(8px,1vw,14px);line-height:1.2;min-height:44px;border-radius:99px;transition:color .2s,background .2s}
+header nav a:after{display:none}
+header nav a:is(:hover,[aria-current]){background:var(--soft);color:var(--fg)}
+header .cta{font:500 14px/1.2 var(--sans);padding:9px 15px;min-height:44px;gap:7px;white-space:nowrap}
+header>span{position:absolute;inset:0 0 auto;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left}
+:root{--sans:'Bricolage Grotesque',system-ui,-apple-system,sans-serif;--serif:'Instrument Serif',Georgia,serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;--green:light-dark(#176452,#90d5bc)}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure,blockquote,fieldset{margin:0}
+h1,h2,h3{text-wrap:balance}
+h1{font:500 clamp(42px,7vw,96px)/1.02 var(--sans);letter-spacing:-.04em}
+h2{font:700 clamp(40px,5vw,64px)/1 var(--sans);letter-spacing:-.035em}
+h3{font:700 clamp(22px,2.2vw,31px)/1.13 var(--sans);letter-spacing:-.03em}
+em{font:italic 400 1em/1 var(--serif);letter-spacing:0}
+p,figcaption{color:var(--muted);text-wrap:pretty}
+p strong,p b{color:var(--fg)}
+p+p,h2+p,h3+p{margin-top:18px}
+a,button,summary,label{cursor:pointer;touch-action:manipulation}
+button{border:0;padding:0;background:none}
+a,button{font:inherit;color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+img,svg,video{display:block}
+.wrap{width:min(86%,1160px);margin:auto}
+.narrow{width:min(80%,1090px);margin:auto}
+.band{padding-block:clamp(76px,8.2vw,128px)}
+.soft{background:var(--soft)}
+.split,.reelLayout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:8%}
+.kicker,small,legend,.arrows span{font:500 11.5px/1.45 var(--mono);color:var(--muted);letter-spacing:.08em;text-transform:uppercase;display:block}
+.kicker{display:flex;align-items:center;gap:11px;margin-bottom:14px}
+.kicker:before{content:'';width:9px;height:9px;flex:none;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 25%,transparent)}
+.skip{position:fixed;left:12px;top:10px;z-index:12;transform:translateY(-180%);background:var(--surface);padding:10px}
+.skip:focus{transform:none}
+.link{color:var(--accent);font-weight:500;min-height:44px;display:inline-flex;gap:10px;align-items:center;margin-top:14px}
+.link:hover,footer a:hover{text-decoration:underline}
+.cta,.outline,.tools button,.segments button,.arrows button,.zoom{border-radius:999px;min-height:44px;display:inline-flex;gap:10px;justify-content:center;align-items:center;font-size:15px;font-weight:500;padding:11px 20px;transition:background .2s,transform .2s,color .2s}
+.cta{background:var(--fg);color:var(--bg)}
+.cta:hover,.outline:hover{transform:translateY(-2px)}
+a:active,button:active{scale:.98}
+header nav a{white-space:nowrap}
+header .cta{gap:7px}
+.cover{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(120deg,var(--bg) 32%,var(--soft))}
+.curves{position:absolute;inset:0;z-index:-2;width:100%;height:100%;fill:none;stroke:var(--muted);opacity:.13}
+.hero{display:grid;grid-template-columns:48% 52%;align-items:center;padding:clamp(63px,5.6vw,92px) 0 clamp(76px,6.7vw,105px)}
+.wordmark{display:flex;align-items:center;gap:9px;font-size:32px;font-weight:700;letter-spacing:-.045em;line-height:1;color:var(--green);margin-bottom:30px}
+.subtitle{font-size:clamp(18px,1.9vw,22px);line-height:1.45;max-width:91%;margin:28px 0 34px}
+.specs{display:flex;gap:clamp(15px,1.95vw,28px);font-size:15px;font-weight:500}
+.specs small{margin-bottom:6px}
+.specs>div+div{border-left:1px solid var(--line);padding-left:clamp(15px,1.95vw,28px)}
+.scene{position:relative;isolation:isolate;aspect-ratio:1.135;container-type:inline-size}
+.orbit{position:absolute;top:19%;left:1%;bottom:13%;right:-55vw;border-radius:250px 0 0 250px;background:linear-gradient(120deg,light-dark(#d0e8df,#153631),light-dark(#81b7ac,#26565a) 40%)}
+.phone{display:block;position:relative;container-type:inline-size;border-radius:15% / 7%;background:#101419;padding:1.22%;box-shadow:0 0 0 1px #85888a,0 0 0 2px #273139,inset 0 0 0 2px #202423,0 22px 30px -7px #0b243950,0 6px 9px #0b243928;transition:transform .5s cubic-bezier(.23,.85,.28,1)}
+.phone img{width:100%;height:auto;border-radius:13.2% / 6%;background:#f7f9f6}
+.scene .phone{position:absolute;width:39%}
+.back{left:13.5%;top:5%;rotate:-11deg;transform-origin:bottom center}
+.front{right:8%;top:0;rotate:8deg}
+.scene .phone:hover,.scene .phone:focus-visible{transform:translateY(-2.5cqw) rotate(-3deg);z-index:2}
+.art{display:block;background:url(../assets/rewards-v2/objects.webp) 0 0/200% 200% no-repeat;aspect-ratio:1;pointer-events:none;filter:drop-shadow(0 10px 8px #13274429)}
+.coin{background-position:0 100%}.card{background-position:100% 0}.bag{background-position:100% 100%}
+.scene i,.farewell i{position:absolute;z-index:3}
+.scene .coin{width:15%;left:36%;top:2%;rotate:-10deg}
+.scene .pods{width:26%;right:-13%;top:8%;rotate:13deg}
+.scene .card{width:35%;left:2%;bottom:-8%;rotate:2deg}
+.routes{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.routes a{font-weight:500;font-size:clamp(15px,1.3vw,19px);padding:28px 12px 28px 0;line-height:1.35;letter-spacing:-.02em}
+.routes a:hover,.routes a:hover small{color:var(--accent)}
+.routes small{margin-bottom:10px}
+details{border-block:1px solid var(--line);margin-top:26px}
+summary{position:relative;color:var(--accent);list-style:none;font-weight:500;padding:17px 24px 17px 0}
+summary::-webkit-details-marker{display:none}
+summary:after{position:absolute;right:0;content:'+'}
+details[open] summary:after{content:'−'}
+details p{font-size:15px;margin-bottom:18px}
+.stepsheet,.receipt{position:relative;border-radius:22px;background:var(--surface);padding:clamp(22px,3.3vw,50px);border:1px solid var(--line);box-shadow:0 15px 42px #10223f0c}
+.stepsheet{background:var(--soft);border:0;box-shadow:none}
+.stepsheet .bag{position:absolute;width:31%;top:-12%;right:-5%;rotate:11deg}
+.stepsheet h3{margin-top:16px;max-width:80%}
+.sequence{list-style:none;margin:22px 0 0;padding:0;counter-reset:task}
+.sequence li{display:flex;align-items:baseline;border-top:1px solid var(--line);padding:12px 0;gap:14px}
+.sequence li:before{counter-increment:task;content:counter(task,decimal-leading-zero);font:500 12px var(--mono);color:var(--accent)}
+.sequence li:last-child{padding-bottom:0}
+.reelLayout{grid-template-columns:31% minmax(0,1fr);gap:7%}
+video{width:100%;aspect-ratio:16/9;border-radius:18px;background:white;box-shadow:0 14px 48px #0e1a2b14}
+figcaption{margin-top:14px;font-size:14px;text-align:center}
+.blue,.end{background:var(--sky);color:white;--muted:rgb(255 255 255/.86);--line:#ffffff52}
+.blue :focus-visible,.end :focus-visible,dialog :focus-visible{outline-color:var(--gold)}
+.blue .link{color:white}
+.blue .split,.band .split:has(>p){align-items:end}
+blockquote{font:500 clamp(28px,3.5vw,48px)/1.15 var(--sans);letter-spacing:-.03em;max-width:29ch;margin:1.5em auto;text-align:center}
+blockquote em{color:#ffcf74}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5%;margin-top:46px}
+article{border-top:1px solid var(--line);padding-top:22px}
+article h3{margin-top:16px}
+.outline{border:1px solid #ffffffa0;color:white;margin-top:36px;gap:18px}
+.scope{position:relative;background:var(--soft);padding:9%;border-radius:22px}
+.scope h3{margin:10px 0}
+.scope p{margin:0}
+.boundary{display:flex;align-items:center;gap:16px;color:var(--accent);font-size:14px;font-weight:500;margin:28px 0}
+.boundary:before,.boundary:after{content:'';flex:auto;border-top:1px dashed var(--accent)}
+.walk{display:grid;grid-template-columns:44% 1fr;align-items:center;margin-top:56px;gap:8%}
+.viewer{display:grid;place-items:center;position:relative;isolation:isolate}
+.viewer:before{position:absolute;content:'';width:100%;aspect-ratio:1;z-index:-1;border-radius:50%;background:light-dark(#cbe4da,#21433e)}
+.viewer .phone{width:min(66%,286px);padding:1.9%;cursor:zoom-in}
+.viewer .phone:hover{transform:translateY(-4px)}
+.zoom{position:absolute;right:1%;bottom:0;font-size:22px}
+.segments{display:flex;flex-wrap:wrap;gap:8px}
+.segments button,.zoom,.arrows button{padding:9px 16px;border:1px solid color-mix(in srgb,var(--muted) 70%,var(--surface));color:var(--accent);background:var(--surface)}
+.segments button:hover,.arrows button:hover,.zoom:hover{background:var(--hl)}
+.segments button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+#story{margin-top:35px;min-height:20em}
+#story h3{margin-top:12px;font-size:clamp(30px,3vw,44px)}
+.take{border-top:1px solid var(--line);padding-top:20px;margin-top:23px}
+.take p{margin:8px 0 0}
+.arrows{display:flex;align-items:center;gap:18px;margin-top:22px}
+.arrows button,.zoom{width:46px;height:46px;font-size:21px;padding:0}
+.pop{animation:appear .35s ease both}
+@keyframes appear{from{transform:translateY(6px);opacity:.3}to{opacity:1;transform:translateY(0)}}
+.receipt{padding-block:28px;border-radius:18px 18px 0 0;font-variant-numeric:tabular-nums}
+.receipt:after{content:'';position:absolute;inset:auto 0 -11px;height:12px;background:linear-gradient(135deg,var(--surface) 47%,transparent 48%) 0 0/22px 100%,linear-gradient(-135deg,var(--surface) 47%,transparent 48%) 0 0/22px 100%;filter:drop-shadow(0 1px 0 var(--line))}
+.receiptTitle,.amount,.receipt label{display:flex;align-items:center;justify-content:space-between;gap:13px}
+.receiptTitle .pods{width:23%;flex:none}
+.receiptTitle h3{margin-top:6px}
+.amount{padding:18px 0;border-block:1px dashed var(--line);margin:12px 0 20px;font-size:18px}
+fieldset{padding:0 0 14px;min-width:0;border:none}
+legend{padding:0;margin-bottom:8px}
+.receipt label{padding:9px 0}
+.receipt input{margin:0;width:19px;height:19px;flex:none;accent-color:var(--green)}
+.receipt label span{flex:1;font-weight:500}
+.receipt label sub{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+.receipt label b{color:var(--green)}
+.receipt input:not(:checked)~b{color:var(--muted);text-decoration:line-through}
+.total{padding-top:20px;border-top:1px dashed var(--muted);display:grid;grid-template-columns:1fr auto;align-items:center;font-weight:500;gap:4px}
+.total strong{font:500 clamp(32px,3.3vw,48px)/1 var(--sans);letter-spacing:-.04em}
+.total p{grid-column:1/-1;color:var(--green);font-size:14px}
+#reset{font-size:14px;margin-top:5px}
+.guard{padding:clamp(24px,4vw,58px);background:var(--surface);margin-top:40px;border-radius:20px;border:1px solid var(--line)}
+.guard .segments{margin:22px 0 30px}
+#reply{display:grid;grid-template-columns:1fr 1fr;gap:6%;border-block:1px solid var(--line);padding-block:28px}
+#reply h3,#reply p{margin-top:10px;font-size:clamp(18px,1.7vw,24px);line-height:1.35;letter-spacing:-.02em}
+#reply p{color:var(--green)}
+#reason{margin-top:20px}
+#testing article h3{color:var(--accent)}
+.end{background:var(--ink);overflow:hidden}
+.end .cta{margin-top:30px;background:var(--gold);color:var(--ink)}
+.farewell{position:relative;aspect-ratio:1.2}
+.farewell .bag{width:73%;left:13%;top:6%;rotate:-6deg}
+.farewell .coin{width:31%;right:2%;bottom:4%;rotate:20deg}
+.farewell .card{width:49%;bottom:-2%}
+footer,footer div{display:flex;align-items:center;justify-content:space-between;gap:24px;font-size:14px;font-weight:500}
+footer{padding-block:26px}
+dialog{border:none;background:transparent;color:white;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none}
+dialog::backdrop{background:rgb(7 17 32/.96)}
+.tools{display:flex;justify-content:center;gap:15px;padding:12px 0;height:70px}
+.tools button{border:1px solid #ffffff88}
+.imageArea{display:flex;height:calc(100% - 70px);overflow:auto;padding:10px 16px 24px}
+.imageArea img{margin:auto;max-width:100%;max-height:100%;cursor:zoom-in}
+.imageArea img.large{max-width:none;max-height:none;cursor:zoom-out;flex:none;width:max(135%,1400px)}
+.imageArea img.large.portrait{width:max(670px,65vh)}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:1060px){
+ .wrap,.narrow{width:90%}.specs{font-size:13px;gap:12px}.specs>div+div{padding-left:12px}
+ header>div.wrap{gap:10px;padding-left:18px}header nav a{padding-inline:9px}
+ .split,.walk{gap:5%}.receipt{padding:22px}.walk{grid-template-columns:41% 1fr}.viewer .phone{width:72%;padding:2%}
+ .segments button{padding:9px 12px;font-size:14px}
+}
+@media(max-width:900px){
+ html{scroll-padding-top:135px}
+ header>div.wrap{width:min(630px,94%);padding:6px 10px 7px 15px;border-radius:25px;gap:0;flex-wrap:wrap}
+ header nav{order:3;width:100%;font-size:13px;justify-content:space-between}
+ header .cta{font-size:13px}
+ .scene{margin-right:-2%}.hero h1{font-size:6.8vw}
+ .specs{font-size:12px}.specs small{font-size:10px}
+ .reelLayout{grid-template-columns:34% minmax(0,1fr);gap:5%}
+ .receipt label{font-size:14px;gap:9px}.receipt .amount{font-size:16px}
+}
+@media(max-width:760px){
+ .band{padding-block:58px}
+ .hero,.split,.reelLayout,.walk,.three,.band .split:has(>p){display:flex;flex-direction:column;gap:32px;align-items:stretch}
+ .hero{padding:40px 0 50px;text-align:center;gap:45px}
+ .hero h1{font-size:clamp(42px,11.8vw,68px)}
+ .subtitle{font-size:18px;margin:18px auto 24px;max-width:34ch}
+ .wordmark,.specs{justify-content:center}.wordmark{margin-bottom:18px;font-size:26px}.wordmark svg{width:31px;height:31px}
+ .scene{width:min(86%,435px);margin:auto}
+ .routes{display:block}.routes a{display:block;padding:15px 0}.routes small{margin-bottom:4px;font-size:10px}.routes a+a{border-top:1px solid var(--line)}
+ .stepsheet{margin-top:20px;padding:26px}.stepsheet .bag{width:min(27%,120px);right:0;top:-8%}
+ .kicker{font-size:11px}
+ .three{gap:24px;margin-top:26px}
+ .walk{margin-top:30px;gap:22px}
+ .viewer{width:min(100%,385px);margin:auto}.viewer .phone{width:56%;padding:1.6%}
+ .walkcopy .segments{justify-content:center}
+ .segments{gap:6px}.segments button{padding:8px 12px}
+ #story{min-height:auto;margin-top:24px}.arrows{justify-content:center}
+ .receipt{padding:22px 6%}.receipt label{font-size:16px}
+ #reply{display:block}#reply>div+div{margin-top:22px}
+ .guard{padding:21px}.farewell{display:none}
+ footer{flex-wrap:wrap;gap:15px}footer div{width:100%;order:3;flex-wrap:wrap;gap:10px}
+}
+@media(max-width:540px){
+ html{scroll-padding-top:155px}
+ header{padding-top:8px}
+ header>div.wrap{padding:5px 8px 7px;max-width:calc(100% - 20px)}
+ header .brand{padding-left:8px}
+ header nav{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:3px}
+ header nav a{justify-content:center;min-height:36px;padding:6px 0}
+ .specs{gap:9px}.specs>div+div{padding-left:9px}
+ .segments button{padding-inline:10px;font-size:13px}
+ .guard .segments button{padding-inline:14px}
+}
+@media(max-width:380px){
+ .receipt label{font-size:14px}.receipt label sub{font-size:12px}
+ .specs{font-size:11px;gap:6px}.specs>div+div{padding-left:6px}
+ header .cta{padding:9px 11px;font-size:12px}
+ .stepsheet{padding:19px}.total strong{font-size:28px}
+ footer div{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}
+ .scene .phone:hover,.viewer .phone:hover,.cta:hover,.outline:hover{transform:none}
+}
+.short{margin:0 auto;border-top:0}
+.short summary{font-size:15px}
+.short summary:after{right:1px}
+.short .three{margin:0 0 25px}
+.short article h3{font-size:22px}
+.short article p{margin:10px 0 0}
+@media(max-width:760px){.short .three{gap:14px}.short article{padding-top:12px}}
+
+</style>
 </head>
-<body style="--brand:#183A2D">
-<a class="skip" href="#main">Skip to content</a>
-<header class="pnav-wrap"><nav class="pnav" aria-label="Main" data-base="../" data-case="Rewards">
-  <div class="pnav-bar">
-    <a class="pnav-logo" href="../index.html" aria-label="Siddhi Manche, home"><span class="full">Siddhi<span>.</span>Manche</span><span class="short" aria-hidden="true">SM</span></a>
-    <span class="pnav-ctx" aria-hidden="true"><b></b><i></i></span>
-    <div class="pnav-links"><span class="pnav-ind" aria-hidden="true"></span><a href="../work.html" class="is-on">Work</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></div><a class="pnav-cta" href="../index.html#contact">Let&rsquo;s talk</a>
-    <button class="pnav-menu" type="button" aria-expanded="false"><span>Menu</span><i aria-hidden="true"></i></button>
-  </div>
-</nav></header>
+<body id="top">
+<a href="#main" class="skip">Skip to case study</a>
+<header><div class="wrap"><a class="brand" href="../index.html" aria-label="Siddhi Manche, home">Siddhi.Manche</a>
+<nav aria-label="Case study"><a href="#problem">Overview</a><a href="#research">Research</a><a href="#pivot">Pivot</a><a href="#flow">Design</a><a href="#price">Price demo</a><a href="#testing">Testing</a></nav>
+<a class="cta" href="#reel"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1v10l9-5z" fill="currentColor"/></svg>Watch reel</a></div><span></span></header>
 <main id="main">
-<div class="in">
-  <div class="head">
-    <div class="eyebrow mono"><span>AI assistant</span><span>Fintech concept</span><span class="st">Design concept</span></div>
-    <h1>One search, one real price</h1>
-    <p class="one">I designed Rewards, an iOS app where an AI assistant, Roney, <b>checks the store's sale, Rakuten and your own cards before you pay</b>. It's best at <b>showing the real price for you, and the exact steps to get it</b>.</p>
-    <div class="rt-row"><span class="rt mono">4 min read</span><button type="button" class="brief-btn mono" aria-pressed="false" hidden>2-minute version</button></div>
-    <div class="facts"><div><span class="mono">Role</span>UX and AI experience designer, solo</div><div><span class="mono">Timeline</span>Nov 2026</div><div><span class="mono">Tools</span>Figma, Claude with Figma MCP, Buildpad for research</div><div><span class="mono">Status</span>Design concept, not tested with users yet</div></div>
-    <div class="glance two" role="group" aria-label="At a glance">
-      <div class="gl"><span class="mono">The problem</span><p>The best price is split across the store&rsquo;s sale, Rakuten and your card, which takes 4 to 5 apps to find.</p></div>
-      <div class="gl gl-out"><span class="mono">The outcome</span><b>$219 &rarr; $192.43</b><p>the real price on one AirPods purchase, in four steps</p><i>Prototype example</i><small>Design concept, not tested with users yet.</small></div>
-      <div class="gl gl-meth"><span class="mono">Methods</span><ul><li>Talks with friends who use rewards cards</li><li>6 apps compared</li><li>Public reports</li></ul></div>
-      <a class="gl-more mono" href="#problem">Read the full story <span aria-hidden="true">&darr;</span></a>
-    </div>
-  </div>
-  <figure class="reel"><video controls playsinline preload="metadata" poster="../assets/reels/rewards.jpg" src="../assets/reels/rewards.mp4" aria-label="35-second reel: the Rewards app finding a real price of $192.43 for AirPods that list at $219"><track kind="captions" srclang="en" label="English" src="../assets/reels/rewards.vtt"></video><figcaption>35-second reel, sound on. Screens from my final Figma designs.</figcaption><details class="tx"><summary>Read what's in the reel</summary><p class="mute">The sound is music only. Everything said is on screen:</p><ol><li>Same AirPods, same store: $219 or $192.43. Which one did you pay?</li><li>"I had good rewards cards. I still overpaid."</li><li>The best price hides in 3 places: the store's sale, Rakuten and the card that earns most.</li><li>So I designed Rewards. The shopper types "AirPods Pro 3" into one search, and Roney checks 5 stores and their 3 cards.</li><li>It shows the exact steps to get the price: Best Buy $219.00, Amex offer 10% minus $20.00, Rakuten 2% minus $4.38, Amex Gold points minus $2.19. Real price: $192.43.</li><li>It opens the right link, in the right order. Read-only: Roney can't move your money.</li><li>Rewards. Pay the right price, every time. iOS concept, validation next.</li></ol></details></figure>
-  <div class="nums"><div data-impact class="num rv"><b>4 to 5 → 1</b><span>apps to check before buying, down to one search</span><i class="">Designed</i></div><div class="num rv"><b>$219 → $192.43</b><span>the real price on one AirPods purchase, in four steps</span><i class="">Prototype example</i></div><div class="num rv"><b>0</b><span>things Roney does with your money. Read-only.</span><i class="">By design</i></div></div>
-
-  <section id="problem"><div class="sec"><div class="lbl"><b>01</b><span class="mono">The problem</span></div><div class="body">
-    <h2 class="rv">I had good rewards cards. I still overpaid.</h2><p class="rv">The best price is split across three places: <b>the store's sale, Rakuten and the card that earns most</b>. Getting it means 4 to 5 apps, in the right order, before every purchase. Most people skip it and overpay. Americans lose an estimated <b>$500M in credit card rewards every year</b> (CFPB).</p><figure class="rv"><button type="button" data-zoom aria-label="Enlarge: Where it started: the five steps the best price takes today"><img src="../assets/rewards-v2/problem.webp" alt="Where it started: compare stores, check card offers, start at Rakuten, use only codes Rakuten allows, pay with the card that earns most" loading="lazy" decoding="async"></button><figcaption>What getting the best price takes today: five steps, four or five apps</figcaption></figure>
-  </div></div></section>
-
-  <section id="found"><div class="sec"><div class="lbl"><b>02</b><span class="mono">What I found</span></div><div class="body">
-    <h2 class="rv">It wasn't just me</h2>
-    <div class="method rv"><span class="mono">How I found out</span><br>I talked to <b>friends who shop with rewards cards</b>, compared <b>6 apps</b> feature by feature, and read public reports.</div>
-    <ul class="finds"><li class="rv"><span>1</span><div><p>Rewards go missing at scale: <b>1,200+ rewards complaints to the CFPB in 2023</b>, up 70%, and 32% of rewards cardholders have had rewards expire.</p><small>CFPB 2024, LendingTree</small></div></li><li class="rv"><span>2</span><div><p>No app I compared showed your real price after your own cards. Price tools stop at the store; card apps come close, but only for their own card.</p><small>Apps compared</small></div></li><li class="rv"><span>3</span><div><p>“I only bought the shoes for the $60 back. The shoes came. The $60 didn't.” A friend chased it by email for weeks.</p><small>Primary research</small></div></li></ul>
-    <figure class="rv"><button type="button" data-zoom aria-label="Enlarge: Research summary: four public numbers, a friend's story and six apps compared"><img src="../assets/rewards-v2/research.webp" alt="Research summary: 1,200+ CFPB complaints, 32% had rewards expire, 34% don't know their points, 23.4% of Rakuten's bad reviews about missing cash back, and six apps compared" loading="lazy" decoding="async"></button><figcaption>Four numbers, a friend's story and six apps compared</figcaption></figure>
-  </div></div></section>
-
-  <section id="pivot"><div class="sec"><div class="lbl"><b>03</b><span class="mono">The pivot</span></div><div class="body">
-    <h2 class="rv">I cut half the product</h2><p class="rv">The first idea was a 360 agent: the best price before you buy, then <b>tracking every reward, detecting missing cashback and sending claims</b> after. Testing each part against what the data can actually see, using Buildpad, showed the after-purchase half couldn't be built reliably: Plaid shows transactions, not rewards; Rakuten has no API and pays quarterly; personal card offers can't be confirmed.</p><p class="rv">Every promise after checkout meant guessing, then asking the user to confirm each step. So I dropped tracking, claims and reminders, and moved Rewards <b>from chasing rewards to paying the right price</b>, where every layer is feasible.</p><figure class="rv"><button type="button" data-zoom aria-label="Enlarge: How the idea pivoted, in four steps"><img src="../assets/rewards-v2/pivot.webp" alt="How the idea pivoted: the earlier idea, what the research said, why it didn't work, what works now" loading="lazy" decoding="async"></button><figcaption>From chasing rewards to paying the right price</figcaption></figure>
-  </div></div></section>
-
-  <section id="sketches" class="slot-sec" hidden data-label="Rough to real"><div class="sec"><div class="lbl"><b>+</b><span class="mono">Rough to real</span></div><div class="body">
-    <h2 class="rv">From rough to real</h2>
-    <div class="procs">
-      <!-- SLOT: add a rough visual here, then remove "slot" and "hidden" and fill in the text. Preview empty slots with ?slots -->
-      <div class="proc slot" hidden><figure>Rough visual goes here<br>Early sketches of the results screen</figure>
-        <div class="txt"><span class="k mono">Rough</span><h3>Early sketches of the results screen</h3><p>One or two lines on what this sketch tried, and what changed after it.</p><div class="became"><span>What it became</span>The decision or screen it turned into.</div></div></div>
-      <!-- SLOT: add a rough visual here, then remove "slot" and "hidden" and fill in the text. Preview empty slots with ?slots -->
-      <div class="proc slot" hidden><figure>Rough visual goes here<br>How the three price layers were first drawn</figure>
-        <div class="txt"><span class="k mono">Rough</span><h3>How the three price layers were first drawn</h3><p>One or two lines on what this sketch tried, and what changed after it.</p><div class="became"><span>What it became</span>The decision or screen it turned into.</div></div></div>
-    </div>
-  </div></div></section>
-
-  <section id="decisions"><div class="sec"><div class="lbl"><b>04</b><span class="mono">Key decisions</span></div><div class="body">
-    <h2 class="rv">Four calls that shape the app</h2>
-    <div class="dec rv"><span class="mono k">Decision 01</span><h3>Search comes first</h3>
-<div class="why"><div class="y"><span class="mono">Why</span>People open the app right before they buy, so search sits at the top of Home. Paste a link or type a product.</div><div class="n"><span class="mono">Instead of</span>A dashboard of past rewards on Home.</div></div>
-<figure class="rv"><button type="button" data-zoom aria-label="Enlarge: Home with search at the top"><img src="../assets/rewards-v2/home.webp" alt="Home with search at the top, best way to pay at your stores and recent searches" loading="lazy" decoding="async"></button></figure></div>
-    <div class="dec rv"><span class="mono k">Decision 02</span><p class="from"><span class="mono">Insight 02</span>No app I compared showed your real price after your own cards. Price tools stop at the store; card apps come close, but only for their own card.</p><h3>Show the steps, not just a number</h3>
-<div class="why"><div class="y"><span class="mono">Why</span>A price is only real if you can repeat it. Four steps, in order, with the math visible: add the Amex offer, open Best Buy through Rakuten, buy on bestbuy.com, pay with Amex Gold.</div><div class="n"><span class="mono">Instead of</span>A single "you save $26.57" with no way to get it.</div></div>
-<figure class="rv"><button type="button" data-zoom aria-label="Enlarge: Results with the four steps open"><img src="../assets/rewards-v2/steps.webp" alt="Results for AirPods Pro 3: Best Buy at a real price of $192.43, with four numbered steps to get it" loading="lazy" decoding="async"></button></figure></div>
-    <div class="dec rv"><span class="mono k">Decision 03</span><p class="from"><span class="mono">Insight 03</span>“I only bought the shoes for the $60 back. The shoes came. The $60 didn't.” A friend chased it by email for weeks.</p><h3>Stop at the store</h3>
-<div class="why"><div class="y"><span class="mono">Why</span>Rakuten has no API, so Roney hands off to Rakuten in Safari and never claims to track what happens next.</div><div class="n"><span class="mono">Instead of</span>Promising "we'll make sure you get paid", which the data can't back.</div></div>
-<figure class="rv"><button type="button" data-zoom aria-label="Enlarge: Opening Best Buy through Rakuten"><img src="../assets/rewards-v2/rakuten.webp" alt="Opening Best Buy through Rakuten, with a note to stay in Safari to check out" loading="lazy" decoding="async"></button></figure></div>
-    <div class="dec rv"><span class="mono k">Decision 04</span><h3>Plaid, read-only</h3>
-<div class="why"><div class="y"><span class="mono">Why</span>Connect once so Roney knows your cards. It can't move money, pay or add offers, and nothing is tracked after you pay.</div><div class="n"><span class="mono">Instead of</span>Asking for permission to act on your accounts.</div></div>
-<figure class="rv"><button type="button" data-zoom aria-label="Enlarge: Connect your cards"><img src="../assets/rewards-v2/connect.webp" alt="Connect your cards: what Roney can see, and a note that it's read-only" loading="lazy" decoding="async"></button></figure></div>
-  </div></div></section>
-
-  <section id="result"><div class="sec"><div class="lbl"><b>05</b><span class="mono">The result</span></div><div class="body">
-    <h2 class="rv">Before and after</h2>
-    <div class="tw rv"><table class="tbl"><thead><tr><th scope="col">Measure</th><th scope="col">Today</th><th scope="col">With Rewards</th></tr></thead><tbody><tr><td>Apps to check before buying</td><td>4 to 5, in the right order</td><td>1 search</td></tr><tr><td>Your real price after your own cards</td><td>Not shown by any app compared; card apps show it in part</td><td>Shown at every store</td></tr><tr><td>Promises after checkout</td><td>"We'll make sure you get paid"</td><td>None the data can't back</td></tr></tbody></table></div>
-    <div class="note rv"><span class="mono">How I'd validate it</span>A design concept, not tested with users yet. First: show the results screen for 5 seconds, target 8 of 10 name the best store and the real price. Then: walk through a purchase, target 9 of 10 finish the steps in order.</div>
-    <div class="note rv"><span class="mono">What I learned</span>Promise only what the data can see. The research moved the product from tracking rewards to guiding the purchase, and saying what the AI cannot do made every other feature easier to explain.</div>
-  </div></div></section>
-
-  <div class="next rv">
-    <a class="upnext" href="ir2go.html" style="--tint:#F4F6FA"><span class="un-img"><img src="../assets/reels/irs2go-loop.jpg" alt="" loading="lazy"></span><div><span class="mono">Up next &middot; project 4 of 9</span><b>IRS2Go</b><span class="un-t">Making the IRS app easy to use</span><span class="un-dots" aria-label="You have read 3 of 9"><i class=on></i><i class=on></i><i class=on></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></a>
-    <a class="ask" href="../index.html#contact"><span class="mono">Want the full process?</span><div><b>Ask me for a walkthrough.</b><p>The research, sketches and iterations behind this case, in 20 minutes. manche.siddhi@gmail.com</p></div></a>
-  </div>
+<section class="cover">
+<svg class="curves" viewBox="0 0 1440 780" preserveAspectRatio="none" aria-hidden="true"><path d="M-290 -100 Q650 215 370 440 T1090 930 M810 -160 C1020 220 1690 328 1520 90"/><path d="M-271 -100 Q632 215 345 440 T1104 930 M832 -160 C1038 220 1678 348 1520 90"/><path d="M-252 -100 Q614 215 320 440 T1118 930 M854 -160 C1056 220 1666 368 1520 90"/><path d="M-233 -100 Q596 215 295 440 T1132 930 M876 -160 C1074 220 1654 388 1520 90"/><path d="M-214 -100 Q578 215 270 440 T1146 930 M898 -160 C1092 220 1642 408 1520 90"/><path d="M-195 -100 Q560 215 245 440 T1160 930 M920 -160 C1110 220 1630 428 1520 90"/><path d="M-176 -100 Q542 215 220 440 T1174 930 M942 -160 C1128 220 1618 448 1520 90"/><path d="M-157 -100 Q524 215 195 440 T1188 930 M964 -160 C1146 220 1606 468 1520 90"/></svg>
+<div class="wrap hero">
+<div class="blurb">
+<div class="wordmark"><svg aria-hidden="true" width="39" height="39" viewBox="0 0 40 40" fill="currentColor"><rect x="1" y="7" width="31" height="22" rx="5" transform="rotate(-17 16 18)" opacity=".45"/><rect x="5" y="11" width="34" height="24" rx="5"/><path fill="white" d="M22 14c1.1 6.4 2.8 8 9 9-6.2 1-7.9 2.6-9 9-1.1-6.4-2.8-8-9-9 6.2-1 7.9-2.6 9-9"/></svg>Rewards</div>
+<h1>One search,<br><em>one real price.</em></h1>
+<p class="subtitle">The AirPods cost $219 at checkout. So where did $192.43 come from? I designed Roney, an AI shopping assistant that shows the math and the steps to earn each reward.</p>
+<div class="specs"><div><small>My role</small>Solo UX &amp; AI designer</div><div><small>Timeline</small>Nov 2026</div><div><small>Project</small>iOS concept</div></div>
 </div>
+<div class="scene">
+<div class="orbit"></div>
+<a href="#flow" class="phone back" aria-label="Explore the home screen design"><img src="../assets/rewards-v2/home.webp" alt="Rewards home with a prominent product search and store offers" width="720" height="1558" fetchpriority="high"></a>
+<a href="#price" class="phone front" aria-label="Try the AirPods price breakdown"><img src="../assets/rewards-v2/steps.webp" alt="Roney’s Best Buy result showing the four steps to an estimated $192.43" width="720" height="1558" fetchpriority="high"></a>
+<i class="art coin"></i><i class="art pods"></i><i class="art card"></i>
+</div></div>
+</section>
+<nav class="wrap routes" aria-label="Highlights">
+<a href="#flow"><small>Interaction design ↘</small>Walk through four screens</a>
+<a href="#price"><small>Price transparency ↘</small>Try the $192.43 breakdown</a>
+<a href="#guardrails"><small>AI guardrails ↘</small>Where Roney stops</a>
+</nav>
+<details class="wrap short"><summary>Read the short version</summary><div class="three"><article><h3>The problem</h3><p>Finding a deal took four or five apps. A store price alone missed cashback and personal card offers.</p></article><article><h3>My decision</h3><p>I designed one search that explains each reward before payment. I dropped claims and tracking because I couldn’t verify payouts.</p></article><article><h3>The prototype</h3><p>The shopper pays $219. If all three rewards apply, the estimated cost falls to $192.43. My next test is whether shoppers can explain the difference.</p></article></div></details>
+<section id="problem" class="narrow band">
+<div class="split">
+<div><div class="kicker">Project overview</div><h2>I had good cards. <em>I still overpaid.</em></h2>
+<p>By the time I found a better offer, I’d already paid. For one purchase, I had to check the store, my cards and Rakuten. Even when I found all three offers, the order mattered.</p>
+<p>I designed Rewards around the few minutes before checkout, when a shopper can still change what they do.</p>
+<details><summary>Project scope &amp; tools</summary><p>I worked solo on the research, product scope, AI behavior and iOS screens. I used Buildpad for research and Figma with Claude and Figma MCP for design. The screens show a concept. I haven’t tested it with shoppers yet.</p></details></div>
+<div class="stepsheet"><i class="art bag"></i><small>Before Rewards</small>
+<h3>One pair of AirPods.<br>Four to five apps.</h3>
+<ol class="sequence"><li>Compare prices across stores.</li><li>Look for a card offer and activate it.</li><li>Open the store through Rakuten.</li><li>Check which coupons qualify.</li><li>Pay with the right card.</li></ol>
+</div></div>
+</section>
+<section class="soft band" id="reel">
+<div class="wrap reelLayout">
+<div><div class="kicker">The concept &nbsp; / &nbsp; 35 sec</div><h2>Meet <em>Roney.</em></h2>
+<p>Follow one search for AirPods Pro 3 across five stores and three cards. The walkthrough uses my final Figma screens.</p>
+<details><summary>Read the reel transcript</summary><p>Music only. The opening asks which price you paid for the same AirPods at the same store, $219 or $192.43.</p><p>I had good rewards cards. I still overpaid. The best price hides in three places, the store’s sale, Rakuten and the card that earns most. So I designed Rewards.</p><p>One search. Roney checks five stores and your three cards, then shows the steps to get the price. $219.00 − $20.00 − $4.38 − $2.19 = $192.43.</p><p>Roney opens the right link in the right order. Access is read-only. Roney can’t move your money. Rewards, an iOS concept by Siddhi Manche.</p></details>
+</div><figure><video controls playsinline preload="metadata" poster="../assets/reels/rewards.jpg" src="../assets/reels/rewards.mp4" aria-label="35-second reel: the Rewards app finding a real price of $192.43 for AirPods that list at $219"><track kind="captions" srclang="en" label="English" src="../assets/reels/rewards.vtt"></video><figcaption>Prototype walkthrough · Music only · English captions</figcaption></figure>
+</div></section>
+<section class="blue band" id="research"><div class="narrow">
+<div class="split"><div><div class="kicker">01 &nbsp; / &nbsp; Research</div><h2>Where do rewards <em>go missing?</em></h2></div>
+<p>I talked with friends who use rewards cards, compared six apps and read consumer reports. One friend described spending weeks chasing a cashback offer by email.</p></div>
+<blockquote>“I only bought the shoes for the $60 back. The shoes came. <em>The $60 didn’t.</em>”</blockquote>
+<div class="three"><article><small>Conversation</small><h3>A missing reward</h3><p>My friend’s story made me ask what a shopper could check before paying, while they still had a choice.</p></article>
+<article><small>Competitive review</small><h3>Six apps compared</h3><p>In my walkthrough, none showed the combined price across stores after applying the shopper’s own card offers and cashback.</p></article>
+<article><small>Public research</small><h3>1,200+ complaints</h3><p>The CFPB received over 1,200 credit card rewards complaints in 2023. That gave me context for the problem beyond my own circle.</p><a href="https://files.consumerfinance.gov/f/documents/cfpb_credit-card-rewards_issue-spotlight_2024-05.pdf" target="_blank" rel="noopener" class="link">Read the CFPB report ↗</a></article></div>
+<button class="outline" data-board="research">View my original research board <span aria-hidden="true">⤢</span></button>
+</div></section>
+<section class="band narrow" id="pivot">
+<div class="split"><div><div class="kicker">02 &nbsp; / &nbsp; The pivot</div>
+<h2>I cut half <em>the product.</em></h2>
+<p>My first concept followed a purchase all the way through payout. Roney would track rewards, flag missing cashback and file claims.</p>
+<p>Then I mapped each promise to the information I could access. A card transaction could tell me a purchase happened. It couldn’t tell me whether a shopping portal credited that order.</p>
+<button class="link" data-board="pivot">See my feasibility notes <span aria-hidden="true">⤢</span></button>
+</div>
+<div class="scope">
+<div><small>Before checkout · Kept</small><h3>Help me choose</h3><p>Compare stores, estimate each reward and explain which steps to take.</p></div>
+<div class="boundary"><span>Shopper pays</span></div>
+<div><small>After checkout · Cut</small><h3>Chase my rewards</h3><p>Tracking, payout reminders and claims would depend on guesses or repeated requests for confirmation.</p></div>
+</div></div></section>
+<section class="band soft" id="flow"><div class="narrow">
+<div class="kicker">03 &nbsp; / &nbsp; Interaction design</div>
+<h2>Four screens, <em>four decisions.</em></h2>
+<div class="walk">
+<div class="viewer">
+<button class="phone" id="expand" aria-label="Enlarge selected app screen"><img width="720" height="1558" src="../assets/rewards-v2/home.webp" alt="Search or paste a link on the Rewards home screen" id="app"></button>
+<button class="zoom" id="zoom" aria-label="Enlarge screen">⤢</button></div>
+<div class="walkcopy">
+<div class="segments" role="group" aria-label="Select an app screen">
+<button aria-pressed="true">Search</button><button aria-pressed="false">Connect</button><button aria-pressed="false">Results</button><button aria-pressed="false">Open store</button></div>
+<div id="story" aria-live="polite" aria-atomic="true">
+<small>01 &nbsp; / &nbsp; Home</small><h3>Start with the purchase</h3><p>People arrive with something in mind. I put search above past rewards so a shopper can type “AirPods Pro 3” or paste the product link immediately.</p><div class="take"><small>Trade-off</small><p>A history dashboard would be useful later. It would also push the one action that matters right now further down the screen.</p></div>
+</div>
+<div class="arrows"><button aria-label="Previous screen">←</button><span id="count">01 / 04</span><button aria-label="Next screen">→</button></div></div>
+</div></div></section>
+<section class="band narrow" id="price"><div class="split">
+<div><div class="kicker">04 &nbsp; / &nbsp; Interactive example</div>
+<h2>What would I <em>actually pay?</em></h2>
+<p>The store still charges <strong>$219 today</strong>. The lower number assumes the offer applies, the cashback posts and the points are worth the amount shown.</p>
+<p>Switch off a reward to see how much it changes the estimate. Try removing the card offer first.</p>
+<details><summary>How I calculated the estimate</summary><p>The sample Amex offer applies 10% up to $20. The sample portal rate is 2% of $219, or $4.38. I valued 219 points at one cent each for this example.</p><p>These are illustrative terms from the prototype. Actual eligibility, combinations and point values can vary. The example excludes taxes and shipping.</p></details>
+</div>
+<div class="receipt">
+<div class="receiptTitle"><div><small>Sample purchase · Best Buy</small><h3>AirPods Pro 3</h3></div><i class="art pods"></i></div>
+<div class="amount"><b>Pay at checkout</b><b>$219.00</b></div>
+<fieldset><legend>Include in the estimate</legend>
+<label><input type="checkbox" checked value="2000"><span>Amex offer<sub>10% back, capped at $20</sub></span><b>−$20.00</b></label>
+<label><input type="checkbox" checked value="438"><span>Rakuten cashback<sub>2% of the purchase price</sub></span><b>−$4.38</b></label>
+<label><input type="checkbox" checked value="219"><span>Amex Gold points<sub>219 points at 1¢ each</sub></span><b>−$2.19</b></label>
+</fieldset>
+<div class="total" aria-live="polite" aria-atomic="true"><span>Estimated net cost</span><strong id="net">$192.43</strong><p id="savings">$26.57 in estimated rewards</p></div>
+<button class="link" id="reset">Reset example ↺</button></div>
+</div></section>
+<section class="band soft" id="guardrails"><div class="narrow">
+<div class="kicker">05 &nbsp; / &nbsp; AI guardrails</div>
+<div class="split"><h2>Where should <em>Roney stop?</em></h2>
+<p>I gave Roney a narrow role. It can explain a recommendation and open a link. The shopper activates offers and pays. Only the provider can confirm a payout.</p></div>
+<div class="guard">
+<small>Explore the boundaries · Example responses</small>
+<div class="segments" role="group" aria-label="Choose a shopper question"><button aria-pressed="true">No card access</button><button aria-pressed="false">Activate an offer</button><button aria-pressed="false">Missing cashback</button></div>
+<div id="reply" aria-live="polite" aria-atomic="true"><div><small>Shopper</small><h3>“Can you still find a deal if I don’t connect my cards?”</h3></div>
+<div><small>Roney</small><p>“I can compare store prices and public cashback offers. Your personal card offers won’t be included.”</p></div></div>
+<p id="reason"><b>Design rule</b> &nbsp; Show what’s missing before calling a result personalized.</p>
+</div></div></section>
+<section class="band narrow" id="testing">
+<div class="kicker">06 &nbsp; / &nbsp; Evaluation plan</div>
+<div class="split"><h2>Would shoppers <em>trust the math?</em></h2><p>This is an untested concept. These are the targets I’d use in a first usability study with ten people who shop with rewards cards.</p></div>
+<div class="three"><article><small>Five-second test</small><h3>8 of 10</h3><p>Show the result for five seconds. Can shoppers name the recommended store and the estimated net cost?</p></article>
+<article><small>Purchase walkthrough</small><h3>9 of 10</h3><p>Can shoppers activate the offer, open Rakuten, stay in the right tab and choose the correct card in order?</p></article>
+<article><small>Comprehension check</small><h3>What’s due today?</h3><p>I’d ask what charge they expect on their card. If they say $192.43, I’d give the checkout amount more prominence and test again.</p></article></div>
+</section>
+<section class="end band"><div class="narrow split">
+<div><div class="kicker">Reflection</div><h2>The price needs <em>a paper trail.</em></h2>
+<p>I started by trying to recover missing rewards. The more useful design decision was to show shoppers what each saving depends on, while they still have time to act.</p>
+<a class="cta" href="mailto:manche.siddhi@gmail.com?subject=Rewards%20walkthrough">Ask for a walkthrough ↗</a></div>
+<div class="farewell" aria-hidden="true"><i class="art bag"></i><i class="art coin"></i><i class="art card"></i></div></div></section>
 </main>
-<footer><div class="in">Designed and built by Siddhi Manche, with an AI coding assistant.</div></footer>
-<dialog id="lb" aria-label="Screen, full size"><img alt=""><div class="bar"><span class="cap"></span><button type="button" class="x">Close</button></div></dialog>
-<script src="../js/case-lite.js?v=1796900001" defer></script>
-<script src="../js/craft.js?v=13" defer></script>
-<script src="../js/impact.js?v=1" defer></script>
-</body>
-</html>
+<footer class="wrap"><a class="brand" href="../index.html">Siddhi.Manche</a><div><a href="../work.html">All work</a><a href="../index.html#contact">Contact</a><a href="ir2go.html">Next project · IRS2Go →</a></div><a href="#top">Back to top ↑</a></footer>
+<dialog aria-label="Design detail"><div class="tools"><button id="resize">Zoom in +</button><button id="close">Close ×</button></div><div class="imageArea"><img alt="" id="full"></div></dialog>
+<script>
+const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
+function pop(el){el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop')}
+const sections=all('header nav a').map(a=>[a,$(a.hash)]);
+function track(){
+ const fraction=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight);
+ $('header>span').style.transform='scaleX('+Math.min(1,Math.max(0,fraction))+')';
+ const active=sections.filter(([,e])=>e.getBoundingClientRect().top<innerHeight*.38).pop();
+ sections.forEach(([a])=>a===active?.[0]?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
+}
+addEventListener('scroll',track,{passive:true});addEventListener('resize',track);addEventListener('load',track);track();
+const screens=[
+ ['home','Search or paste a link on the Rewards home screen',$('#story').innerHTML],
+ ['connect','Read-only permission screen with an option to continue without linking cards',
+ '<small>02 &nbsp; / &nbsp; Card connection</small><h3>Make access a choice</h3><p>I put the permission explanation ahead of the Plaid connection. It lists cards, past purchases and points where available. Shoppers can choose “Not now.”</p><div class="take"><small>Trade-off</small><p>Without card details, the estimate is less personal. I’d rather show a partial comparison than require financial access just to start shopping.</p></div>'],
+ ['steps','AirPods results with Best Buy, estimated price, checkout total and four steps',
+ '<small>03 &nbsp; / &nbsp; Results</small><h3>Let shoppers check the math</h3><p>I put the $219 checkout charge under the $192.43 estimate, then broke the $26.57 difference into an offer, cashback and points.</p><div class="take"><small>Trade-off</small><p>A single savings figure takes less space. The expanded list makes the order of operations visible, including activating the offer before opening the store.</p></div>'],
+ ['rakuten','Opening Best Buy through Rakuten in Safari with instructions to stay in the browser',
+ '<small>04 &nbsp; / &nbsp; Open store</small><h3>Explain the switch to Safari</h3><p>A shopper could lose cashback by switching to the store app. I used the transition screen to explain why the browser matters and where the link goes.</p><div class="take"><small>Trade-off</small><p>Going straight to the store would save a moment. This pause gives the shopper a chance to cancel and makes clear that Roney can’t verify a payout.</p></div>']
+];
+let current=0;
+function select(group,index){all(group+' .segments button').forEach((b,i)=>b.setAttribute('aria-pressed',i===index))}
+function showScreen(i){
+ current=(i+screens.length)%screens.length;
+ const [file,alt,html]=screens[current];
+ select('#flow',current);
+ $('#app').src='../assets/rewards-v2/'+file+'.webp';$('#app').alt=alt;
+ $('#story').innerHTML=html;$('#count').textContent='0'+(current+1)+' / 04';
+ pop($('#app'));pop($('#story'));
+}
+all('#flow .segments button').forEach((b,i)=>b.onclick=()=>showScreen(i));
+all('.arrows button').forEach((b,i)=>b.onclick=()=>showScreen(current+(i?1:-1)));
+const inputs=all('fieldset input');
+const dollars=cents=>'$'+(cents/100).toFixed(2);
+function recalculate(){
+ const back=inputs.reduce((sum,box)=>sum+(box.checked?Number(box.value):0),0);
+ $('#net').textContent=dollars(21900-back);$('#savings').textContent=dollars(back)+' in estimated rewards';pop($('#net'));
+}
+inputs.forEach(b=>b.onchange=recalculate);
+$('#reset').onclick=()=>{inputs.forEach(b=>b.checked=true);recalculate()};
+addEventListener('pageshow',recalculate);
+const cases=[
+ ['Can you still find a deal if I don’t connect my cards?','I can compare store prices and public cashback offers. Your personal card offers won’t be included.','Show what’s missing before calling a result personalized.'],
+ ['Can you add the Amex offer for me?','Only you can activate it. Open your card app and check that the offer is available before counting the $20.','Read-only access lets Roney guide a shopper. It gives Roney no authority to change an account.'],
+ ['Did my $4.38 cashback go through?','I can’t see your cashback status. Check your Rakuten activity for that order.','A store visit or card transaction doesn’t prove that cashback was credited. Leave confirmation to the provider.']
+];
+all('#guardrails .segments button').forEach((b,i)=>b.onclick=()=>{
+ select('#guardrails',i);
+ const [question,answer,rule]=cases[i];
+ $('#reply h3').textContent='“'+question+'”';$('#reply p').textContent='“'+answer+'”';
+ $('#reason').innerHTML='<b>Design rule</b> &nbsp; '+rule;pop($('#reply'));
+});
+const modal=$('dialog'),full=$('#full');
+function expand(src,alt,portrait){
+ full.src=src;full.alt=alt;full.className=portrait?'portrait':'';
+ $('#resize').textContent='Zoom in +';modal.showModal();$('.imageArea').scrollTo(0,0);
+}
+$('#expand').onclick=$('#zoom').onclick=()=>expand($('#app').src,$('#app').alt,true);
+all('[data-board]').forEach(b=>b.onclick=()=>expand('../assets/rewards-v2/'+b.dataset.board+'.webp',b.dataset.board==='pivot'?'Original feasibility board covering reward tracking, data gaps and the decision to focus on pre-purchase guidance.':'Original research notes comparing six apps with Rewards, including a shopper’s missing cashback story.',false));
+$('#resize').onclick=full.onclick=()=>{const zoomed=full.classList.toggle('large');$('#resize').textContent=zoomed?'Zoom out −':'Zoom in +';$('.imageArea').scrollTo(0,0)};
+$('#close').onclick=()=>modal.close();
+modal.onclick=e=>{if(e.target===modal||e.target===$('.imageArea'))modal.close()};
+
+</script>
+</body></html>
