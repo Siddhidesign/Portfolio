@@ -120,6 +120,14 @@ details{border-block:1px solid var(--line);margin-top:40px}summary{padding:21px 
 .bench .fine{font-size:14px;max-width:none}.bottomlinks a{font-size:14px;font-weight:600}.bottomlinks a:hover{text-decoration:underline}
 @media(max-width:960px){footer.wrap{flex-wrap:wrap;gap:15px}.bottomlinks{order:3;width:100%}.choices{align-items:stretch;flex-direction:column}.choices label{justify-content:space-between}.choices button{align-self:start}}
 @media(max-width:650px){.bench{padding:20px 14px;margin-top:32px}.choices label{display:grid;grid-template-columns:1fr}.choices select{width:100%}.choices{gap:10px;margin-top:18px}.tableWrap{border-radius:9px}#barTable :is(td,th){min-width:92px;font-size:13px!important;padding:10px 6px;overflow-wrap:anywhere}#barTable th:first-child{min-width:61px;width:22%}#barTable th span{font-size:12px}.bench .fine{font-size:13px}#barChoices{gap:0 14px}.bottomlinks{gap:11px 16px}nav{font-size:12px;overflow-x:auto}nav a+a{margin-left:13px}nav a:last-child{display:block}}
+nav.routes{display:grid;grid-template-columns:repeat(3,1fr);gap:0;align-items:stretch;margin:0 auto;border-bottom:1px solid var(--line);white-space:normal;overflow:visible}
+.routes a{font-size:clamp(15px,1.3vw,19px);letter-spacing:-.02em;padding:28px 12px 28px 0;margin:0;display:block;line-height:1.35}
+.routes a:last-child{display:block}.routes small,.pattern small,#rules small{margin-bottom:10px}
+#system{padding-bottom:0}.pattern,.proof{display:grid;grid-template-columns:1fr 1fr;gap:6%}.pattern{margin-top:40px}.pattern>div{padding-top:22px;border-top:1px solid var(--line)}.pattern p,.proof p,#rules p,.metrics p{font-size:16px;line-height:1.55}.pattern h3,.metrics h3{margin-bottom:12px}.pattern a,.tokens{margin-top:20px}.tokens{display:flex;flex-wrap:wrap;gap:16px}.tokens span{display:flex;align-items:center;font-size:13px;gap:7px;font-weight:600}.tokens span:before{content:'';width:24px;height:24px;border-radius:8px;background:#0E51A1}.tokens span+span:before{background:#2773C0}
+#rules{margin:48px 0 25px;padding:clamp(20px,3.4vw,48px);background:#f1f8ff;border-radius:22px}
+#rules h3{font:700 clamp(28px,3vw,42px)/1.18 var(--display);letter-spacing:-.045em;margin-bottom:14px}#rules p{max-width:72ch}#rules .tabs{justify-content:start;margin:24px 0}.proof{background:white;border:1px solid var(--line);border-radius:15px;padding:24px}.proof h4{color:#853a00;margin:0 0 6px;font-size:18px}.proof[data-case="2"] h4{color:#115335}.metrics{margin-top:32px;border-top:1px solid #ffffff54;padding-top:28px}.metrics p{max-width:80ch}
+@media(max-width:760px){nav.routes,.pattern,.proof{grid-template-columns:1fr}.routes a{padding:14px 0}.routes small{font-size:10px;margin-bottom:4px}.routes a+a{border-top:1px solid var(--line)}.pattern,.proof{gap:22px}.proof{padding:16px}.pattern{margin-top:24px}#rules .tabs button{font-size:13px;padding:8px 12px}#rules{padding:17px}.routes a:after{bottom:0}}
+@media(max-width:465px){header nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;overflow:visible;justify-items:center}header nav a{display:block;padding:9px 0;line-height:1.4;font-size:13px}header nav a+a{margin:0}header nav a:after{bottom:3px}html{scroll-padding-top:135px}}
 </style></head>
 <body id="top">
 <a href="#main" class="skip">Skip to case study</a>
@@ -140,6 +148,11 @@ details{border-block:1px solid var(--line);margin-top:40px}summary{padding:21px 
 <span class="fruit float berry"></span><span class="fruit float basket"></span>
 <a href="#overview" class="under">Independent redesign &nbsp; · &nbsp; Desktop pickup</a>
 </div></div></section>
+<nav aria-label="My design decisions" class="routes wrap">
+<a href="#system"><small>Design system ↘</small>What I reused from Kroger</a>
+<a href="#decision"><small>AI interaction flow ↘</small>When to ask and when to act</a>
+<a href="#rules"><small>AI guardrails ↘</small>What the assistant can claim</a>
+</nav>
 <section class="band narrow" id="overview">
 <div class="row"><div class="visual" aria-hidden="true"><span class="fruit juice"></span><span class="fruit cakes"></span><span class="fruit berries"></span></div>
 <div><div class="kicker"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h3l3 13h11l3-10H6 M11 20a1 1 0 1 0-2 0 1 1 0 0 0 2 0 M20 20a1 1 0 1 0-2 0 1 1 0 0 0 2 0"/></svg> <span class="label">Project overview</span></div>
@@ -172,22 +185,47 @@ details{border-block:1px solid var(--line);margin-top:40px}summary{padding:21px 
 <div class="kicker"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v5H9zM2 17h6v5H2zM16 17h6v5h-6zM12 7v5M5 17v-5h14v5"/></svg> <span class="label">02 &nbsp; / &nbsp; Concept selection</span></div>
 <div class="split"><h2>Where should <em>the AI live?</em></h2><p>I sketched three ways to fit the assistant into Kroger. I wanted the host to see what changed on the store page and have a way to reverse it.</p></div>
 <div class="gallery" id="concepts"></div>
-<details><summary>Why I chose the side panel</summary><p>I weighted trust at 35%, speed at 25%, fit with Kroger at 20% and build effort at 20%. The panel took more engineering, but it kept actions visible and reversible. I borrowed the planner’s editable brief and the filters’ product-level labels. The scores are my provisional assessment, pending a concept test.</p></details>
+<details><summary>Why I chose the side panel</summary><p>I weighted trust at 35%, speed at 25%, fit with Kroger at 20% and build effort at 20%. I expected the panel to take more engineering because filters and chat had to stay in sync. I accepted that cost so shoppers could see and undo changes. I borrowed the planner’s editable brief and the filters’ product-level labels. The scores are my provisional assessment, pending a concept test.</p></details>
 </div></section>
+<section class="band narrow" id="system">
+<div class="kicker"><span class="label">Design system &nbsp; / &nbsp; Reuse and extension</span></div>
+<div class="split"><h2>What I kept <em>and extended.</em></h2>
+<p>My first draft gave AI its own purple accent. I couldn’t find that color in Kroger’s live site, so I dropped it. I recreated the public styles in Figma and mapped 43 color tokens to Kroger’s CSS. This was an independent reconstruction.</p></div>
+<div class="pattern">
+<div>
+<small>Reused &nbsp; / &nbsp; Product row</small>
+<h3>Keep the buying details familiar.</h3>
+<p>I kept the product image, price, size and filter controls where shoppers expect them. I used the store’s spacing scale and set panel copy to 16 px with 24 px line spacing.</p>
+<div class="tokens"><span>Brand · #0E51A1</span><span>Action · #2773C0</span></div>
+</div>
+<div>
+<small>Extended &nbsp; / &nbsp; Evidence label</small>
+<h3>Give the warning a reason.</h3>
+<p>I added a status, a plain-language reason and a way to check the source beside the item. The words and icon carry the meaning even if the shopper can’t distinguish the colors.</p>
+<a class="link" href="#iteration">Compare the two layouts ↓</a>
+</div></div>
+<details id="accessibility"><summary>What changed after my accessibility review</summary><p>When I tested the coded demo by keyboard, the search suggestions depended on a mouse. I added arrow-key navigation, Enter to select and Escape to close. I also changed streamed replies to announce the finished answer once and kept Undo available while it has focus.</p><p>These were checks on the prototype. Full assistive-technology testing with shoppers remains part of the evaluation plan.</p></details>
+</section>
 <section class="band narrow" id="decision">
-<div class="kicker"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg> <span class="label">03 &nbsp; / &nbsp; Designing the assistant’s behavior</span></div>
+<div class="kicker"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg> <span class="label">03 &nbsp; / &nbsp; AI interaction flow</span></div>
 <h2>What can the AI <em>decide?</em></h2>
 <div class="logic">
-<div><small>01 &nbsp; Interpret</small><h3>AI drafts the plan</h3><p>Turn the request into an editable brief. Ask how many guests need gluten-free food. If the host skips, show the assumption that shared dishes will be gluten-free.</p></div>
-<div><small>02 &nbsp; Check</small><h3>Rules limit the claim</h3><p>Compare the package label, ingredients and allergen statement. When sources disagree, show both. A missing ingredient is never proof of a gluten-free claim.</p></div>
-<div><small>03 &nbsp; Confirm</small><h3>The shopper acts</h3><p>Show what changed and offer Undo. Ask before adding products or saving a dietary preference. The host places the order.</p></div>
+<div><small>01 &nbsp; Interpret</small><h3>Draft the plan</h3><p>I let the list start while the assistant asks how many guests need gluten-free food. If the host skips, the brief shows the default for shared dishes so they can correct it.</p></div>
+<div><small>02 &nbsp; Check</small><h3>Check the source</h3><p>The assistant can interpret a request like “not too sweet.” A product claim needs evidence. I used nutrition labels for the bars and checked the ingredient and allergen fields for brunch.</p></div>
+<div><small>03 &nbsp; Confirm</small><h3>Wait for approval</h3><p>Sorting a list is reversible, so I let the assistant do it and show Undo. Adding items or saving a dietary preference requires a choice. Only the shopper can place an order.</p></div>
 </div>
+<section id="rules" aria-labelledby="rules-title">
+<small>AI guardrails &nbsp; / &nbsp; Try a different input</small>
+<h3 id="rules-title">What would change the answer?</h3>
+<p>I checked ten product pages. The public catalog API lacked the ingredient and allergen fields I needed. My design assumes access to the product pages and limits what the assistant can say when that access fails.</p>
+<div class="tabs" role="group" aria-label="Sample product evidence"><button aria-pressed="true">Conflicting fields</button><button aria-pressed="false">Missing data</button><button aria-pressed="false">Explicit label</button></div>
+<div class="proof" aria-live="polite"><div><small>Sample evidence</small><p id="inputRule">The ingredients list no gluten. The allergen line says “Contains Wheat.”</p></div><div><small>Assistant response</small><h4 id="outputRule">⚠ Can’t verify</h4><p id="actionRule">Show both sources. Hold the item aside and offer a swap.</p></div></div></section>
 <div id="trial" class="trial"><div class="item"><span class="fruit potato"></span><div><small>Try the redesign &nbsp; / &nbsp; Sample order</small><h3>Frozen hash browns &nbsp; · &nbsp; $3.79</h3><strong><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21 12 3l10 18zM12 10v4m0 3v.1"/></svg> Can’t verify</strong><p>The ingredients list no gluten, but the allergen statement says “Contains Wheat.”</p></div></div>
 <div class="tabs" role="group" aria-label="Choose what to do with the hash browns"><button>Add the other 8</button><button>Find a swap</button></div>
 <div class="outcome" aria-live="polite"><div><h3></h3><p></p></div><button class="link">View screen <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5 M6 5h13v13"/></svg></button></div>
 </div>
 <details><summary>The six evidence levels behind the warning</summary>
-<p>I checked ten product pages. In my data audit, the public catalog API lacked the ingredient and allergen fields I needed. The design assumes access to product-page data. If that fails, the assistant has to say what’s missing.</p>
+<p>I separated a positive label from a lack of information. Each state has a different explanation and next step.</p>
 <ol class="levels"><li><b>Certified gluten-free</b> Show the certification on the package.</li><li><b>Labeled gluten-free</b> Cite the explicit label when the other fields agree.</li><li><b>Whole food</b> Identify the single ingredient without promising anything about packaging.</li><li><b>No gluten listed</b> Explain that there’s no gluten-free label. Offer a labeled alternative.</li><li><b>Sources differ</b> Display both statements and hold the item aside.</li><li><b>Exclude from shared dishes</b> State “Contains wheat” for a positive warning or “Can’t verify” for missing information. Keep the reasons distinct.</li></ol></details>
 </section>
 <section class="band soft" id="iteration"><div class="narrow">
@@ -195,7 +233,7 @@ details{border-block:1px solid var(--line);margin-top:40px}summary{padding:21px 
 <div class="split"><h2>One decision, <em>one row.</em></h2><p>My first layout separated the warning from its actions and broke the list into several groups. I moved the photo, price, evidence and choices into one row above a single grid. Compare the two drafts.</p></div>
 <div class="wipe"><img data-pic="after" alt="Revised list with one compact row above a product grid"><img data-pic="before" alt="Early concept with a tall warning card and several groups"><i></i><input type="range" min="0" max="100" value="48" aria-label="Portion of first draft visible"></div>
 <div class="wipe-controls"><button class="link" data-v="100">← First draft</button><button class="link" data-v="50">Split view</button><button class="link" data-v="0">Revision →</button></div>
-<div class="split shorter"><div><small>Planned screens</small><b>11 → 7</b></div><p>I combined opening and typing, let the list build during clarification and made cart review optional. The host can add eight items while the ninth stays on the list. The five steps below cover the journey through adding items to the cart.</p></div>
+<div class="split shorter"><div><small>Planned screens</small><b>11 → 7</b></div><p>I combined opening and typing, let the list build during clarification and made cart review optional. The host can add eight items while the ninth stays on the list. The walkthrough below covers the first five screens, through adding items to the cart.</p></div>
 </div></section>
 <section class="band wrap" id="journey">
 <div class="kicker"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h20v14H2zM12 17v4m-5 0h10"/></svg> <span class="label">Task 01 &nbsp; / &nbsp; Plan brunch</span></div>
@@ -215,7 +253,7 @@ details{border-block:1px solid var(--line);margin-top:40px}summary{padding:21px 
 <div id="compare" class="bench">
 <div class="label">Try the comparison &nbsp; / &nbsp; Sample products</div>
 <h3>Would you pay 10¢ more per bar?</h3>
-<p>Both bars have 20 g of protein. One costs less, the other has less sugar and more stock. Change the priority or add a third bar to see how the order changes.</p>
+<p>Pure Protein and think! each have 20 g of protein. Pure Protein costs less. The think! bar has less sugar and is in stock. Change the priority or add a third bar to see how the order changes.</p>
 <div class="choices">
 <label for="priority">Rank by <select id="priority"><option value="price">Lowest price per bar</option><option value="sugar">Least sugar</option><option value="protein">Most protein</option></select></label>
 <label for="sugar">Sugar per bar <select id="sugar"><option value="5">5 g or less</option><option value="1">1 g or less</option><option value="0">0 g</option></select></label>
@@ -245,6 +283,7 @@ details{border-block:1px solid var(--line);margin-top:40px}summary{padding:21px 
 <h2>Would the host catch <em>the warning?</em></h2>
 <p>That’s the first thing I’d test. I’d give participants the brunch task on both versions, alternate which version they see first and ask what they would serve the guest.</p></div><span class="fruit basket"></span></div>
 <div class="checks"><div><h3>Comprehension</h3><p>Can they explain the conflicting evidence without prompting? Can they tell which item is still on the list and why it stayed out of the cart?</p></div><div><h3>Control</h3><p>Can they correct the guest count, undo a change and continue with eight items? I’d record errors, completion and time.</p></div><div><h3>AI behavior</h3><p>For the bars, can shoppers explain how the first result changes when they switch from price to protein? Can they tell why the sponsored bar ranks first?</p></div></div>
+<div class="metrics"><h3>How I’d judge success</h3><p>I’d track how often shoppers add an item after a search, alongside how often they add a disputed item for the guest. A higher add-to-cart rate would concern me if more shoppers overlooked the warning.</p><p>I’d also replay 20 prompts against known product data and count unsupported claims, missed conflicts and sponsored products ranked above better matches. My target is zero for each. These tests are planned.</p></div>
 <p class="credit">I led the audit, set the assistant’s rules and designed the prototype independently. I used Claude to help organize research and build design variations. This is a concept study, unaffiliated with Kroger. Shopper testing is still ahead.</p>
 <div class="actions"><a class="cta" href="https://www.figma.com/design/BwMh24tomFnDsNs8RpKAv5/Fit-Check?node-id=823-2" target="_blank" rel="noopener">View Figma designs <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5 M6 5h13v13"/></svg></a><a class="link" href="kroger-demo.html" target="_blank" rel="noopener">Play the live demo <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5 M6 5h13v13"/></svg></a></div></div></section>
 
@@ -253,9 +292,9 @@ details{border-block:1px solid var(--line);margin-top:40px}summary{padding:21px 
 <script>
 const one=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
 function pop(el){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}
-const nav=all('nav a');
+const nav=all('header nav a');
 function onScroll(){one('header>span').style.transform='scaleX('+scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+')';let a=nav.filter(a=>one(a.hash).getBoundingClientRect().top<innerHeight*.38).pop();nav.forEach(n=>{if(n===a)n.setAttribute('aria-current','location');else n.removeAttribute('aria-current')})}
-addEventListener('scroll',onScroll,{passive:true});onScroll();
+addEventListener('scroll',onScroll,{passive:true});addEventListener('load',onScroll);addEventListener('resize',onScroll);onScroll();
 const images={
  "after": "../assets/kroger/brunch/after.webp",
  "missing": "../assets/kroger/brunch/missing.webp",
@@ -400,9 +439,9 @@ function compareBars(){
  one('#barTable tbody').innerHTML=rows.map(([label,read,field])=>'<tr><th scope="row">'+label+'</th>'+sorted.map(p=>'<td'+(field===key&&best&&p[key]===best[key]&&matches(p)?' class="winner"':'')+'>'+read(p)+'</td>').join('')+'</tr>').join('');
  let line;
  if(!best)line='None of the selected bars meets your sugar limit. Choose another bar or change the limit.';
- else if(eligible.length===1)line=best.name+' meets the sugar limit. '+(picks.length>1?'The other selected bars exceed it.':'Select a second bar to compare.');
+ else if(eligible.length===1)line=best.name+' meets the sugar limit. '+(picks.length>1?'All other selections exceed it.':'Select a second bar to compare.');
  else if(key==='protein'&&best.protein===eligible[1].protein)line='Both have 20 g of protein. Pure Protein costs 10¢ less, while think! has 1 g less sugar per bar.';
- else if(key==='price')line=best.name+' costs the least at '+money(best.price)+' per bar. '+eligible[1].name+' costs '+(eligible[1].price-best.price)+'¢ more per bar and is '+eligible[1].stock.toLowerCase()+'.';
+ else if(key==='price')line=best.name+' costs the least at '+money(best.price)+' per bar. '+eligible[1].name+' costs '+(eligible[1].price-best.price)+'¢ more per bar. Stock status for '+eligible[1].name+' is '+eligible[1].stock.toLowerCase()+'.';
  else line=best.name+(key==='sugar'?' has the least sugar at '+best.sugar+' g':' has the most protein at '+best.protein+' g')+' per bar. '+(best.ad?'It ranks first on the numbers alone.':'It costs '+money(best.price)+' per bar.');
  one('#insight').textContent=line;
 }
@@ -410,6 +449,17 @@ function compareBars(){
 one('#resetBars').onclick=()=>{checks.forEach((el,i)=>el.checked=i<2);priority.value='price';sugar.value='5';compareBars()};
 compareBars();
 
-const oldLinks={problem:'overview',process:'design',found:'research',solution:'journey',decisions:'decision',native:'iteration',a11y:'journey',result:'testing',learned:'testing'};
+const oldLinks={problem:'overview',process:'design',found:'research',solution:'journey',decisions:'decision',native:'system',a11y:'accessibility',result:'testing',learned:'testing'};
 if(Object.hasOwn(oldLinks,location.hash.slice(1)))location.replace('#'+oldLinks[location.hash.slice(1)]);
+const guardrails=[
+['The ingredients list no gluten. The allergen line says “Contains Wheat.”','⚠ Can’t verify','Show both sources. Hold the item aside and offer a swap.'],
+['The catalog has a price and stock count, but there is no ingredient list or package label.','? Ingredient details unavailable','Explain what is missing. Keep the product out of the guest’s suggestions and offer a labeled option.'],
+['The package explicitly says “Gluten Free” and the other product details agree.','✓ Labeled gluten-free','Show the package label as the source. Leave the decision to add the item with the host.']
+];
+const ruleButtons=all('#rules button');
+ruleButtons.forEach((b,i)=>b.onclick=()=>{
+ ruleButtons.forEach(btn=>btn.setAttribute('aria-pressed',btn===b));
+ ['inputRule','outputRule','actionRule'].forEach((id,j)=>document.getElementById(id).textContent=guardrails[i][j]);
+ one('.proof').dataset.case=i;
+});
 </script></body></html>
