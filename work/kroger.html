@@ -1,165 +1,415 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Designing a grocery AI chat with guardrails and real data · Siddhi Manche</title>
-<meta name="description" content="A self-initiated concept redesign of Kroger's AI Shopping Assistant: it only says what the product data can back up, speaks up when it notices something, never spends money without a tap, and hands off to a person when it can't help. Not affiliated with Kroger. Not tested with shoppers yet.">
-<meta property="og:title" content="Designing a grocery AI chat with guardrails and real data · Siddhi Manche">
-<meta property="og:description" content="A self-initiated concept redesign of Kroger's AI Shopping Assistant, with a live coded demo you can play with. Not affiliated with Kroger.">
-<meta property="og:image" content="../assets/kroger/cant-verify.webp">
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kroger AI Shopping Assistant | Siddhi Manche</title>
+<meta name="description" content="Siddhi Manche’s independent Kroger AI redesign. Explore a gluten-free brunch list, compare protein bars and see how search handles missing matches.">
+<meta property="og:title" content="Kroger AI Shopping Assistant · Siddhi Manche">
+<meta property="og:description" content="How should a shopping assistant handle a conflicting label, a subjective preference or a search with no exact match?">
+<meta property="og:image" content="https://siddhidesign.github.io/Portfolio/assets/kroger/brunch/review.webp">
 <link rel="icon" href="../assets/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="../css/case-lite.css?v=1796444421">
-<link rel="stylesheet" href="../css/craft.css?v=16">
-<script>document.documentElement.classList.add('js')</script>
-<script>try{var t=localStorage.getItem("sm-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-</head>
-<body style="--brand:#0E51A1">
-<a class="skip" href="#main">Skip to content</a>
-<header class="pnav-wrap"><nav class="pnav" aria-label="Main" data-base="../" data-case="Grocery AI">
-  <div class="pnav-bar">
-    <a class="pnav-logo" href="../index.html" aria-label="Siddhi Manche, home"><span class="full">Siddhi<span>.</span>Manche</span><span class="short" aria-hidden="true">SM</span></a>
-    <span class="pnav-ctx" aria-hidden="true"><b></b><i></i></span>
-    <div class="pnav-links"><span class="pnav-ind" aria-hidden="true"></span><a href="../work.html" class="is-on">Work</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></div><a class="pnav-cta" href="../index.html#contact">Let&rsquo;s talk</a>
-    <button class="pnav-menu" type="button" aria-expanded="false"><span>Menu</span><i aria-hidden="true"></i></button>
-  </div>
-</nav></header>
+<link rel="preload" as="image" href="../assets/kroger/brunch/review.webp">
+<style>
+@font-face{font-family:Bodoni;src:url(../assets/kroger/brunch/BodoniModa_700Bold.ttf);font-weight:700;font-display:swap}
+@font-face{font-family:Bodoni;src:url(../assets/kroger/brunch/BodoniModa_700Bold_Italic.ttf);font-weight:700;font-style:italic;font-display:swap}
+@font-face{font-family:Bodoni;src:url(../assets/kroger/brunch/BodoniModa_400Regular.ttf);font-display:swap}
+@font-face{font-family:Bodoni;src:url(../assets/kroger/brunch/BodoniModa_400Regular_Italic.ttf);font-style:italic;font-display:swap}
+.fruit{background-image:url(../assets/kroger/brunch/groceries.webp)}
+*{box-sizing:border-box}
+:root{--ink:#0b2144;--blue:#0755ac;--azure:#1166c8;--muted:#42536b;--pale:#eaf5ff;--line:#c9daee;--display:Bodoni,Georgia,serif}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;color:var(--ink);background:#fff;font:17px/1.55 'Avenir Next',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer}button{border:0;padding:0;background:none}button:active,.cta:active{scale:.97}
+:focus-visible{outline:3px solid #de6300;outline-offset:4px}h1,h2,h3,p,figure{margin:0}button,a{touch-action:manipulation}h2,h1{font:700 clamp(40px,4.25vw,68px)/1.06 var(--display);letter-spacing:-.061em;text-wrap:balance}em{color:var(--blue);font-weight:400}h3{font-size:1.35rem;line-height:1.22;letter-spacing:-.035em}p{color:var(--muted);max-width:56ch}p+p{margin-top:1em}svg{display:block}.icon{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}.wrap{width:min(86%,1230px);margin:auto}
+header{position:sticky;top:0;background:#fffffff0;backdrop-filter:blur(18px);border-bottom:1px solid #0c346014;z-index:10}
+header>div{display:flex;align-items:center;justify-content:space-between;height:78px;gap:1rem}
+.brand{font:700 25px/1 var(--display);letter-spacing:-1.6px}.brand i{color:var(--blue)}nav{display:flex;align-items:center;gap:clamp(18px,2.7vw,44px);font-size:14px;font-weight:600}
+nav a{position:relative;padding-block:14px}nav a:after{content:"";position:absolute;inset:auto 0 7px;height:2px;transform:scaleX(0);background:var(--azure);transition:transform .26s}nav a:hover:after,nav a[aria-current]:after{transform:scaleX(1)}.cta,.link{display:inline-flex;justify-content:center;align-items:center;gap:12px;font-weight:600;font-size:15px;border-radius:99px;transition:background .25s,color .25s}.cta{background:var(--blue);padding:13px 22px;color:white}.cta:hover{background:#053970}.cta svg,.link svg{transition:transform .25s}.cta:hover svg,.link:hover svg{transform:translate(2px,-2px)}.link{color:var(--blue);min-height:44px}.link:hover{text-decoration:underline}
+header>span{position:absolute;width:100%;height:3px;bottom:-2px;background:var(--azure);transform:scaleX(0);transform-origin:left}
+.cover{position:relative;isolation:isolate;background:linear-gradient(120deg,#fff 10%,#f5fbff 55%,#e4f2ff);overflow:hidden}.curves{position:absolute;inset:0;z-index:-2;height:100%;width:100%;fill:none;stroke:#75aadd;opacity:.16}
+.hero{display:grid;grid-template-columns:45% 55%;align-items:center;padding:clamp(58px,5.5vw,94px) 0 clamp(62px,5vw,88px)}
+.wordmark{display:inline-block;margin-bottom:30px;color:var(--blue);position:relative;font:900 clamp(28px,3.25vw,52px)/1 Arial,sans-serif;letter-spacing:-.07em;-webkit-text-stroke:.038em}.wordmark svg{position:absolute;inset:0;width:100%;height:119%;overflow:visible;stroke:currentColor;fill:none;stroke-linecap:round;stroke-width:5}
+h1{font-size:clamp(54px,6.65vw,102px);line-height:.98;letter-spacing:-.075em}h1 em{display:block;letter-spacing:-.06em;margin-top:.05em}
+.subtitle{font-size:clamp(17px,1.51vw,23px);max-width:30ch;line-height:1.46;margin:28px 0 34px;letter-spacing:-.02em}
+.specs{display:flex;gap:clamp(22px,3vw,48px);font-size:15px;font-weight:600}.specs>*+*{padding-left:clamp(20px,3vw,48px);border-left:1px solid var(--line)}
+small,.label,.num{display:block;text-transform:uppercase;letter-spacing:.14em;color:var(--blue);font:700 12px/1.4 Arial,sans-serif;letter-spacing:.14em}.specs small{margin-bottom:7px;color:#54667c;font-size:10.5px}.tool{display:flex;align-items:center;gap:6px}.tool svg{width:15px;height:21px}
+.fruit{display:block;aspect-ratio:1;background-size:300% 300%;background-position:var(--x,0%) var(--y,0%);background-repeat:no-repeat;pointer-events:none}
+.orange{--x:50%}.leaf{--x:100%}.juice{--y:50%}.eggs{--x:50%;--y:50%}.potato{--x:100%;--y:50%}.berries{--y:100%}.cakes{--x:50%;--y:100%}.basket{--x:100%;--y:100%}
+.scene{align-self:center;position:relative;container-type:inline-size;aspect-ratio:1.12;isolation:isolate}
+.scene:before{content:"";height:39%;left:18%;right:-60vw;background:linear-gradient(100deg,#b1d9fa,#77b9f8 48%);position:absolute;top:33%;z-index:-1;border-radius:200px 0 0 200px}
+.band{position:relative;padding-block:clamp(76px,8.2vw,128px)}.narrow{width:min(80%,1090px);margin:auto}
+.kicker{display:flex;align-items:center;gap:14px;margin-bottom:24px}.kicker .icon{box-sizing:content-box;padding:11px;width:24px;height:24px;background:var(--blue);border-radius:15px;color:white;box-shadow:0 6px 16px #0354a721}
+.row{display:grid;grid-template-columns:37% 1fr;align-items:center;gap:9%}.row.reverse{grid-template-columns:1fr 37%}.row.reverse .visual{order:2}.row p,.band h2+p{margin-top:22px}
+.visual{position:relative;display:grid;place-items:center}.visual:before{position:absolute;background:#e9f5ff;content:'';width:92%;aspect-ratio:1.14;z-index:-1;border-radius:60% 40% 52% 48%/48% 39% 61% 52%;transform:rotate(-15deg)}
+.visual .cakes{width:85%;rotate:-6deg}.visual .juice{position:absolute;right:4%;top:-4%;width:32%;z-index:-1}.visual .berries{width:37%;position:absolute;left:-3%;bottom:-5%;rotate:-7deg}
+.connector{width:100%;height:clamp(86px,10vw,150px);display:block;fill:none;stroke:#618dbd;stroke-width:1.5;stroke-dasharray:7 10;margin:20px auto}
+.receipt{width:90%;max-width:330px;rotate:5deg;background:white;box-shadow:0 20px 54px #1b47742b;padding:28px 28px 36px;font-size:15px}.receipt:after{content:'';position:absolute;inset:auto 0 -9px;height:10px;background:linear-gradient(135deg,#fff 47%,transparent 48%) 0 0/18px 100%,linear-gradient(-135deg,#fff 47%,transparent 48%) 0 0/18px 100%}.receipt .potato{width:40%;margin:0 auto 10px}.receipt b{display:block;font-size:1.08rem}.rule{margin:12px 0;border:0;border-bottom:1px dashed #a6b9ce}.receipt mark{background:#ffecbf;color:#763300;padding:4px 6px;display:inline-block;margin-top:5px}
+.blue{background:#073b7a;color:white}.blue p,.blue .label,.blue small{color:#d7edff}.blue em{color:#a8dafe}.blue .kicker .icon{background:#e5f4ff;color:var(--blue)}.split{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:end}.stats{margin-top:60px;display:grid;grid-template-columns:repeat(3,1fr);gap:6%}.stats div{border-top:1px solid #ffffff60;padding-top:25px}.stats b{font:400 clamp(54px,6vw,92px)/1.2 var(--display);letter-spacing:-.06em}.stats p{margin-top:10px;font-size:16px}
+.branch{display:flex;align-items:center;justify-content:center;gap:12px}.branch button,.tabs button{padding:10px 20px;border-radius:50px;font-weight:600;font-size:15px;min-height:46px;background:#fff;border:1px solid #abc5e1;color:var(--blue)}.branch button[aria-pressed=true],.tabs button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tabs{margin:35px 0;display:flex;flex-wrap:wrap;gap:10px}.screen{display:block;width:100%;border:1px solid #c3d5eb;border-radius:18px;overflow:hidden;box-shadow:0 20px 60px #173b6414;cursor:zoom-in}.screen img{display:block;width:100%}.caption{display:flex;justify-content:space-between;align-items:start;gap:24px;padding-top:28px}.caption p{font-size:16px;margin-top:8px;max-width:68ch}.steer{display:flex;gap:10px;align-items:center}.round{width:46px;height:46px;display:grid;place-items:center;border:1px solid #b2c6de;border-radius:50%;background:white;color:var(--ink)}.round:hover,.tabs button:hover:not([aria-pressed=true]),.branch button:hover:not([aria-pressed=true]){background:#d8ecff}.steer span{min-width:61px;text-align:center;font-size:14px;font-variant-numeric:tabular-nums}
+dialog{padding:0;border:0;width:98vw;max-width:none;max-height:99dvh;background:transparent;color:white}dialog::backdrop{background:#06192bf5}dialog img{display:block;max-width:100%;max-height:80dvh;margin:auto;cursor:zoom-in}dialog .steer{justify-content:center;margin:12px auto}.close{margin-left:3vw}dialog:has(.large){overflow:auto}dialog img.large{max-width:none;width:max(1440px,140%);max-height:none;cursor:zoom-out}dialog .steer{position:sticky;top:0;left:0;z-index:1}
+.ending{display:flex;align-items:center;justify-content:space-between;gap:6%}.ending h2{margin-bottom:25px}.ending .basket{width:36%;flex:none;rotate:8deg}.actions{display:flex;gap:25px;flex-wrap:wrap;margin-top:32px}.actions .link{color:white}.actions .cta{background:white;color:var(--blue)}footer{display:flex;justify-content:space-between;padding:28px 0;align-items:center}
+.pop{animation:pop .42s ease-out both}@keyframes pop{from{opacity:.4;transform:translateY(7px)}to{opacity:1;transform:none}}
+@media(max-width:960px){nav{gap:15px;font-size:13px}.wrap,.narrow{width:90%}.specs{gap:14px;font-size:13px}.specs>*+*{padding-left:14px}.hero{grid-template-columns:46% 54%}.scene{margin-right:1%}.try{grid-template-columns:1fr;gap:24px}.system{gap:4%}.subtitle{max-width:26ch}.row,.row.reverse{gap:5%}.flow{gap:5px}.flow b{font-size:14px;padding:15px 9px}}
+@media(max-width:760px){body{font-size:16px}header>div{height:64px}.brand{font-size:21px}header .cta{font-size:13px;padding:10px 14px;gap:6px}nav{display:none}.hero{display:flex;flex-direction:column;padding:38px 0 64px}.blurb{text-align:center}.wordmark{font-size:29px;margin-bottom:19px}h1{font-size:clamp(48px,12.3vw,70px)}h1 em{display:inline}.subtitle{font-size:16px;margin:18px auto 22px;max-width:31ch}.specs{justify-content:center;gap:16px}.specs>*+*{padding-left:16px}.specs small{font-size:9px}.scene{width:98%;max-width:500px;margin:20px 0 0}.scene:before{left:-50%;right:-50%;border-radius:0}.legend{top:105%;font-size:11px}.dots{bottom:-5%}.float.orange{right:-4%}.float.berry{left:-4%}.row,.row.reverse,.split,.stats,.system{display:flex;flex-direction:column;align-items:stretch;gap:26px}.row .visual,.row.reverse .visual{order:2;width:74%;margin:7px auto}.visual:has(.receipt){width:95%!important}.band{padding:58px 0}.narrow{width:86%}.kicker{gap:12px;margin-bottom:18px}.kicker .icon{width:21px;height:21px;padding:8px;border-radius:11px}.connector{height:74px;margin:16px auto}.stats{margin-top:34px}.stats div{display:flex;align-items:center;gap:20px;padding:19px 0 0}.stats b{font-size:45px;min-width:82px}.stats p{margin:0;font-size:15px}.flow{flex-direction:column;margin:25px auto}.flow b{width:82%}.flow .icon{transform:rotate(90deg)}.try{padding:20px}.branch{gap:8px}.answer{padding:18px}.tabs{gap:7px;margin:25px 0}.tabs button{font-size:14px;padding:8px 14px}.screen{border-radius:10px}.caption{flex-direction:column-reverse;gap:18px}.steer{align-self:center}.ending{flex-direction:column-reverse}.ending .basket{width:60%;margin-bottom:26px}.actions{gap:16px}.actions .cta,.actions .link{font-size:14px}.levels{grid-template-columns:1fr}.swatches{gap:5px}.swatches div{font-size:10px}.swatches i{height:70px}.system{gap:36px}.specs .tool{gap:4px}.brand{white-space:nowrap}}
+@media(max-width:370px){.specs{font-size:12px;gap:8px}.specs>*+*{padding-left:8px}header>div{gap:4px}.brand{font-size:19px}header .cta{padding:10px}.wordmark{margin-bottom:17px}.actions{gap:9px}.actions .cta{padding:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(min-width:901px) and (max-width:1050px){header .brand{font-size:22px}nav{gap:16px;font-size:13px}header .cta{font-size:14px;padding:12px 17px}}
+@media(max-width:900px){
+html{scroll-padding-top:125px}
+header>div{flex-wrap:wrap;height:auto;gap:0;padding-top:10px}
+header .cta{font-size:13px;padding:10px 14px}
+nav{width:100%;display:flex;order:3;gap:0;justify-content:space-between;overflow-x:auto;white-space:nowrap;font-size:13px}
+nav a{padding:12px 0}nav a+a{margin-left:16px}
+}
+@media(max-width:560px){nav a{font-size:12px}nav a+a{margin-left:12px}nav a:last-child{display:none}.legend{font-size:11px}}
+@media(max-width:360px){nav a+a{margin-left:8px}.legend{font-size:10px}}
+.hero{grid-template-columns:43% 57%;padding:clamp(65px,7.3vw,110px) 0 clamp(78px,7.65vw,132px)}
+h1{font-size:clamp(52px,5.98vw,91px)}.specs{gap:2vw}.specs>*+*{padding-left:2vw}
+.scene{aspect-ratio:1.4;display:grid;place-items:center;margin-right:-5%}.scene:before{left:0;top:27%;height:48%;background:linear-gradient(95deg,#c1e0ff,#69aaf5 41%)}
+.laptop{width:91%;border-radius:2.35cqw 2.35cqw .4cqw .4cqw;position:relative;padding:1.9cqw 1.35cqw 2cqw;cursor:zoom-in;background:radial-gradient(circle at 50% 1.45%,#244663 .23cqw,#091018 .26cqw,#202631 .4cqw,transparent .43cqw),linear-gradient(110deg,#1f2731,#0e0f13 68%);box-shadow:0 0 0 1px #566679,0 0 0 2px #a6b2bf,0 2cqw 5cqw #0f34673b;transition:translate .3s}
+.laptop:hover{translate:0 -.45cqw}
+.laptop img{display:block;width:100%;border-radius:.7cqw .7cqw 0 0}
+.laptop:after,.laptop:before{content:'';position:absolute;top:100%;left:-7%;width:114%;height:2.45cqw;background:linear-gradient(0deg,#444f5b,#8e99a5 20%,transparent 57%),linear-gradient(90deg,#717b84,#f4faff 1%,#9da8b4 3%,#dce1e6 12%,#ebeef3 47%,#adb8c4 90%,#f1f7fe 99%,#566372);box-shadow:0 1cqw 1.6cqw -.4cqw #122e5699;border-radius:.3cqw .3cqw 2.4cqw 2.4cqw}
+.laptop:before{left:40%;width:20%;height:.88cqw;z-index:1;border-radius:0 0 2cqw 2cqw;background:linear-gradient(90deg,#8d98a1,#d4d9dc 7%,#bbc1c6 95%,#828a95);box-shadow:none}
+.float{position:absolute;filter:drop-shadow(0 9px 10px #09347427);z-index:2}
+.float.berry{width:15%;left:-7%;bottom:-3%;rotate:-24deg}.float.leaf{width:14%;top:-11%;left:1%;rotate:24deg}.float.orange{width:19%;right:-8%;top:-9%;rotate:-16deg}.float.basket{width:26%;right:-9%;bottom:-9%;rotate:7deg}
+.under{position:absolute;top:105%;font-size:13px;color:#415d81}.under:hover{text-decoration:underline}
+.row .link{margin-top:15px}.compare,.logic,.checks{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;margin-top:46px}.compare>div,.logic>div,.checks>div{border-top:1px solid var(--line);padding-top:25px}
+.compare h3{font:700 30px/1.1 var(--display);letter-spacing:-.06em}.compare p,.logic p,.checks p{font-size:16px;margin:16px 0}.compare b{display:block;color:var(--blue);font-size:16px}.logic small{margin-bottom:12px}
+details{border-block:1px solid var(--line);margin-top:40px}summary{padding:21px 40px 21px 0;cursor:pointer;position:relative;font-weight:600;color:var(--blue);list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:"+";font-size:25px;right:8px;position:absolute;top:12px}details[open] summary:after{content:"−"}details p{font-size:16px;max-width:82ch}details>:last-child{margin-bottom:24px}details .split{align-items:start}details .split p{margin-top:0}
+.gallery{margin-top:46px;display:grid;grid-template-columns:minmax(0,1fr) 27%;gap:4%;align-items:center}
+.screen{position:relative;background:white;border-radius:12px}.screen img{aspect-ratio:1440/1024;object-fit:contain}.screen:after{content:'⤢';position:absolute;right:12px;bottom:12px;display:grid;place-items:center;line-height:1;width:38px;height:38px;font-size:24px;border-radius:50%;background:#092448dd;color:white}
+#concepts img{aspect-ratio:1.6}.pick{display:flex;gap:6px;flex-direction:column}.pick button{font-size:15px;display:flex;align-items:center;gap:13px;text-align:left;min-height:44px;border-radius:9px;padding:8px 12px;font-weight:600;color:var(--muted)}.pick button b{font-size:12px;color:var(--blue);letter-spacing:.08em}.pick button:hover{background:#dfedff}.pick button[aria-pressed=true]{background:var(--blue);color:white}.pick button[aria-pressed=true] b{color:white}
+.story{border-top:1px solid var(--line);padding-top:22px;margin-top:24px}.story p{margin-top:9px;font-size:15px;line-height:1.48;min-height:7.4em}.story h3{font-size:21px}.gallery .steer{margin-top:18px}
+#zoomer{display:block;width:100%}#zoomer:active{scale:1}#zoomer:has(.large){width:max(1440px,140%)}dialog img.large{width:100%}dialog .steer{width:fit-content;padding:6px 10px;border-radius:90px;background:#071c37}body:has(dialog[open]){overflow:hidden}
+.trial{padding:4%;border:1px solid var(--line);border-radius:24px;box-shadow:0 18px 48px #1b477411;margin:35px auto 48px}
+.item{display:flex;gap:5%;align-items:center}.item .fruit{width:21%;flex:none}.item h3{font-size:clamp(21px,2.2vw,32px);margin:12px 0}.item strong{color:#833600;background:#fff1d2;display:inline-flex;align-items:center;gap:6px;border-radius:6px;padding:4px 9px;font-size:15px}.item p{margin-top:9px;font-size:16px}.tabs{justify-content:center;margin:25px 0}.outcome{display:flex;align-items:center;gap:4%;justify-content:space-between;background:#edf6ff;padding:24px 28px;border-radius:14px}.outcome h3{font-size:19px}.outcome p{font-size:16px;margin-top:6px}.outcome .link{flex:none}
+.levels{padding-left:21px;line-height:1.6;font-size:16px;color:var(--muted)}.levels li{padding-block:6px}.levels b{color:var(--ink);margin-right:6px}
+.wipe{position:relative;margin-top:45px;--split:48%;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:white;box-shadow:0 20px 60px #173b6412}
+.wipe img{width:100%;display:block}.wipe .plate+.plate,.wipe input{position:absolute;inset:0}.wipe .plate+.plate{clip-path:inset(0 calc(100% - var(--split)) 0 0)}.wipe input{appearance:none;margin:0;opacity:0;cursor:ew-resize;width:100%;height:100%}.wipe input::-webkit-slider-thumb{appearance:none;width:1px;height:100%}.wipe:focus-within{outline:3px solid #de6300;outline-offset:3px}.wipe>i{position:absolute;inset:0 auto 0 var(--split);width:3px;background:var(--blue);box-shadow:0 0 5px #0004}.wipe>i:after{content:'↔';font:24px Arial;position:absolute;left:50%;top:50%;translate:-50% -50%;display:grid;place-items:center;width:48px;height:48px;background:var(--blue);color:white;border-radius:50%;border:2px solid white}
+.wipe-controls{display:flex;justify-content:space-between;margin:14px 0 52px}.shorter{align-items:center;border-top:1px solid var(--line);padding-top:40px}.shorter b{font:400 clamp(62px,7vw,106px)/1.2 var(--display);letter-spacing:-.06em}.checks>div{border-color:#ffffff54}.credit{max-width:85ch;border-top:1px solid #ffffff54;padding-top:28px;margin-top:28px;font-size:15px}
+@media(max-width:1100px){.gallery{grid-template-columns:minmax(0,1fr) 31%;gap:3%}.pick{gap:2px}.pick button{min-height:39px}.specs{gap:1.5vw}.specs>*+*{padding-left:1.5vw}.story{margin-top:14px;padding-top:14px}}
+@media(max-width:960px){.gallery{display:flex;flex-direction:column;align-items:stretch;gap:22px;margin-top:32px}.pick{flex-flow:row wrap;gap:6px}.pick button{background:#e1efff;font-size:14px;min-height:42px;padding:7px 10px;gap:6px}.story p{min-height:auto}.story h3{font-size:20px}.side{display:contents}.pick{order:-1}.story{margin:0;padding:0;border:none}.gallery .steer{margin-top:0}.specs{font-size:12px}.hero{grid-template-columns:46% 54%}.scene{margin-right:0}.under{font-size:12px}.float.basket{right:-8%}.item{gap:3%}.float.orange{right:-7%}.compare,.logic,.checks{gap:3%}.compare h3{font-size:25px}}
+@media(max-width:760px){.hero{padding:40px 0 66px}.scene{margin:52px auto 0;width:94%}.under{top:109%;font-size:11px}.specs{gap:13px}.specs>*+*{padding-left:13px}h1{font-size:clamp(47px,12vw,66px)}h1 em{display:block}.compare,.logic,.checks{display:flex;flex-direction:column;gap:20px;margin-top:32px}.compare p,.logic p,.checks p{margin:10px 0}.item{display:block}.item .fruit{float:right;width:65px}.item h3{max-width:19ch}.trial{padding:18px}.outcome{flex-direction:column;align-items:start;padding:16px}.tabs{justify-content:start}.wipe-controls .link{font-size:13px}.wipe>i:after{width:34px;height:34px}.shorter{gap:12px}.gallery .steer{align-self:start}.compare>div,.logic>div,.checks>div{padding-top:18px}.float.berry{left:-8%}.split h2 br{display:none}.split h2 br:after{content:' '}.split h2 em{display:inline-block}nav a:last-child{display:block}nav a+a{margin-left:14px}.screen:after{width:32px;height:32px}}
+@media(max-width:425px){nav a:last-child{display:none}.specs{gap:10px}.specs>*+*{padding-left:10px}.specs{font-size:11.5px}.under{font-size:10px}.pick button{min-height:42px;padding:6px 9px;font-size:13px}.scene{margin-top:43px}.float.basket{right:-6%}header>div>.cta{font-size:12px;padding:10px 13px}}
+[hidden]{display:none!important}.host{display:flex;align-items:center;gap:5%;background:#f0f7ff;padding:32px 4%;border-radius:20px;margin-top:48px}.host h3{margin:12px 0}.host p{max-width:80ch;font-size:16px}.host .eggs{width:20%;flex:none}.float.basket{width:23%;bottom:-11%}
+.trial{scroll-margin-top:100px}.split h2+p{margin-top:0}
+@media(max-width:760px){.gallery{gap:15px;margin-top:23px}.host{display:block;padding:24px}.host .eggs{width:65px;float:right}#journey,#recovery{padding-top:32px}.pick button{min-height:40px}.split h2 em{display:inline}.split h2 br{display:initial}nav a:last-child{display:block}nav a+a{margin-left:10px}nav{font-size:11.75px}.hero .subtitle{max-width:34ch}}
+@media(max-width:425px){nav a+a{margin-left:6px}}@media(max-width:365px){nav{flex-wrap:wrap;justify-content:center;gap:0 12px}nav a+a{margin:0}nav a{padding:8px 0}html{scroll-padding-top:143px}.brand{font-size:18px}header>div>.cta{font-size:11px;padding:9px}}
+
+.plate{position:relative;display:block}
+#zoomer .plate{display:block;width:fit-content;max-width:100%;margin:auto}
+#zoomer .plate:has(.large){width:100%}
+#zoomer img:not(.large){max-width:min(96vw,1440px)}
+#zoomer .plate[data-view=planner] img:not(.large),#zoomer .plate[data-view=inline] img:not(.large),#zoomer .plate[data-view=panel] img:not(.large){max-width:min(96vw,960px)}
+.wipe{aspect-ratio:1.22}.wipe .plate+.plate{bottom:auto}
+@media(max-width:420px){.stats b{font-size:38px;min-width:88px}}
+
+.skip{position:fixed;z-index:99;top:8px;left:8px;background:white;padding:10px 16px;transform:translateY(-170%)}.skip:focus{transform:none}
+#bars .screen img{aspect-ratio:1.6}
+.bench{background:white;padding:clamp(18px,4vw,64px);border:1px solid var(--line);border-radius:22px;margin-top:62px}
+.bench h3{margin:12px 0 16px;font:700 clamp(28px,3vw,46px)/1.16 var(--display);letter-spacing:-.055em}.bench p{max-width:74ch}
+.choices,#barChoices,.bottomlinks{display:flex;gap:12px 24px;flex-wrap:wrap;align-items:center}
+.choices{margin:30px 0 18px}.choices label,#barChoices label{font-weight:600;font-size:15px;cursor:pointer;display:flex;align-items:center;gap:9px;flex-wrap:wrap}.choices select{background:#fff;border:1px solid #9eb6ce;color:var(--ink);padding:10px 12px;border-radius:10px;min-height:44px;font:inherit}
+#barChoices{border:0;margin:0 0 15px;padding:0;gap:0 24px}#barChoices label{min-height:44px}#barChoices input{height:19px;width:19px;accent-color:var(--blue);margin:0}#barChoices legend,.bench caption{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+.bench small{font-size:10px;letter-spacing:.08em}.tableWrap{overflow:auto;border:1px solid var(--line);border-radius:14px}
+#barTable{border-collapse:separate;border-spacing:0;width:100%;font-size:16px;text-align:left;line-height:1.4}
+#barTable :is(td,th){padding:14px 18px;min-width:140px;border-bottom:1px solid #d7e5f4}
+#barTable thead th{background:#eaf4ff;vertical-align:top;font-size:18px}#barTable th span{font-size:14px;font-weight:400;display:block;color:var(--muted);margin:4px 0}#barTable tbody th{background:#fafcfe;font-size:15px}
+#barTable th:first-child{position:sticky;left:0;border-right:1px solid var(--line);min-width:106px}
+#barTable tbody tr:last-child>*{border-bottom:0}.winner{font-weight:700;background:#e6f5ed;color:#105335}
+#insight{border-left:3px solid var(--blue);padding:12px 17px;color:var(--ink);background:#f2f8ff;margin-top:24px;max-width:none}
+.bench .fine{font-size:14px;max-width:none}.bottomlinks a{font-size:14px;font-weight:600}.bottomlinks a:hover{text-decoration:underline}
+@media(max-width:960px){footer.wrap{flex-wrap:wrap;gap:15px}.bottomlinks{order:3;width:100%}.choices{align-items:stretch;flex-direction:column}.choices label{justify-content:space-between}.choices button{align-self:start}}
+@media(max-width:650px){.bench{padding:20px 14px;margin-top:32px}.choices label{display:grid;grid-template-columns:1fr}.choices select{width:100%}.choices{gap:10px;margin-top:18px}.tableWrap{border-radius:9px}#barTable :is(td,th){min-width:92px;font-size:13px!important;padding:10px 6px;overflow-wrap:anywhere}#barTable th:first-child{min-width:61px;width:22%}#barTable th span{font-size:12px}.bench .fine{font-size:13px}#barChoices{gap:0 14px}.bottomlinks{gap:11px 16px}nav{font-size:12px;overflow-x:auto}nav a+a{margin-left:13px}nav a:last-child{display:block}}
+</style></head>
+<body id="top">
+<a href="#main" class="skip">Skip to case study</a>
+<header><div class="wrap"><a class="brand" href="../index.html" aria-label="Siddhi Manche, home">Siddhi <i>Manche</i></a>
+<nav aria-label="Case study"><a href="#overview">Overview</a><a href="#research">Research</a><a href="#design">Design</a><a href="#journey">Brunch</a><a href="#protein">Protein bars</a><a href="#search">Search</a></nav>
+<a class="cta" href="kroger-demo.html" target="_blank" rel="noopener">Live demo <span aria-hidden="true">↗</span></a></div><span></span></header>
 <main id="main">
-<div class="in">
-  <div class="head">
-    <div class="eyebrow mono"><span>AI search and discovery</span><span>Grocery concept</span><span class="st">Concept</span></div>
-    <h1>Designing Kroger&rsquo;s AI chat with guardrails and real data</h1>
-    <p class="one">A concept redesign of <b>Kroger&rsquo;s AI Shopping Assistant</b> as <b>AI-assisted search and discovery</b>. A vague request becomes editable filters, one follow-up question re-ranks the results, every recommendation says why it&rsquo;s there, and matching deals surface on the list. The AI only says what Kroger&rsquo;s own data can back up and <b>never spends money without a tap</b>. When it can&rsquo;t help, it hands off to a person with the context.</p>
-    <div class="facts"><div><span class="mono">Role</span>Product designer, solo: research, AI behavior, UX, UI, prototype</div><div><span class="mono">Timeline</span>Dec 2026, self-initiated</div><div><span class="mono">Based on</span>Kroger&rsquo;s design system measured from kroger.com, Microsoft HAX, WCAG 2.2</div><div><span class="mono">Status</span>Concept, not tested with shoppers. Not affiliated with Kroger.</div></div>
-    <div class="glance two" role="group" aria-label="At a glance">
-      <div class="gl"><span class="mono">The problem</span><p>Kroger&rsquo;s live assistant sounded sure but asked nothing, cited nothing and offered no way to reach a person.</p></div>
-      <div class="gl gl-out"><span class="mono">The outcome</span><b>0 of 9 &rarr; all</b><p>claims that show a source: Kroger&rsquo;s live assistant today, then my redesign, where each claim is graded by evidence</p><i>Designed</i><small>Concept, not tested with shoppers yet. Play it in the coded demo below.</small></div>
-      <div class="gl gl-meth"><span class="mono">Methods</span><ul><li>Screen recordings of Kroger&rsquo;s live assistant</li><li>Teardown of Target, Walmart and Instacart</li><li>Product data audit of kroger.com</li><li>Baymard, forums and 2026 AI-trust surveys</li></ul></div>
-      <a class="gl-more mono" href="#problem">Read the full story <span aria-hidden="true">&darr;</span></a>
-    </div>
-    <div class="rt-row"><span class="rt mono">10 min read</span><button type="button" class="brief-btn mono" aria-pressed="false" hidden>2-minute version</button></div>
-  </div>
-  <figure class="reel"><video controls playsinline muted preload="metadata" poster="../assets/reels/kroger.jpg" src="../assets/reels/kroger.mp4" aria-label="22-second screen capture of the coded demo: the shopper opens the assistant from Kroger's home page, asks for brunch for 6, and the list builds on the page with one item flagged as can't verify"></video><figcaption>22 seconds, no sound. A real run of my coded demo: brunch for 6 with one gluten-free guest. Product photos load on the live demo.</figcaption><details class="tx"><summary>Read what happens in the video</summary><ol><li>The shopper starts on Kroger&rsquo;s home page and opens the Shopping Assistant, which docks beside the page.</li><li>They pick &ldquo;Brunch for 6&rdquo;. The assistant streams its answer and shows the steps it&rsquo;s on.</li><li>The brunch list builds on the store page itself, with a budget line: $54.08, $25.92 under the $80 budget.</li><li>One item, the hash browns, is flagged &ldquo;Can&rsquo;t verify&rdquo; because Kroger&rsquo;s page disagrees with itself. The shopper picks what happens next.</li><li>The assistant asks one question, how many guests need gluten-free, and re-sorts the list by evidence.</li></ol></details></figure>
-  <div class="links"><a class="p" href="kroger-demo.html" target="_blank" rel="noopener">Play the live demo ↗</a><a class="" href="https://www.figma.com/proto/BwMh24tomFnDsNs8RpKAv5/Fit-Check?node-id=900-6736&amp;starting-point-node-id=900%3A6736&amp;scaling=scale-down-width" target="_blank" rel="noopener">Click through the Figma prototype ↗</a><a class="" href="https://www.figma.com/design/BwMh24tomFnDsNs8RpKAv5/Fit-Check?node-id=925-2" target="_blank" rel="noopener">Full case study in Figma ↗</a></div>
-  <div class="nums"><div class="num rv"><b>6</b><span>evidence levels, from &ldquo;Certified&rdquo; to &ldquo;Can&rsquo;t verify&rdquo;</span><i class="">Designed</i></div><div class="num rv"><b>23</b><span>failure and edge cases, each with a planned answer</span><i class="">Designed</i></div><div class="num rv"><b>43</b><span>color tokens, each matched to kroger.com&rsquo;s live CSS</span><i class="">Measured</i></div></div>
-
-  <section id="problem"><div class="sec"><div class="lbl"><b>01</b><span class="mono">The problem</span></div><div class="body">
-    <h2 class="rv">An AI chat that sounds sure, but can&rsquo;t show its work</h2><p class="rv">AI shopping assistants are arriving on every grocery site. When they guess, the shoppers who pay are the ones with a real need, like a guest&rsquo;s diet. I gave Kroger&rsquo;s live assistant a request with a right and a wrong answer: <b>brunch for 6, one guest eats gluten-free, about $80</b>. It asked nothing, cited nothing, and told the host to check labels themselves.</p>
-    <div class="tw rv" tabindex="0" role="region" aria-label="Kroger's live assistant compared with the redesign target"><table class="tbl"><thead><tr><th scope="col">What I measured</th><th scope="col">Kroger today</th><th scope="col">Target for the redesign</th></tr></thead><tbody><tr><td>Clarifying questions before the plan</td><td>0</td><td>1: how many need gluten-free?</td></tr><tr><td>Claims linked to a source</td><td>0 of 9</td><td>9 of 9</td></tr><tr><td>Conflicts with Kroger&rsquo;s own product page</td><td>2 missed</td><td>0 missed, shown as &ldquo;can&rsquo;t verify&rdquo;</td></tr><tr><td>Totals shown</td><td>2 different, fee left out</td><td>1 live total, fees included</td></tr><tr><td>Ways to reach a person</td><td>0 of 4 next steps</td><td>On every &ldquo;can&rsquo;t verify&rdquo;</td></tr></tbody></table></div>
-    <p class="rv mute" style="font-size:14px">Kroger today: my screen recording of the live assistant, signed in, Dec 10, 2026.</p>
-    <div class="note rv"><span class="mono">Main job story</span>When I ask the assistant for help with a specific need, I want to see why it picked each item and where that came from, <b>so I can trust it without re-checking everything myself.</b></div>
-  </div></div></section>
-
-  <section id="process"><div class="sec"><div class="lbl"><b>02</b><span class="mono">How I worked</span></div><div class="body">
-    <h2 class="rv">A 30-step roadmap, one approved step at a time</h2>
-    <p class="rv">I split the work into six phases and reviewed each step before starting the next. <b>I wrote the AI&rsquo;s rules before I drew a single screen.</b></p>
-    <ul class="finds"><li class="rv"><span>1</span><div><p><b>Research and audit.</b> Recorded Kroger&rsquo;s live assistant, tore down Ask Target, Walmart Sparky and Instacart on the same task, and collected Kroger&rsquo;s real pages, cart and checkout.</p><small>Steps 1 to 6</small></div></li><li class="rv"><span>2</span><div><p><b>Define.</b> Synthesis, a behavior-based proto-persona (the careful host), job stories, the problem and a baseline to beat.</p><small>Steps 7 to 10</small></div></li><li class="rv"><span>3</span><div><p><b>AI strategy.</b> A data map of what Kroger really knows, behavior rules mapped to all 18 Microsoft human-AI guidelines, 23 failure cases and 5 trust promises.</p><small>Steps 11 to 14</small></div></li><li class="rv"><span>4</span><div><p><b>Concepts and flows.</b> Three grey concepts, scored. A user flow, then 16 desktop and 3 mobile wireframes checked against Baymard.</p><small>Steps 15 to 18</small></div></li><li class="rv"><span>5</span><div><p><b>Hi-fi in Kroger&rsquo;s own system.</b> Kroger&rsquo;s tokens rebuilt as Figma variables, AI components, two full tasks and 14 loading, error and edge states.</p><small>Steps 19 to 24</small></div></li><li class="rv"><span>6</span><div><p><b>Prototype and story.</b> A clickable Figma prototype, a coded demo, and staff screens for Customer Care and the store picker.</p><small>Steps 25 to 30</small></div></li></ul>
-    <h3 class="rv" style="margin:40px 0 0;font-size:22px;letter-spacing:-.01em">Where I used AI, and where I didn&rsquo;t</h3>
-    <p class="rv">I worked with Claude, an AI assistant connected to Figma, as a design partner. I set the direction and made every call on this page, and I pushed back when the work drifted.</p>
-    <div class="tw rv" tabindex="0" role="region" aria-label="Where AI helped table"><table class="tbl"><thead><tr><th scope="col">Step</th><th scope="col">What AI did</th><th scope="col">What I decided</th></tr></thead><tbody><tr><td>Research</td><td>Pulled live kroger.com data: prices, Nutrition Facts, allergen lines, CSS tokens</td><td>The task to test, what counted as a source, and which findings mattered</td></tr><tr><td>Screens</td><td>Made Figma layers from my direction and ran contrast, token and spacing checks</td><td>The concept, the flow, the colors, what to cut, and when a screen was done</td></tr><tr><td>Coded demo</td><td>Wrote the HTML, CSS and JavaScript from my specs</td><td>Every behavior, every line the assistant says, and which agentic behaviors to keep</td></tr><tr><td>Reviews</td><td>Audited screens against UX laws, WCAG 2.2 and Kroger&rsquo;s live assistant</td><td>Which fixes to apply. I flagged invented colors, cramped spacing and a headline that was too narrow</td></tr></tbody></table></div>
-  </div></div></section>
-
-  <section id="found"><div class="sec"><div class="lbl"><b>03</b><span class="mono">What I found</span></div><div class="body">
-    <h2 class="rv">Three things that shaped the design</h2>
-    <div class="method rv"><span class="mono">How I found out</span><br><b>Screen recordings</b> of Kroger, Target, Walmart and Instacart on the same brunch task, a <b>product data audit</b> of kroger.com, and secondary research: forums, Baymard and 2026 AI-trust surveys. I couldn&rsquo;t interview shoppers for this project.</div>
-    <ul class="finds"><li class="rv"><span>1</span><div><p>None of the four assistants showed a source or handed off to a person with context. Follow-up questions were deflected or refused.</p><small>Competitor teardown</small></div></li><li class="rv"><span>2</span><div><p>Kroger&rsquo;s public product API has price, stock and aisle, but <b>no ingredients or allergens</b>. Those live only on the product page, and sometimes the page disagrees with itself.</p><small>Data audit</small></div></li><li class="rv"><span>3</span><div><p>People re-check AI answers because they can&rsquo;t see where the answer came from.</p><small>Forums and surveys</small></div></li></ul>
-  </div></div></section>
-
-  <section id="solution"><div class="sec"><div class="lbl"><b>04</b><span class="mono">The solution</span></div><div class="body">
-    <h2 class="rv">An AI chat that works with the store page, not on top of it</h2>
-    <p class="rv">The assistant docks beside Kroger&rsquo;s page and changes it: filters, sorting, compare, cart. So every answer can be seen and undone. I designed it around two example tasks that stress different guardrails, the search box and results page where most shopping starts, and the people who step in when the AI can&rsquo;t help. <a href="kroger-demo.html" target="_blank" rel="noopener"><b>Play the live demo</b></a> to try all of them.</p>
-    <figure class="rv"><button type="button" data-zoom aria-label="Enlarge: Kroger home page with the Shopping Assistant docked on the right, offering four short starter prompts"><img src="../assets/kroger/start.webp" alt="Kroger home page with the Shopping Assistant docked on the right, offering four short starter prompts" loading="lazy" decoding="async"></button><figcaption>The start: the shopper&rsquo;s real starting point, Kroger&rsquo;s home page, with the assistant docked beside it.</figcaption></figure>
-    <h3 class="rv" style="margin:40px 0 0;font-size:22px;letter-spacing:-.01em">Task 1 &middot; Brunch: guardrails on claims the AI can&rsquo;t fully verify</h3>
-    <p class="rv">Brunch for 6, one gluten-free guest, about $80, pickup Saturday. Seven screens from home page to pickup. Items the AI can&rsquo;t verify are flagged with a next step, and one button adds the rest. Real Rio Hill products and prices: <b>$54.08 + tax, $25.92 under budget</b>, free pickup.</p>
-    <figure class="rv"><button type="button" data-zoom aria-label="Enlarge: The brunch list on Kroger's page. The hash browns are flagged Can't verify because Kroger's page disagrees with itself, with three choices: ask the store to check, swap to potatoes, or keep it"><img src="../assets/kroger/cant-verify.webp" alt="The brunch list on Kroger's page. The hash browns are flagged Can't verify because Kroger's page disagrees with itself, with three choices: ask the store to check, swap to potatoes, or keep it" loading="lazy" decoding="async"></button><figcaption>The ingredients list no gluten, but the allergen line says &ldquo;Contains Wheat&rdquo;. So it won&rsquo;t call the hash browns gluten-free.</figcaption></figure>
-    <h3 class="rv" style="margin:40px 0 0;font-size:22px;letter-spacing:-.01em">Task 2 &middot; Protein bar: an AI chat that gets smarter as the shopper answers</h3>
-    <p class="rv">&ldquo;A protein bar that&rsquo;s not too sweet.&rdquo; The request becomes chips the shopper can edit, one question at a time re-ranks the results, and the compare table is editable. When nothing fits, Customer Care takes over.</p>
-    <figure class="rv"><button type="button" data-zoom aria-label="Enlarge: Protein bar results. The assistant shows What I heard as editable chips, reads not too sweet as 5 grams of sugar or less, and asks one question: price per bar or most protein"><img src="../assets/kroger/heard.webp" alt="Protein bar results. The assistant shows What I heard as editable chips, reads not too sweet as 5 grams of sugar or less, and asks one question: price per bar or most protein" loading="lazy" decoding="async"></button><figcaption>&ldquo;Not too sweet&rdquo; becomes an editable chip: 5g sugar or less, read from each bar&rsquo;s Nutrition Facts.</figcaption></figure>
-    <figure class="rv"><button type="button" data-zoom aria-label="Enlarge: Compare table of two protein bars by protein, sugar, price per bar, box price and stock at Rio Hill, with a column to add a suggested bar or pick your own"><img src="../assets/kroger/compare.webp" alt="Compare table of two protein bars by protein, sugar, price per bar, box price and stock at Rio Hill, with a column to add a suggested bar or pick your own" loading="lazy" decoding="async"></button><figcaption>The compare is the shopper&rsquo;s: add a suggested bar, pick your own, or remove one.</figcaption></figure>
-    <h3 class="rv" style="margin:40px 0 0;font-size:22px;letter-spacing:-.01em">Search &middot; from a vague query, a list or a photo to results the shopper can steer</h3>
-    <p class="rv">Most shoppers start in the search box, not the chat. I researched Baymard&rsquo;s autocomplete and results-page guidelines first, then designed search so the assistant helps without taking over.</p>
-    <ul class="finds"><li class="rv"><span>1</span><div><p><b>Typeahead.</b> As the shopper types, suggestions are grouped into searches, categories, products, deals and &ldquo;Ask about&hellip;&rdquo;, about 10 rows at most. It tolerates misspellings, and arrow keys work like a standard combobox. A long, question-like entry goes to the assistant instead of search.</p><small>Search box</small></div></li><li class="rv"><span>2</span><div><p><b>A vague query becomes real filters.</b> &ldquo;Healthy snack&rdquo; means different things, so the assistant starts with one it can check, 2g added sugar or less, and says why. Each card has a &ldquo;why&rdquo; line from its Nutrition Facts. Filters and sort stay in sync between the page and the chat, whichever one the shopper uses.</p><small>Results page</small></div></li><li class="rv"><span>3</span><div><p><b>Honest about gaps.</b> Kroger lists no calories or protein for fresh produce, so those filters would silently drop fruit. The assistant says so and offers to keep fruit and veg, marked &ldquo;Kroger lists no calories for it.&rdquo;</p><small>Data limits</small></div></li><li class="rv"><span>4</span><div><p><b>No dead ends.</b> &ldquo;Keto donut&rdquo; finds nothing, so the page offers the assistant, a person, and nearby matches with a reason: &ldquo;I can&rsquo;t check carbs, so I won&rsquo;t call them keto.&rdquo;</p><small>Zero results</small></div></li><li class="rv"><span>5</span><div><p><b>Search a whole list at once.</b> Paste &ldquo;eggs, OJ, strawberries, bacon, GF sausage&rdquo; and get one row per item with a top pick and why: certified gluten-free, lowest price in stock, or bought before. One button adds every top pick. When an item isn&rsquo;t there, it says so and offers the closest.</p><small>List search</small></div></li><li class="rv"><span>6</span><div><p><b>Store-aware results.</b> Every card shows stock as an icon plus a word, the aisle when Kroger lists it, and pickup. Unknown stock is left blank, never guessed.</p><small>Store data</small></div></li><li class="rv"><span>7</span><div><p><b>Smart zero results.</b> &ldquo;Vegan 30g protein bar&rdquo; shows the 2 closest bars with what each meets and misses, and a one-tap way to loosen one constraint.</p><small>Zero results</small></div></li><li class="rv"><span>8</span><div><p><b>Photo search.</b> A camera button opens an accessible dialog. Results separate the best match from similar items, each with a reason, and &ldquo;Not it? Describe it instead&rdquo; is always there.</p><small>Visual search</small></div></li><li class="rv"><span>9</span><div><p><b>Personal ranking the shopper controls.</b> Past orders move items up in Best match, each with &ldquo;Why first: you&rsquo;ve bought this 2 times&rdquo;. A switch turns it off, &ldquo;Forget my order history&rdquo; clears it, and sponsored items never move up.</p><small>Recommendations</small></div></li></ul>
-    <figure class="rv"><button type="button" data-zoom aria-label="Enlarge: Search box typeahead for healthy snack, grouped into searches, categories, products, a deal and Ask about healthy snack"><img src="../assets/kroger/search-typeahead.webp" alt="Search box typeahead for healthy snack, grouped into searches, categories, products, a deal and Ask about healthy snack" loading="lazy" decoding="async"></button><figcaption>Typeahead: products, a real Rio Hill deal, and a way into the assistant, in one list.</figcaption></figure>
-    <figure class="rv"><button type="button" data-zoom aria-label="Enlarge: Results for healthy snack with removable filter chips, a Why these line, and the same filters shown in the assistant panel"><img src="../assets/kroger/search-results.webp" alt="Results for healthy snack with removable filter chips, a Why these line, and the same filters shown in the assistant panel" loading="lazy" decoding="async"></button><figcaption>&ldquo;More protein&rdquo; in the chat adds a filter on the page, and the panel shows what&rsquo;s applied.</figcaption></figure>
-    <figure class="rv"><button type="button" data-zoom aria-label="Enlarge: No results for keto donut, with Ask the Shopping Assistant, Talk to a person, and nearby low-sugar matches"><img src="../assets/kroger/search-zero.webp" alt="No results for keto donut, with Ask the Shopping Assistant, Talk to a person, and nearby low-sugar matches" loading="lazy" decoding="async"></button><figcaption>Zero results recover with nearby matches, and the reason they&rsquo;re close but not a match.</figcaption></figure>
-    <figure class="rv"><button type="button" data-zoom aria-label="Enlarge: A pasted list of 5 items, one row each with a top pick and why, an honest no-match for bacon, and Add 4 top picks for $20.96"><img src="../assets/kroger/search-list.webp" alt="A pasted list of 5 items, one row each with a top pick and why, an honest no-match for bacon, and Add 4 top picks for $20.96" loading="lazy" decoding="async"></button><figcaption>List search: one row per item, each top pick with a reason, and an honest &ldquo;no match&rdquo; for bacon.</figcaption></figure>
-    <figure class="rv"><button type="button" data-zoom aria-label="Enlarge: Protein bar results with a Personalized switch on, one item marked Why first: you have bought this 2 times, and stock and aisle on every card"><img src="../assets/kroger/search-personal.webp" alt="Protein bar results with a Personalized switch on, one item marked Why first: you have bought this 2 times, and stock and aisle on every card" loading="lazy" decoding="async"></button><figcaption>Personal ranking with a reason and a switch, plus stock and aisle on every card. The history here is a labeled sample.</figcaption></figure>
-    <figure class="rv"><button type="button" data-zoom aria-label="Enlarge: No vegan bars with 30g protein. The two closest bars each list what they meet and miss, with chips to loosen one constraint"><img src="../assets/kroger/search-zero-smart.webp" alt="No vegan bars with 30g protein. The two closest bars each list what they meet and miss, with chips to loosen one constraint" loading="lazy" decoding="async"></button><figcaption>Smart zero results: what each near match meets and misses, and one tap to loosen a constraint.</figcaption></figure>
-    <figure class="rv"><button type="button" data-zoom aria-label="Enlarge: Photo search result: Looks like Country Style Frozen Hash Browns, best match with its Can&rsquo;t verify badge, and similar items"><img src="../assets/kroger/search-photo.webp" alt="Photo search result: Looks like Country Style Frozen Hash Browns, best match with its Can&rsquo;t verify badge, and similar items" loading="lazy" decoding="async"></button><figcaption>Photo search keeps the guardrails: the hash browns still say &ldquo;Can&rsquo;t verify&rdquo;.</figcaption></figure>
-    <p class="rv mute" style="font-size:14px">The demo searches a small set of real Rio Hill items captured from kroger.com in Dec 2026. Nothing is invented.</p>
-    <h3 class="rv" style="margin:40px 0 0;font-size:22px;letter-spacing:-.01em">When the AI can&rsquo;t help: a person, with the context</h3>
-    <p class="rv">A vegan bar with 30g of protein doesn&rsquo;t exist at the store. The assistant says so, shows the closest two, and offers Customer Care with a brief the shopper can edit before it&rsquo;s sent. On the staff side, I designed the Customer Care console and the store picker&rsquo;s handheld. Staff see &ldquo;1 guest needs gluten-free&rdquo;, never names or health details.</p>
-    <figure class="rv"><button type="button" data-zoom aria-label="Enlarge: No vegan bar fits. The assistant shows the two closest bars and a brief for Kroger Customer Care where each line has a Remove link"><img src="../assets/kroger/handoff.webp" alt="No vegan bar fits. The assistant shows the two closest bars and a brief for Kroger Customer Care where each line has a Remove link" loading="lazy" decoding="async"></button><figcaption>&ldquo;Only what&rsquo;s listed here is shared.&rdquo; The shopper can remove any line before sending.</figcaption></figure>
-  </div></div></section>
-
-  <section id="decisions"><div class="sec"><div class="lbl"><b>05</b><span class="mono">Key decisions</span></div><div class="body">
-    <h2 class="rv">Five calls, and what each one cost</h2>
-    <div class="dec rv"><span class="mono k">Decision 01</span><p class="from"><span class="mono">What I saw</span>Kroger&rsquo;s public API has no ingredients or allergens, and its pages sometimes disagree with themselves.</p><h3>Say &ldquo;can&rsquo;t verify&rdquo; instead of guessing</h3>
-<div class="why"><div class="y"><span class="mono">Why</span>The AI claims only what a Kroger source shows, graded in 6 evidence levels with the same words every time. When sources are missing or disagree, it says &ldquo;can&rsquo;t verify&rdquo; and offers a next step: a labeled swap, a store check, or a person.</div><div class="n"><span class="mono">What I gave up</span>Smoother, more confident answers, and maybe some sales on items the AI can&rsquo;t vouch for.</div></div>
-<div class="tw rv" tabindex="0" role="region" aria-label="Evidence levels table"><table class="tbl"><thead><tr><th scope="col">Level</th><th scope="col">What the shopper sees</th></tr></thead><tbody><tr><td>1 &middot; Certified</td><td>&ldquo;Certified gluten-free &middot; from the package label&rdquo;</td></tr><tr><td>2 &middot; Labeled</td><td>&ldquo;Labeled gluten-free &middot; from the package label&rdquo;</td></tr><tr><td>3 &middot; Whole food</td><td>&ldquo;Whole food &middot; no ingredients to check&rdquo;</td></tr><tr><td>4 &middot; No gluten listed</td><td>&ldquo;No gluten in listed ingredients &middot; not labeled gluten-free&rdquo;</td></tr><tr><td>5 &middot; Sources differ</td><td>&ldquo;Can&rsquo;t verify &middot; Kroger&rsquo;s page disagrees with itself&rdquo;</td></tr><tr><td>6 &middot; Contains or no data</td><td>&ldquo;Contains wheat&rdquo; or &ldquo;Can&rsquo;t verify &middot; no ingredient info&rdquo;</td></tr></tbody></table></div>
-<div class="out">Never said, at any level: &ldquo;safe for celiacs&rdquo; or &ldquo;100% gluten-free&rdquo;</div></div>
-
-<div class="dec rv"><span class="mono k">Decision 02</span><p class="from"><span class="mono">What I saw</span>Kroger&rsquo;s assistant opens as a separate page, so the store disappears while the AI works.</p><h3>Keep the store page in charge</h3>
-<div class="why"><div class="y"><span class="mono">Why</span>I sketched three concepts in grey and scored them on trust, speed, Kroger fit and build effort. The docked panel won (4.15 of 5). I added the search-first planner&rsquo;s editable plan and the inline concept&rsquo;s evidence chips on product cards.</div><div class="n"><span class="mono">What I gave up</span>The simpler full-screen chat Kroger ships today. A page that reacts is more work to build.</div></div>
-<div class="out">The AI changes the page, so every change can be seen and undone</div></div>
-
-<div class="dec rv"><span class="mono k">Decision 03</span><p class="from"><span class="mono">What I saw</span>Kroger&rsquo;s assistant asked nothing and guessed. But asking too much turns shopping into a form.</p><h3>Ask, but only what changes the results</h3>
-<div class="why"><div class="y"><span class="mono">Why</span>Follow-up questions work like filters the shopper doesn&rsquo;t have to find. At most one question at a time, and only when the answer changes the list: how many guests need gluten-free, or whether a bar 10&cent; over budget is OK. Results never wait on the question. The answer re-sorts what&rsquo;s already there.</div><div class="n"><span class="mono">What I gave up</span>Zero-friction answers. Kroger&rsquo;s assistant never asks; mine sometimes asks once.</div></div>
-<div class="out">One question, and the list re-sorts by evidence</div></div>
-
-<div class="dec rv"><span class="mono k">Decision 04</span><p class="from"><span class="mono">What I saw</span>In the protein task, a sponsored bar really was the best match.</p><h3>Rank the sponsored bar first, and label it</h3>
-<div class="why"><div class="y"><span class="mono">Why</span>Hiding it would be dishonest one way, and boosting it would be dishonest the other. Paid items rank only within their evidence level, are never boosted, and keep a &ldquo;Sponsored&rdquo; label where they appear.</div><div class="n"><span class="mono">What I gave up</span>Cleaner-looking results at the top of the list.</div></div>
-<div class="out">Ads look like ads</div></div>
-
-<div class="dec rv"><span class="mono k">Decision 05</span><p class="from"><span class="mono">What I saw</span>A chat that only waits for prompts leaves the work to the shopper. An AI that acts on its own can spend money or nag.</p><h3>Speak up like a good associate, but never spend without a tap</h3>
-<div class="why"><div class="y"><span class="mono">Why</span>The assistant notices things and asks: &ldquo;I noticed something. Want me to&hellip;?&rdquo; Hesitation, allergen conflicts, budget drift, low stock, coupons, gaps, swaps and the pickup slot. It remembers the shopper only with a yes, shows &ldquo;What I remember&rdquo; to forget anything, and has a quieter mode that still keeps safety warnings. It can fill in checkout, but it always stops for Place order.</div><div class="n"><span class="mono">What I gave up</span>A fully hands-off agent that pays on its own, and post-checkout order updates, which I left out to keep the scope on shopping.</div></div>
-<figure class="rv"><button type="button" data-zoom aria-label="Enlarge: After the shopper asks the store to check the hash browns, the assistant suggests a free Saturday pickup slot with Set it and Show other times buttons"><img src="../assets/kroger/agentic.webp" alt="After the shopper asks the store to check the hash browns, the assistant suggests a free Saturday pickup slot with Set it and Show other times buttons" loading="lazy" decoding="async"></button><figcaption>A suggestion card: it found an open, free pickup slot, and waits for &ldquo;Set it&rdquo;.</figcaption></figure>
-<figure class="rv"><button type="button" data-zoom aria-label="Enlarge: Checkout filled in by the assistant, with a banner that says the assistant won't place the order without the shopper's OK, and a Place order button"><img src="../assets/kroger/checkout.webp" alt="Checkout filled in by the assistant, with a banner that says the assistant won't place the order without the shopper's OK, and a Place order button" loading="lazy" decoding="async"></button><figcaption>&ldquo;Check out for me&rdquo; fills in every step on the page, then stops: &ldquo;The assistant won&rsquo;t place the order without it.&rdquo;</figcaption></figure>
-<div class="out">13 of 14 proposed behaviors kept. Anything that spends money waits for a tap</div></div>
-  </div></div></section>
-
-  <section id="native"><div class="sec"><div class="lbl"><b>06</b><span class="mono">Design system</span></div><div class="body">
-    <h2 class="rv">Make the AI look like it belongs to Kroger</h2>
-    <p class="rv">Most AI features get a purple glow and a sparkle. I wanted the opposite: an assistant that feels like part of the store. I ruled that <b>every color must match kroger.com&rsquo;s live CSS</b>. When the purple I&rsquo;d used for AI turned out not to appear on Kroger&rsquo;s pages today, I switched the AI marker to Kroger&rsquo;s own blue tint.</p>
-    <div class="nums"><div class="num rv"><b>43</b><span>color tokens, each matched to a custom property in kroger.com&rsquo;s CSS</span><i class="">Measured</i></div><div class="num rv"><b>0</b><span>hard-coded values on the final Figma screens, all bound to variables</span><i class="">Designed</i></div><div class="num rv"><b>25</b><span>UX laws and WCAG 2.2 AA checks, written down as rules every Figma screen follows</span><i class="">Designed</i></div></div>
-    <div class="flow rv"><div class="before"><span class="mono">First versions</span><ol><li>The flow started at search results</li><li>Cramped spacing, panel text at 14px</li><li>Grey photo placeholders and a purple AI color</li><li>9 screens, with a separate cart step</li></ol><div class="end">Looked like an AI feature added on top</div></div><div class="after"><span class="mono">What I changed</span><ol><li>Starts on Kroger&rsquo;s home page, the shopper&rsquo;s real starting point</li><li>One spacing scale from Kroger&rsquo;s tokens; panel text 16/24, set by my recording of the live assistant</li><li>Kroger&rsquo;s real product photos and icon set, and its blue tint for AI</li><li>7 screens, with the cart folded into checkout</li></ol><div class="end">Looks like part of the store</div></div></div>
-  </div></div></section>
-
-  <section id="a11y"><div class="sec"><div class="lbl"><b>07</b><span class="mono">Accessibility</span></div><div class="body">
-    <h2 class="rv">I audited the live demo against WCAG 2.2 AA and 19 UX laws</h2>
-    <p class="rv">I checked every screen of the coded demo with an automated pass, a keyboard-only walkthrough, and typed-only and tap-only runs of all four tasks. Then I fixed what failed.</p>
-    <div class="tw rv" tabindex="0" role="region" aria-label="Accessibility fixes table"><table class="tbl"><thead><tr><th scope="col">What I found</th><th scope="col">What I changed</th></tr></thead><tbody><tr><td>Screen readers read every streamed word of an answer</td><td>One announcement per finished answer or suggestion</td></tr><tr><td>Search suggestions worked only with a mouse</td><td>Arrow keys move through them, Enter picks, Esc closes</td></tr><tr><td>Small tap targets: 9px close buttons, 17px links</td><td>Every target at least 24px</td></tr><tr><td>Steppers said &ldquo;One less&rdquo; with no item name</td><td>Every button names its item, and pickers show what&rsquo;s selected</td></tr><tr><td>No reduced-motion support</td><td>With reduced motion on, answers appear whole and nothing flies or slides</td></tr><tr><td>The Undo toast disappeared after 5 seconds</td><td>8 seconds, and it stays while hovered or focused</td></tr></tbody></table></div>
-    <p class="rv">All text already passed contrast. The lowest is grey on white at 4.8:1.</p>
-    <div class="note rv"><span class="mono">The UX law that failed</span><b>Hick&rsquo;s law.</b> The proactive assistant could stack up to three suggestion cards at once, which is three decisions competing for attention. Now only one optional suggestion is open at a time, and the next waits until it&rsquo;s answered or dismissed. Safety heads-ups, like low stock or an allergen, are never held back. The other 18 laws passed.</div>
-  </div></div></section>
-
-  <section id="result"><div class="sec"><div class="lbl"><b>08</b><span class="mono">Impact</span></div><div class="body">
-    <h2 class="rv">Why this work matters</h2>
-    <p class="rv">There are no metrics yet, because nothing has been tested with shoppers. Here&rsquo;s what the design changes, against my recording of the live assistant.</p>
-    <div class="tw rv" tabindex="0" role="region" aria-label="Before and after table"><table class="tbl"><thead><tr><th scope="col">Measure</th><th scope="col">Kroger today</th><th scope="col">Redesign</th></tr></thead><tbody><tr><td>Claims with a source</td><td>0 of 9</td><td>Every claim, graded by evidence</td></tr><tr><td>When the data disagrees</td><td>Missed</td><td>Says &ldquo;can&rsquo;t verify&rdquo; and offers a next step</td></tr><tr><td>Reaching a person</td><td>0 of 4 next steps</td><td>From every dead end, with an editable brief</td></tr><tr><td>The total</td><td>2 different totals, fee left out</td><td>1 live total against the budget</td></tr><tr><td>Sponsored items</td><td>A sponsored item shown first</td><td>Labeled, ranked on merit, never boosted</td></tr></tbody></table></div>
-    <div class="note rv"><span class="mono">What I&rsquo;d measure</span>Proposed, not measured: <b>search exit rate, zero-results rate, add-to-cart from search, and order value</b>, plus the share of claims with a source.</div>
-    <div class="note rv"><span class="mono">How I&rsquo;d test it</span>A timed brunch task with 3 to 4 people on Kroger&rsquo;s live assistant, then the same task on the prototype. A 20-prompt AI eval run against the rules: banned phrases, unsourced claims, sponsored items above better matches. I&rsquo;d also track task time and how often shoppers use the path to a person.</div>
-    <div class="note rv"><span class="mono">What I couldn&rsquo;t see from the outside</span>Kroger&rsquo;s internal product data and how accurate its allergen fields are, ad deals, legal and medical review of diet wording, engineering cost, real usage data and Kroger&rsquo;s internal staff tools, so the staff screens are concepts. I designed for these gaps with &ldquo;can&rsquo;t verify&rdquo;, handoffs and labeled ads, but a real team would need to check each one.</div>
-  </div></div></section>
-
-  <section id="learned" class="slot-sec" hidden data-label="What I learned"><div class="sec"><div class="lbl"><b>+</b><span class="mono">Reflection</span></div><div class="body">
-    <!-- SLOT: Siddhi writes this in her own words, then remove "slot-sec" and "hidden". Preview with ?slots -->
-    <h2 class="rv">What this project taught me</h2>
-    <div class="note rv"><span class="mono">What I learned</span>To be written by Siddhi.</div>
-  </div></div></section>
-
-  <div class="next rv">
-    <a class="upnext" href="rewards.html" style="--tint:#EEF3EF"><span class="un-img"><img src="../assets/reels/rewards-loop.jpg" alt="" loading="lazy"></span><div><span class="mono">Up next &middot; project 3 of 9</span><b>Rewards</b><span class="un-t">One search, one real price</span><span class="un-dots" aria-label="You have read 2 of 9"><i class=on></i><i class=on></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></a>
-    <a class="ask" href="../index.html#contact"><span class="mono">Want the full process?</span><div><b>Ask me for a walkthrough.</b><p>The research, sketches and iterations behind this case, in 20 minutes. manche.siddhi@gmail.com</p></div></a>
-  </div>
-  <p class="mute" style="font-size:13px;margin-top:32px">A self-initiated concept project. Not affiliated with, endorsed by or commissioned by Kroger. Product names, prices and photos come from kroger.com as of Dec 2026 and are used for illustration.</p>
+<section class="cover">
+<svg class="curves" viewBox="0 0 1440 780" preserveAspectRatio="none" aria-hidden="true"><path d="M-290 -100 Q650 215 370 440 T1090 930 M810 -160 C1020 220 1690 328 1520 90"/><path d="M-271 -100 Q632 215 345 440 T1104 930 M832 -160 C1038 220 1678 348 1520 90"/><path d="M-252 -100 Q614 215 320 440 T1118 930 M854 -160 C1056 220 1666 368 1520 90"/><path d="M-233 -100 Q596 215 295 440 T1132 930 M876 -160 C1074 220 1654 388 1520 90"/><path d="M-214 -100 Q578 215 270 440 T1146 930 M898 -160 C1092 220 1642 408 1520 90"/><path d="M-195 -100 Q560 215 245 440 T1160 930 M920 -160 C1110 220 1630 428 1520 90"/><path d="M-176 -100 Q542 215 220 440 T1174 930 M942 -160 C1128 220 1618 448 1520 90"/><path d="M-157 -100 Q524 215 195 440 T1188 930 M964 -160 C1146 220 1606 468 1520 90"/></svg>
+<div class="wrap hero">
+<div class="blurb"><span class="wordmark">Kroger<svg aria-hidden="true" viewBox="0 0 130 46" preserveAspectRatio="none"><path d="M12 17 Q20 2 33 1 M77 38 Q89 47 108 44" vector-effect="none"/></svg></span><h1>AI Shopping <em>Assistant</em></h1>
+<p class="subtitle">Kroger’s AI suggested hash browns for a gluten-free guest. The product page said “Contains Wheat.” I redesigned what happens next.</p>
+<div class="specs"><div><small>My role</small>AI UX designer</div><div><small>Timeline</small>Dec 2026</div><div><small>Tools</small><div class="tool"><svg aria-hidden="true" viewBox="0 0 20 30"><path d="M10 0H5a5 5 0 0 0 0 10h5" fill="#f24e1e"/><path d="M10 0h5a5 5 0 0 1 0 10h-5" fill="#ff7262"/><path d="M10 10H5a5 5 0 0 0 0 10h5" fill="#a259ff"/><circle cx="15" cy="15" r="5" fill="#1abcfe"/><path d="M10 20H5a5 5 0 1 0 5 5" fill="#0acf83"/></svg>Figma + FigJam</div></div></div>
 </div>
-</main>
-<footer><div class="in">Designed and built by Siddhi Manche, with an AI coding assistant.</div></footer>
-<dialog id="lb" aria-label="Screen, full size"><img alt=""><div class="bar"><span class="cap"></span><button type="button" class="x">Close</button></div></dialog>
-<script src="../js/case-lite.js?v=1796444421" defer></script>
-<script src="../js/craft.js?v=13" defer></script>
-</body>
-</html>
+<div class="scene">
+<span class="fruit float leaf"></span><span class="fruit float orange"></span>
+<button class="laptop" aria-label="Enlarge the redesigned brunch list"><img data-pic="review" alt="Kroger's brunch list flags one item and lets the host add eight others."></button>
+<span class="fruit float berry"></span><span class="fruit float basket"></span>
+<a href="#overview" class="under">Independent redesign &nbsp; · &nbsp; Desktop pickup</a>
+</div></div></section>
+<section class="band narrow" id="overview">
+<div class="row"><div class="visual" aria-hidden="true"><span class="fruit juice"></span><span class="fruit cakes"></span><span class="fruit berries"></span></div>
+<div><div class="kicker"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h3l3 13h11l3-10H6 M11 20a1 1 0 1 0-2 0 1 1 0 0 0 2 0 M20 20a1 1 0 1 0-2 0 1 1 0 0 0 2 0"/></svg> <span class="label">Project overview</span></div>
+<h2>Brunch for six.<br><em>One dietary need.</em></h2>
+<p>I tried planning Sunday brunch on Kroger’s website. I had about $80, a Saturday pickup and one guest who needed gluten-free food. Could I tell what to serve without checking every package myself?</p>
+<p>I checked the list against Kroger’s own product pages. The assistant missed a gluten-free label on the sausage and overlooked a wheat warning on the hash browns.</p><p>I started with that conflict, then tried two more tasks. How should the assistant compare <a href="#protein"><u>protein bars</u></a> when taste is subjective? What should <a href="#search"><u>search</u></a> do when nothing fits?</p></div></div>
+<svg class="connector" viewBox="0 0 1000 150" preserveAspectRatio="none" aria-hidden="true"><path d="M965 0C1010 120 715 86 521 61S28 12 40 148"/></svg>
+<div class="row reverse"><div class="visual"><div class="receipt"><small>Product details</small><span class="fruit potato"></span><b>Frozen hash browns</b><hr class="rule">Ingredients<br><strong>No gluten listed</strong><hr class="rule">Allergen statement<br><mark>Contains Wheat</mark></div></div><div><div class="kicker"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0M16 16l6 6"/></svg> <span class="label">The problem</span></div><h2>The hash brown <em>problem.</em></h2>
+<p>The ingredients didn’t mention gluten. The allergen section on the same page said <strong>“Contains Wheat.”</strong> The assistant had treated the hash browns as an option for the guest.</p>
+<p>I separated that decision from the rest of the order. Eight items could go into the cart while the host decided what to do with the ninth.</p>
+<a href="#trial" class="link">Try the decision <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div></section>
+<section id="research" class="band blue"><div class="narrow">
+<div class="kicker"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0M16 16l6 6"/></svg> <span class="label">01 &nbsp; / &nbsp; Live audit</span></div>
+<div class="split"><h2>Could I check <em>the answer?</em></h2><p>I recorded a signed-in Kroger shopping session on December 10, 2026. I followed each gluten-free claim back to the product page and checked the estimated cost against the list. These counts describe that single run.</p></div>
+<div class="stats"><div><b>0/9</b><p>gluten-free claims linked to a source. I had to look up each product myself.</p></div><div><b>2</b><p>recommendations conflicted with product information, in opposite directions.</p></div><div><b>$4.95</b><p>pickup fee left out of the estimate. The host had to account for it separately.</p></div></div>
+</div></section>
+<section class="band narrow">
+<div class="kicker"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12"/></svg> <span class="label">Competitive walkthrough &nbsp; / &nbsp; December 10–11</span></div>
+<div class="split"><h2>Same brunch. <br><em>Three assistants.</em></h2><p>I gave each assistant the same ambiguous brief. None asked how many people needed gluten-free food. That one detail could change the whole menu.</p></div>
+<div class="compare" aria-label="Findings from my walkthroughs">
+<div><h3>Kroger</h3><p>A full list with useful quantities, but the estimate of $41–45 became $46.38 on the list. A $4.95 fee was missing.</p><b>Show one running total and any fees.</b></div>
+<div><h3>Ask Target</h3><p>It treated the whole brunch as gluten-free and offered three products without quantities or a total.</p><b>Ask about the guests while building the list.</b></div>
+<div><h3>Walmart Sparky</h3><p>It qualified its answer by referring to listed ingredients, then changed fulfillment to curbside on its own.</p><b>Keep the precise wording. Ask before changing pickup.</b></div>
+</div>
+<aside class="host"><span class="fruit eggs"></span><div><small>Who I designed for &nbsp; / &nbsp; The careful host</small><h3>What if the store swaps the item after I’ve checked it?</h3><p>In public forum discussions, shoppers described reading labels and turning off substitutions. I used that pattern to imagine a host shopping for someone else. In my design, substitutions default to off for gluten-free items, and the host can change that choice.</p></div></aside>
+<details><summary>How I chose what to fix first</summary>
+<div class="split"><p>I grouped 44 notes from walkthroughs and secondary research into eight themes. I ranked them by frequency and severity, giving potential harm priority in a tie. I focused this walkthrough on tracing claims to a source and clarifying the host’s request.</p><p>I counted only the three assistants I could compare while signed in. I couldn’t reach the assistant on signed-out Instacart or complete the Amazon Rufus comparison. My host scenario is a design hypothesis. Interviews and timed tests are still pending.</p></div></details>
+</section>
+<section class="soft band" id="design"><div class="narrow">
+<div class="kicker"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v5H9zM2 17h6v5H2zM16 17h6v5h-6zM12 7v5M5 17v-5h14v5"/></svg> <span class="label">02 &nbsp; / &nbsp; Concept selection</span></div>
+<div class="split"><h2>Where should <em>the AI live?</em></h2><p>I sketched three ways to fit the assistant into Kroger. I wanted the host to see what changed on the store page and have a way to reverse it.</p></div>
+<div class="gallery" id="concepts"></div>
+<details><summary>Why I chose the side panel</summary><p>I weighted trust at 35%, speed at 25%, fit with Kroger at 20% and build effort at 20%. The panel took more engineering, but it kept actions visible and reversible. I borrowed the planner’s editable brief and the filters’ product-level labels. The scores are my provisional assessment, pending a concept test.</p></details>
+</div></section>
+<section class="band narrow" id="decision">
+<div class="kicker"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg> <span class="label">03 &nbsp; / &nbsp; Designing the assistant’s behavior</span></div>
+<h2>What can the AI <em>decide?</em></h2>
+<div class="logic">
+<div><small>01 &nbsp; Interpret</small><h3>AI drafts the plan</h3><p>Turn the request into an editable brief. Ask how many guests need gluten-free food. If the host skips, show the assumption that shared dishes will be gluten-free.</p></div>
+<div><small>02 &nbsp; Check</small><h3>Rules limit the claim</h3><p>Compare the package label, ingredients and allergen statement. When sources disagree, show both. A missing ingredient is never proof of a gluten-free claim.</p></div>
+<div><small>03 &nbsp; Confirm</small><h3>The shopper acts</h3><p>Show what changed and offer Undo. Ask before adding products or saving a dietary preference. The host places the order.</p></div>
+</div>
+<div id="trial" class="trial"><div class="item"><span class="fruit potato"></span><div><small>Try the redesign &nbsp; / &nbsp; Sample order</small><h3>Frozen hash browns &nbsp; · &nbsp; $3.79</h3><strong><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21 12 3l10 18zM12 10v4m0 3v.1"/></svg> Can’t verify</strong><p>The ingredients list no gluten, but the allergen statement says “Contains Wheat.”</p></div></div>
+<div class="tabs" role="group" aria-label="Choose what to do with the hash browns"><button>Add the other 8</button><button>Find a swap</button></div>
+<div class="outcome" aria-live="polite"><div><h3></h3><p></p></div><button class="link">View screen <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5 M6 5h13v13"/></svg></button></div>
+</div>
+<details><summary>The six evidence levels behind the warning</summary>
+<p>I checked ten product pages. In my data audit, the public catalog API lacked the ingredient and allergen fields I needed. The design assumes access to product-page data. If that fails, the assistant has to say what’s missing.</p>
+<ol class="levels"><li><b>Certified gluten-free</b> Show the certification on the package.</li><li><b>Labeled gluten-free</b> Cite the explicit label when the other fields agree.</li><li><b>Whole food</b> Identify the single ingredient without promising anything about packaging.</li><li><b>No gluten listed</b> Explain that there’s no gluten-free label. Offer a labeled alternative.</li><li><b>Sources differ</b> Display both statements and hold the item aside.</li><li><b>Exclude from shared dishes</b> State “Contains wheat” for a positive warning or “Can’t verify” for missing information. Keep the reasons distinct.</li></ol></details>
+</section>
+<section class="band soft" id="iteration"><div class="narrow">
+<div class="kicker"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h20v14H2zM12 17v4m-5 0h10"/></svg> <span class="label">04 &nbsp; / &nbsp; Design iterations</span></div>
+<div class="split"><h2>One decision, <em>one row.</em></h2><p>My first layout separated the warning from its actions and broke the list into several groups. I moved the photo, price, evidence and choices into one row above a single grid. Compare the two drafts.</p></div>
+<div class="wipe"><img data-pic="after" alt="Revised list with one compact row above a product grid"><img data-pic="before" alt="Early concept with a tall warning card and several groups"><i></i><input type="range" min="0" max="100" value="48" aria-label="Portion of first draft visible"></div>
+<div class="wipe-controls"><button class="link" data-v="100">← First draft</button><button class="link" data-v="50">Split view</button><button class="link" data-v="0">Revision →</button></div>
+<div class="split shorter"><div><small>Planned screens</small><b>11 → 7</b></div><p>I combined opening and typing, let the list build during clarification and made cart review optional. The host can add eight items while the ninth stays on the list. The five steps below cover the journey through adding items to the cart.</p></div>
+</div></section>
+<section class="band wrap" id="journey">
+<div class="kicker"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h20v14H2zM12 17v4m-5 0h10"/></svg> <span class="label">Task 01 &nbsp; / &nbsp; Plan brunch</span></div>
+<div class="split"><h2>From a request <em>to the cart.</em></h2><p>Follow five steps from the brunch request to an eight-item cart. The host can come back to the hash browns before checkout. Select a step or enlarge a screen to see the details.</p></div>
+<div class="gallery" id="flow"></div>
+<details><summary>How I designed for attention and access</summary><div class="split"><p>I used Kroger’s existing visual language and paired warning colors with text and icons. I specified a visible focus order, keyboard access and a single announcement when the assistant finishes a reply.</p><p>Progress can be interrupted. Reduced motion replaces movement with a fade or an immediate change. Undo stays available while focused. These specifications still need keyboard and screen-reader testing in a working product.</p></div></details>
+</section>
+<section class="band soft" id="recovery"><div class="wrap">
+<div class="kicker"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21 12 3l10 18zM12 10v4m0 3v.1"/></svg> <span class="label">Brunch &nbsp; / &nbsp; Recovery</span></div>
+<div class="split"><h2>What happens <em>when it fails?</em></h2><p>I designed for three moments when the shopper could get stuck. Each response explains what happened, what’s saved and what the host can do next.</p></div>
+<div class="gallery" id="fail"></div>
+</div></section>
+<section class="band soft" id="protein"><div class="wrap">
+<div class="kicker"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM3 9h18M11 3v18M3 15h18"/></svg><span class="label">Task 02 &nbsp; / &nbsp; Compare protein bars</span></div>
+<div class="split"><h2>How sweet is <em>“not too sweet”?</em></h2><p>A shopper wants a high-protein bar after the gym, under $15 a box. I used 5 g of sugar per bar as an editable starting point. Sugar is something the label can tell us. Only the shopper knows how sweet it tastes.</p></div>
+<div class="gallery" id="bars"></div>
+<div id="compare" class="bench">
+<div class="label">Try the comparison &nbsp; / &nbsp; Sample products</div>
+<h3>Would you pay 10¢ more per bar?</h3>
+<p>Both bars have 20 g of protein. One costs less, the other has less sugar and more stock. Change the priority or add a third bar to see how the order changes.</p>
+<div class="choices">
+<label for="priority">Rank by <select id="priority"><option value="price">Lowest price per bar</option><option value="sugar">Least sugar</option><option value="protein">Most protein</option></select></label>
+<label for="sugar">Sugar per bar <select id="sugar"><option value="5">5 g or less</option><option value="1">1 g or less</option><option value="0">0 g</option></select></label>
+<button id="resetBars" class="link">Reset comparison</button>
+</div>
+<fieldset id="barChoices"><legend>Choose bars to compare</legend>
+<label><input type="checkbox" checked> Pure Protein</label>
+<label><input type="checkbox" checked> think!</label>
+<label><input type="checkbox"> David <small>Sponsored</small></label>
+</fieldset>
+<div class="tableWrap" tabindex="0" role="region" aria-label="Comparison table, scroll horizontally for more bars">
+<table id="barTable"><caption>Nutrition and price per bar, box size and Rio Hill availability</caption>
+<thead></thead><tbody></tbody></table>
+</div>
+<p id="insight" role="status"></p>
+<p class="fine">Figures from my December 2026 Rio Hill prototype. Price per bar is the box price divided by the number of bars, rounded to the nearest cent. Stock and prices are illustrative.</p>
+</div>
+<details><summary>Why a sponsored product can rank first</summary><p>David has 28 g of protein per bar, more than either of the other two. It belongs at the top when protein matters most. When price matters most it comes last. I kept the sponsored label visible in both rankings and left sponsorship out of the calculation.</p></details>
+</div></section>
+<section class="band wrap" id="search">
+<div class="kicker"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0M16 16l6 6"/></svg><span class="label">Task 03 &nbsp; / &nbsp; Product search</span></div>
+<div class="split"><h2>When nothing <em>quite fits.</em></h2><p>What if the shopper needs a vegan bar with 30 g of protein? I designed search to show what each alternative misses. The shopper decides which requirement, if any, to change.</p></div>
+<div class="gallery" id="discovery"></div>
+</section>
+<section class="band blue" id="testing"><div class="narrow"><div class="ending"><div>
+<div class="kicker"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h8M10 2v7l-7 12h18L14 9V2M7 15h10"/></svg> <span class="label">Evaluation plan</span></div>
+<h2>Would the host catch <em>the warning?</em></h2>
+<p>That’s the first thing I’d test. I’d give participants the brunch task on both versions, alternate which version they see first and ask what they would serve the guest.</p></div><span class="fruit basket"></span></div>
+<div class="checks"><div><h3>Comprehension</h3><p>Can they explain the conflicting evidence without prompting? Can they tell which item is still on the list and why it stayed out of the cart?</p></div><div><h3>Control</h3><p>Can they correct the guest count, undo a change and continue with eight items? I’d record errors, completion and time.</p></div><div><h3>AI behavior</h3><p>For the bars, can shoppers explain how the first result changes when they switch from price to protein? Can they tell why the sponsored bar ranks first?</p></div></div>
+<p class="credit">I led the audit, set the assistant’s rules and designed the prototype independently. I used Claude to help organize research and build design variations. This is a concept study, unaffiliated with Kroger. Shopper testing is still ahead.</p>
+<div class="actions"><a class="cta" href="https://www.figma.com/design/BwMh24tomFnDsNs8RpKAv5/Fit-Check?node-id=823-2" target="_blank" rel="noopener">View Figma designs <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5 M6 5h13v13"/></svg></a><a class="link" href="kroger-demo.html" target="_blank" rel="noopener">Play the live demo <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5 M6 5h13v13"/></svg></a></div></div></section>
+
+</main><footer class="wrap"><a class="brand" href="../index.html" aria-label="Siddhi Manche, home">Siddhi <i>Manche</i></a><div class="bottomlinks"><a href="../work.html">All work</a><a href="../index.html#contact">Contact</a><a href="rewards.html">Next project · Rewards →</a></div><a class="link" href="#top">Back to top ↑</a></footer>
+<dialog aria-label="Desktop screen viewer"><div class="steer"><button data-dir="-1" class="round" aria-label="Previous screen"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><span></span><button data-dir="1" class="round" aria-label="Next screen"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button><button autofocus class="close round" aria-label="Close viewer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><button id="zoomer" aria-label="Toggle image zoom"><img alt="" id="large"></button></dialog>
+<script>
+const one=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
+function pop(el){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}
+const nav=all('nav a');
+function onScroll(){one('header>span').style.transform='scaleX('+scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+')';let a=nav.filter(a=>one(a.hash).getBoundingClientRect().top<innerHeight*.38).pop();nav.forEach(n=>{if(n===a)n.setAttribute('aria-current','location');else n.removeAttribute('aria-current')})}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const images={
+ "after": "../assets/kroger/brunch/after.webp",
+ "missing": "../assets/kroger/brunch/missing.webp",
+ "review": "../assets/kroger/brunch/review.webp",
+ "before": "../assets/kroger/brunch/before.webp",
+ "eight": "../assets/kroger/brunch/eight.webp",
+ "build": "../assets/kroger/brunch/build.webp",
+ "inline": "../assets/kroger/brunch/inline.webp",
+ "planner": "../assets/kroger/brunch/planner.webp",
+ "ask": "../assets/kroger/brunch/ask.webp",
+ "home": "../assets/kroger/brunch/home.webp",
+ "panel": "../assets/kroger/brunch/panel.webp",
+ "offline": "../assets/kroger/brunch/offline.webp",
+ "slow": "../assets/kroger/brunch/slow.webp",
+ "compare": "../assets/kroger/compare.webp",
+ "heard": "../assets/kroger/heard.webp",
+ "search-zero-smart": "../assets/kroger/search-zero-smart.webp",
+ "search-typeahead": "../assets/kroger/search-typeahead.webp",
+ "search-results": "../assets/kroger/search-results.webp",
+ "search-list": "../assets/kroger/search-list.webp",
+ "search-photo": "../assets/kroger/search-photo.webp"
+};
+// Scope the walkthrough to the actions included in this version of the story.
+const omit={
+ panel:[[730,506,220,34,'#edf0f2']],
+ planner:[[727,349,208,49,'#edf0f2'],[727,437,209,29,'#edf0f2']],
+ inline:[[776,523,157,32]],
+ before:[[166,359,122,28,'#fff7d4'],[578,516,185,20]],
+ after:[[142,537,170,38],[832,740,260,30]],
+ eight:[[1110,416,301,48,'#f0f8f2']]
+};
+function displayFrame(img,key){
+ if(!img.parentElement.classList.contains('plate')){
+  let span=document.createElement('span');span.className='plate';img.replaceWith(span);span.append(img);
+ }
+ const plate=img.parentElement;plate.dataset.view=key;
+ plate.querySelectorAll('i').forEach(n=>n.remove());
+ const w={before:770,after:1105,panel:960,planner:960,inline:960}[key]||1440;
+ const isBar=['heard','compare'].includes(key);
+ const h=isBar?900:w===960?600:w===1440?1024:1440;
+ const areas=[...(omit[key]||[])];
+ if(isBar)areas.push([1320,868,117,31]);
+ else if(key==='search-results')areas.push([1310,987,129,36]);
+ else if(w===1440 && key!=='home'&&!key.startsWith('search-'))areas.push([1087,971,350,42]);
+ if(['review','eight','missing'].includes(key))areas.push([182,702,221,50]);
+ for(let [x,y,dx,dy,color='#fff'] of areas){
+  const cover=document.createElement('i');cover.setAttribute('aria-hidden','true');
+  Object.assign(cover.style,{position:'absolute',left:x/w*100+'%',top:y/h*100+'%',width:dx/w*100+'%',height:dy/h*100+'%',background:color});
+  plate.append(cover);
+ }
+ img.src=images[key];
+}
+all('[data-pic]').forEach(img=>displayFrame(img,img.dataset.pic));
+const collections={
+ bars:[
+ ['compare','Compare side by side','Show the trade-off','After the shopper picks price per bar, Pure Protein comes first. It’s low in stock. The table shows that think! is in stock for 10¢ more. Shoppers can add or remove products.'],
+ ['heard','Edit the request','Make the guess visible','I translated “high protein” to at least 20 g and “not too sweet” to 5 g of sugar or less. The shopper can change those assumptions before choosing what matters most.']],
+ discovery:[
+ ['search-zero-smart','No exact match','Keep both constraints visible','One bar offers 28 g of protein but has no vegan label. Another is vegan and supplies 12 g. Neither is a match. I show the shortfall on each card and let the shopper revise the search.'],
+ ['search-typeahead','Type a request','Keep familiar paths open','Product and category suggestions stay in the search box. A question can go to the assistant if the shopper chooses.'],
+ ['search-results','Refine results','Keep the filters in sync','In the healthy snack search, the assistant explains its starting limit for added sugar. Asking for more protein changes the visible filters and results together.'],
+ ['search-list','Paste a list','Account for every line','Each request gets its own row. An unresolved item stays visible so shoppers can correct it without starting over.'],
+ ['search-photo','Use a photo','Separate recognition from verification','A photo helps identify the hash browns. The warning stays because matching the package does not resolve conflicting ingredients and allergen information.']],
+ concepts:[
+ ['panel','Side panel','4.15 / 5 · Selected','The plan stays beside the store. A shopper can see which filters the assistant turned on, check the reason and undo a change.'],
+ ['planner','Search-first planner','3.30 / 5 · Quick overview','One search creates a full plan with an editable brief and a total. It is quick to scan, but the shopper has to leave the store page.'],
+ ['inline','Inline filters','3.35 / 5 · Familiar controls','The assistant works through filters and badges on product cards. It fits Kroger’s layout, but gives the host less room to ask questions.']],
+ flow:[
+ ['home','Start','Keep the store in view','The host starts on Kroger’s homepage with a pickup location already selected. They can open the assistant or keep shopping normally.'],
+ ['ask','Describe brunch','Make assumptions editable','The host types a loose request. The panel pulls out six people, Sunday brunch, a gluten-free need, the budget and the pickup day. Each detail can be corrected.'],
+ ['build','Build the list','Ask while work continues','The list appears as products are checked. The assistant asks how many guests need gluten-free food, and the host can answer without losing progress.'],
+ ['review','Check the labels','One item needs a decision','The ingredients list no gluten, yet the allergen statement says “Contains Wheat.” The host can look for an alternative or add the eight other items first.'],
+ ['eight','Add eight items','Keep the ninth item separate','The cart shows eight items for $50.29. The hash browns stay on the list until the host decides what to do before checkout. Undo reverses the cart change.']],
+ fail:[
+ ['missing','No labeled swap','Show the available choices','The selected store has no hash browns labeled gluten-free. The host can choose whole potatoes or skip the dish. The assistant waits for a decision.'],
+ ['slow','Slow checks','Show what’s ready','Six checks are complete and three are still running. The host can inspect all nine products or wait for the remaining labels.'],
+ ['offline','Lost connection','Preserve partial work','Keep the saved list visible and let the host continue shopping without the assistant. Unfinished checks remain marked.']],
+ branch:[['eight','Eight items','Add eight','The ninth item stays on the list.'],['missing','Swap','Review alternatives','Whole potatoes and skipping the dish are the two options.']]
+};
+const viewer=one('dialog'),large=one('#large');
+let current,position;
+function modal(index){
+ position=(index+current.length)%current.length;
+ let [name,,title,desc]=current[position];
+ large.classList.remove('large');displayFrame(large,name);large.alt=title+'. '+desc;
+ one('dialog .steer span').textContent=(position+1)+' / '+current.length;
+ viewer.scrollTo(0,0);if(!viewer.open)viewer.showModal();
+}
+function openAt(group,index){current=collections[group];modal(index)}
+one('.laptop').onclick=()=>openAt('flow',3);
+all('dialog [data-dir]').forEach(b=>b.onclick=()=>modal(position+Number(b.dataset.dir)));
+one('.close').onclick=()=>viewer.close();
+one('#zoomer').onclick=()=>{large.classList.toggle('large');if(!large.classList.contains('large'))viewer.scrollTo(0,0)};
+viewer.onclick=e=>{if(e.target===viewer)viewer.close()};
+function arrows(e,fn){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();fn(e.key==='ArrowRight'?1:-1)}}
+viewer.onkeydown=e=>{if(!large.classList.contains('large'))arrows(e,n=>modal(position+n))};
+all('.gallery').forEach(g=>{
+ const items=collections[g.id],find=s=>g.querySelector(s);
+ g.innerHTML='<button class="screen" aria-label="Enlarge screen"><img alt=""></button><div class="side"><div class="pick"></div><div class="story" aria-live="polite"><h3></h3><p></p></div><div class="steer"><button data-dir="-1" class="round" aria-label="Previous screen"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><span></span><button data-dir="1" class="round" aria-label="Next screen"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></div>';
+ const btns=items.map((item,i)=>{
+ const b=document.createElement('button');b.innerHTML='<b>0'+(i+1)+'</b>'+item[1];find('.pick').append(b);b.onclick=()=>show(i);return b});
+ let i=0;
+ function show(j){
+ i=(j+items.length)%items.length;const [key,label,title,p]=items[i];
+ btns.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+ const img=find('img');displayFrame(img,key);img.alt=label+' — '+title;
+ find('.screen').setAttribute('aria-label','Enlarge '+label+' screen');
+ find('h3').textContent=title;find('p').textContent=p;find('.steer span').textContent=(i+1)+' / '+items.length;
+ pop(img.parentElement);pop(find('.story'));
+ }
+ find('.screen').onclick=()=>openAt(g.id,i);
+ g.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>show(i+Number(b.dataset.dir)));
+ g.onkeydown=e=>arrows(e,d=>{show(i+d);if(e.target.closest('.pick'))btns[i].focus()});
+ show(0);
+});
+const answers=[
+ ['Eight items added · $50.29','The $3.79 hash browns stay on the list. The host can return to them before checkout or undo the cart change.'],
+ ['No labeled swap at this store','The assistant offers whole potatoes or the option to skip the dish. Nothing changes in the cart until the host chooses.']];
+const options=all('.trial .tabs button');
+function decide(i){options.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));one('.outcome h3').textContent=answers[i][0];one('.outcome p').textContent=answers[i][1];one('.outcome button').onclick=()=>openAt('branch',i);one('.outcome button').firstChild.textContent=i===1?'View alternatives ':'View cart state ';pop(one('.outcome'))}
+options.forEach((b,i)=>b.onclick=()=>decide(i));decide(0);
+const range=one('.wipe input');
+range.oninput=()=>{one('.wipe').style.setProperty('--split',range.value+'%');range.setAttribute('aria-valuetext',range.value+'% first draft')};
+all('[data-v]').forEach(b=>b.onclick=()=>{range.value=b.dataset.v;range.oninput()});
+
+const products=[
+ {name:'Pure Protein',flavor:'Chocolate Peanut Caramel',protein:20,sugar:2,cents:799,count:4,stock:'Low stock'},
+ {name:'think!',flavor:'Chunky Peanut Butter',protein:20,sugar:1,cents:1049,count:5,stock:'In stock'},
+ {name:'David',flavor:'Blueberry Pie',protein:28,sugar:0,cents:1249,count:4,stock:'Low stock',ad:true}
+].map(p=>({...p,price:Math.round(p.cents/p.count)}));
+const checks=all('#barChoices input'),priority=one('#priority'),sugar=one('#sugar');
+const money=c=>'$'+(c/100).toFixed(2);
+function compareBars(){
+ const limit=Number(sugar.value),key=priority.value;
+ const picks=products.filter((p,i)=>checks[i].checked);
+ checks.forEach(box=>box.disabled=picks.length===1&&box.checked);
+ const matches=p=>p.sugar<=limit;
+ const sorted=picks.sort((a,b)=>Number(matches(b))-Number(matches(a))||(key==='protein'?b.protein-a.protein:a[key]-b[key])||a.price-b.price);
+ const eligible=sorted.filter(matches),best=eligible[0];
+ one('#barTable thead').innerHTML='<tr><th scope="col">Per bar</th>'+sorted.map(p=>'<th scope="col">'+p.name+'<span>'+p.flavor+'</span>'+(p.ad?'<small>Sponsored</small>':'')+'</th>').join('')+'</tr>';
+ const rows=[['Protein',p=>p.protein+' g','protein'],['Sugar',p=>p.sugar+' g','sugar'],['Price',p=>money(p.price),'price'],['Box',p=>p.count+' ct · '+money(p.cents)],['Rio Hill',p=>p.stock],['Sugar limit',p=>matches(p)?'Meets limit':'Over limit']];
+ one('#barTable tbody').innerHTML=rows.map(([label,read,field])=>'<tr><th scope="row">'+label+'</th>'+sorted.map(p=>'<td'+(field===key&&best&&p[key]===best[key]&&matches(p)?' class="winner"':'')+'>'+read(p)+'</td>').join('')+'</tr>').join('');
+ let line;
+ if(!best)line='None of the selected bars meets your sugar limit. Choose another bar or change the limit.';
+ else if(eligible.length===1)line=best.name+' meets the sugar limit. '+(picks.length>1?'The other selected bars exceed it.':'Select a second bar to compare.');
+ else if(key==='protein'&&best.protein===eligible[1].protein)line='Both have 20 g of protein. Pure Protein costs 10¢ less, while think! has 1 g less sugar per bar.';
+ else if(key==='price')line=best.name+' costs the least at '+money(best.price)+' per bar. '+eligible[1].name+' costs '+(eligible[1].price-best.price)+'¢ more per bar and is '+eligible[1].stock.toLowerCase()+'.';
+ else line=best.name+(key==='sugar'?' has the least sugar at '+best.sugar+' g':' has the most protein at '+best.protein+' g')+' per bar. '+(best.ad?'It ranks first on the numbers alone.':'It costs '+money(best.price)+' per bar.');
+ one('#insight').textContent=line;
+}
+[...checks,sugar,priority].forEach(input=>input.onchange=compareBars);
+one('#resetBars').onclick=()=>{checks.forEach((el,i)=>el.checked=i<2);priority.value='price';sugar.value='5';compareBars()};
+compareBars();
+
+const oldLinks={problem:'overview',process:'design',found:'research',solution:'journey',decisions:'decision',native:'iteration',a11y:'journey',result:'testing',learned:'testing'};
+if(Object.hasOwn(oldLinks,location.hash.slice(1)))location.replace('#'+oldLinks[location.hash.slice(1)]);
+</script></body></html>
