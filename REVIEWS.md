@@ -6,6 +6,121 @@ Tags: [Certain] checked directly, [Likely] strong evidence, [Guessing] judgment 
 
 ---
 
+## 2026-12-21 (week 7)
+
+### The uncomfortable truth first
+
+This morning's new home page looks better and proves less. The numbers that sell her (22+ staff in two stores, usability 31 to 78, 10 drivers tested) are now hidden inside the project cards. On a laptop they appear only when someone hovers over or tabs to a card. On a phone, in the default grid, they never appear. [Certain] (`index.html` lines 488 and 495, plus browser checks at 1440 and 390 px.) The same rewrite removed the "How I work" section, the "In numbers" section, the reference offer and any mention of the M.S. from home. [Certain] The first two were the best research evidence on the page. Three numbers do survive in About me, about 7,000 px down. [Certain]
+
+Second truth: the home page now claims more than her case study does. The JaiHind card says "I mapped the order process with store staff and designed a CRM". The case says "I was the junior on a team of three designers. The senior designers led the direction." [Certain] A reviewer who reads both will trust the card less, and then the other cards. [Likely]
+
+Third truth: home was changed on 12-16 and 12-17, then fully replaced on 12-21. On 12-17 she moved the first project up so it showed on the first screen (775 px down on a laptop). Today it starts at 1,218 px, below the first screen again. [Certain] No user test was run in the same week. [Certain that none is on the site]
+
+What got better: the Kroger case is the strongest AI-judgment work she has published. It audits a live assistant, admits what was not compared, shows a playable conflict between two sources, and has an evaluation plan. [Certain that it is there; Likely that it is her strongest] Rewards now explains why she cut half the product. [Certain]
+
+### What changed since last review (2026-12-14)
+
+16 commits on `main`. All 18 live pages checked match `main` byte for byte. [Certain]
+
+- Kroger grocery assistant replaces Fit Check on home and Work (`ca7f70f`), then gains search, brunch, protein bars, design system and guardrail sections (`b8d97c5`, `b1bb5c2`, `a28b781`, `5fde9a5`).
+- Rewards rebuilt with a four-screen tour, interactive receipt and guardrail examples (`f73e4ec`).
+- JaiHind 2-minute version now shows the process (`ca3b03f`). Case image viewer and focus ring fixes (`4e3d3b8`).
+- Rounds 12 to 14: work moved up, headline changed, shake and magnetic button effects (`52d9491`, `8dce1ac`).
+- Home fully replaced (`4f67959`), then timeline and photo autoplay (`904ab46`, `6f60fd4`).
+
+### Status of earlier suggestions
+
+| # | Suggestion (first raised) | Status | Evidence |
+|---|---|---|---|
+| G | One target on the first screen (12-07) | Dropped | She has now chosen "across industries" three times (`ce36636`, `4e3d3b8`, `4f67959`). I still disagree: her best work points to internal tools and AI assistants. Repeating it will not help. Item 1 matters more |
+| C | Test one AI concept with 5 people (11-30) | Still open, 5th review, ESCALATED with an end date | Rewards: "This is an untested concept." Kroger: "Shopper testing is still ahead." See item 3 |
+| H | Point "AI in research" at real work (12-14) | Partly done | Home card now says "In progress". The case still says "Building now, deploying next", and there is still no UM-Dearborn case. See item 4 |
+| E | Remove retracted numbers from the public repo (11-30) | Still open, 5th review, ESCALATED | `site-src/src/data.ts` and `site-src/v5/build.py` still return 200. See item 5 |
+| s-fc | Source or cut 54% and 78% (12-07) | Dropped | Fit Check is no longer linked from home or Work. The page is still live with both lines, so delete it or leave it unlinked |
+| s-cfpb | Rewards $500M wording (12-07) | Done | Claim removed. The page now links the CFPB report for its complaint count (`f73e4ec`) |
+| x2 | Rewards: number of friends interviewed | Still open | "I talked with friends who use rewards cards", no count |
+| x5 | `work.html` heading order (12-14) | Still open | Same single axe finding. Home no longer links to Work, but case pages do |
+| x4 | Prune remote branches | Still open | 99 remote branches (was 94) |
+
+### Site check (2026-12-21)
+
+- First 5 seconds: name, "Product designer & UX researcher" and the line about simplifying complex tasks are readable within about 1.5 s at both sizes. [Certain] The role is clear. The proof is not on that screen. [Certain]
+- Accessibility (axe-core 4.10.2, WCAG 2 A/AA, 2.1, 2.2 and best practice, reduced motion, 15 pages at 2 widths): home has 0 violations. Kroger has 1 serious contrast failure in its top menu (3.88:1, needs 4.5:1) and a landmark issue. The Kroger demo has a landmark issue, and Work has the heading issue. The other 11 pages have 0. [Certain]
+- Small text: the nine project labels on phones render at 9.4 px. [Certain]
+- Speed: every page loaded in under 0.9 s from a local server. Home is 2.55 MB (was 1.25 MB on desktop, 3.42 MB on phone). [Certain] Real phone speed was not measured.
+- Mobile: no sideways scroll at 390 px. JaiHind is about 24,900 px tall on a phone. [Certain]
+- Links: `resume.pdf` is 404, requested by `about.html` and `research.html`. Home does not link to either page. [Certain]
+- Case depth: JaiHind, IRS2Go, EV and Kroger cover problem, evidence, decisions and next steps. FindMe, Omkar and Research Lens show no process image. Their empty "Rough visual goes here" slots are hidden from visitors. [Certain]
+
+### Top improvements, ranked by impact on getting interviews
+
+**1. Put the proof back on the home cards, and make the JaiHind line match the case. (Small. She only needs to approve the wording.)**
+What: show one short evidence line on every card at all times, on phones too. Use facts already on the site: JaiHind "22+ staff, 2 stores", IRS2Go "Usability 31 to 78", EV "Tested with 10 drivers", Kroger "Concept, not tested yet". Change the JaiHind sentence to something like "On a team of three designers, I designed the 15 edge cases for a CRM that 22+ staff use across two stores." Shrink the hero photo so JaiHind starts on the first screen. Then leave home alone until item 3 is finished.
+Why: the evidence exists and visitors cannot see it. [Certain] Current hiring advice is "Results up front, before the process" ([UXU, 11 Dec 2026](https://newsletter.uxuniversity.io/p/what-hiring-teams-will-look-for-in)). A recruiter turned designer describes giving a homepage ten seconds, and lists vague ownership as a red flag ([Emily Backes, 17 Jul 2026](https://emilybackes.design/post/what-i-actually-look-at-in-a-portfolio-review)).
+
+**2. Add "Decisions that were mine" to JaiHind, and the tester count to IRS2Go. (Medium. Needs her.)**
+What: in JaiHind, add one block with two or three decisions. For each, give the options considered, what she proposed, what the senior designers or staff said, and what shipped. In IRS2Go, state how many people took each usability test beside 31 and 78.
+Why: Rho is hiring an Associate Product Designer now and asks for two projects, "the before and after", and "be clear about which decisions were yours". It accepts up to two years of experience, counts internships, and calls complex business tools a plus ([Rho, posted 17 Dec 2026](https://www.linkedin.com/jobs/view/4502048057)). JaiHind says she "ideated features" but never names one that was her idea. [Certain] IRS2Go mentions "3 of 6 testers" for one screen but gives no count for the score. [Certain]
+Ask her: Which JaiHind feature was your idea? Which idea of yours was rejected or changed, and why? How many people filled in the SUS form before and after, and were they the same people?
+
+**3. Run one 10-minute Kroger test with 5 people. (Medium. Needs her.) 5th review, final ask.**
+What: use the live hash brown demo. Ask each person to plan the brunch, then ask "What would you serve the gluten-free guest, and why is one item not in the cart?" Record who noticed the warning and who could explain it. Publish the result with the misses and one design change. This replaces the Rewards test I asked for before, because Kroger is playable today and its plan already names this as "the first thing I'd test".
+Why: four of her nine projects are AI concepts or tools, and none has a user test of the design. [Certain] (Magic Apron observed one person using the existing assistant.) Hiring teams ask "can you use AI well, and can you tell when it's wrong?" and "how do you know that's true?" ([UXU](https://newsletter.uxuniversity.io/p/what-hiring-teams-will-look-for-in)). Five people will show problems, not prove the design works, so the page should say "5 people" and avoid percentages. [Certain]
+End date: if this is not done by 2027-01-11, I will drop it and suggest showing fewer AI concepts instead.
+Ask her: Can you name five people today who buy groceries for someone with a dietary need?
+
+**4. Publish the UM-Dearborn research as a one-screen case. (Medium. Needs her.) 2nd review.**
+What: one block with three columns: what UM-GPT said, what the raw student feedback said, and what she changed. Then list the recommendations. Point the home link "How I use AI in research" here instead of Research Lens.
+Why: this is her most recent role, yet it is the only job in the timeline without a case study link. [Certain] Vcheck's current associate role lists "AI-assisted synthesis" of research as part of the job ([Vcheck, posted 12 Dec 2026](https://www.linkedin.com/jobs/view/4492819087)).
+Ask her: Name one theme UM-GPT got wrong. Which recommendations did an instructor actually use? The old home page said "applied the next" semester and the new one says "shared", so which is correct? What are you allowed to publish?
+
+**5. Fix three contradictions a careful reviewer can find. (Small. One question for her.)**
+- Kroger: a large Kroger logo sits beside "My role: AI UX designer", while "unaffiliated with Kroger" appears only at the very bottom. Round 12 had fixed this and the redesign undid it. Put "Concept, not affiliated with Kroger" beside the role. [Certain]
+- `research.html`: says Research Lens has 15 tools in one place and 5 in another. It also says Rewards covers "8 of 8" pain points including claims, but the case now says claims were cut. The page is public but not linked from home. Update it or delete it. [Certain]
+- `site-src/`: still publicly serves "80+ of about 200 employees", "40% faster per order" and "27% fewer errors", while the JaiHind case says "We didn't measure before and after." Delete the folder. [Certain] 5th review, and still a five-minute job.
+Ask her: Is it 5 tools or 15?
+
+### Smaller fixes (when touching these files)
+
+- Home: say "M.S. in Human-Centered Design and Engineering". The new text only says "I studied". Many postings screen for a degree. [Certain about the text; Likely about the impact]
+- Kroger: darken the top menu links to reach 4.5:1. [Certain]
+- Phones: raise the project labels from 9.4 px to at least 12 px. [Certain]
+- Work: fix the one skipped heading level. [Certain]
+- About and Research: remove the dead `resume.pdf` links. [Certain]
+- Rewards: say how many friends you talked to. [Certain]
+- Research Lens: change "Building now, deploying next" to "In progress", matching the home card. [Certain]
+- There are now three visual styles: home, Kroger and Rewards, and the other cases. [Certain] Do not start another redesign for this. Align it only after items 1 to 3.
+- The weekly task text still says the site is built by `site-src/v5/build.py`. It is plain HTML now, so the text should change before `site-src/` is deleted.
+
+### Trends that apply to her
+
+1. **Entry-level B2B postings ask for clear ownership, and one warns against chatbot portfolios.** Rho (17 Dec 2026, New York, $97,000 to $128,000) wants the options explored and which decisions were hers. It says the role is probably not a fit if "Your portfolio is mostly an AI chatbot case study". [Certain that it says this] For her: keep JaiHind first, and do not add another AI assistant concept. She may be close to its experience limit once her roughly 17 months at JaiHind and two internships are added up, so she should check that. [Likely] [Rho posting](https://www.linkedin.com/jobs/view/4502048057)
+2. **AI use is now an ordinary job requirement, so the evidence has to be judgment.** Vcheck (12 Dec 2026, New York, $75,000 to $80,000) wants a portfolio that shows process "including work created with AI-assisted design tools", and prefers B2B or data-heavy experience. C3 AI (20 Dec 2026) wants designers who "design with AI as a core input". [Certain] For her: say what Claude did, what she rejected and why. Kroger has one sentence on this today. [Vcheck posting](https://www.linkedin.com/jobs/view/4492819087), [C3 AI posting](https://www.linkedin.com/jobs/view/4470103129)
+
+Counterpoint: a 1 Dec 2026 summary of an X post claims "the classic 3-4 deep case-study portfolio is dead" and that many prototypes beat depth ([AGI Hunt](https://agihunt.info/en/p/1a22d84f1f78e69c6274a63d9fc)). I would not follow it. It is second-hand, and the Rho posting asks for two projects explained well. [Likely]
+
+Search note: I read five current postings in full, which is a small sample and not a market survey. The UXU article is practitioner advice, not research. [Certain]
+
+### Status tracker
+
+| # | Suggestion | First raised | Status |
+|---|---|---|---|
+| I | Evidence always visible on home cards; JaiHind line matches the case; pause home redesigns | 2026-12-21 | Open (new); item 1 |
+| J | JaiHind "Decisions that were mine"; IRS2Go tester count | 2026-12-21 | Open (new); item 2 |
+| C | Test one AI concept with 5 people (now Kroger) | 2026-11-30 | Open, 5th review, escalated; drop on 2027-01-11 if not run; item 3 |
+| H | UM-Dearborn case with an AI-checking block; relabel Research Lens | 2026-12-14 | Partly done; item 4 |
+| E | Remove retracted numbers from public repo | 2026-11-30 | Open, 5th review, escalated; item 5 |
+| K | Kroger "not affiliated" beside the role; fix or delete `research.html` | 2026-12-21 | Open (new); item 5 |
+| G | One target on the first screen | 2026-12-07 | Dropped 12-21 (her choice) |
+| s-fc | Fit Check 54% / 78% | 2026-12-07 | Dropped 12-21 (case replaced) |
+| s-cfpb | Rewards $500M wording | 2026-12-07 | Done (`f73e4ec`) |
+| 2+4 | Ship Research Lens | 2026-11-13 | Dropped 12-14; relabel lives in H |
+| 1 | Resume | 2026-11-13 | Dropped 12-14 (her choice) |
+| F | JaiHind first in Selected work | 2026-12-04 | Done, still first after the redesign |
+| x1, A, B, s1 | Earlier closed items | | Done, see week 6 |
+
+---
+
 ## 2026-12-14 (week 6)
 
 ### The uncomfortable truth first
