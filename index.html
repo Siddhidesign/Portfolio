@@ -593,8 +593,8 @@ header nav{transition:opacity .25s,visibility .25s}
 .panorama button[data-slot="2"]{left:50%;margin-left:1.5vw}
 .panorama button:focus-visible{outline-offset:-4px}
 #photos>.arrows{margin-top:0}
-#photos .arrows span,#experience .arrows span{min-width:5em}
-#photos .arrows button:hover,#experience .arrows button:hover{background:var(--fg);color:#fff}
+#photos .arrows span{min-width:5em}
+#photos .arrows button:hover{background:var(--fg);color:#fff}
 @media(max-width:740px){
  #experience,#photos{padding:65px 0}
  .arc{height:82px;margin-top:90px}
@@ -674,6 +674,39 @@ header.onGrid #drawer.on{clip-path:inset(0 round 18px)}
 @media(max-width:480px){#work .voices .arrows{bottom:18px;right:16px}}
 body:has(dialog[open]) #pointer{display:none}
 @media(prefers-reduced-motion:reduce){#photos .panorama button{transition:none!important}}
+
+/* Keep the dates and role together while the page scrolls through each stop. */
+#experience{padding:0;--pin:62px}
+.careerStage{padding:clamp(22px,4svh,64px) 0}
+#experience.tracking::after{content:"";display:block;height:clamp(690px,124svh,1550px)}
+.tracking .careerStage{position:sticky;top:var(--pin)}
+.arc>svg{overflow:visible}
+.arc .elapsed{stroke:#b94608;stroke-width:2.5;stroke-dasharray:none;clip-path:inset(-4px var(--unfilled,87%) -4px 13%)}
+.history{display:grid;align-items:start}
+.history article{grid-area:1/1;min-width:0}
+.history article[hidden]{display:block!important;visibility:hidden;pointer-events:none;animation:none}
+.history article:not([hidden]){animation-duration:.34s}
+#photoPlay .playIcon,#photoPlay.paused .pauseIcon{display:none}
+#photoPlay.paused .playIcon{display:block}
+#photos .arrows{gap:12px}
+#photos .arrows span{min-width:4.4em}
+@media(min-width:741px){
+ #experience h2{font-size:clamp(46px,min(6.8vw,8.3svh),126px)}
+ .arc{margin-top:clamp(98px,8.6vw,165px);height:clamp(112px,11vw,226px)}
+ .history{margin:clamp(-155px,-7vw,-60px) auto 1.5vw;min-height:0}
+ .lineup{height:min(21vw,29svh)}
+ .milestone{height:100%;aspect-ratio:auto}
+ .studyArt b{font-size:min(9.5vw,16svh)}
+}
+@media(max-width:740px){
+ .arc{margin-top:78px;height:70px}
+ .history{min-height:0;margin-bottom:16px}
+ .history h4{margin:6px 0 9px}
+ .history .plain{margin-top:7px}
+ .years button[aria-pressed=true] span{transform:scale(1.15) translateY(-6%)}
+ .milestone{height:min(39vw,27svh);aspect-ratio:auto}
+}
+@media(prefers-reduced-motion:reduce){.history article:not([hidden]){animation:none}}
 </style>
 </head>
 <body id="top"><div id="pointer" aria-hidden="true"></div>
@@ -785,11 +818,14 @@ body:has(dialog[open]) #pointer{display:none}
  </a>
 </div></section>
 <section id="experience" aria-labelledby="careerTitle">
+<div class="careerStage">
 <h2 id="careerTitle">Where I’ve <em>worked.</em></h2>
-<div class="arc"><svg viewBox="0 0 1000 180" preserveAspectRatio="none" aria-hidden="true"><path d="M0 180 Q500 -180 1000 180" vector-effect="non-scaling-stroke"/></svg>
+<div class="arc"><svg viewBox="0 0 1000 180" preserveAspectRatio="none" aria-hidden="true"><path d="M0 180 Q500 -180 1000 180" vector-effect="non-scaling-stroke"/>
+<path class="elapsed" d="M0 180 Q500 -180 1000 180" vector-effect="non-scaling-stroke"/></svg>
 <div class="years" role="group" aria-label="Choose an experience"><button type="button" data-year="0" aria-pressed="false" aria-controls="profile0"><span>2022–23</span><small>Omkar</small></button><button type="button" data-year="1" aria-pressed="false" aria-controls="profile1"><span>2023–24</span><small>JaiHind</small></button><button type="button" data-year="2" aria-pressed="false" aria-controls="profile2"><span>2025</span><small>FindMe</small></button><button type="button" data-year="3" aria-pressed="true" aria-controls="profile3"><span>2025–26</span><small>UM–Dearborn</small></button></div></div>
 <div class="history" aria-live="polite"><article id="profile0" hidden><h3>Omkar Labels</h3><h4>Web Design Intern</h4><p>I organized the website around four product lines and designed a quote request form with the sales team. The team reported 30–40% more orders after launch.</p><a class="plain" href="./work/omkar.html" target="_blank" rel="noopener">View case study ↗</a></article><article id="profile1" hidden><h3>JaiHind-India</h3><h4>Product UX Designer</h4><p>I worked with store managers and staff to map how a bulk order moves from a quote to a payment. Two stores use the resulting CRM every day.</p><a class="plain" href="./work/jaihind.html" target="_blank" rel="noopener">View case study ↗</a></article><article id="profile2" hidden><h3>FindMe</h3><h4>UX/UI Design Intern</h4><p>Interviews and layout tests helped me decide what four groups of job seekers needed on their profiles. I also contributed to a shared library of 25+ components.</p><a class="plain" href="./work/findme.html" target="_blank" rel="noopener">View case study ↗</a></article><article id="profile3" ><h3>UM–Dearborn</h3><h4>Human-Centered Design Researcher</h4><p>I analyzed feedback from students in two courses to see where AI helped them learn. Each semester, I shared five recommendations for the next round of teaching.</p></article></div>
-<div class="lineup"><button class="milestone m0" style="order:1" aria-label="Show Omkar Labels experience"><img src="assets/folio-2026/omkar-a4c8f545.jpg" alt=""></button><button class="milestone m1" hidden aria-label="Show JaiHind-India experience"><img src="assets/folio-2026/dashboard-2d1d434d.webp" alt=""></button><button class="milestone m2" style="order:-1" aria-label="Show FindMe experience"><img src="assets/folio-2026/findme-6015169d.jpg" alt=""></button><button class="milestone m3 current" aria-label="Show UM–Dearborn experience"><div class="studyArt"><b>45<span>+</span></b><small>students</small></div></button></div><div class="arrows"><button aria-label="Previous experience"><svg class="left"><use href="#arrow"/></svg></button><span class="mono" aria-live="polite"></span><button aria-label="Next experience"><svg><use href="#arrow"/></svg></button></div></section><section class="shell section about" id="about">
+<div class="lineup"><button class="milestone m0" style="order:1" aria-label="Show Omkar Labels experience"><img src="assets/folio-2026/omkar-a4c8f545.jpg" alt=""></button><button class="milestone m1" hidden aria-label="Show JaiHind-India experience"><img src="assets/folio-2026/dashboard-2d1d434d.webp" alt=""></button><button class="milestone m2" style="order:-1" aria-label="Show FindMe experience"><img src="assets/folio-2026/findme-6015169d.jpg" alt=""></button><button class="milestone m3 current" aria-label="Show UM–Dearborn experience"><div class="studyArt"><b>45<span>+</span></b><small>students</small></div></button></div></div>
+</section><section class="shell section about" id="about">
 <div class="twoCol">
 <div><button class="portrait" aria-label="Enlarge portrait"><img src="assets/folio-2026/about-me-fda1c981.jpg" alt="Siddhi Manche wearing glasses and a cream sweater"></button></div>
 <div><div class="mono kicker">About me</div><h2>I notice the<br> <em>small details.</em></h2><p>Photography taught me to notice what’s easy to miss. In a photo, it might be the light on a building. In a usability test, it’s the moment someone hesitates before tapping “Pay.”</p>
@@ -809,7 +845,9 @@ body:has(dialog[open]) #pointer{display:none}
  <button data-slot="0" style="--slot:0"><img src="assets/folio-2026/roll-03-1ddb3d5e.jpg" alt="A gondola gliding beneath an arcade"></button>
  <button data-slot="1" style="--slot:1"><img src="assets/folio-2026/roll-04-72dfb0b3.jpg" alt="An illuminated overpass at night"></button>
  <button data-slot="2" style="--slot:2"><img src="assets/folio-2026/roll-05-3c87d494.jpg" alt="An aircraft wing against a cloudy sky"></button>
- </div><div class="arrows"><button aria-label="Previous photograph"><svg class="left"><use href="#arrow"/></svg></button><span class="mono" aria-live="polite"></span><button aria-label="Next photograph"><svg><use href="#arrow"/></svg></button></div>
+ </div><div class="arrows">
+ <button id="photoPlay" aria-label="Pause slideshow"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pauseIcon" d="M8 5v14M16 5v14" stroke-width="3"/><path class="playIcon" d="M8 5l11 7-11 7z" fill="currentColor"/></svg></button>
+ <button aria-label="Previous photograph"><svg class="left"><use href="#arrow"/></svg></button><span class="mono" aria-live="off"></span><button aria-label="Next photograph"><svg><use href="#arrow"/></svg></button></div>
 </section>
 </main>
 <footer id="contact"><div class="shell">
@@ -948,7 +986,7 @@ function swipe(box,go){
  box.addEventListener('click',e=>{if(ignore&&e.detail){ignore=false;e.stopImmediatePropagation();e.preventDefault()}},true);
 }
 function controls(parent,go){
- const nav=all(parent+' > .arrows button');
+ const nav=all(parent+' > .arrows button:not(#photoPlay)');
  nav.forEach((el,i)=>el.onclick=()=>go(i===0?-1:1));
  $(parent).addEventListener('keydown',e=>{
   if(['ArrowRight','ArrowLeft'].includes(e.key)){
@@ -957,26 +995,66 @@ function controls(parent,go){
  })
 }
 const years=all('.years button'),roles=all('.history article'),pictures=all('.milestone'),row=$('.lineup');
-let current=3;
-function selectYear(i,fromKey=false){
- current=(i+years.length)%years.length;
+const career=$('#experience'),stage=$('.careerStage');
+let current=-1,travel=0,pin=0;
+function selectYear(i){
+ if(i===current)return;
+ const direction=i<current?-1:1;
+ const oldFocus=roles[current]?.contains(document.activeElement);
+ current=i;
  years.forEach((b,k)=>{
   b.setAttribute('aria-pressed',k===current);
   roles[k].hidden=k!==current;
-  const d=(k-current+5)%4-1;
-  pictures[k].hidden=d===2;
+  const d=(k-current+years.length+1)%years.length-1;
+  pictures[k].hidden=d>1;
   pictures[k].style.order=d;
   pictures[k].classList.toggle('current',d===0);
   pictures[k].setAttribute('aria-pressed',k===current);
   pictures[k].tabIndex=-1;
-  if(!noMotion.matches&&d!==2)pictures[k].animate([{opacity:.08,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:470,easing:'ease-out'});
+  if(!noMotion.matches&&d<=1){
+   pictures[k].getAnimations().filter(a=>a.id==='slide-role').forEach(a=>a.cancel());
+   pictures[k].animate([{opacity:.25,transform:'translateX('+direction*12+'%)'},{opacity:1,transform:'none'}],
+    {id:'slide-role',duration:420,easing:'cubic-bezier(.2,.86,.24,1)'});
+  }
  });
- $('#experience .arrows span').textContent='0'+(current+1)+' / 04';
- if(fromKey&&document.activeElement.closest('.years'))years[current].focus({preventScroll:true})
+ if(oldFocus)years[current].focus({preventScroll:true});
 }
-years.forEach((b,i)=>{b.onclick=()=>selectYear(i);pictures[i].onclick=()=>selectYear(i)});
-const turnYear=(d,key)=>selectYear(current+d,key);
-selectYear(current);controls('#experience',turnYear);swipe(row,turnYear);
+function trackCareer(){
+ const progress=travel?clamp((pin-career.getBoundingClientRect().top)/travel):current/(years.length-1);
+ const step=progress*(years.length-1);
+ const i=Math.min(years.length-2,Math.floor(step));
+ const stops=[13,37,63,87];
+ const x=noMotion.matches?stops[Math.round(step)]:stops[i]+(stops[i+1]-stops[i])*(step-i);
+ career.style.setProperty('--unfilled',(100-x)+'%');
+ selectYear(Math.round(step));
+}
+function sizeCareer(){
+ const space=innerHeight-stage.offsetHeight;
+ // On short screens the heading can scroll away, but all four dates and the text must fit.
+ const firstDate=Math.min(...years.map(b=>b.getBoundingClientRect().top))-stage.getBoundingClientRect().top;
+ pin=Math.max(64-firstDate,Math.floor((space+60)/2),Math.min(60,space));
+ const fits=pin+row.getBoundingClientRect().top-stage.getBoundingClientRect().top<=innerHeight-10;
+ career.style.setProperty('--pin',pin+'px');
+ career.classList.toggle('tracking',fits);
+ travel=fits?career.offsetHeight-stage.offsetHeight:0;
+ if(current<0)selectYear(0);
+ trackCareer();
+}
+function visitYear(i,key=false){
+ const index=(i+years.length)%years.length;
+ if(travel){
+  const top=scrollY+career.getBoundingClientRect().top-pin+travel*index/(years.length-1);
+  scrollTo({top,behavior:'instant'});
+ }
+ selectYear(index);trackCareer();
+ if(key&&document.activeElement.closest('.years'))years[current].focus({preventScroll:true});
+}
+years.forEach((b,i)=>{b.onclick=()=>visitYear(i);pictures[i].onclick=()=>visitYear(i)});
+const turnYear=(d,key)=>visitYear(current+d,key);
+controls('#experience',turnYear);swipe(row,turnYear);
+sizeCareer();
+new ResizeObserver(sizeCareer).observe(stage);
+addEventListener('resize',sizeCareer);
 const frames=all('.panorama button');
 modal.addEventListener('close',()=>{if(viewing){turnGallery(viewing-1-center);frames[center].focus({preventScroll:true})}});
 let center=2;
@@ -993,12 +1071,42 @@ function turnGallery(d=0,key=false){
  $('#photos .arrows span').textContent='0'+(center+1)+' / 05';
  if(key&&document.activeElement.closest('.panorama'))frames[center].focus({preventScroll:true})
 }
-turnGallery();controls('#photos',turnGallery);swipe($('.panorama'),turnGallery);
+const panorama=$('.panorama'),play=$('#photoPlay'),gallery=$('#photos');
+let autoplay=!noMotion.matches,inView=false,hovering=false,touching=false,timer;
+function schedulePhoto(){
+ clearTimeout(timer);
+ const active=autoplay&&inView&&!hovering&&!touching&&!modal.open&&!document.hidden&&!panorama.matches(':focus-within');
+ $('#photos .arrows span').setAttribute('aria-live',active?'off':'polite');
+ if(active)timer=setTimeout(()=>{turnGallery(1);schedulePhoto()},3500);
+}
+function setAutoplay(on){
+ autoplay=on;
+ play.classList.toggle('paused',!on);
+ play.setAttribute('aria-label',on?'Pause slideshow':'Play slideshow');
+ play.title=play.getAttribute('aria-label');
+ schedulePhoto();
+}
+play.onclick=()=>setAutoplay(!autoplay);
+noMotion.addEventListener('change',e=>setAutoplay(!e.matches));
+new IntersectionObserver(([entry])=>{
+ inView=entry.intersectionRatio>=.20;schedulePhoto()
+},{threshold:[0,.20]}).observe(panorama);
+panorama.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!hovering){hovering=true;schedulePhoto()}});
+panorama.addEventListener('pointerleave',()=>{hovering=false;schedulePhoto()});
+panorama.addEventListener('touchstart',()=>{touching=true;schedulePhoto()},{passive:true});
+for(const type of ['touchend','touchcancel'])panorama.addEventListener(type,()=>{touching=false;schedulePhoto()},{passive:true});
+gallery.addEventListener('focusin',schedulePhoto);
+gallery.addEventListener('focusout',()=>queueMicrotask(schedulePhoto));
+document.addEventListener('visibilitychange',schedulePhoto);
+new MutationObserver(schedulePhoto).observe(modal,{attributes:true,attributeFilter:['open']});
+const movePhoto=(d,key)=>{turnGallery(d,key);schedulePhoto()};
+turnGallery();setAutoplay(autoplay);controls('#photos',movePhoto);swipe(panorama,movePhoto);
 swipe(modal,d=>{if(viewing)view(1+(viewing-1+d+5)%5)});
 const flower=$('.flower'),work=$('#work'),footer=$('footer');
 let queued=false;
 function repaint(){
  queued=false;
+ trackCareer();
  const a=work.getBoundingClientRect(),b=$('#experience').getBoundingClientRect(),c=$('#photos').getBoundingClientRect(),f=footer.getBoundingClientRect(),h=innerHeight;
  header.classList.toggle('wide',(a.top<h*.79&&b.bottom>h*.18)||(c.top<h*.82&&c.bottom>h*.22));
  header.classList.toggle('onGrid',a.top<80&&a.bottom>65);
