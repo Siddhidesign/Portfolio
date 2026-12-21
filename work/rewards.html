@@ -251,12 +251,17 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:760px){.short .three{gap:14px}.short article{padding-top:12px}}
 
 </style>
+<link rel="stylesheet" href="../css/folio-nav.css">
+<script src="../js/folio-nav.js" defer></script>
 </head>
 <body id="top">
 <a href="#main" class="skip">Skip to case study</a>
-<header><div class="wrap"><a class="brand" href="../index.html" aria-label="Siddhi Manche, home">Siddhi.Manche</a>
-<nav aria-label="Case study"><a href="#problem">Overview</a><a href="#research">Research</a><a href="#pivot">Pivot</a><a href="#flow">Design</a><a href="#price">Price demo</a><a href="#testing">Testing</a></nav>
-<a class="cta" href="#reel"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1v10l9-5z" fill="currentColor"/></svg>Watch reel</a></div><span></span></header>
+<header id="folio" class="study">
+ <a class="identity" data-return href="../index.html?filter=all#work" aria-label="Back to work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8 8-8-8 8-8"/></svg><span class="long">Back to work</span><span class="short">Work</span><span class="context"> / Rewards</span></a>
+ <div class="endcaps"><a class="action" href="#reel">Watch reel</a><button type="button" class="toggle" aria-controls="rail" aria-expanded="false">Menu <i aria-hidden="true"></i></button></div>
+ <div class="rail" role="navigation" id="rail" aria-label="Case study sections"><i class="runner" aria-hidden="true"></i><a href="#problem">Overview</a><a href="#research">Research</a><a href="#pivot">Pivot</a><a href="#flow">Design</a><a href="#price">Price demo</a><a href="#testing">Testing</a><a class="extra" href="../index.html">Siddhi Manche · Home</a><a class="extra" href="../index.html#contact">Contact</a></div>
+ <span class="reading" aria-hidden="true"></span>
+</header>
 <main id="main">
 <section class="cover">
 <svg class="curves" viewBox="0 0 1440 780" preserveAspectRatio="none" aria-hidden="true"><path d="M-290 -100 Q650 215 370 440 T1090 930 M810 -160 C1020 220 1690 328 1520 90"/><path d="M-271 -100 Q632 215 345 440 T1104 930 M832 -160 C1038 220 1678 348 1520 90"/><path d="M-252 -100 Q614 215 320 440 T1118 930 M854 -160 C1056 220 1666 368 1520 90"/><path d="M-233 -100 Q596 215 295 440 T1132 930 M876 -160 C1074 220 1654 388 1520 90"/><path d="M-214 -100 Q578 215 270 440 T1146 930 M898 -160 C1092 220 1642 408 1520 90"/><path d="M-195 -100 Q560 215 245 440 T1160 930 M920 -160 C1110 220 1630 428 1520 90"/><path d="M-176 -100 Q542 215 220 440 T1174 930 M942 -160 C1128 220 1618 448 1520 90"/><path d="M-157 -100 Q524 215 195 440 T1188 930 M964 -160 C1146 220 1606 468 1520 90"/></svg>
@@ -376,19 +381,12 @@ body:has(dialog[open]){overflow:hidden}
 <a class="cta" href="mailto:manche.siddhi@gmail.com?subject=Rewards%20walkthrough">Ask for a walkthrough ↗</a></div>
 <div class="farewell" aria-hidden="true"><i class="art bag"></i><i class="art coin"></i><i class="art card"></i></div></div></section>
 </main>
-<footer class="wrap"><a class="brand" href="../index.html">Siddhi.Manche</a><div><a href="../work.html">All work</a><a href="../index.html#contact">Contact</a><a href="ir2go.html">Next project · IRS2Go →</a></div><a href="#top">Back to top ↑</a></footer>
+<footer class="wrap"><a class="brand" href="../index.html">Siddhi.Manche</a><div><a href="../index.html?filter=all#work">All work</a><a href="../index.html#contact">Contact</a><a href="ir2go.html">Next project · IRS2Go →</a></div><a href="#top">Back to top ↑</a></footer>
 <dialog aria-label="Design detail"><div class="tools"><button id="resize">Zoom in +</button><button id="close">Close ×</button></div><div class="imageArea"><img alt="" id="full"></div></dialog>
 <script>
 const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
 function pop(el){el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop')}
-const sections=all('header nav a').map(a=>[a,$(a.hash)]);
-function track(){
- const fraction=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight);
- $('header>span').style.transform='scaleX('+Math.min(1,Math.max(0,fraction))+')';
- const active=sections.filter(([,e])=>e.getBoundingClientRect().top<innerHeight*.38).pop();
- sections.forEach(([a])=>a===active?.[0]?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
-}
-addEventListener('scroll',track,{passive:true});addEventListener('resize',track);addEventListener('load',track);track();
+
 const screens=[
  ['home','Search or paste a link on the Rewards home screen',$('#story').innerHTML],
  ['connect','Read-only permission screen with an option to continue without linking cards',

@@ -15,17 +15,17 @@
 <link rel="stylesheet" href="../css/craft.css?v=16">
 <script>document.documentElement.classList.add('js')</script>
 <script>try{var t=localStorage.getItem("sm-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="../css/folio-nav.css">
+<script src="../js/folio-nav.js" defer></script>
 </head>
 <body style="--brand:#2A2340">
 <a class="skip" href="#main">Skip to content</a>
-<header class="pnav-wrap"><nav class="pnav" aria-label="Main" data-base="../" data-case="Research Lens">
-  <div class="pnav-bar">
-    <a class="pnav-logo" href="../index.html" aria-label="Siddhi Manche, home"><span class="full">Siddhi<span>.</span>Manche</span><span class="short" aria-hidden="true">SM</span></a>
-    <span class="pnav-ctx" aria-hidden="true"><b></b><i></i></span>
-    <div class="pnav-links"><span class="pnav-ind" aria-hidden="true"></span><a href="../work.html" class="is-on">Work</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></div><a class="pnav-cta" href="../index.html#contact">Let&rsquo;s talk</a>
-    <button class="pnav-menu" type="button" aria-expanded="false"><span>Menu</span><i aria-hidden="true"></i></button>
-  </div>
-</nav></header>
+<header id="folio" class="study">
+ <a class="identity" data-return href="../index.html?filter=all#work" aria-label="Back to work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8 8-8-8 8-8"/></svg><span class="long">Back to work</span><span class="short">Work</span><span class="context"> / Research Lens</span></a>
+ <div class="endcaps"><div class="pnav" data-base="../"><div class="pnav-bar"></div></div><a class="action" href="../index.html#contact">Contact</a><button type="button" class="toggle" aria-controls="rail" aria-expanded="false">Menu <i aria-hidden="true"></i></button></div>
+ <div class="rail" role="navigation" id="rail" aria-label="Case study sections"><i class="runner" aria-hidden="true"></i><a href="#problem">Problem</a><a href="#found">Findings</a><a href="#decisions">Decisions</a><a href="#result">Result</a><a class="extra" href="../index.html">Siddhi Manche · Home</a></div>
+ <span class="reading" aria-hidden="true"></span>
+</header>
 <main id="main">
 <div class="in">
   <div class="head">

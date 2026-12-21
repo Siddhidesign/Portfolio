@@ -191,12 +191,17 @@ h1 em{display:block;letter-spacing:0;margin:0}
  header nav a,header nav a:last-child{display:flex;align-items:center;min-height:36px;font-size:13px;padding:6px 0}
  html{scroll-padding-top:152px}
 }
-</style></head>
+</style><link rel="stylesheet" href="../css/folio-nav.css">
+<script src="../js/folio-nav.js" defer></script>
+</head>
 <body id="top">
 <a href="#main" class="skip">Skip to case study</a>
-<header><div class="wrap"><a class="brand" href="../index.html" aria-label="Siddhi Manche, home">Siddhi.Manche</a>
-<nav aria-label="Case study"><a href="#overview">Overview</a><a href="#research">Research</a><a href="#design">Design</a><a href="#journey">Brunch</a><a href="#protein">Protein bars</a><a href="#search">Search</a></nav>
-<a class="cta" href="kroger-demo.html" target="_blank" rel="noopener">Live demo <span aria-hidden="true">↗</span></a></div><span></span></header>
+<header id="folio" class="study">
+ <a class="identity" data-return href="../index.html?filter=all#work" aria-label="Back to work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8 8-8-8 8-8"/></svg><span class="long">Back to work</span><span class="short">Work</span><span class="context"> / Kroger AI</span></a>
+ <div class="endcaps"><a class="action" href="kroger-demo.html" target="_blank" rel="noopener">Live demo ↗</a><button type="button" class="toggle" aria-controls="rail" aria-expanded="false">Menu <i aria-hidden="true"></i></button></div>
+ <div class="rail" role="navigation" id="rail" aria-label="Case study sections"><i class="runner" aria-hidden="true"></i><a href="#overview">Overview</a><a href="#research">Research</a><a href="#design">Design</a><a href="#journey">Brunch</a><a href="#protein">Protein bars</a><a href="#search">Search</a><a class="extra" href="../index.html">Siddhi Manche · Home</a><a class="extra" href="../index.html#contact">Contact</a></div>
+ <span class="reading" aria-hidden="true"></span>
+</header>
 <main id="main">
 <section class="cover">
 <svg class="curves" viewBox="0 0 1440 780" preserveAspectRatio="none" aria-hidden="true"><path d="M-290 -100 Q650 215 370 440 T1090 930 M810 -160 C1020 220 1690 328 1520 90"/><path d="M-271 -100 Q632 215 345 440 T1104 930 M832 -160 C1038 220 1678 348 1520 90"/><path d="M-252 -100 Q614 215 320 440 T1118 930 M854 -160 C1056 220 1666 368 1520 90"/><path d="M-233 -100 Q596 215 295 440 T1132 930 M876 -160 C1074 220 1654 388 1520 90"/><path d="M-214 -100 Q578 215 270 440 T1146 930 M898 -160 C1092 220 1642 408 1520 90"/><path d="M-195 -100 Q560 215 245 440 T1160 930 M920 -160 C1110 220 1630 428 1520 90"/><path d="M-176 -100 Q542 215 220 440 T1174 930 M942 -160 C1128 220 1618 448 1520 90"/><path d="M-157 -100 Q524 215 195 440 T1188 930 M964 -160 C1146 220 1606 468 1520 90"/></svg>
@@ -350,14 +355,12 @@ h1 em{display:block;letter-spacing:0;margin:0}
 <p class="credit">I led the audit, set the assistant’s rules and designed the prototype independently. I used Claude to help organize research and build design variations. This is a concept study, unaffiliated with Kroger. Shopper testing is still ahead.</p>
 <div class="actions"><a class="cta" href="https://www.figma.com/design/BwMh24tomFnDsNs8RpKAv5/Fit-Check?node-id=823-2" target="_blank" rel="noopener">View Figma designs <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5 M6 5h13v13"/></svg></a><a class="link" href="kroger-demo.html" target="_blank" rel="noopener">Play the live demo <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5 M6 5h13v13"/></svg></a></div></div></section>
 
-</main><footer class="wrap"><a class="brand" href="../index.html" aria-label="Siddhi Manche, home">Siddhi.Manche</a><div class="bottomlinks"><a href="../work.html">All work</a><a href="../index.html#contact">Contact</a><a href="rewards.html">Next project · Rewards →</a></div><a class="link" href="#top">Back to top ↑</a></footer>
+</main><footer class="wrap"><a class="brand" href="../index.html" aria-label="Siddhi Manche, home">Siddhi.Manche</a><div class="bottomlinks"><a href="../index.html?filter=all#work">All work</a><a href="../index.html#contact">Contact</a><a href="rewards.html">Next project · Rewards →</a></div><a class="link" href="#top">Back to top ↑</a></footer>
 <dialog aria-label="Desktop screen viewer"><div class="steer"><button data-dir="-1" class="round" aria-label="Previous screen"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><span></span><button data-dir="1" class="round" aria-label="Next screen"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button><button autofocus class="close round" aria-label="Close viewer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><button id="zoomer" aria-label="Toggle image zoom"><img alt="" id="large"></button></dialog>
 <script>
 const one=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
 function pop(el){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}
-const nav=all('header nav a');
-function onScroll(){one('header>span').style.transform='scaleX('+scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+')';let a=nav.filter(a=>one(a.hash).getBoundingClientRect().top<innerHeight*.38).pop();nav.forEach(n=>{if(n===a)n.setAttribute('aria-current','location');else n.removeAttribute('aria-current')})}
-addEventListener('scroll',onScroll,{passive:true});addEventListener('load',onScroll);addEventListener('resize',onScroll);onScroll();
+
 const images={
  "after": "../assets/kroger/brunch/after.webp",
  "missing": "../assets/kroger/brunch/missing.webp",
