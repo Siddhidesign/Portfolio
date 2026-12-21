@@ -1077,7 +1077,7 @@ function schedulePhoto(){
  clearTimeout(timer);
  const active=autoplay&&inView&&!hovering&&!touching&&!modal.open&&!document.hidden&&!panorama.matches(':focus-within');
  $('#photos .arrows span').setAttribute('aria-live',active?'off':'polite');
- if(active)timer=setTimeout(()=>{turnGallery(1);schedulePhoto()},3500);
+ if(active)timer=setTimeout(()=>{turnGallery(1);schedulePhoto()},1500);
 }
 function setAutoplay(on){
  autoplay=on;
