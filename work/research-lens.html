@@ -9,16 +9,16 @@
 <meta property="og:description" content="Research Lens is an MCP server that lets an AI assistant query a research repository and answer with participant-level citations. Counts people, not quotes. Building, deploying next.">
 <meta property="og:image" content="html">
 <link rel="icon" href="../assets/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="../css/case-lite.css?v=1796900001">
 <link rel="stylesheet" href="../css/craft.css?v=16">
 <script>document.documentElement.classList.add('js')</script>
 <script>try{var t=localStorage.getItem("sm-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="../css/folio-nav.css">
 <script src="../js/folio-nav.js" defer></script>
+<link rel="stylesheet" href="../css/studies.css">
+<script defer src="../js/studies.js"></script>
 </head>
-<body style="--brand:#2A2340">
+<body id="top" class="casePage lilac storyPage" data-project="research-lens" style="--brand:#2A2340">
 <a class="skip" href="#main">Skip to content</a>
 <header id="folio" class="study">
  <a class="identity" data-return href="../index.html?filter=all#work" aria-label="Back to work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8 8-8-8 8-8"/></svg><span class="long">Back to work</span><span class="short">Work</span><span class="context"> / Research Lens</span></a>
@@ -29,11 +29,17 @@
 <main id="main">
 <div class="in">
   <div class="head">
-    <div class="eyebrow mono"><span>MCP server</span><span>AI in research</span><span class="st">Building</span></div>
-    <h1>AI research answers that cite their sources</h1>
-    <p class="one">I'm designing and building Research Lens for <b>UX researchers who use AI to make sense of interviews</b>. It's best at <b>answering a research question with every quote traced back to a participant</b>, and saying what the data can't support.</p>
-    <div class="rt-row"><span class="rt mono">3 min read</span><button type="button" class="brief-btn mono" aria-pressed="false" hidden>2-minute version</button></div>
+    <div class="opening">
+ <div class="intro">
+ <div class="byline"><span>AI research tools</span> <span>In progress</span></div>
+ <h1>Research Lens<svg class="stamp" viewBox="0 0 100 100" aria-hidden="true"><rect x="44" y="1" width="12" height="98" transform="rotate(0 50 50)"/><rect x="44" y="1" width="12" height="98" transform="rotate(30 50 50)"/><rect x="44" y="1" width="12" height="98" transform="rotate(60 50 50)"/><rect x="44" y="1" width="12" height="98" transform="rotate(90 50 50)"/><rect x="44" y="1" width="12" height="98" transform="rotate(120 50 50)"/><rect x="44" y="1" width="12" height="98" transform="rotate(150 50 50)"/></svg></h1>
+ <p class="premise">When an AI summary makes a claim, how do you check who said it? I’m building a tool that links each quote to an interview participant and flags questions the data can’t answer.</p>
+ <div class="paths"><a class="begin" href="#problem">Read the study <span aria-hidden="true">↓</span></a><button type="button" class="brief-btn mono" aria-pressed="false" hidden>2-minute version</button></div>
+ </div>
+ <div class="poster"><svg class="stamp" viewBox="0 0 100 100" aria-hidden="true"><rect x="44" y="1" width="12" height="98" transform="rotate(0 50 50)"/><rect x="44" y="1" width="12" height="98" transform="rotate(30 50 50)"/><rect x="44" y="1" width="12" height="98" transform="rotate(60 50 50)"/><rect x="44" y="1" width="12" height="98" transform="rotate(90 50 50)"/><rect x="44" y="1" width="12" height="98" transform="rotate(120 50 50)"/><rect x="44" y="1" width="12" height="98" transform="rotate(150 50 50)"/></svg><button class="print" type="button" data-zoom aria-label="Enlarge Research Lens showing source references for interview findings"><img src="../assets/folio-2026/lens-9906d72c.jpg" alt="Research Lens showing source references for interview findings" fetchpriority="high"></button></div>
+</div>
     <div class="facts"><div><span class="mono">Role</span>Designer and builder</div><div><span class="mono">Timeline</span>Nov 2026</div><div><span class="mono">Made with</span>TypeScript, Node, MCP</div><div><span class="mono">Status</span>Building, deploying next</div></div>
+    <div class="summaryTitle"><h2>At a glance<span>.</span></h2><span>Case study 07 / 08 · 3 min read</span></div>
     <div class="glance two" role="group" aria-label="At a glance">
       <div class="gl"><span class="mono">The problem</span><p>AI synthesis can&rsquo;t tell you who said it: the output carries no citations.</p></div>
       <div class="gl gl-out"><span class="mono">The outcome</span><b>5</b><p>tools that answer with every quote traced to a participant</p><i>Coded</i><small>Building now, deploying next. The AI writes no findings itself.</small></div>
@@ -91,15 +97,14 @@
     <div class="note rv"><span class="mono">What I'd do next</span>Deploy it, then run it on a real study and compare its counts with a manual affinity map.</div>
   </div></div></section>
 
-  <div class="next rv">
-    <a class="upnext" href="jaihind.html" style="--tint:#ECDFCF"><span class="un-img"><img src="../assets/reels/jaihind-loop.jpg" alt="" loading="lazy"></span><div><span class="mono">Up next &middot; project 1 of 9</span><b>JaiHind CRM</b><span class="un-t">JaiHind-India bulk-order CRM</span><span class="un-dots" aria-label="You have read 9 of 9"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i></span></div></a>
-    <a class="ask" href="../index.html#contact"><span class="mono">Want the full process?</span><div><b>Ask me for a walkthrough.</b><p>The research, sketches and iterations behind this case, in 20 minutes. manche.siddhi@gmail.com</p></div></a>
-  </div>
 </div>
 </main>
-<footer><div class="in">Designed and built by Siddhi Manche, with an AI coding assistant.</div></footer>
+<footer class="caseEnd">
+ <div class="exitWrap"><a href="omkar.html" class="nextCase"><span class="chapter">Next project &nbsp; 08 / 08</span><strong>Omkar Labels <span aria-hidden="true">↗</span></strong><span class="nextDetail">Helping buyers choose a product before they call</span></a>
+ <div class="exitActions"><a href="../index.html?filter=all#work" data-return>Back to work</a><a href="../index.html#contact">Ask for a walkthrough</a><a href="#top">Back to top ↑</a></div></div>
+ <div class="credits">Designed and built by Siddhi Manche, with an AI coding assistant.</div></footer>
 <dialog id="lb" aria-label="Screen, full size"><img alt=""><div class="bar"><span class="cap"></span><button type="button" class="x">Close</button></div></dialog>
 <script src="../js/case-lite.js?v=1796900001" defer></script>
-<script src="../js/craft.js?v=13" defer></script>
+<script src="../js/craft.js?v=17" defer></script>
 </body>
 </html>

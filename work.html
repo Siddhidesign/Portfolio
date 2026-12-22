@@ -9,29 +9,29 @@
 <meta property="og:description" content="Every project, with the real prototype running.">
 <meta property="og:image" content="assets/reels/kroger-loop.jpg">
 <link rel="icon" href="assets/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="css/case-lite.css?v=1796900001">
 <link rel="stylesheet" href="css/craft.css?v=16">
 <link rel="stylesheet" href="css/interact.css?v=1">
 <script>document.documentElement.classList.add('js')</script>
 <script>try{var t=localStorage.getItem("sm-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="css/studies.css">
+<script defer src="js/studies.js"></script>
+<link rel="stylesheet" href="css/folio-nav.css">
+<script defer src="js/folio-nav.js"></script>
 </head>
-<body>
+<body id="top" class="archive">
 <a class="skip" href="#main">Skip to content</a>
-<header class="pnav-wrap"><nav class="pnav" aria-label="Main" data-base="">
-  <div class="pnav-bar">
-    <a class="pnav-logo" href="index.html" aria-label="Siddhi Manche, home"><span class="full">Siddhi<span>.</span>Manche</span><span class="short" aria-hidden="true">SM</span></a>
-    <span class="pnav-ctx" aria-hidden="true"><b></b><i></i></span>
-    <div class="pnav-links"><span class="pnav-ind" aria-hidden="true"></span><a href="work.html" class="is-on" aria-current="page">Work</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></div><a class="pnav-cta" href="index.html#contact">Let&rsquo;s talk</a>
-    <button class="pnav-menu" type="button" aria-expanded="false"><span>Menu</span><i aria-hidden="true"></i></button>
-  </div>
-</nav></header>
+<header id="folio" class="home">
+ <a class="identity" aria-label="Siddhi Manche home" href="index.html#top"><span>Siddhi<br>Manche<b>.</b></span></a>
+ <div class="endcaps"><div class="pnav" data-base=""><div class="pnav-bar"></div></div><a class="action" href="mailto:manche.siddhi@gmail.com">Email me <span aria-hidden="true">↗</span></a><button type="button" class="toggle" aria-controls="rail" aria-expanded="false">Menu <i aria-hidden="true"></i></button></div>
+ <div class="rail" role="navigation" id="rail" aria-label="Portfolio"><i class="runner" aria-hidden="true"></i><a href="#work"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Work</a><a href="index.html#experience"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V5q0-2 2-2h4q2 0 2 2v2M2 12q10 4 20 0m-10 0v4"/></svg>Experience</a><a href="index.html#about"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14q4 6 8 0M9 8.5v1m6-1v1"/></svg>About</a><a href="index.html#photos"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 9Q2 6 5 6h2l2-3h6l2 3h2q3 0 3 3v9q0 3-3 3H5q-3 0-3-3z"/><circle cx="12" cy="13" r="4.5"/></svg>Photos</a><a href="index.html#contact"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="m3 6 9 7 9-7"/></svg>Contact</a></div>
+ <span class="reading" aria-hidden="true"></span>
+</header>
 <main id="main">
 <div class="in">
-  <div class="wk-head">
-    <h1>Work, <em>running.</em></h1>
-    <p>Every project with its real screens on a loop. Open one for the rough sketches, the decisions and what happened after.</p>
+  <div class="wk-head" id="work">
+    <h1>All work<svg class="stamp" viewBox="0 0 100 100" aria-hidden="true"><rect x="44" y="1" width="12" height="98" transform="rotate(0 50 50)"/><rect x="44" y="1" width="12" height="98" transform="rotate(30 50 50)"/><rect x="44" y="1" width="12" height="98" transform="rotate(60 50 50)"/><rect x="44" y="1" width="12" height="98" transform="rotate(90 50 50)"/><rect x="44" y="1" width="12" height="98" transform="rotate(120 50 50)"/><rect x="44" y="1" width="12" height="98" transform="rotate(150 50 50)"/></svg></h1>
+    <p>Eight projects across product design, AI and UX research.</p>
     <div class="wk-filter" role="group" aria-label="Filter projects" hidden>
       <button type="button" data-f="all" aria-pressed="true">All</button>
       <button type="button" data-f="ai" aria-pressed="false">AI products</button>
@@ -40,51 +40,44 @@
     </div>
   </div>
   <div class="mgrid ed">
-    <a class="mcard wide" href="work/jaihind.html" data-kind="shipped retail research" data-cur="Open">
+    <a class="mcard wide" href="work/findme.html" data-kind="shipped research" data-cur="Open">
+      <span class="mframe bleed" style="--tint:#203B58"><span class="scr"><video data-loop data-src="assets/reels/findme-loop.mp4" poster="assets/reels/findme-loop.jpg" muted loop playsinline preload="none" aria-label="The live FindMe site: home page, templates and an academic portfolio template"></video></span><span class="mlive" aria-hidden="true">Live site</span></span>
+      <span class="mmeta"><h2>FindMe <span class="go" aria-hidden="true">&#8599;</span></h2><span class="mtag">Templates &middot; Careers &middot; Internship 2025</span><span class="rd mono">Research + Design</span><p>Portfolio templates for 4 kinds of careers, built on a 25+ component design system.</p></span>
+    </a>
+<a class="mcard wide" href="work/jaihind.html" data-kind="shipped retail research" data-cur="Open">
       <span class="mframe bleed" style="--tint:#ECDFCF"><span class="scr"><video data-loop data-src="assets/reels/jaihind-loop.mp4" poster="assets/reels/jaihind-loop.jpg" muted loop playsinline preload="none" aria-label="JaiHind CRM screens from the design file: dashboard, quote, order, quote preview, production board and payments"></video></span><span class="mlive" aria-hidden="true">Design screens</span></span>
-      <span class="mmeta"><h3>JaiHind bulk-order CRM <span class="go" aria-hidden="true">&#8599;</span></h3><span class="mtag">CRM &middot; Retail &middot; Shipped 2023 to 24</span><span class="rd mono">Research + Design</span><p>Order to cash for a 10-store retailer: 20+ screens used every day by 22+ staff across 2 stores.</p></span>
+      <span class="mmeta"><h2>JaiHind bulk-order CRM <span class="go" aria-hidden="true">&#8599;</span></h2><span class="mtag">CRM &middot; Retail &middot; Shipped 2023 to 24</span><span class="rd mono">Research + Design</span><p>Order to cash for a 10-store retailer: 20+ screens used every day by 22+ staff across 2 stores.</p></span>
     </a>
-    <a class="mcard wide" href="work/kroger.html" data-kind="ai retail research" data-cur="Open">
-      <span class="mframe bleed" style="--tint:#FFFFFF"><span class="scr"><video data-loop data-src="assets/reels/kroger-loop.mp4" poster="assets/reels/kroger-loop.jpg" muted loop playsinline preload="none" aria-label="Coded demo: the shopping assistant docks beside Kroger's page, builds a brunch list and flags the one item it can't verify"></video></span><span class="mlive" aria-hidden="true">Live demo</span></span>
-      <span class="mmeta"><h3>Grocery AI assistant <span class="go" aria-hidden="true">&#8599;</span></h3><span class="mtag">AI assistant &middot; Grocery &middot; Concept 2026</span><span class="rd mono">Research + Design</span><p>Kroger&rsquo;s AI chat, redesigned to say only what the data backs up and never spend without a tap.</p></span>
-    </a>
-    <a class="mcard" href="work/rewards.html" data-kind="ai fintech research" data-cur="Open">
+<a class="mcard" href="work/rewards.html" data-kind="ai fintech research" data-cur="Open">
       <span class="mframe bleed" style="--tint:#EEF3EF"><span class="scr"><video data-loop data-src="assets/reels/rewards-loop.mp4" poster="assets/reels/rewards-loop.jpg" muted loop playsinline preload="none" aria-label="Rewards prototype: one search returns the real price after sale, cashback and your cards"></video></span><span class="mlive" aria-hidden="true">Live prototype</span></span>
-      <span class="mmeta"><h3>Rewards <span class="go" aria-hidden="true">&#8599;</span></h3><span class="mtag">Mobile app &middot; Fintech &middot; Concept 2026</span><span class="rd mono">Research + Design</span><p>One search finds the real price after the store&rsquo;s sale, cashback and your own cards.</p></span>
+      <span class="mmeta"><h2>Rewards <span class="go" aria-hidden="true">&#8599;</span></h2><span class="mtag">Mobile app &middot; Fintech &middot; Concept 2026</span><span class="rd mono">Research + Design</span><p>One search finds the real price after the store&rsquo;s sale, cashback and your own cards.</p></span>
     </a>
-    <a class="mcard" href="work/ir2go.html" data-kind="research" data-cur="Open">
+<a class="mcard" href="work/kroger.html" data-kind="ai retail research" data-cur="Open">
+      <span class="mframe bleed" style="--tint:#FFFFFF"><span class="scr"><video data-loop data-src="assets/reels/kroger-loop.mp4" poster="assets/reels/kroger-loop.jpg" muted loop playsinline preload="none" aria-label="Coded demo: the shopping assistant docks beside Kroger's page, builds a brunch list and flags the one item it can't verify"></video></span><span class="mlive" aria-hidden="true">Live demo</span></span>
+      <span class="mmeta"><h2>Kroger AI assistant <span class="go" aria-hidden="true">&#8599;</span></h2><span class="mtag">AI assistant &middot; Grocery &middot; Concept 2026</span><span class="rd mono">Research + Design</span><p>Kroger&rsquo;s AI chat, redesigned to say only what the data backs up and never spend without a tap.</p></span>
+    </a>
+<a class="mcard" href="work/ir2go.html" data-kind="research" data-cur="Open">
       <span class="mframe bleed" style="--tint:#F4F6FA"><span class="scr"><video data-loop data-src="assets/reels/irs2go-loop.mp4" poster="assets/reels/irs2go-loop.jpg" muted loop playsinline preload="none" aria-label="IRS2Go prototype: check a refund without an account, then compare payment fees"></video></span><span class="mlive" aria-hidden="true">Live prototype</span></span>
-      <span class="mmeta"><h3>IRS2Go <span class="go" aria-hidden="true">&#8599;</span></h3><span class="mtag">Mobile app &middot; Gov tech &middot; Tested 2025</span><span class="rd mono">Research + Design</span><p>Refund, payment and tax help rebuilt so people finish in the app. Usability 31 to 78.</p></span>
+      <span class="mmeta"><h2>IRS2Go <span class="go" aria-hidden="true">&#8599;</span></h2><span class="mtag">Mobile app &middot; Gov tech &middot; Tested 2025</span><span class="rd mono">Research + Design</span><p>Refund, payment and tax help rebuilt so people finish in the app. Usability 31 to 78.</p></span>
     </a>
-    <!-- LOOP NEEDED: replace the still with a muted 8 to 12 s loop, saved as assets/reels/ev-loop.mp4 and assets/reels/ev-loop.jpg -->
 <a class="mcard" href="work/ev.html" data-kind="research" data-cur="Open">
       <span class="mframe bleed" style="--tint:#CDE8D9"><span class="scr"><img src="assets/live/ev.jpg" alt="EV charging trip planning screens with chargers along the route" loading="lazy" decoding="async"></span><span class="mlive" aria-hidden="true">Live prototype</span></span>
-      <span class="mmeta"><h3>EV charging <span class="go" aria-hidden="true">&#8599;</span></h3><span class="mtag">Mobile app &middot; Mobility &middot; Tested 2024</span><span class="rd mono">Research + Design</span><p>One app to find, check in and pay on any network, shaped by 16,767 reviews.</p></span>
+      <span class="mmeta"><h2>EV charging <span class="go" aria-hidden="true">&#8599;</span></h2><span class="mtag">Mobile app &middot; Mobility &middot; Tested 2024</span><span class="rd mono">Research + Design</span><p>One app to find, check in and pay on any network, shaped by 16,767 reviews.</p></span>
     </a>
-    <!-- LOOP NEEDED: replace the still with a muted 8 to 12 s loop, saved as assets/reels/magic-apron-loop.mp4 and assets/reels/magic-apron-loop.jpg -->
-<a class="mcard" href="work/magic-apron.html" data-kind="ai retail research" data-cur="Open">
-      <span class="mframe contain" style="--tint:#F3EFE9"><span class="scr"><img src="assets/magic-apron/c1-after.webp" alt="Magic Apron assistant asking how you want to hang a photo frame" loading="lazy" decoding="async"></span><span class="mlive" aria-hidden="true">Live prototype</span></span>
-      <span class="mmeta"><h3>Magic Apron <span class="go" aria-hidden="true">&#8599;</span></h3><span class="mtag">AI assistant &middot; Retail &middot; Concept</span><span class="rd mono">Research + Design</span><p>An in-store AI assistant that asks the right question first, then finishes the task.</p></span>
-    </a>
-<a class="mcard" href="work/findme.html" data-kind="shipped research" data-cur="Open">
-      <span class="mframe bleed" style="--tint:#203B58"><span class="scr"><video data-loop data-src="assets/reels/findme-loop.mp4" poster="assets/reels/findme-loop.jpg" muted loop playsinline preload="none" aria-label="The live FindMe site: home page, templates and an academic portfolio template"></video></span><span class="mlive" aria-hidden="true">Live site</span></span>
-      <span class="mmeta"><h3>FindMe <span class="go" aria-hidden="true">&#8599;</span></h3><span class="mtag">Templates &middot; Careers &middot; Internship 2025</span><span class="rd mono">Research + Design</span><p>Portfolio templates for 4 kinds of careers, built on a 25+ component design system.</p></span>
+<a class="mcard" href="work/research-lens.html" data-kind="ai research" data-cur="Open">
+      <span class="mframe bleed contain" style="--tint:#29233F"><span class="scr"><img src="assets/home/cover-research-lens.jpg" alt="Research Lens answering which onboarding problems came up most, with participant citations" loading="lazy" decoding="async"></span><span class="mlive" aria-hidden="true">Live prototype</span></span>
+      <span class="mmeta"><h2>Research Lens <span class="go" aria-hidden="true">&#8599;</span></h2><span class="mtag">MCP server &middot; Research &middot; Building 2026</span><p>An MCP server that answers research questions and cites the participants behind each claim.</p></span>
     </a>
 <a class="mcard" href="work/omkar.html" data-kind="shipped" data-cur="Open">
       <span class="mframe bleed" style="--tint:#E3ECFB"><span class="scr"><video data-loop data-src="assets/reels/omkar-loop.mp4" poster="assets/reels/omkar-loop.jpg" muted loop playsinline preload="none" aria-label="Omkar Labels screens from the design file: home, the 3 step quote request and the confirmation"></video></span><span class="mlive" aria-hidden="true">Design screens</span></span>
-      <span class="mmeta"><h3>Omkar Labels <span class="go" aria-hidden="true">&#8599;</span></h3><span class="mtag">Website &middot; B2B &middot; Shipped 2022</span><p>A B2B site and inquiry form. The sales team reported 30 to 40% more orders after launch.</p></span>
-    </a>
-    <!-- LOOP NEEDED: replace the still with a muted 8 to 12 s loop, saved as assets/reels/research-lens-loop.mp4 and assets/reels/research-lens-loop.jpg -->
-<a class="mcard" href="work/research-lens.html" data-kind="ai research" data-cur="Open">
-      <span class="mframe bleed contain" style="--tint:#29233F"><span class="scr"><img src="assets/home/cover-research-lens.jpg" alt="Research Lens answering which onboarding problems came up most, with participant citations" loading="lazy" decoding="async"></span><span class="mlive" aria-hidden="true">Live prototype</span></span>
-      <span class="mmeta"><h3>Research Lens <span class="go" aria-hidden="true">&#8599;</span></h3><span class="mtag">MCP server &middot; Research &middot; Building 2026</span><p>An MCP server that answers research questions and cites the participants behind each claim.</p></span>
+      <span class="mmeta"><h2>Omkar Labels <span class="go" aria-hidden="true">&#8599;</span></h2><span class="mtag">Website &middot; B2B &middot; Shipped 2022</span><p>A B2B site and inquiry form. The sales team reported 30 to 40% more orders after launch.</p></span>
     </a>
   </div>
   <div class="wk-foot"><p>Want the full process behind any of these? <a href="index.html#contact">Ask me for a 20 minute walkthrough.</a></p></div>
 </div>
 </main>
 <footer><div class="in">Designed and built by Siddhi Manche, with an AI coding assistant.</div></footer>
-<script src="js/craft.js?v=13" defer></script>
+<script src="js/craft.js?v=17" defer></script>
 <script src="js/interact.js?v=1" defer></script>
 </body>
 </html>

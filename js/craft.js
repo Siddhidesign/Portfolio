@@ -20,12 +20,14 @@
   var wrap=pill&&pill.closest('.pnav-wrap');
 
   var PROJECTS=[
+    ['FindMe','work/findme.html','assets/home/cover-findme.jpg'],
     ['JaiHind CRM','work/jaihind.html','assets/reels/jaihind-loop.jpg'],
-    ['Grocery AI','work/kroger.html','assets/reels/kroger-loop.jpg'],
     ['Rewards','work/rewards.html','assets/reels/rewards-loop.jpg'],
+    ['Grocery AI','work/kroger.html','assets/reels/kroger-loop.jpg'],
     ['IRS2Go','work/ir2go.html','assets/reels/irs2go-loop.jpg'],
     ['EV charging','work/ev.html','assets/home/cover-ev.jpg'],
-    ['Magic Apron','work/magic-apron.html','assets/magic-apron/c1-after.webp']
+    ['Research Lens','work/research-lens.html','assets/home/cover-research-lens.jpg'],
+    ['Omkar Labels','work/omkar.html','assets/live/omkar.jpg']
   ];
 
   if(pill){
@@ -149,7 +151,7 @@
       var cell=document.createElement('div');cell.className='mcell'+(card.classList.contains('wide')?' wide':'');
       card.parentNode.insertBefore(cell,card);cell.appendChild(card);
       btn=document.createElement('button');btn.type='button';btn.className='lp';
-      var name=(card.querySelector('h3')||{}).textContent||'project';name=name.replace(/[\u2197\s]+$/,'');
+      var name=(card.querySelector('h2,h3')||{}).textContent||'project';name=name.replace(/[\u2197\s]+$/,'');
       var setLabel=function(){var on=!self.held;btn.setAttribute('aria-label',(on?'Pause':'Play')+' the '+name+' loop');btn.classList.toggle('is-paused',!on)};
       btn.innerHTML='<i class="lp-pause" aria-hidden="true"></i><i class="lp-play" aria-hidden="true"></i>';
       btn.addEventListener('click',function(){self.held=!self.held;setLabel();self.update()});

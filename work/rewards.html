@@ -11,9 +11,6 @@
 <link rel="icon" href="../assets/favicon.svg">
 <link rel="preload" href="../assets/rewards-v2/steps.webp" as="image">
 <script>try{var t=localStorage.getItem("sm-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="../css/bridge-theme.css?v=1796900000">
 
 <style>
@@ -253,8 +250,10 @@ body:has(dialog[open]){overflow:hidden}
 </style>
 <link rel="stylesheet" href="../css/folio-nav.css">
 <script src="../js/folio-nav.js" defer></script>
+<link rel="stylesheet" href="../css/studies.css">
+<script defer src="../js/studies.js"></script>
 </head>
-<body id="top">
+<body class="casePage mint interactive" data-project="rewards" id="top">
 <a href="#main" class="skip">Skip to case study</a>
 <header id="folio" class="study">
  <a class="identity" data-return href="../index.html?filter=all#work" aria-label="Back to work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8 8-8-8 8-8"/></svg><span class="long">Back to work</span><span class="short">Work</span><span class="context"> / Rewards</span></a>
@@ -263,22 +262,20 @@ body:has(dialog[open]){overflow:hidden}
  <span class="reading" aria-hidden="true"></span>
 </header>
 <main id="main">
-<section class="cover">
-<svg class="curves" viewBox="0 0 1440 780" preserveAspectRatio="none" aria-hidden="true"><path d="M-290 -100 Q650 215 370 440 T1090 930 M810 -160 C1020 220 1690 328 1520 90"/><path d="M-271 -100 Q632 215 345 440 T1104 930 M832 -160 C1038 220 1678 348 1520 90"/><path d="M-252 -100 Q614 215 320 440 T1118 930 M854 -160 C1056 220 1666 368 1520 90"/><path d="M-233 -100 Q596 215 295 440 T1132 930 M876 -160 C1074 220 1654 388 1520 90"/><path d="M-214 -100 Q578 215 270 440 T1146 930 M898 -160 C1092 220 1642 408 1520 90"/><path d="M-195 -100 Q560 215 245 440 T1160 930 M920 -160 C1110 220 1630 428 1520 90"/><path d="M-176 -100 Q542 215 220 440 T1174 930 M942 -160 C1128 220 1618 448 1520 90"/><path d="M-157 -100 Q524 215 195 440 T1188 930 M964 -160 C1146 220 1606 468 1520 90"/></svg>
-<div class="wrap hero">
-<div class="blurb">
-<div class="wordmark"><svg aria-hidden="true" width="39" height="39" viewBox="0 0 40 40" fill="currentColor"><rect x="1" y="7" width="31" height="22" rx="5" transform="rotate(-17 16 18)" opacity=".45"/><rect x="5" y="11" width="34" height="24" rx="5"/><path fill="white" d="M22 14c1.1 6.4 2.8 8 9 9-6.2 1-7.9 2.6-9 9-1.1-6.4-2.8-8-9-9 6.2-1 7.9-2.6 9-9"/></svg>Rewards</div>
-<h1>One search,<br><em>one real price.</em></h1>
-<p class="subtitle">The AirPods cost $219 at checkout. So where did $192.43 come from? I designed Roney, an AI shopping assistant that shows the math and the steps to earn each reward.</p>
-<div class="specs"><div><small>My role</small>Solo UX &amp; AI designer</div><div><small>Timeline</small>Nov 2026</div><div><small>Project</small>iOS concept</div></div>
-</div>
-<div class="scene">
+<section class="cover"><div class="opening">
+ <div class="intro">
+ <div class="byline"><span>Consumer finance</span> <span>iOS concept</span></div>
+ <h1>Rewards<svg class="stamp" viewBox="0 0 100 100" aria-hidden="true"><rect x="44" y="1" width="12" height="98" transform="rotate(0 50 50)"/><rect x="44" y="1" width="12" height="98" transform="rotate(30 50 50)"/><rect x="44" y="1" width="12" height="98" transform="rotate(60 50 50)"/><rect x="44" y="1" width="12" height="98" transform="rotate(90 50 50)"/><rect x="44" y="1" width="12" height="98" transform="rotate(120 50 50)"/><rect x="44" y="1" width="12" height="98" transform="rotate(150 50 50)"/></svg></h1>
+ <p class="premise">The AirPods cost $219 at checkout. Where did $192.43 come from? I designed Roney, an AI shopping assistant that separates what you pay today from rewards you might earn later.</p>
+ <div class="paths"><a class="begin" href="#problem">Read the study <span aria-hidden="true">↓</span></a><a class="shortAction" href="#price">Try the price demo</a></div>
+ </div>
+ <div class="poster"><svg class="stamp" viewBox="0 0 100 100" aria-hidden="true"><rect x="44" y="1" width="12" height="98" transform="rotate(0 50 50)"/><rect x="44" y="1" width="12" height="98" transform="rotate(30 50 50)"/><rect x="44" y="1" width="12" height="98" transform="rotate(60 50 50)"/><rect x="44" y="1" width="12" height="98" transform="rotate(90 50 50)"/><rect x="44" y="1" width="12" height="98" transform="rotate(120 50 50)"/><rect x="44" y="1" width="12" height="98" transform="rotate(150 50 50)"/></svg><div class="scene">
 <div class="orbit"></div>
 <a href="#flow" class="phone back" aria-label="Explore the home screen design"><img src="../assets/rewards-v2/home.webp" alt="Rewards home with a prominent product search and store offers" width="720" height="1558" fetchpriority="high"></a>
 <a href="#price" class="phone front" aria-label="Try the AirPods price breakdown"><img src="../assets/rewards-v2/steps.webp" alt="Roney’s Best Buy result showing the four steps to an estimated $192.43" width="720" height="1558" fetchpriority="high"></a>
 <i class="art coin"></i><i class="art pods"></i><i class="art card"></i>
 </div></div>
-</section>
+</div><div class="specs"><div><small>Industry</small>Consumer finance</div><div><small>My role</small>Solo UX &amp; AI designer</div><div><small>Timeline</small>Nov 2026</div><div><small>Project</small>iOS concept</div></div></section>
 <nav class="wrap routes" aria-label="Highlights">
 <a href="#flow"><small>Interaction design ↘</small>Walk through four screens</a>
 <a href="#price"><small>Price transparency ↘</small>Try the $192.43 breakdown</a>
@@ -381,7 +378,10 @@ body:has(dialog[open]){overflow:hidden}
 <a class="cta" href="mailto:manche.siddhi@gmail.com?subject=Rewards%20walkthrough">Ask for a walkthrough ↗</a></div>
 <div class="farewell" aria-hidden="true"><i class="art bag"></i><i class="art coin"></i><i class="art card"></i></div></div></section>
 </main>
-<footer class="wrap"><a class="brand" href="../index.html">Siddhi.Manche</a><div><a href="../index.html?filter=all#work">All work</a><a href="../index.html#contact">Contact</a><a href="ir2go.html">Next project · IRS2Go →</a></div><a href="#top">Back to top ↑</a></footer>
+<footer class="caseEnd">
+ <div class="exitWrap"><a href="kroger.html" class="nextCase"><span class="chapter">Next project &nbsp; 04 / 08</span><strong>Kroger AI <span aria-hidden="true">↗</span></strong><span class="nextDetail">Designing for conflicting product data</span></a>
+ <div class="exitActions"><a href="../index.html?filter=all#work" data-return>Back to work</a><a href="../index.html#contact">Ask for a walkthrough</a><a href="#top">Back to top ↑</a></div></div>
+ <div class="credits">Siddhi Manche · Product design &amp; UX research</div></footer>
 <dialog aria-label="Design detail"><div class="tools"><button id="resize">Zoom in +</button><button id="close">Close ×</button></div><div class="imageArea"><img alt="" id="full"></div></dialog>
 <script>
 const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
