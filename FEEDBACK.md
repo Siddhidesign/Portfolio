@@ -3,6 +3,21 @@
 Each round of feedback from other designers, and what changed because of it. Newest first.
 Add a new round at the top with the date, who said it (or "a designer" if they'd rather not be named), their words, and what we changed.
 
+## Round 18 · December 2026
+
+**What we heard**
+
+Siddhi is applying to B2B and ecommerce teams and picked "B2B filter plus fixes".
+
+**What changed**
+
+| Ask | Change | Where |
+|---|---|---|
+| Closest work first | A "B2B & commerce" filter with JaiHind, Kroger and Omkar Labels. Share it as `index.html?filter=commerce#work`. | `index.html` |
+| How AI is used | One line in About: AI sorts reviews and transcripts, then each theme is checked against the raw quotes. | `index.html` |
+| Kroger demo on phones | The "built for a laptop" note now fits the screen and links to the case study screens. Before, the wide page pushed it out of view. | `work/kroger-demo.html` |
+| Wording | "I led" and "I owned" now say what was done. The IRS2Go reel transcript keeps "I owned" because it matches the words in the video. | `work/kroger.html`, `work/jaihind.html`, `work/ir2go.html` |
+
 ## Round 17 · December 2026
 
 **What we heard**
