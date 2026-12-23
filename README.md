@@ -17,6 +17,9 @@ css/craft.css, js/craft.js
                       (shrinks on scroll, sliding highlight, grows into a menu on phones,
                       collapsing case title), muted prototype loops, "Rough to real" process blocks.
                       Empty process slots stay hidden; add ?slots to a case URL to see them.
+css/feel.css, js/feel.js
+                      UX and motion principles on the home, Work and case pages: gliding choice pill,
+                      photo strip drag, instant repeats, image placeholders, larger hit areas
 assets/reels/*-loop.mp4
                       Silent 10 s loops for the cards. New ones: 8 to 12 s, muted, H.264,
                       1280 wide, plus a -loop.jpg poster of the first frame.

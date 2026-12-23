@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preload" href="assets/folio-2026/inter-760a628c.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/folio-2026/poppins-f266c3ac.woff" as="font" type="font/woff" crossorigin>
 <meta name="theme-color" content="#fbf9ef">
 <link rel="icon" href="assets/favicon.svg">
 <link rel="canonical" href="https://siddhidesign.github.io/Portfolio/">
@@ -797,6 +799,10 @@ body:has(dialog[open]) #pointer{display:none}
 </style>
 <link rel="stylesheet" href="css/folio-nav.css">
 <script src="js/folio-nav.js" defer></script>
+<link rel="stylesheet" href="css/feel.css?v=1">
+<script>/* The entrance plays on the first visit of a session and on reload, not on every return from a case study. */
+try{var n=performance.getEntriesByType('navigation')[0];if(sessionStorage.getItem('sm-seen')&&!(n&&n.type==='reload'))document.documentElement.classList.add('seen');sessionStorage.setItem('sm-seen','1')}catch(e){}</script>
+<script src="js/feel.js?v=1" defer></script>
 </head>
 <body id="top" class="homePage"><div id="pointer" aria-hidden="true"></div>
 <svg class="library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -990,6 +996,7 @@ if(token){
 }
 const activeFilter=()=>$('.filters [aria-pressed="true"]');
 const paintGroup=(chosen,list,animate=true)=>{
+ if(document.documentElement.hasAttribute('data-quick'))animate=false;
  const before=new Map();
  const items=[...grid.children];
  if(animate&&!noMotion.matches)items.forEach(el=>{
