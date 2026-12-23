@@ -3,6 +3,28 @@
 Each round of feedback from other designers, and what changed because of it. Newest first.
 Add a new round at the top with the date, who said it (or "a designer" if they'd rather not be named), their words, and what we changed.
 
+## Round 15 · December 2026
+
+**What we heard**
+
+Siddhi shared three reels: 20 principles of UX and animation, 6 UI principles, and 10 high craft transitions.
+
+**What changed**
+
+| Principle | Change | Where |
+|---|---|---|
+| Tab pill glide, squash and stretch, toggle squash | One highlight glides between the Work filters, the grid and list switch, and the Rewards and Kroger choices. It stretches on the way and settles. | `js/feel.js`, `css/feel.css` |
+| Velocity tilt, follow through | On phones, the photo strip follows the finger, leans with its speed, then settles. | `js/feel.js` |
+| Frequency of use, Doherty threshold | The home entrance plays once per session and on reload. Rapid repeat taps and arrow keys skip the animation. | `index.html`, `js/feel.js` |
+| Layout stability | Case images reserve their space and the fonts load early, so case pages no longer jump while loading. "Copied" is as wide as "Copy email". | `work/*.html`, `css/feel.css` |
+| Skeleton screens, skeleton handoff | A slow case image shows a quiet placeholder, then fades in. | `js/feel.js` |
+| Fitts's law, bigger hit areas | Nav, footer and text links reach 44px without looking bigger. | `css/feel.css` |
+| Anticipation, secondary action | The "Explore my work" arrow lifts before it drops. The heart sticker beats when the portrait is hovered. | `css/feel.css` |
+
+Already on the site: staging, slow in and slow out, magnetic button, origin aware menu, undo, Hick's, Miller's and Jakob's laws, Von Restorff, peak-end.
+
+Left out: hold to confirm (nothing here is destructive), search expand (8 projects), labor illusion and button to progress (they would fake a wait), liquid heart (a like that saves nothing).
+
 ## Round 14 · December 2026
 
 **Feedback:** Siddhi shared a second reel, "13 UI motion patterns: same design, same layout, only motion changes".

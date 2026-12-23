@@ -1,0 +1,56 @@
+/* Feel layer: UX and motion principles applied across the home, Work and case pages.
+   Loaded last. js/feel.js adds the classes; without it every control keeps its plain style. */
+
+/* Tab pill glide + squash and stretch: one highlight travels between choices */
+.glides{position:relative;isolation:isolate}
+.glide{position:absolute;left:0;top:0;z-index:-1;border-radius:60px;background:var(--fg);pointer-events:none}
+#work .filters.glides .glide,#work .view.glides .glide{background:#191613}
+#work .filters.glides button[aria-pressed=true],#work .view.glides button[aria-pressed=true],
+.segments.glides button[aria-pressed=true],.tabs.glides button[aria-pressed=true]{background:transparent;border-color:transparent}
+
+/* Frequency of use: rapid repeats and keyboard steps skip the show (js sets data-quick) */
+[data-quick] #photos .panorama button{transition-duration:.12s}
+[data-quick] :is(.voices figure,.history article){animation:none!important}
+/* The entrance plays once per session */
+.seen .hero :is(h1 span,.flower,.pitch),.seen .hero .spread>*{animation:none!important}
+
+/* Snappy timing: answers to a tap land in under half a second */
+#work .voices figure{animation-duration:.4s}
+.homePage .art img{transition-duration:.45s}
+
+/* Anticipation: the arrow lifts before it drops */
+@media(hover:hover){
+ .homePage .pitch a:hover svg{animation:windup .5s cubic-bezier(.3,.7,.3,1)}
+ @keyframes windup{0%{translate:0 0}35%{translate:0 -5px}75%{translate:0 6px}100%{translate:0 3px}}
+ /* Secondary action: the heart sticker beats while the portrait is the focus */
+ .snapshot:is(:hover,:focus-visible) .heartmark{animation:beat .8s ease-in-out}
+ @keyframes beat{0%,40%,100%{scale:1}18%{scale:1.28}58%{scale:1.16}}
+}
+
+/* Direct feedback, velocity tilt and follow through: photos track the finger, lean with its speed, then settle */
+.panorama{--drag:0px;--lean:0deg;--depth:60vw}
+#photos .panorama button{transform:translateX(calc(var(--slot)*var(--distance) + var(--drag))) perspective(var(--depth)) rotateY(var(--angle)) rotate(var(--lean))}
+#photos .panorama.held button{transition:none}
+@media(max-width:740px){.panorama{--depth:120vw}}
+
+/* Layout stability: "Copied" takes the same room as "Copy email" */
+.homePage button#copy{min-width:6.6em}
+
+/* Bigger hit areas: the look stays the same, the target reaches 44px */
+#folio .rail a{position:relative}
+#folio .rail a::after{content:"";position:absolute;inset:-3px 0}
+#folio .rail{overflow:visible}
+@media(max-width:950px){#folio .rail{overflow:auto}#folio .rail a::after{content:none}}
+.homePage footer .buttons>a:not(.pill),.homePage footer .bottom a,.homePage .plain{display:inline-flex;align-items:center;min-height:44px}
+#main summary{min-height:44px}
+.pick button{min-height:44px}
+
+/* Skeleton screens and handoff: a slow image holds its place, then fades into it */
+img.sk{color:transparent;background:linear-gradient(100deg,#8a7f7024 35%,#8a7f700d 50%,#8a7f7024 65%) 0 0/300% 100%!important}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.no-motion) img.sk{animation:shimmer 1.4s linear infinite}
+ @keyframes shimmer{from{background-position:100% 0}to{background-position:-50% 0}}
+}
+@media(prefers-reduced-motion:reduce){
+ .homePage .pitch a:hover svg,.snapshot .heartmark{animation:none!important}
+}
