@@ -20,7 +20,7 @@
 <script>try{var t=localStorage.getItem("sm-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="../css/folio-nav.css">
 <script src="../js/folio-nav.js" defer></script>
-<link rel="stylesheet" href="../css/studies.css?v=3">
+<link rel="stylesheet" href="../css/studies.css?v=4">
 <script defer src="../js/studies.js?v=2"></script>
 <link rel="stylesheet" href="../css/feel.css?v=2">
 <script src="../js/feel.js?v=2" defer></script>
@@ -52,16 +52,24 @@
 </div>
 
     <div class="summaryTitle"><h2>At a glance<span>.</span></h2><span>Case study 01 / 08 · 10 min read</span></div>
-<div class="glance" role="group" aria-label="At a glance">
+<section class="wins" aria-labelledby="wins-title">
+ <h2 class="micro" id="wins-title">Results</h2>
+ <dl>
+  <div><dt><b>80+ people</b>across 10 stores use the CRM</dt><dd class="winWhy"><span>Why it matters</span>Sales, accounts and store managers work from one order record instead of a paper book, Excel and Tally.</dd><dd class="src">Shipped</dd></div>
+  <div><dt><b>About 30%</b>more bulk orders completed each week after launch</dt><dd class="winWhy"><span>Why it matters</span>The stores invoice what they deliver, so each completed order is one they can bill.</dd><dd class="src">From store records</dd></div>
+  <div><dt><b>About 2 min</b>to find a customer’s history or a bounced cheque</dt><dd class="winWhy"><span>Why it matters</span>Staff can look up a client during the call and see which payments to follow up. They used to check by hand.</dd><dd class="src">Reported by staff</dd></div>
+ </dl>
+ <p>Other things may have helped the order increase, and we didn’t time tasks before launch.</p>
+</section>
+<div class="glance two" role="group" aria-label="At a glance">
       <div class="gl"><span class="mono">My role</span><p>Junior product UX designer on a team of 3 designers. I mapped the situations where an order could go off track and designed how staff could resolve them.</p></div>
       <div class="gl"><span class="mono">The problem</span><p>Bulk orders lived in a paper book, Excel and Tally, so the store said yes first and checked later.</p></div>
-      <div class="gl gl-out"><span class="mono">The outcome</span><b>80+</b><p>people across 10 stores use the CRM</p><i>Shipped</i><small>Seven stages and 15 exceptions. The screens use placeholder client and order data.</small></div>
       <div class="gl gl-meth"><span class="mono">Methods</span><ul><li>22+ people interviewed</li><li>Feedback from 30+ staff</li><li>One-on-ones with store managers</li><li>Group sessions with tailors and staff</li><li>Walkthroughs of real orders</li><li>Affinity sort: 12 concerns, 4 themes</li></ul></div>
 
     </div>
 <section class="turns" aria-labelledby="turns-title">
  <h2 class="micro" id="turns-title">How I got there</h2>
- <dl><div><dt>One tradeoff</dt><dd>A step-by-step quote was clearer. One long form was faster while the client was still on the phone. The check now runs while staff fill in the quote, so the answer stays in view.</dd></div><div><dt>One decision I made</dt><dd>I gave all 15 exceptions one pattern: what happened, what it costs, two or three ways forward with one recommended, and who approves.</dd></div><div><dt>What changed</dt><dd><b>80+ people across 10 stores use the CRM.</b> Bounced cheques moved onto the dashboard, so staff no longer search Excel and Tally for them. Store records showed about 30% more bulk orders completed each week after launch.</dd></div></dl>
+ <dl><div><dt>One tradeoff</dt><dd>A step-by-step quote was clearer. One long form was faster while the client was still on the phone. The check now runs while staff fill in the quote, so the answer stays in view.</dd></div><div><dt>One decision I made</dt><dd>I gave all 15 exceptions one pattern: what happened, what it costs, two or three ways forward with one recommended, and who approves.</dd></div><div><dt>What changed</dt><dd><b>Staff asked us to make it simpler, so we iterated those screens.</b> Bounced cheques moved onto the dashboard, so staff no longer search Excel and Tally for them.</dd></div></dl>
 </section>
   </div>
 
@@ -283,9 +291,10 @@
   </section>
 
   <section id="next" data-label="Next time">
-    <h2 class="sh2 rv">What I'd do differently next time</h2>
+    <span class="micro lessonTag">What I learned</span>
+    <h2 class="sh2 rv">Plan the switch as part of the design</h2>
+    <p class="body rv">Adoption took longer than the screens did. Next time I'd run trial orders with staff in the CRM before launch, not after.</p>
     <ul class="diff rv">
-      <li><b>Plan the switch as part of the design.</b> Adoption took longer than the screens did. I'd run trial orders with staff in the CRM before launch, not after.</li>
       <li><b>Time tasks before we ship.</b> Orders went up, but we never timed the old process. I'd time quotes and customer lookups first, then compare them after launch.</li>
     </ul>
   </section>

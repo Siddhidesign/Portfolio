@@ -3,6 +3,20 @@
 Each round of feedback from other designers, and what changed because of it. Newest first.
 Add a new round at the top with the date, who said it (or "a designer" if they'd rather not be named), their words, and what we changed.
 
+## Round 19 · December 2026
+
+**What we heard**
+
+Siddhi shared a design leader's case study and asked us to look at how it explains the work. It puts results above the story, says what each one means for the business, and closes with named lessons.
+
+**What changed**
+
+| Ask | Change | Where |
+|---|---|---|
+| Results first | All three JaiHind results sit at the top with their source labels and the caveat about other causes. | `work/jaihind.html` `.wins`, `css/studies.css` |
+| Why it matters | One business reason under each result, from facts already in the case. | same |
+| Named lesson | The closing heading is now "Plan the switch as part of the design". | `work/jaihind.html` `#next` |
+
 ## Round 18 · December 2026
 
 **What we heard**
