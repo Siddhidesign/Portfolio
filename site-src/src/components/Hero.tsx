@@ -78,7 +78,7 @@ export default function Hero() {
         <div className="hstats">{HERO.stats.map(([b, l]) => <Stat key={l} v={b} l={l} />)}</div>
         <div className="me"><img src={PROFILE.photo} alt={PROFILE.photoAlt} onError={(e) => (e.currentTarget.style.display = "none")} /><div><b>{PROFILE.name}</b><span>M.S. Human-Centered Design · UM-Dearborn</span></div></div>
       </div>
-      <div className="canvas" ref={cv} role="img" aria-label={`Diagram of how every project works. Data comes in: ${SOURCES.map((s) => `${s.big} ${s.label}`).join("; ")}. AI tags and clusters themes: ${HERO_THEMES.map((t, k) => `${t}, ${THEME_TOTALS[k]} examples`).join("; ")}. I verify every theme against the raw data. Output: 27% fewer order errors, shipped.`}>
+      <div className="canvas" ref={cv} role="img" aria-label={`Diagram of how every project works. Data comes in: ${SOURCES.map((s) => `${s.big} ${s.label}`).join("; ")}. AI tags and clusters themes: ${HERO_THEMES.map((t, k) => `${t}, ${THEME_TOTALS[k]} examples`).join("; ")}. I verify every theme against the raw data. Output: an order portal 80+ people use, shipped.`}>
         <div className="hd"><span>workflow.run · how every project works</span><span>live</span></div>
         <svg className="wires" ref={svg} aria-hidden="true" />
         {SOURCES.map((s, k) => (
@@ -91,7 +91,7 @@ export default function Hero() {
           {HERO_THEMES.map((t, k) => <div className="theme" key={t}><span>{t}</span><i className={bump === k ? "bump" : ""}>{counts[k]}</i></div>)}
         </div>
         <div className="node hum" data-id="hum" style={{ left: 250, top: 366 }}><small>me · verify</small>Every theme checked against the raw data<div className={`stamp ${stamp ? "show" : ""}`}>checked</div></div>
-        <div className="node out" data-id="out" style={{ left: 498, top: 262 }}><small>output · shipped</small><b>27%</b><div className="l">fewer order errors</div></div>
+        <div className="node out" data-id="out" style={{ left: 498, top: 262 }}><small>output · shipped</small><b>80+</b><div className="l">people use the order portal</div></div>
         <div className="legend"><span><i style={{ background: "var(--card)", boxShadow: "0 0 0 1px var(--line)" }} />real quote</span><span><i style={{ background: "var(--ink)" }} />research finding</span></div>
       </div>
     </section>
