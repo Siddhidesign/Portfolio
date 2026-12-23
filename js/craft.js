@@ -20,8 +20,8 @@
   var wrap=pill&&pill.closest('.pnav-wrap');
 
   var PROJECTS=[
-    ['FindMe','work/findme.html','assets/home/cover-findme.jpg'],
     ['JaiHind CRM','work/jaihind.html','assets/reels/jaihind-loop.jpg'],
+    ['FindMe','work/findme.html','assets/home/cover-findme.jpg'],
     ['Rewards','work/rewards.html','assets/reels/rewards-loop.jpg'],
     ['Grocery AI','work/kroger.html','assets/reels/kroger-loop.jpg'],
     ['IRS2Go','work/ir2go.html','assets/reels/irs2go-loop.jpg'],

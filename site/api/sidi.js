@@ -13,7 +13,7 @@ WHO
 EXPERIENCE
 - HCD Researcher, University of Michigan-Dearborn, 2025 to 2026: researched how to bring AI into a professor's existing courses, using feedback from 45+ students across 2 courses; made 5 recommendations each semester, which the professor applied the next semester.
 - UX/UI Design Intern, FindMe LLC (remote, US), 2025: designed 10 portfolio templates for 4 profile types, each approved by the CEO, and contributed to a shared design system.
-- Product UX Designer (part-time), JaiHind-India, a 10-store retailer, 2023 to 2024: designed the bulk-order CRM from order to cash (intake, orders, stock checks, payment and cheque tracking): 20+ screens used by 22+ staff across 2 stores.
+- Product UX Designer (part-time), JaiHind-India, a 10-store retailer, 2023 to 2024: designed the bulk-order CRM from order to cash (intake, orders, stock checks, payment and cheque tracking): 20+ screens used by 80+ people.
 - Web Design Intern, Omkar Labels, 2022 to 2023: a B2B marketing website and an inquiry form for brand buyers; the sales team reported 30 to 40% more orders after launch.
 
 PROJECTS
