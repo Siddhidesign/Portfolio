@@ -194,8 +194,10 @@ h1 em{display:block;letter-spacing:0;margin:0}
 <script src="../js/folio-nav.js" defer></script>
 <link rel="stylesheet" href="../css/studies.css?v=2">
 <script defer src="../js/studies.js?v=2"></script>
-<link rel="stylesheet" href="../css/feel.css?v=1">
-<script src="../js/feel.js?v=1" defer></script>
+<link rel="stylesheet" href="../css/feel.css?v=2">
+<script src="../js/feel.js?v=2" defer></script>
+<link rel="expect" href="#cover-art" blocking="render">
+<script>addEventListener("pagereveal",function(e){if(e.viewTransition)document.documentElement.classList.add("opened")})</script>
 </head>
 <body class="casePage sky interactive" data-project="kroger" id="top">
 <a href="#main" class="skip">Skip to case study</a>
@@ -213,7 +215,7 @@ h1 em{display:block;letter-spacing:0;margin:0}
  <p class="premise">Kroger’s assistant suggested hash browns for a gluten-free guest. I found a wheat warning on the product page and redesigned the cart to flag that conflict before adding the item.</p>
  <div class="paths"><a class="begin" href="#overview">Read the study <span aria-hidden="true"><svg class="penIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></span></a><a class="shortAction" href="kroger-demo.html" target="_blank" rel="noopener">Live demo ↗</a></div>
  </div>
- <div class="leadArtwork"><div class="poster"><svg class="stamp" viewBox="0 0 100 100" aria-hidden="true"><rect x="44" y="1" width="12" height="98" transform="rotate(0 50 50)"/><rect x="44" y="1" width="12" height="98" transform="rotate(30 50 50)"/><rect x="44" y="1" width="12" height="98" transform="rotate(60 50 50)"/><rect x="44" y="1" width="12" height="98" transform="rotate(90 50 50)"/><rect x="44" y="1" width="12" height="98" transform="rotate(120 50 50)"/><rect x="44" y="1" width="12" height="98" transform="rotate(150 50 50)"/></svg><div class="scene">
+ <div class="leadArtwork"><div class="poster" id="cover-art"><svg class="stamp" viewBox="0 0 100 100" aria-hidden="true"><rect x="44" y="1" width="12" height="98" transform="rotate(0 50 50)"/><rect x="44" y="1" width="12" height="98" transform="rotate(30 50 50)"/><rect x="44" y="1" width="12" height="98" transform="rotate(60 50 50)"/><rect x="44" y="1" width="12" height="98" transform="rotate(90 50 50)"/><rect x="44" y="1" width="12" height="98" transform="rotate(120 50 50)"/><rect x="44" y="1" width="12" height="98" transform="rotate(150 50 50)"/></svg><div class="scene">
 <span class="fruit float leaf"></span><span class="fruit float orange"></span>
 <button class="laptop" aria-label="Enlarge the redesigned brunch list"><img data-pic="review" alt="Kroger's brunch list flags one item and lets the host add eight others."></button>
 <span class="fruit float berry"></span><span class="fruit float basket"></span>
