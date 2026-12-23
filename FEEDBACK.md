@@ -3,6 +3,22 @@
 Each round of feedback from other designers, and what changed because of it. Newest first.
 Add a new round at the top with the date, who said it (or "a designer" if they'd rather not be named), their words, and what we changed.
 
+## Round 16 · December 2026
+
+**What we heard**
+
+Siddhi picked three more motions from a list of six.
+
+**What changed**
+
+| Motion | Change | Where |
+|---|---|---|
+| Card opens into the case | The clicked project cover grows into the artwork at the top of its case study. Browsers without cross-page view transitions follow the link as usual. | `js/feel.js`, `css/feel.css`, `work/*.html` |
+| Video on hover | The IRS2Go card on the home page plays the redesign walkthrough on hover or keyboard focus. It stops and rewinds on leaving. It does not play on touch screens or with data saver on. | `index.html`, `assets/reels/irs2go-walkthrough.mp4` |
+| Research to insight | On the JaiHind case, the 12 concerns from the affinity board start mixed and sort into their 4 themes once in view. A button replays it. The words are the board's own. | `work/jaihind.html` `#sorter` |
+
+Scrolling stays native. With Reduce Motion the notes are already sorted, the card opens as a plain link and the video stays off.
+
 ## Round 15 · December 2026
 
 **What we heard**

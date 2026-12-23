@@ -90,4 +90,104 @@
   },{once:true});
   img.addEventListener('error',()=>img.classList.remove('sk'),{once:true});
  });
+
+ /* Card opens into the case: name the clicked cover so the browser morphs it into the case artwork.
+    Browsers without cross-page view transitions just follow the link. */
+ const calm=()=>reduce.matches||root.classList.contains('no-motion');
+ const covers=document.querySelectorAll('#work .project');
+ let opened=null;
+ const unname=()=>covers.forEach(c=>{c.querySelector('.art').style.viewTransitionName=''});
+ if(covers.length){
+  document.addEventListener('click',e=>{
+   const card=e.target.closest('#work .project');
+   if(!card||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||calm())return;
+   unname();opened=card.querySelector('.art');opened.style.viewTransitionName='case-hero';
+  });
+  /* Browser Back: the artwork shrinks into the card it came from. */
+  addEventListener('pagereveal',e=>{
+   if(!e.viewTransition||!opened||calm())return unname();
+   opened.style.viewTransitionName='case-hero';
+   e.viewTransition.finished.finally(unname);
+  });
+ }
+ const art=document.getElementById('cover-art');
+ if(art)addEventListener('pageswap',()=>{
+  const r=art.getBoundingClientRect();
+  art.style.setProperty('view-transition-name',r.bottom<0||r.top>innerHeight?'none':'');
+ });
+ if(art)addEventListener('pageshow',()=>art.style.removeProperty('view-transition-name'));
+
+ /* On hover or focus, fetch the case artwork early so it is there when the cover lands. */
+ const warmed=new Set();
+ const warm=e=>{
+  const link=e.target.closest?.('#work .project,.mcard');
+  if(!link||navigator.connection?.saveData)return;
+  const url=link.href.split('?')[0];
+  if(warmed.has(url))return;warmed.add(url);
+  fetch(url).then(r=>r.ok?r.text():'').then(html=>{
+   new DOMParser().parseFromString(html,'text/html').querySelectorAll('#cover-art img[src]').forEach(img=>{
+    new Image().src=new URL(img.getAttribute('src'),url).href;
+   });
+  }).catch(()=>warmed.delete(url));
+ };
+ for(const type of ['pointerover','focusin','touchstart'])document.addEventListener(type,warm,{passive:true});
+
+ /* Video on hover or keyboard focus. Grid view only; it stops and rewinds on leaving. */
+ document.querySelectorAll('.project[data-video]').forEach(card=>{
+  let video=null,wait;
+  const start=()=>{
+   clearTimeout(wait);
+   if(calm()||navigator.connection?.saveData||card.parentElement.classList.contains('list'))return;
+   wait=setTimeout(()=>{
+    if(!video){
+     video=document.createElement('video');
+     Object.assign(video,{muted:true,loop:true,playsInline:true,preload:'auto',src:card.dataset.video});
+     video.addEventListener('playing',()=>{if(wait)card.classList.add('playing')});
+     card.querySelector('.art').append(video);
+    }
+    video.play().catch(()=>{});
+   },120);
+  };
+  const stop=()=>{
+   clearTimeout(wait);wait=0;card.classList.remove('playing');
+   if(video){video.pause();video.currentTime=0}
+  };
+  card.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')start()});
+  card.addEventListener('pointerleave',()=>{if(!card.matches(':focus-visible'))stop()});
+  card.addEventListener('focus',()=>{if(card.matches(':focus-visible'))start()});
+  card.addEventListener('blur',stop);
+ });
+
+ /* Research to insight: each note starts in another note's place, then moves home by theme. */
+ const sorter=document.getElementById('sorter');
+ if(sorter&&!calm()&&'IntersectionObserver' in window){
+  const notes=[...sorter.querySelectorAll('li')],order=[7,3,10,0,8,5,11,1,6,2,9,4];
+  const away=()=>{
+   const at=notes.map(n=>[n.offsetLeft+n.offsetWidth/2,n.offsetTop+n.offsetHeight/2]);
+   return notes.map((n,i)=>`translate(${at[order[i]][0]-at[i][0]}px,${at[order[i]][1]-at[i][1]}px) rotate(${(i*37%13)-6}deg)`);
+  };
+  let running=[],replay,looking=new IntersectionObserver(([e])=>{
+   if(e.isIntersecting){looking.disconnect();setTimeout(sort,350)}
+  },{rootMargin:'0px 0px -35% 0px'});
+  const mix=()=>{sorter.classList.add('mixed');away().forEach((t,i)=>{notes[i].style.transform=t})};
+  function sort(){
+   const from=away();
+   sorter.classList.remove('mixed');
+   running=notes.map((n,i)=>{
+    n.style.transform='';
+    return n.animate([{transform:from[i]},{transform:'none'}],
+     {duration:620,delay:i*55,easing:'cubic-bezier(.3,.8,.2,1)',fill:'backwards'});
+   });
+  }
+  replay=document.createElement('button');replay.type='button';replay.textContent='Mix and sort again';
+  sorter.querySelector('.sorterHead').append(replay);
+  replay.onclick=()=>{
+   looking.disconnect();running.forEach(a=>a.cancel());
+   if(calm()){sorter.classList.remove('mixed');notes.forEach(n=>{n.style.transform=''});return}
+   mix();
+   running=notes.map((n,i)=>n.animate([{transform:'none'},{transform:n.style.transform}],{duration:320,easing:'cubic-bezier(.3,.7,.3,1)'}));
+   Promise.all(running.map(a=>a.finished)).then(()=>setTimeout(sort,250)).catch(()=>{});
+  };
+  if(sorter.getBoundingClientRect().top>innerHeight*.65){mix();looking.observe(sorter)}
+ }
 })();
