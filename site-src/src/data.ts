@@ -30,7 +30,7 @@ export const CONTACT = {
 export const HERO_STATS: [string, string][] = [
   ["16,767", "research: EV reviews cleaned in Colab"],
   ["~200", "field research: employees, 10 stores"],
-  ["27%", "outcome: fewer order errors"],
+  ["80+", "outcome: people using the order portal"],
 ];
 
 // THE ROUTE: the four legs of the career story. Every flight belongs to one or more legs.
@@ -43,7 +43,7 @@ export const PILLARS: { id: Pillar; code: string; label: string; short: string; 
   { id: "workflow", code: "WFD", label: "Workflow designer", short: "WORKFLOW", years: "2023 to 2025", color: "#1F4E79",
     line: "Optimized B2B workflows before AI, and the website navigation shoppers use.",
     learned: "Workflows are people. Our team met about 200 employees across 10 stores, 80+ of them interviewed by me, before we drew a screen.",
-    stat: ["27%", "fewer order errors on the shipped staff portal"] },
+    stat: ["80+", "people across 10 stores use the shipped staff portal"] },
   { id: "research", code: "UXR", label: "AI-assisted researcher", short: "RESEARCH", years: "2024 to 2026", color: "#2E7D6B",
     line: "M.S. in Human-Centered Design, with research done in depth and with AI.",
     learned: "Research at scale: papers summarized with AI, thousands of reviews cleaned in Google Colab, then checked by hand.",
@@ -103,9 +103,9 @@ export const FLIGHTS: Flight[] = [
     from: "Phone calls, paper books and 5 systems to move one order",
     to: "One order portal for about 200 employees, tracked start to end",
     role: "Owned the supplier-to-customer workflow and worked on the website’s navigation, on a team of 3 designers",
-    desc: "Orders moved by phone calls and paper books, so a whole day went into 2 or 3 orders. Before AI tools, I interviewed 80+ of about 200 employees across 10 stores, then helped design one portal where every order is entered once and tracked to the end. Now staff send 7 or 8 orders a day, 40% faster per order, with 27% fewer errors.",
+    desc: "Orders moved by phone calls and paper books. Before AI tools, I interviewed 80+ of about 200 employees across 10 stores, then helped design one portal where every order is entered once and tracked to the end. 80+ people use it, and store records showed about 30% more bulk orders completed each week after launch.",
     methods: ["Store visits", "80+ interviews", "FigJam", "Miro", "Figma", "Jira", "Information architecture"],
-    stats: [["2-3 → 7-8", "orders sent a day"], ["40%", "faster per order"], ["27%", "fewer order errors"]],
+    stats: [["80+", "people use it"], ["About 30%", "more bulk orders completed each week"], ["5 → 1", "systems per order"]],
     image: SITE + "assets/jaihind/jh-13-final-dashboard.jpg", link: SITE + "cases/jaihind.html",
   },
   {
@@ -180,7 +180,7 @@ export const LOG = [
   { date: "May 2022", leg: "Junior Front-End Developer", where: "Omkar Labels, Mumbai", miles: "+ code",
     story: "Built and kept up a 50+ page catalog website in HTML, CSS and JavaScript, working in Git with 3 developers." },
   { date: "Feb 2023", leg: "Product UX Designer", where: "JaiHind-India, Mumbai", miles: "+ product",
-    story: "Two sides of one business: an order platform for staff that replaced 5 systems and cut order errors 27%, and the marketing website’s navigation for shoppers." },
+    story: "Two sides of one business: an order platform for staff that replaced 5 systems, and the marketing website’s navigation for shoppers." },
   { date: "2024", leg: "M.S., Human-Centered Design and Engineering", where: "University of Michigan-Dearborn", miles: "+ AI research",
     story: "Where I learned UX research in depth, and learned to use AI in analysis and user research: IRB studies, focus groups, SUS, and the Money Anchor capstone." },
   { date: "Fall 2024", leg: "EV charging research", where: "Human Factors course", miles: "+ AI research",
@@ -262,9 +262,9 @@ export const SEATS: [string, string][] = [["Window", "Email"], ["Aisle", "Linked
 
 // =========================================================
 // UX LAB: each law backed by a real decision from a case study.
-// badge: "tested" | "measured" | "found" | "concept"
+// badge: "tested" | "shipped" | "measured" | "found" | "concept"
 // =========================================================
-export interface Proof { flight: string; badge: "tested" | "measured" | "found" | "concept"; badgeText: string; did: string; stat: string; statLabel: string; }
+export interface Proof { flight: string; badge: "tested" | "shipped" | "measured" | "found" | "concept"; badgeText: string; did: string; stat: string; statLabel: string; }
 export const LAB_PROOF: Record<string, { proof: Proof; also?: { flight: string; text: string } }> = {
   jakob: {
     proof: { flight: "ev", badge: "found", badgeText: "Found in testing · 10 drivers",
@@ -285,9 +285,9 @@ export const LAB_PROOF: Record<string, { proof: Proof; also?: { flight: string; 
     also: { flight: "irs", text: "“Explore without signing in” became the main button. Nobody dropped off at login after the change." },
   },
   miller: {
-    proof: { flight: "jh", badge: "measured", badgeText: "Shipped · measured before and after",
+    proof: { flight: "jh", badge: "shipped", badgeText: "Shipped",
       did: "I owned the supplier-to-customer workflow. Taking a customer order became a 4-step sales order that staff finish at the counter or on the phone.",
-      stat: "40%", statLabel: "more efficient workflows, by time per order, on the shipped platform" },
+      stat: "4", statLabel: "short steps in a sales order" },
     also: { flight: "hd", text: "Questions buried in a paragraph became cards: 1 of 2, then 2 of 2." },
   },
   vonr: {
@@ -296,9 +296,9 @@ export const LAB_PROOF: Record<string, { proof: Proof; also?: { flight: string; 
       stat: "100%", statLabel: "finished the AI chat task in round two" },
   },
   prevent: {
-    proof: { flight: "jh", badge: "measured", badgeText: "Shipped · measured before and after",
+    proof: { flight: "jh", badge: "shipped", badgeText: "Shipped",
       did: "Stock problems only showed up after an order was approved, when it had already moved. We added a stock check before approving, instead of a one-click approve.",
-      stat: "27%", statLabel: "fewer order errors after launch" },
+      stat: "5 → 1", statLabel: "systems to move one order" },
     also: { flight: "irs", text: "Each field explains itself before you fill it in, with an example and a sample form." },
   },
 };
@@ -336,7 +336,7 @@ export const HERO = {
   // words wrapped in [ai]..[/ai] or [hum]..[/hum] get colored italics
   title: "I turn messy [ai]data[/ai] into workflows people [hum]trust[/hum].",
   lede: "AI reads the reviews, transcripts and papers at scale. I check every finding, find the real problem, and design the fix. Before AI, I learned workflows on the shop floor.",
-  stats: [["~200", "employees interviewed, 10 stores"], ["16,767", "EV reviews in one dataset"], ["27%", "fewer order errors, shipped"]] as [string, string][],
+  stats: [["~200", "employees interviewed, 10 stores"], ["16,767", "EV reviews in one dataset"], ["80+", "people use the shipped order portal"]] as [string, string][],
 };
 
 // Packets that flow through the hero canvas. kind "quote" = real words from a review or participant; "finding" = a research finding.
@@ -370,7 +370,7 @@ export const PIPES: Record<string, [string, string, "ai" | "hum" | ""][]> = {
   hcd: [["Data in", "Students across 2 semesters, grad and undergrad", ""], ["Analyze", "Feedback and submissions across 4 project stages", ""], ["Verify", "Findings compared across 4 faculty groups", "hum"], ["Design", "Syllabus and coursework recommendations", ""], ["Result", "2 new UX coursework modules implemented", ""]],
   rl: [["Data in", "A research repository: sessions, segments, rounds, tagged excerpts", ""], ["Analyze", "5 tools: search, quotes by theme, pattern frequency, compare rounds, draft findings", "ai"], ["Verify", "Citations mandatory on every result, so any claim stays traceable", "hum"], ["Design", "A constraint: no interpretation, and it states what it cannot tell you", ""], ["Result", "In progress, deploying next", ""]],
   ol: [["Data in", "Designer files, 50+ products", ""], ["Plan", "Pages mapped to the catalog", ""], ["Check", "Mismatches raised before release", "hum"], ["Build", "Responsive HTML, CSS and JS", ""], ["Result", "50+ pages kept accurate", ""]],
-  jh: [["Data in", "~200 employees across 10 stores", ""], ["Analyze", "5 scattered workflows mapped", ""], ["Verify", "Store visits, real orders watched", "hum"], ["Design", "One portal, plus website navigation", ""], ["Result", "27% fewer errors, 40% faster", ""]],
+  jh: [["Data in", "~200 employees across 10 stores", ""], ["Analyze", "5 scattered workflows mapped", ""], ["Verify", "Store visits, real orders watched", "hum"], ["Design", "One portal, plus website navigation", ""], ["Result", "80+ people across 10 stores use it", ""]],
   fm: [["Data in", "12+ interviews and usability tests", ""], ["Analyze", "Tagged in Dovetail", ""], ["Verify", "Tested in Maze", "hum"], ["Design", "25+ components, 2 products", ""], ["Result", "28% more engagement, brand pages", ""]],
   ma: [["Data in", "40+ papers, 24 people, IRB", ""], ["Analyze", "Papers summarized with AI, 50+ quotes mapped", "ai"], ["Verify", "2 test rounds, 16 people", "hum"], ["Design", "AI that explains, you decide", ""], ["Result", "Exploration success 22% to 100%", ""]],
   irs: [["Data in", "150+ App Store, 200+ Quora, ~10 interviews, survey", ""], ["Analyze", "Papers summarized with AI, every failing step mapped", "ai"], ["Verify", "Old app vs redesign, with people", "hum"], ["Design", "3 choices, no login for refunds", ""], ["Result", "SUS 31.3 to 78.25", ""]],
@@ -392,7 +392,7 @@ export const QUEUED = { code: "AG-next", title: "Agentic reorder workflow", desc
 
 export const VERSIONS = [
   { v: "v1.0", tag: "developer", years: "2022", title: "Front-end developer", msg: "Built a 50+ page B2B catalog in HTML, CSS and JavaScript", learned: "What is possible in the browser, and what a developer needs from a design.", stat: ["50+", "pages built"] as [string, string] },
-  { v: "v2.0", tag: "workflow", years: "2023 to 2025", title: "Workflow designer, before AI", msg: "Interviewed ~200 employees across 10 stores, replaced 5 systems with 1 portal", learned: "Workflows are people. Watch the work before drawing a screen.", stat: ["27%", "fewer order errors"] as [string, string] },
+  { v: "v2.0", tag: "workflow", years: "2023 to 2025", title: "Workflow designer, before AI", msg: "Interviewed ~200 employees across 10 stores, replaced 5 systems with 1 portal", learned: "Workflows are people. Watch the work before drawing a screen.", stat: ["80+", "people use the portal"] as [string, string] },
   { v: "v3.0", tag: "research", years: "2024 to 2026", title: "AI-assisted researcher, M.S. HCDE", msg: "Papers summarized with AI, 16,767 reviews in Google Colab, IRB studies", learned: "AI reads at scale. A human checks every theme before it counts.", stat: ["24", "people in an IRB study"] as [string, string] },
   { v: "v4.0-beta", tag: "agentic", years: "Now", title: "Agentic AI UX for B2B workflows", msg: "Designing AI that does the repetitive steps and explains itself", learned: "People trust AI when it shows why and leaves them the final say.", stat: ["6 of 8", "testers fully trusted the AI"] as [string, string] },
 ];
