@@ -445,7 +445,7 @@ dialog#vdlg::backdrop{background:rgba(0,0,0,.45)}
 .shell{height:calc(100% - 164px)!important}
 .cb-m{display:none}
 .concept-bar{position:relative;z-index:101}
-@media (max-width:899px){.mnote{padding-top:120px!important}}
+@media (max-width:899px){.mnote{padding-top:120px!important}body:has(#mnote)>:not(.concept-bar,#mnote){display:none!important}}
 @media (max-width:900px){.concept-bar{height:auto;min-height:36px;padding:6px 12px;font-size:12px;flex-wrap:wrap;gap:4px 12px}}
 </style>
 </head>
@@ -486,7 +486,7 @@ dialog#vdlg::backdrop{background:rgba(0,0,0,.45)}
     </div>
   </aside>
 </div>
-<div class="mnote" id="mnote" role="dialog" aria-modal="true" aria-labelledby="mnH"><h2 id="mnH">This demo is built for a laptop</h2><p>It recreates a desktop grocery site at 1440 pixels wide, with the assistant docked on the right. Open it on a computer to try search and the assistant.</p><p><button class="btn" id="mnGo">Show the desktop version anyway</button></p></div>
+<div class="mnote" id="mnote" role="dialog" aria-modal="true" aria-labelledby="mnH"><h2 id="mnH">This demo is built for a laptop</h2><p>It recreates a desktop grocery site at 1440 pixels wide, with the assistant docked on the right. Open it on a computer to try search and the assistant.</p><p><a href="kroger.html#journey">See the screens in the case study</a></p><p><button class="btn" id="mnGo">Show the desktop version anyway</button></p></div>
 <button class="pill" id="pill">✦ Shopping Assistant</button>
 <div class="toast" id="toast" role="status"><span id="toastT"></span><button id="undo">Undo</button></div>
 <div class="demo-tag">Concept demo · scripted answers · real Rio Hill products and prices (Dec 2026) · names illustrative · <button class="link" id="reset" style="font-size:11px">Start over</button></div>
