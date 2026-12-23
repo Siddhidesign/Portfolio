@@ -5,7 +5,7 @@
 STORY = {}
 
 STORY["jaihind"] = dict(
-    scene="A whole day for 2 or 3 orders",
+    scene="Orders kept getting lost",
     scene_sub="Orders moved by phone calls and paper books, and each person tracked their own, so nobody could see the full picture.",
     goals=[("One record", "Enter each order once, so copies can't disagree."),
            ("Fewer errors", "Catch stock problems before an order moves, not after."),
@@ -24,17 +24,17 @@ STORY["jaihind"] = dict(
                ("The company is always visible", "A colour-coded badge in every header shows which of the three companies a screen belongs to. Accounts sees all three together and gets the GST document a transfer between companies needs."),
                ("Seasonal demand planning", "Head office sees the festival and wedding season calendar against sell-through by store and category, and plans buying before each peak."),
                ("One design system for two brands and two languages", "A shared Figma library covers desktop, tablet and phone, JaiHind and Mewar themes, and English and Marathi, with touch steppers, undo and offline saving for first-time users.")],
-    research_title="How we got from 2 orders a day to 8",
+    research_title="How we got from phone calls to one order record",
     insight=("One order, typed many times", "The same order went into more than one place, so copies didn't match. Entering it once became the rule every screen followed."),
     flow_before=[("Customer calls", "Asks for a size, colour or item.", ""), ("Written in a book", "Staff note it by hand, in a paper file.", "Copies don't match"),
                  ("Call the supplier", "One call at a time.", "Biggest stall"), ("Track it yourself", "Each person tracks their own orders.", "Nobody sees it all")],
-    flow_before_foot="2 to 3 orders a day",
+    flow_before_foot="Phone and paper",
     flow_after=[("Customer calls", "Order entered once, in 4 short steps.", "Fast start"), ("Stock check", "Runs before approval.", "Error caught early"),
                 ("Send to supplier", "From the same order record.", "No re-typing"), ("Track by status", "Pending, Approved, In transit, Delivered.", "Everyone sees it")],
-    flow_after_foot="7 to 8 orders a day",
+    flow_after_foot="One order record",
     outcome_title="Workflows are people, not screens",
     outcome_sub="The slow parts were the handoffs between teams, which no single team could see until we mapped them.",
-    goal_results=[("One record", "5 systems became 1"), ("Fewer errors", "27% fewer employee errors"), ("Fast at the counter", "About 5 min per order, down from 10 to 15")],
+    goal_results=[("One record", "5 systems became 1"), ("Used every day", "80+ people across 10 stores"), ("More orders completed", "About 30% more bulk orders each week, from store records")],
     lesson="Design for the least sure user: big buttons, plain words and Marathi labels helped people who had never used a work app.",
     future=[("Agent-drafted reorders", "An agent drafts supplier reorders from stock and sales, with the reason on every draft (\"Sold 14 this week, 3 left\"). Staff approve every one.")],
 )
@@ -231,9 +231,6 @@ FIGS["jaihind"] = dict(
     research=[dict(kind="pipeline", title="From store visits to a shipped portal",
         items=[("35+", "inquiries and evaluations across 10 stores"), ("30+", "functional requirements"), ("Every handoff", "mapped across 6 teams"), ("Crazy 8s", "eight ideas in eight minutes"), ("Wireframes", "gray, desktop and phone"), ("Tested", "with staff, then fixed")],
         end=("10 heuristics", "audit of the live portal, each with a fix"))],
-    results=[dict(kind="bars", title="Orders sent to suppliers in a day", maxv=8,
-        items=[("Before (phone and paper)", 2.5, "2-3", False), ("After (one portal)", 7.5, "7-8", True)],
-        cap="Measured before launch and after. Each order also dropped from 10 to 15 minutes to about 5, with 27% fewer employee errors.")],
 )
 
 FIGS["anchor"] = dict(
