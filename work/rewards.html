@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preload" href="../assets/folio-2026/inter-760a628c.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="../assets/folio-2026/poppins-f266c3ac.woff" as="font" type="font/woff" crossorigin>
-<title>Rewards: Why does a $219 purchase look like $192.43? · Siddhi Manche</title>
-<meta name="description" content="An iOS concept by Siddhi Manche that became a live website. See how it compares store prices, cashback and cards before checkout, what works today and what is still untested.">
-<meta property="og:title" content="Rewards: Why does a $219 purchase look like $192.43?">
-<meta property="og:description" content="How I designed a shopping assistant that shows the math behind an estimated price and leaves the purchase to you.">
-<meta property="og:image" content="https://siddhidesign.github.io/Portfolio/assets/reels/rewards.jpg">
+<title>Rewards: Why does a $398 purchase look like $386.06? · Siddhi Manche</title>
+<meta name="description" content="A live website designed and built by Siddhi Manche. See how it compares store prices, cashback and cards before checkout, what works today and what is still untested.">
+<meta property="og:title" content="Rewards: Why does a $398 purchase look like $386.06?">
+<meta property="og:description" content="How I designed and built a website that shows the math behind a price after rewards and leaves the purchase to you.">
+<meta property="og:image" content="https://siddhidesign.github.io/Portfolio/assets/live/rewards-site.jpg">
 <link rel="icon" href="../assets/favicon.svg">
-<link rel="preload" href="../assets/rewards-v2/steps.webp" as="image">
+<link rel="preload" href="../assets/rewards-v2/site-home.webp" as="image">
 <script>try{var t=localStorage.getItem("sm-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="../css/bridge-theme.css?v=1796900000">
 
@@ -241,6 +241,19 @@ body:has(dialog[open]){overflow:hidden}
  html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}
  .scene .phone:hover,.viewer .phone:hover,.cta:hover,.outline:hover{transform:none}
 }
+.browser{display:block;position:relative;padding:18px 0 0;border-radius:12px;overflow:hidden;background:#e9ecea;box-shadow:0 0 0 1px #1a111926,0 18px 34px -10px #1a111940;cursor:zoom-in;transition:transform .5s cubic-bezier(.23,.85,.28,1)}
+.browser:before{content:'';position:absolute;left:10px;top:6px;width:6px;height:6px;border-radius:50%;background:#8b9590;box-shadow:10px 0 #8b9590,20px 0 #8b9590}
+.browser img{width:100%;height:auto;background:#f8fafb}
+.browser:is(:hover,:focus-visible){transform:translateY(-4px)}
+.scene .main{position:absolute;left:-9%;top:9%;width:104%}
+.scene .over{position:absolute;right:-13%;bottom:0;width:29%;padding:0;border-radius:16px;border:3px solid #191613}
+.scene .browser.over:before{display:none}
+.scene .coin{left:-13%;top:auto;bottom:2%}
+.walk.site{grid-template-columns:58% 1fr;gap:5%}
+.walk.site .viewer:before{display:none}
+.walk.site .browser{width:100%}
+.walk.site .zoom{right:12px;bottom:12px}
+@media(max-width:760px){.walk.site{gap:24px}.walk.site .viewer{width:100%}.walk.site .walkcopy{margin-top:8px}}
 #main #proof{width:min(92%,1100px);margin-inline:auto}
 .end .cta{margin-right:18px}
 .end .link{color:white}
@@ -266,54 +279,46 @@ body:has(dialog[open]){overflow:hidden}
 <a href="#main" class="skip">Skip to case study</a>
 <header id="folio" class="study">
  <a class="identity" data-return href="../index.html?filter=all#work" aria-label="Back to work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8 8-8-8 8-8"/></svg><span class="long">Back to work</span><span class="short">Work</span><span class="context"> / Rewards</span></a>
- <div class="endcaps"><a class="action" href="#reel">Watch reel</a><button type="button" class="toggle" aria-controls="rail" aria-expanded="false">Menu <i aria-hidden="true"></i></button></div>
- <div class="rail" role="navigation" id="rail" aria-label="Case study sections"><i class="runner" aria-hidden="true"></i><a href="#problem">Overview</a><a href="#research">Research</a><a href="#pivot">Pivot</a><a href="#flow">Design</a><a href="#price">Price demo</a><a href="#live">Live site</a><a href="#testing">Test plan</a><a class="extra" href="../index.html">Siddhi Manche · Home</a><a class="extra" href="../index.html#contact">Contact</a></div>
+ <div class="endcaps"><a class="action" href="https://rewards-ai-seven.vercel.app" target="_blank" rel="noopener">Visit site</a><button type="button" class="toggle" aria-controls="rail" aria-expanded="false">Menu <i aria-hidden="true"></i></button></div>
+ <div class="rail" role="navigation" id="rail" aria-label="Case study sections"><i class="runner" aria-hidden="true"></i><a href="#problem">Overview</a><a href="#research">Research</a><a href="#pivot">Pivot</a><a href="#flow">Website</a><a href="#price">Price demo</a><a href="#live">Live site</a><a href="#testing">Test plan</a><a class="extra" href="../index.html">Siddhi Manche · Home</a><a class="extra" href="../index.html#contact">Contact</a></div>
  <span class="reading" aria-hidden="true"></span>
 </header>
 <main id="main">
 <section class="cover"><div class="opening">
  <div class="intro">
- <div class="byline"><b>Rewards</b><span>Consumer finance</span> <span>iOS concept</span> <span>Live website</span> <span>Not tested with users</span></div>
- <h1>Why does a $219 purchase look like $192.43?<svg class="stamp" viewBox="0 0 100 100" aria-hidden="true"><rect x="44" y="1" width="12" height="98" transform="rotate(0 50 50)"/><rect x="44" y="1" width="12" height="98" transform="rotate(30 50 50)"/><rect x="44" y="1" width="12" height="98" transform="rotate(60 50 50)"/><rect x="44" y="1" width="12" height="98" transform="rotate(90 50 50)"/><rect x="44" y="1" width="12" height="98" transform="rotate(120 50 50)"/><rect x="44" y="1" width="12" height="98" transform="rotate(150 50 50)"/></svg></h1>
- <p class="premise">One number hits your card today. The other assumes every offer works. I designed Roney to show the gap and explain each step a shopper needs to take. Then I built the core of it as a live website. I haven’t tested either with users.</p>
+ <div class="byline"><b>Rewards</b><span>Consumer finance</span> <span>Live website</span> <span>Not tested with users</span></div>
+ <h1>Why does a $398 purchase look like $386.06?<svg class="stamp" viewBox="0 0 100 100" aria-hidden="true"><rect x="44" y="1" width="12" height="98" transform="rotate(0 50 50)"/><rect x="44" y="1" width="12" height="98" transform="rotate(30 50 50)"/><rect x="44" y="1" width="12" height="98" transform="rotate(60 50 50)"/><rect x="44" y="1" width="12" height="98" transform="rotate(90 50 50)"/><rect x="44" y="1" width="12" height="98" transform="rotate(120 50 50)"/><rect x="44" y="1" width="12" height="98" transform="rotate(150 50 50)"/></svg></h1>
+ <p class="premise">One number hits your card today. The other counts rewards that come back later. I designed and built Rewards, a website that shows the gap and each step to get there. It’s live, and I haven’t tested it with users.</p>
  <div class="paths"><a class="begin" href="#problem">Read the study <span aria-hidden="true"><svg class="penIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></span></a><a class="shortAction" href="https://rewards-ai-seven.vercel.app" target="_blank" rel="noopener">Try the live site ↗</a></div>
  </div>
  <div class="leadArtwork"><div class="poster" id="cover-art"><svg class="stamp" viewBox="0 0 100 100" aria-hidden="true"><rect x="44" y="1" width="12" height="98" transform="rotate(0 50 50)"/><rect x="44" y="1" width="12" height="98" transform="rotate(30 50 50)"/><rect x="44" y="1" width="12" height="98" transform="rotate(60 50 50)"/><rect x="44" y="1" width="12" height="98" transform="rotate(90 50 50)"/><rect x="44" y="1" width="12" height="98" transform="rotate(120 50 50)"/><rect x="44" y="1" width="12" height="98" transform="rotate(150 50 50)"/></svg><div class="scene">
-<div class="orbit"></div>
-<a href="#flow" class="phone back" aria-label="Explore the home screen design"><img src="../assets/rewards-v2/home.webp" alt="Rewards home with a prominent product search and store offers" width="720" height="1558" fetchpriority="high"></a>
-<a href="#price" class="phone front" aria-label="Try the AirPods price breakdown"><img src="../assets/rewards-v2/steps.webp" alt="Roney’s Best Buy result showing the four steps to an estimated $192.43" width="720" height="1558" fetchpriority="high"></a>
-<i class="art coin"></i><i class="art pods"></i><i class="art card"></i>
+<button class="browser main" type="button" data-expand-wide aria-label="Enlarge the Rewards home page"><img src="../assets/rewards-v2/site-home.webp" alt="Rewards website home page with the headline Pay less and a product search" width="1650" height="1140" fetchpriority="high"></button>
+<button class="browser over" type="button" data-expand-study aria-label="Enlarge the live result on a phone"><img src="../assets/rewards-v2/live-result.webp" alt="Live result on a phone: $398.00 at checkout, $386.06 after rewards" width="780" height="1688"></button>
+<i class="art coin"></i>
 </div></div>
 
- <a class="evidenceLink" href="#revision" aria-label="Compare versions. At checkout, $219.00. If all offers apply, $192.43."><span><small>At checkout</small>$219.00</span><i aria-hidden="true"><svg class="penIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></i><span><small>If all offers apply</small>$192.43</span><b aria-hidden="true"><svg class="penIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M6 19h13V6"/></svg></b></a></div></div><div class="specs"><div><small>Industry</small>Consumer finance</div><div><small>My role</small>Solo UX &amp; AI designer</div><div><small>Timeline</small>Nov to Dec 2026</div><div><small>Project</small>iOS concept, live website</div></div></section>
+ <a class="evidenceLink" href="#price" aria-label="See the math. At checkout, $398.00. After rewards, $386.06."><span><small>At checkout</small>$398.00</span><i aria-hidden="true"><svg class="penIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></i><span><small>After rewards</small>$386.06</span><b aria-hidden="true"><svg class="penIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M6 19h13V6"/></svg></b></a></div></div><div class="specs"><div><small>Industry</small>Consumer finance</div><div><small>My role</small>Solo UX &amp; AI designer</div><div><small>Timeline</small>Nov to Dec 2026</div><div><small>Project</small>Live website</div></div></section>
 <nav class="wrap routes" aria-label="Highlights">
-<a href="#flow"><small>Interaction design ↘</small>Walk through four screens</a>
-<a href="#price"><small>Price transparency ↘</small>Try the $192.43 breakdown</a>
-<a href="#guardrails"><small>AI guardrails ↘</small>Where Roney stops</a>
+<a href="#flow"><small>Interaction design ↘</small>Walk through the website</a>
+<a href="#price"><small>Price transparency ↘</small>Try the $386.06 breakdown</a>
+<a href="#guardrails"><small>AI guardrails ↘</small>Where the AI stops</a>
 </nav>
-<details class="wrap short"><summary>Read the short version</summary><div class="three"><article><h3>The problem</h3><p>Finding a deal took four or five apps. A store price alone missed cashback and personal card offers.</p></article><article><h3>My decision</h3><p>I designed one search that explains each reward before payment. I dropped claims and tracking because I couldn’t verify payouts.</p></article><article><h3>Where it is now</h3><p>The iOS app is a concept. A website with the same idea is live, with real store prices. My next test is whether shoppers can explain the price they see.</p></article></div></details>
+<details class="wrap short"><summary>Read the short version</summary><div class="three"><article><h3>The problem</h3><p>Finding a deal took four or five apps. A store price alone missed cashback and personal card offers.</p></article><article><h3>My decision</h3><p>I designed one search that explains each reward before payment. I dropped claims and tracking because I couldn’t verify payouts.</p></article><article><h3>Where it is now</h3><p>The website is live, with real store prices and dated cash back rates. My next test is whether shoppers can explain the price they see.</p></article></div></details>
 <section class="turns wrap" aria-labelledby="turns-title">
  <h2 class="micro" id="turns-title">How I got there</h2>
- <dl><div><dt>One tradeoff</dt><dd>Without payout tracking, Roney does less. In return, it never promises a reward it can’t verify.</dd></div><div><dt>One decision I made</dt><dd>I cut tracking and claims to focus on the minutes before checkout. A card transaction shows that a purchase happened, not whether a portal credited it.</dd></div><div><dt>What changed</dt><dd><b>Search moved above past rewards,</b> and each estimate shows what it depends on. Those are changes to the design. I haven’t tested them with users.</dd></div></dl>
+ <dl><div><dt>One tradeoff</dt><dd>Without payout tracking, Rewards does less. In return, it never promises a reward it can’t verify.</dd></div><div><dt>One decision I made</dt><dd>I cut tracking and claims to focus on the minutes before checkout. A card transaction shows that a purchase happened, not whether a portal credited it.</dd></div><div><dt>What changed</dt><dd><b>It started as an app idea and became a website,</b> so anyone can search without an account. Each line of the price now shows where it came from. I haven’t tested those changes with users.</dd></div></dl>
 </section>
 <section id="problem" class="narrow band">
 <div class="split">
 <div><div class="kicker">Project overview</div><h2>I had good cards. <em>I still overpaid.</em></h2>
 <p>By the time I found a better offer, I’d already paid. For one purchase, I had to check the store, my cards and Rakuten. Even when I found all three offers, the order mattered.</p>
 <p>I designed Rewards around the few minutes before checkout, when a shopper can still change what they do.</p>
-<details><summary>Project scope &amp; tools</summary><p>I worked solo on the research, product scope, AI behavior and iOS screens. I used Buildpad for research and Figma with Claude and Figma MCP for design. I built the website with Claude Code. The iOS screens show a concept. I haven’t tested either with shoppers yet.</p></details></div>
+<details><summary>Project scope &amp; tools</summary><p>I worked solo on the research, product scope, AI behavior and website. I used Buildpad for research, Figma for early design, and Claude Code to build the site. It runs on Next.js. I haven’t tested it with shoppers yet.</p></details></div>
 <div class="stepsheet"><i class="art bag"></i><small>Before Rewards</small>
 <h3>One pair of AirPods.<br>Four to five apps.</h3>
 <ol class="sequence"><li>Compare prices across stores.</li><li>Look for a card offer and activate it.</li><li>Open the store through Rakuten.</li><li>Check which coupons qualify.</li><li>Pay with the right card.</li></ol>
 </div></div>
 </section>
-<section class="soft band" id="reel">
-<div class="wrap reelLayout">
-<div><div class="kicker">The concept &nbsp; / &nbsp; 35 sec</div><h2>Meet <em>Roney.</em></h2>
-<p>Follow one search for AirPods Pro 3 across five stores and three cards. The walkthrough uses my final Figma screens.</p>
-<details><summary>Read the reel transcript</summary><p>Music only. The opening asks which price you paid for the same AirPods at the same store, $219 or $192.43.</p><p>I had good rewards cards. I still overpaid. The best price hides in three places, the store’s sale, Rakuten and the card that earns most. So I designed Rewards.</p><p>One search. Roney checks five stores and your three cards, then shows the steps to get the price. $219.00 − $20.00 − $4.38 − $2.19 = $192.43.</p><p>Roney opens the right link in the right order. Access is read-only. Roney can’t move your money. Rewards, an iOS concept by Siddhi Manche.</p></details>
-</div><figure><video controls playsinline preload="metadata" poster="../assets/reels/rewards.jpg" src="../assets/reels/rewards.mp4" aria-label="35-second reel: the Rewards app finding a real price of $192.43 for AirPods that list at $219"><track kind="captions" srclang="en" label="English" src="../assets/reels/rewards.vtt"></video><figcaption>Prototype walkthrough · Music only · English captions</figcaption></figure>
-</div></section>
 <section class="blue band" id="research"><div class="narrow">
 <div class="split"><div><div class="kicker">01 &nbsp; / &nbsp; Research</div><h2>Where do rewards <em>go missing?</em></h2></div>
 <p>I talked with friends who use rewards cards, compared six apps and read consumer reports. One friend described spending weeks chasing a cashback offer by email.</p></div>
@@ -326,7 +331,7 @@ body:has(dialog[open]){overflow:hidden}
 <section class="band narrow" id="pivot">
 <div class="split"><div><div class="kicker">02 &nbsp; / &nbsp; The pivot</div>
 <h2>Why I stopped <em>at checkout.</em></h2>
-<p>My first concept followed a purchase all the way through payout. Roney would track rewards, flag missing cashback and file claims.</p>
+<p>My first concept followed a purchase all the way through payout. It would track rewards, flag missing cashback and file claims.</p>
 <p>Then I mapped each promise to the information I could access. A card transaction could tell me a purchase happened. It couldn’t tell me whether a shopping portal credited that order.</p>
 <button class="link" data-board="pivot">See my feasibility notes <span aria-hidden="true"><svg class="penIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg></span></button>
 </div>
@@ -335,55 +340,53 @@ body:has(dialog[open]){overflow:hidden}
 <div class="boundary"><span>Shopper pays</span></div>
 <div><small>After checkout · Cut</small><h3>Chase my rewards</h3><p>Tracking, payout reminders and claims would depend on guesses or repeated requests for confirmation.</p></div>
 </div></div></section>
-<section class="studyPlate" id="revision"><div class="plateLead"><div><span class="micro">Design iterations · Rewards</span><h2>The search moved above the balance</h2></div><p>The earlier home screen opened with past spending and rewards. People comparing a purchase need to enter the product first. I moved search to the top and removed the tracking queue from this version.</p></div><div class="proofPair phones"><figure><div class="paperArt"><button class="inspectArt" type="button" data-expand-study aria-label="Enlarge Original home screen with a monthly spending summary above search"><img src="../assets/rewards/home.webp" width="780" height="1688" alt="Original home screen with a monthly spending summary above search" loading="lazy" decoding="async"><span aria-hidden="true"><svg class="penIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg></span></button></div><figcaption><span class="micro">Earlier concept</span><strong>Review past spending</strong>The monthly total takes priority, followed by search and tracked purchases.</figcaption></figure><figure><div class="paperArt"><button class="inspectArt" type="button" data-expand-study aria-label="Enlarge Revised home with the product search first"><img src="../assets/rewards-v2/home.webp" width="720" height="1558" alt="Revised home with the product search first" loading="lazy" decoding="async"><span aria-hidden="true"><svg class="penIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg></span></button></div><figcaption><span class="micro">Revised concept</span><strong>Start a new comparison</strong>Search and recent queries now come first. A shopper can start with a product link.</figcaption></figure></div></section>
 <section class="band soft" id="flow"><div class="narrow">
-<div class="kicker">03 &nbsp; / &nbsp; Interaction design</div>
+<div class="kicker">03 &nbsp; / &nbsp; The website</div>
 <h2>Four screens, <em>four decisions.</em></h2>
-<div class="walk">
+<div class="walk site">
 <div class="viewer">
-<button class="phone" id="expand" aria-label="Enlarge selected app screen"><img width="720" height="1558" src="../assets/rewards-v2/home.webp" alt="Search or paste a link on the Rewards home screen" id="app"></button>
+<button class="browser" id="expand" aria-label="Enlarge selected website screen"><img width="1650" height="1140" src="../assets/rewards-v2/site-home.webp" alt="Rewards home page with a product search under the headline Stop paying the sticker price" id="app"></button>
 <button class="zoom" id="zoom" aria-label="Enlarge screen">⤢</button></div>
 <div class="walkcopy">
-<div class="segments" role="group" aria-label="Select an app screen">
-<button aria-pressed="true">Search</button><button aria-pressed="false">Connect</button><button aria-pressed="false">Results</button><button aria-pressed="false">Open store</button></div>
+<div class="segments" role="group" aria-label="Select a website screen">
+<button aria-pressed="true">Search</button><button aria-pressed="false">Result</button><button aria-pressed="false">Steps</button><button aria-pressed="false">Stores</button></div>
 <div id="story" aria-live="polite" aria-atomic="true">
-<small>01 &nbsp; / &nbsp; Home</small><h3>Start with the purchase</h3><p>People arrive with something in mind. I put search above past rewards so a shopper can type “AirPods Pro 3” or paste the product link immediately.</p><div class="take"><small>Trade-off</small><p>A history dashboard would be useful later. It would also push the one action that matters right now further down the screen.</p></div>
+<small>01 &nbsp; / &nbsp; Home</small><h3>Start with the purchase</h3><p>People arrive with something in mind, so the search sits on the first screen. No sign-up and no card needed. The price on this page is a labeled sample.</p><div class="take"><small>Trade-off</small><p>A bold headline takes a lot of space. I kept it because it says what the site is for before anyone reads a line of text.</p></div>
 </div>
 <div class="arrows"><button aria-label="Previous screen">←</button><span id="count">01 / 04</span><button aria-label="Next screen">→</button></div></div>
 </div></div></section>
 <section class="band narrow" id="price"><div class="split">
 <div><div class="kicker">04 &nbsp; / &nbsp; Interactive example</div>
 <h2>What would I <em>actually pay?</em></h2>
-<p>The store still charges <strong>$219 today</strong>. The lower number assumes the offer applies, the cashback posts and the points are worth the amount shown.</p>
-<p>Switch off a reward to see how much it changes the estimate. Try removing the card offer first.</p>
-<details><summary>How I calculated the estimate</summary><p>The sample Amex offer applies 10% up to $20. The sample portal rate is 2% of $219, or $4.38. I valued 219 points at one cent each for this example.</p><p>These are illustrative terms from the prototype. Actual eligibility, combinations and point values can vary. The example excludes taxes and shipping.</p></details>
+<p>Best Buy still charges <strong>$398 today</strong>. The lower number assumes the cash back posts and the card pays 2%. These are the figures from a live search on 23 Dec 2026.</p>
+<p>Switch off a reward to see how much it changes the price.</p>
+<details><summary>How the site gets this number</summary><p>The price came from Google Shopping. Rakuten listed 1% at Best Buy on 23 Dec 2026, which is $3.98. A 2% cash back card earns $7.96.</p><p>Rates, exclusions and prices change. The example leaves out tax, shipping and offers targeted to one account.</p></details>
 </div>
 <div class="receipt">
-<div class="receiptTitle"><div><small>Sample purchase · Best Buy</small><h3>AirPods Pro 3</h3></div><i class="art pods"></i></div>
-<div class="amount"><b>Pay at checkout</b><b>$219.00</b></div>
-<fieldset><legend>Include in the estimate</legend>
-<label><input type="checkbox" checked value="2000"><span>Amex offer<sub>10% back, capped at $20</sub></span><b>−$20.00</b></label>
-<label><input type="checkbox" checked value="438"><span>Rakuten cashback<sub>2% of the purchase price</sub></span><b>−$4.38</b></label>
-<label><input type="checkbox" checked value="219"><span>Amex Gold points<sub>219 points at 1¢ each</sub></span><b>−$2.19</b></label>
+<div class="receiptTitle"><div><small>Live result · Best Buy</small><h3>Sony WH-1000XM5</h3></div></div>
+<div class="amount"><b>Pay at checkout</b><b>$398.00</b></div>
+<fieldset><legend>Include in the price</legend>
+<label><input type="checkbox" checked value="398"><span>Rakuten cash back<sub>1% of the store price</sub></span><b>−$3.98</b></label>
+<label><input type="checkbox" checked value="796"><span>Any 2% cash back card<sub>2% of the store price</sub></span><b>−$7.96</b></label>
 </fieldset>
-<div class="total" aria-live="polite" aria-atomic="true"><span>Estimated net cost</span><strong id="net">$192.43</strong><p id="savings">$26.57 in estimated rewards</p></div>
+<div class="total" aria-live="polite" aria-atomic="true"><span>Price after rewards</span><strong id="net">$386.06</strong><p id="savings">$11.94 comes back later</p></div>
 <button class="link" id="reset">Reset example ↺</button></div>
 </div></section>
 <section class="band soft" id="guardrails"><div class="narrow">
 <div class="kicker">05 &nbsp; / &nbsp; AI guardrails</div>
-<div class="split"><h2>Where should <em>Roney stop?</em></h2>
-<p>I gave Roney a narrow role. It can explain a recommendation and open a link. The shopper activates offers and pays. Only the provider can confirm a payout.</p></div>
+<div class="split"><h2>Where should <em>the AI stop?</em></h2>
+<p>I gave the AI a narrow role. It writes one short note about a price the code already worked out. It never sets a price, picks a card or confirms a payout.</p></div>
 <div class="guard">
-<small>Explore the boundaries · Example responses</small>
-<div class="segments" role="group" aria-label="Choose a shopper question"><button aria-pressed="true">No card access</button><button aria-pressed="false">Activate an offer</button><button aria-pressed="false">Missing cashback</button></div>
-<div id="reply" aria-live="polite" aria-atomic="true"><div><small>Shopper</small><h3>“Can you still find a deal if I don’t connect my cards?”</h3></div>
-<div><small>Roney</small><p>“I can compare store prices and public cashback offers. Your personal card offers won’t be included.”</p></div></div>
-<p id="reason"><b>Design rule</b> &nbsp; Show what’s missing before calling a result personalized.</p>
+<small>When something goes wrong · Built</small>
+<div class="segments" role="group" aria-label="Choose a problem"><button aria-pressed="true">Invented number</button><button aria-pressed="false">Unknown rate</button><button aria-pressed="false">Out of searches</button></div>
+<div id="reply" aria-live="polite" aria-atomic="true"><div><small>What happens</small><h3>The AI writes a price that isn’t in the data.</h3></div>
+<div><small>What the site says</small><p>“AI note rejected. You see a plain note instead.”</p></div></div>
+<p id="reason"><b>Design rule</b> &nbsp; Check every figure before it’s shown. Try once more, then use a note built from the data.</p>
 </div></div></section>
 <section class="band narrow" id="live">
 <div class="kicker">06 &nbsp; / &nbsp; The live site</div>
-<div class="split"><h2>Then I built <em>the real thing.</em></h2>
-<div><p>The app asked for an install, a sign-up and card connections before it could show a personal price. I wanted anyone to try the idea, so I built its core as a website. You type a product. It finds store prices, then adds Rakuten cash back and the best card.</p>
+<div class="split"><h2>What’s live, <em>what isn’t tested.</em></h2>
+<div><p>You type a product. The site finds store prices, then adds Rakuten cash back and the best card. Anyone can try it now, with no account.</p>
 <a class="link" href="https://rewards-ai-seven.vercel.app" target="_blank" rel="noopener">Open the live site ↗</a></div></div>
 <div class="three"><article><small>Live</small><h3>Real store prices</h3><p>Prices come from Google Shopping. The site also has a page for each of 47 stores, with rates checked on rakuten.com on 23 Dec 2026.</p></article>
 <article><small>Built</small><h3>AI with a number check</h3><p>Code does the math. Claude Haiku 5.5 writes one short note, and the site rejects a note with a figure it can’t match. In a check of 12 live notes for one product on 23 Dec 2026, all 12 were correct.</p></article>
@@ -391,17 +394,17 @@ body:has(dialog[open]){overflow:hidden}
 </section>
 <section class="studyPlate" id="proof" aria-labelledby="proof-title"><div class="plateLead"><div><span class="micro">Live screens · 23 Dec 2026</span><h2 id="proof-title">Every line says how sure it is</h2></div><p>Live is a price from Google Shopping. Verified is a rate checked on Rakuten’s or the card issuer’s own page, with the date. Estimate is a rate that may have changed or depends on your card. When the site has no rate, it says “Not in our data”.</p></div><div class="proofPair phones"><figure><div class="paperArt"><button class="inspectArt" type="button" data-expand-study aria-label="Enlarge Live result for Sony headphones at Best Buy: $398.00 at checkout and $386.06 after rewards"><img src="../assets/rewards-v2/live-result.webp" width="780" height="1688" alt="Live result for Sony headphones at Best Buy: $398.00 at checkout and $386.06 after rewards" loading="lazy" decoding="async"><span aria-hidden="true"><svg class="penIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg></span></button></div><figcaption><span class="micro">Live result</span><strong>$398.00 today, $386.06 after rewards</strong>The two rewards add up to $11.94. The page says they come back later and aren’t guaranteed.</figcaption></figure><figure><div class="paperArt"><button class="inspectArt" type="button" data-expand-study aria-label="Enlarge Live store list showing Rakuten cash back rates, checked Dec 23, 2026"><img src="../assets/rewards-v2/live-stores.webp" width="780" height="1688" alt="Live store list showing Rakuten cash back rates, checked Dec 23, 2026" loading="lazy" decoding="async"><span aria-hidden="true"><svg class="penIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg></span></button></div><figcaption><span class="micro">Store pages</span><strong>47 stores, 33 paying cash back</strong>The other 14 pay nothing through Rakuten, and the site says so. Source: rakuten.com, 23 Dec 2026.</figcaption></figure></div></section>
 <section class="band narrow" id="limits">
-<div class="split"><h2>What it <em>can’t do yet.</em></h2><p>The live site does less than the concept. It has no Roney, no card connection and no personal card offers. It stops before checkout, so it never tracks a payout.</p></div>
+<div class="split"><h2>What it <em>can’t do yet.</em></h2><p>The site reads public data only. It has no card connection and no personal card offers. It stops before checkout, so it never tracks a payout.</p></div>
 <div class="three"><article><small>Live searches</small><h3>A monthly cap</h3><p>I use a free plan with 250 searches a month, and one product uses two or three. When they run out, the site says so and shows no guessed price.</p></article>
 <article><small>Cash back rates</small><h3>No live feed</h3><p>Rakuten rates move often, and I found no public feed for them. Seven days after the last check, the label drops from Verified to Estimate. I also still need to confirm how Rakuten’s terms apply to the site.</p></article>
 <article><small>Privacy</small><h3>No sign-up</h3><p>The list of cards you pick stays in your browser. The product you search for does go to the price service, and the privacy page explains what leaves and who sees it.</p><a class="link" href="https://rewards-ai-seven.vercel.app/privacy" target="_blank" rel="noopener">Read the privacy page ↗</a></article></div>
 </section>
 <section class="band soft" id="testing"><div class="narrow">
 <div class="kicker">07 &nbsp; / &nbsp; Evaluation plan</div>
-<div class="split"><h2>Would shoppers <em>trust the math?</em></h2><p>The site is live, but I haven’t tested it or the concept with shoppers. These are the targets I’d use in a first usability study with ten people who shop with rewards cards.</p></div>
-<div class="three"><article><small>Five-second test · Target</small><h3>8 of 10</h3><p>Show the result for five seconds. Can shoppers name the recommended store and the estimated net cost?</p></article>
-<article><small>Purchase walkthrough · Target</small><h3>9 of 10</h3><p>Can shoppers activate the offer, open Rakuten, stay in the right tab and choose the correct card in order?</p></article>
-<article><small>Comprehension check</small><h3>What’s due today?</h3><p>I’d ask what charge they expect on their card. If they say $192.43, I’d give the checkout amount more prominence and test again.</p></article></div>
+<div class="split"><h2>Would shoppers <em>trust the math?</em></h2><p>The site is live, but I haven’t tested it with shoppers. These are the targets I’d use in a first usability study with ten people who shop with rewards cards.</p></div>
+<div class="three"><article><small>Five-second test · Target</small><h3>8 of 10</h3><p>Show the result for five seconds. Can shoppers name the recommended store and the price after rewards?</p></article>
+<article><small>Purchase walkthrough · Target</small><h3>9 of 10</h3><p>Can shoppers open the store through Rakuten, stay in the right tab and choose the correct card in order?</p></article>
+<article><small>Comprehension check</small><h3>What’s due today?</h3><p>I’d ask what charge they expect on their card. If they say $386.06, I’d give the checkout amount more prominence and test again.</p></article></div>
 </div></section>
 <section class="end band"><div class="narrow split">
 <div><div class="kicker">Reflection</div><h2>The price needs <em>a paper trail.</em></h2>
@@ -420,13 +423,14 @@ const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAl
 function pop(el){el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop')}
 
 const screens=[
- ['home','Search or paste a link on the Rewards home screen',$('#story').innerHTML],
- ['connect','Read-only permission screen with an option to continue without linking cards',
- '<small>02 &nbsp; / &nbsp; Card connection</small><h3>Make access a choice</h3><p>I put the permission explanation ahead of the Plaid connection. It lists cards, past purchases and points where available. Shoppers can choose “Not now.”</p><div class="take"><small>Trade-off</small><p>Without card details, the estimate is less personal. I’d rather show a partial comparison than require financial access just to start shopping.</p></div>'],
- ['steps','AirPods results with Best Buy, estimated price, checkout total and four steps',
- '<small>03 &nbsp; / &nbsp; Results</small><h3>Let shoppers check the math</h3><p>I put the $219 checkout charge under the $192.43 estimate, then broke the $26.57 difference into an offer, cashback and points.</p><div class="take"><small>Trade-off</small><p>A single savings figure takes less space. The expanded list makes the order of operations visible, including activating the offer before opening the store.</p></div>'],
- ['rakuten','Opening Best Buy through Rakuten in Safari with instructions to stay in the browser',
- '<small>04 &nbsp; / &nbsp; Open store</small><h3>Explain the switch to Safari</h3><p>A shopper could lose cashback by switching to the store app. I used the transition screen to explain why the browser matters and where the link goes.</p><div class="take"><small>Trade-off</small><p>Going straight to the store would save a moment. This pause gives the shopper a chance to cancel and makes clear that Roney can’t verify a payout.</p></div>']
+ ['site-home','Rewards home page with a product search under the headline Stop paying the sticker price',
+ '<small>01 &nbsp; / &nbsp; Home</small><h3>Start with the purchase</h3><p>People arrive with something in mind, so the search sits on the first screen. No sign-up and no card needed. The price on this page is a labeled sample.</p><div class="take"><small>Trade-off</small><p>A bold headline takes a lot of space. I kept it because it says what the site is for before anyone reads a line of text.</p></div>'],
+ ['site-result','Live result: Best Buy at $398.00, $386.06 after rewards, beside a panel that says how the answer was checked',
+ '<small>02 &nbsp; / &nbsp; Result</small><h3>Show the math and the source</h3><p>The checkout price comes first, then each reward, then the total. A panel beside it says where the prices and rates came from and what is left out.</p><div class="take"><small>Trade-off</small><p>One savings figure would be quicker to read. The full list shows what the lower price depends on.</p></div>'],
+ ['site-steps','Steps to get the price, a short AI note, and two other stores at $391.99',
+ '<small>03 &nbsp; / &nbsp; Steps</small><h3>Put the steps in order</h3><p>Cash back only counts if the shopper opens the store through Rakuten first. The page lists the steps in order, and the AI note repeats them in one short paragraph.</p><div class="take"><small>Trade-off</small><p>Sending people straight to the store would save a tap. It would also risk losing the cash back.</p></div>'],
+ ['site-stores','Cash back by store page listing Rakuten rates with the date they were checked',
+ '<small>04 &nbsp; / &nbsp; Stores</small><h3>Say when a store pays nothing</h3><p>Each store has its own page with its rate, what earns nothing and which card to use. The list shows the date the rates were checked.</p><div class="take"><small>Trade-off</small><p>Leaving out the stores that pay nothing would look better. A shopper needs to know that too.</p></div>']
 ];
 let current=0;
 function select(group,index){all(group+' .segments button').forEach((b,i)=>b.setAttribute('aria-pressed',i===index))}
@@ -444,20 +448,20 @@ const inputs=all('fieldset input');
 const dollars=cents=>'$'+(cents/100).toFixed(2);
 function recalculate(){
  const back=inputs.reduce((sum,box)=>sum+(box.checked?Number(box.value):0),0);
- $('#net').textContent=dollars(21900-back);$('#savings').textContent=dollars(back)+' in estimated rewards';pop($('#net'));
+ $('#net').textContent=dollars(39800-back);$('#savings').textContent=dollars(back)+' comes back later';pop($('#net'));
 }
 inputs.forEach(b=>b.onchange=recalculate);
 $('#reset').onclick=()=>{inputs.forEach(b=>b.checked=true);recalculate()};
 addEventListener('pageshow',recalculate);
 const cases=[
- ['Can you still find a deal if I don’t connect my cards?','I can compare store prices and public cashback offers. Your personal card offers won’t be included.','Show what’s missing before calling a result personalized.'],
- ['Can you add the Amex offer for me?','Only you can activate it. Open your card app and check that the offer is available before counting the $20.','Read-only access lets Roney guide a shopper. It gives Roney no authority to change an account.'],
- ['Did my $4.38 cashback go through?','I can’t see your cashback status. Check your Rakuten activity for that order.','A store visit or card transaction doesn’t prove that cashback was credited. Leave confirmation to the provider.']
+ ['The AI writes a price that isn’t in the data.','AI note rejected. You see a plain note instead.','Check every figure before it’s shown. Try once more, then use a note built from the data.'],
+ ['The site has no cash back rate for this store.','Not in our data.','Say what’s missing. A blank or a guess would both mislead the shopper.'],
+ ['The month’s free live price checks have run out.','We’ve used this month’s free live price checks.','Stop and say so. An old or sample price would look like a real one.']
 ];
 all('#guardrails .segments button').forEach((b,i)=>b.onclick=()=>{
  select('#guardrails',i);
  const [question,answer,rule]=cases[i];
- $('#reply h3').textContent='“'+question+'”';$('#reply p').textContent='“'+answer+'”';
+ $('#reply h3').textContent=question;$('#reply p').textContent='“'+answer+'”';
  $('#reason').innerHTML='<b>Design rule</b> &nbsp; '+rule;pop($('#reply'));
 });
 const modal=$('dialog'),full=$('#full');
@@ -465,8 +469,9 @@ function expand(src,alt,portrait){
  full.src=src;full.alt=alt;full.className=portrait?'portrait':'';
  $('#resize').textContent='Zoom in +';modal.showModal();$('.imageArea').scrollTo(0,0);
 }
+all('[data-expand-wide]').forEach(button=>button.onclick=()=>{const image=button.querySelector('img');expand(image.src,image.alt,false)});
 all('[data-expand-study]').forEach(button=>button.onclick=()=>{const image=button.querySelector('img');expand(image.src,image.alt,true)});
-$('#expand').onclick=$('#zoom').onclick=()=>expand($('#app').src,$('#app').alt,true);
+$('#expand').onclick=$('#zoom').onclick=()=>expand($('#app').src,$('#app').alt,false);
 all('[data-board]').forEach(b=>b.onclick=()=>expand('../assets/rewards-v2/'+b.dataset.board+'.webp',b.dataset.board==='pivot'?'Original feasibility board covering reward tracking, data gaps and the decision to focus on pre-purchase guidance.':'Original research notes comparing six apps with Rewards, including a shopper’s missing cashback story.',false));
 $('#resize').onclick=full.onclick=()=>{const zoomed=full.classList.toggle('large');$('#resize').textContent=zoomed?'Zoom out −':'Zoom in +';$('.imageArea').scrollTo(0,0)};
 $('#close').onclick=()=>modal.close();

@@ -22,7 +22,7 @@
   var PROJECTS=[
     ['JaiHind CRM','work/jaihind.html','assets/reels/jaihind-loop.jpg'],
     ['FindMe','work/findme.html','assets/home/cover-findme.jpg'],
-    ['Rewards','work/rewards.html','assets/reels/rewards-loop.jpg'],
+    ['Rewards','work/rewards.html','assets/live/rewards-site.jpg'],
     ['Grocery AI','work/kroger.html','assets/reels/kroger-loop.jpg'],
     ['IRS2Go','work/ir2go.html','assets/reels/irs2go-loop.jpg'],
     ['EV charging','work/ev.html','assets/home/cover-ev.jpg'],
