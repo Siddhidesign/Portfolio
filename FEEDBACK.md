@@ -3,6 +3,22 @@
 Each round of feedback from other designers, and what changed because of it. Newest first.
 Add a new round at the top with the date, who said it (or "a designer" if they'd rather not be named), their words, and what we changed.
 
+## Round 17 · December 2026
+
+**What we heard**
+
+Siddhi: lead with JaiHind, fix the JaiHind numbers, say what problem FindMe solved, add one tradeoff, one decision and what changed to every case, and say plainly that Kroger and Rewards are not tested with users.
+
+**What changed**
+
+| Ask | Change | Where |
+|---|---|---|
+| Lead with JaiHind | JaiHind is the first and largest card on the home page, first on the Work page and in the menu, and case study 01. FindMe is 02. | `index.html`, `work.html`, `js/craft.js`, `work/*.html` |
+| One set of JaiHind numbers | Confirmed by Siddhi: 22+ people interviewed, 30+ gave feedback, 80+ people use the CRM. "22+ staff used it" is gone. All 80+ are across two stores. 15 exceptions, not 9. | home, Work, `work/jaihind.html`, `about.html`, `story.html`, `site/` |
+| FindMe's line | "10 templates, 25+ components" became "One layout put the wrong work first. Now students open with projects, doctors with publications." It also shows 800 portfolios since launch, confirmed by the CEO. | home, Work, `work/findme.html` |
+| Tradeoff, decision, change | A "How I got there" row near the top of all 8 cases, also in the 2-minute version. It uses facts already in each case. | `work/*.html`, `css/studies.css` `.turns` |
+| Untested concepts | "Concept" stays. "Not tested with users" is on both home cards, both Work cards and the top of both cases. | home, Work, `work/rewards.html`, `work/kroger.html` |
+
 ## Round 16 · December 2026
 
 **What we heard**
