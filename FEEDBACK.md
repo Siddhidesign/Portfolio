@@ -15,6 +15,8 @@ Siddhi shared a design leader's case study and asked us to look at how it explai
 |---|---|---|
 | Results first | All three JaiHind results sit at the top with their source labels and the caveat about other causes. | `work/jaihind.html` `.wins`, `css/studies.css` |
 | Why it matters | One business reason under each result, from facts already in the case. | same |
+| No repeats | The end section no longer repeats the three numbers. It says what changed day to day. | `work/jaihind.html` `#impact` |
+| No overlap | "22+" no longer runs into its label in the research strip on laptops. | `css/scroll.css` `.rnarrow` |
 | Named lesson | The closing heading is now "Plan the switch as part of the design". | `work/jaihind.html` `#next` |
 
 ## Round 18 · December 2026
