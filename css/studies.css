@@ -290,3 +290,24 @@ body footer.caseEnd{padding:clamp(42px,6vw,98px) 4% 30px;background:#191613;colo
 #main .turns dd{font:460 clamp(16px,1.2vw,19px)/1.5 var(--sans);letter-spacing:-.012em;color:var(--fg);margin:0;text-wrap:pretty}
 #main .turns dd b{font-weight:680}
 @media (max-width:820px){#main .turns dl{grid-template-columns:1fr}}
+
+/* Results first: the number, why it matters, where it came from */
+#main .wins{background:#191613;color:#fbf9ef;border-radius:22px;padding:clamp(22px,2.3vw,38px);margin:0 0 20px}
+#main .wins .micro{margin:0 0 20px;color:#ff8f46}
+#main .wins dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,52px);margin:0}
+#main .wins dl>div{display:flex;flex-direction:column;align-items:flex-start}
+#main .wins dt{font:560 clamp(17px,1.32vw,20px)/1.4 var(--sans);letter-spacing:-.015em}
+#main .wins dt b{display:block;font:700 clamp(34px,3.2vw,50px)/1.1 var(--display);letter-spacing:-.05em;color:#ff8f46;margin-bottom:8px}
+#main .wins dd{margin:0}
+#main .wins .winWhy{font:460 16px/1.5 var(--sans);color:#ddd6c9;border-top:1px solid #4a443c;margin:16px 0;padding-top:14px;width:100%;text-wrap:pretty}
+#main .wins .winWhy span{display:block;font-weight:650;color:#fbf9ef}
+#main .wins .src{margin-top:auto;font:500 13px/1 var(--sans);padding:7px 11px;border-radius:999px;background:#39342e;color:#fff}
+#main .wins>p{font:460 15px/1.5 var(--sans);color:#ccc5b9;margin:22px 0 0}
+@media (max-width:820px){
+ #main .wins dl{grid-template-columns:1fr;gap:34px}
+}
+html[data-theme=dark] #main .wins{background:#26221d}
+@media (prefers-color-scheme:dark){html:not([data-theme=light]) #main .wins{background:#26221d}}
+
+/* The main lesson, named */
+#main .lessonTag{display:block;margin:0 0 10px;color:var(--accent)}
