@@ -3,6 +3,15 @@
 Each round of feedback from other designers, and what changed because of it. Newest first.
 Add a new round at the top with the date, who said it (or "a designer" if they'd rather not be named), their words, and what we changed.
 
+## Round 20 · December 2026
+
+**What we heard:** check the case studies against a hiring guide. Titles should say what changed, and a case should show a disagreement and how it ended.
+
+| Change | Where |
+|---|---|
+| All 8 case titles say what changed. The old question stays as a smaller line below. | `work/*.html`, `.asked` in `css/studies.css` |
+| JaiHind shows two disagreements and how they ended: the credit check, and the paper book. | `work/jaihind.html`, `.turns-two` in `css/studies.css` |
+
 ## Round 19 · December 2026
 
 **What we heard**

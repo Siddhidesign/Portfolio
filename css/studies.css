@@ -121,6 +121,7 @@ body footer.caseEnd{padding:clamp(42px,6vw,98px) 4% 30px;background:#191613;colo
 /* Lead with the question and let the artwork link to the evidence. */
 #main .opening .intro h1{font-size:clamp(38px,4.3vw,70px);line-height:1.035;letter-spacing:-.058em;text-wrap:balance}
 #main .opening h1 .stamp{display:none}
+#main .opening .asked{font:600 clamp(17px,1.35vw,22px)/1.35 var(--sans);letter-spacing:-.02em;color:var(--accent);margin:0 0 12px;text-wrap:balance}
 #main .byline b{color:var(--fg);font:700 clamp(17px,1.38vw,23px)/1.12 var(--display);letter-spacing:-.055em;text-transform:none;padding-right:12px;border-right:1px solid var(--line)}
 #main .byline{font-size:clamp(10.5px,.86vw,13px)}
 #main .byline span{white-space:nowrap}
@@ -289,7 +290,8 @@ body footer.caseEnd{padding:clamp(42px,6vw,98px) 4% 30px;background:#191613;colo
 #main .turns dt{font:700 clamp(20px,1.6vw,27px)/1.15 var(--display);letter-spacing:-.035em;color:var(--fg);margin:0 0 10px}
 #main .turns dd{font:460 clamp(16px,1.2vw,19px)/1.5 var(--sans);letter-spacing:-.012em;color:var(--fg);margin:0;text-wrap:pretty}
 #main .turns dd b{font-weight:680}
-@media (max-width:820px){#main .turns dl{grid-template-columns:1fr}}
+#main .turns-two dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:820px){#main .turns dl,#main .turns-two dl{grid-template-columns:1fr}}
 
 /* Results first: the number, why it matters, where it came from */
 #main .wins{background:#191613;color:#fbf9ef;border-radius:22px;padding:clamp(22px,2.3vw,38px);margin:0 0 20px}
