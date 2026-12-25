@@ -121,6 +121,7 @@ body footer.caseEnd{padding:clamp(42px,6vw,98px) 4% 30px;background:#191613;colo
 /* Lead with the question and let the artwork link to the evidence. */
 #main .opening .intro h1{font-size:clamp(38px,4.3vw,70px);line-height:1.035;letter-spacing:-.058em;text-wrap:balance}
 #main .opening h1 .stamp{display:none}
+#main .opening .asked{font:600 clamp(17px,1.35vw,22px)/1.35 var(--sans);letter-spacing:-.02em;color:var(--accent);margin:0 0 12px;text-wrap:balance}
 #main .byline b{color:var(--fg);font:700 clamp(17px,1.38vw,23px)/1.12 var(--display);letter-spacing:-.055em;text-transform:none;padding-right:12px;border-right:1px solid var(--line)}
 #main .byline{font-size:clamp(10.5px,.86vw,13px)}
 #main .byline span{white-space:nowrap}
