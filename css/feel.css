@@ -5,8 +5,7 @@
 .glides{position:relative;isolation:isolate}
 .glide{position:absolute;left:0;top:0;z-index:-1;border-radius:60px;background:var(--fg);pointer-events:none}
 #work .filters.glides .glide,#work .view.glides .glide{background:#191613}
-#work .filters.glides button[aria-pressed=true],#work .view.glides button[aria-pressed=true],
-.segments.glides button[aria-pressed=true],.tabs.glides button[aria-pressed=true]{background:transparent;border-color:transparent}
+#work .filters.glides button[aria-pressed=true],#work .view.glides button[aria-pressed=true]{background:transparent;border-color:transparent}
 
 /* Frequency of use: rapid repeats and keyboard steps skip the show (js sets data-quick) */
 [data-quick] #photos .panorama button{transition-duration:.12s}
@@ -87,3 +86,43 @@ img.sk{color:transparent;background:linear-gradient(100deg,#8a7f7024 35%,#8a7f70
 .theme li small{display:block;font:600 11px/1.3 var(--mono);letter-spacing:.02em;margin-bottom:6px;color:#3d352d}
 .sorter.mixed .theme h4{opacity:0}
 @media(max-width:800px){.sorterBoard{grid-template-columns:1fr 1fr;gap:8px}.theme{padding:14px 8px 8px}#main .theme li{font-size:14px;padding:10px;min-height:132px}.theme li small{font-size:10.5px}}
+
+/* Keep the selected filter legible as its indicator moves across wrapped rows. */
+#main :is(.wk-filter.has-ind,.segments.glides,.tabs.glides) button[aria-pressed=true]{
+ background:var(--fg);border-color:var(--fg);color:var(--bg);transition:none
+}
+#main :is(.segments,.tabs) .glide,#main .wk-ind{background:#ff842f}
+#main .wk-filter.has-ind button{transition:transform .18s ease}
+#main .wk-filter .wk-ind{transition-duration:.24s}
+[data-quick] #main .wk-filter .wk-ind{transition:none}
+.restore-status{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+
+@media (prefers-reduced-motion:no-preference){
+ /* The gap between the two clipped pages shows the next project's colour. */
+ html.case-turn .casePage #cover-art{view-transition-name:none!important}
+ html.case-turn::view-transition-image-pair(root){background:var(--turn-ink,#ff842f)}
+ html.case-turn::view-transition-old(root){animation:turn-away .37s cubic-bezier(.55,0,.2,1) both}
+ html.case-turn::view-transition-new(root){animation:turn-in .37s .022s cubic-bezier(.55,0,.2,1) both}
+ @keyframes turn-away{
+  from{clip-path:polygon(0 0,100% 0,116% 100%,0 100%)}
+  to{clip-path:polygon(0 0,-16% 0,0 100%,0 100%)}
+ }
+ @keyframes turn-in{
+  from{clip-path:polygon(100% 0,100% 0,100% 100%,116% 100%)}
+  to{clip-path:polygon(-16% 0,100% 0,100% 100%,0 100%)}
+ }
+ html:not(.no-motion) #copy svg path{stroke-dasharray:25;animation:ink-check .26s ease-out both}
+ @keyframes ink-check{from{stroke-dashoffset:25}to{stroke-dashoffset:0}}
+ html:not(.no-motion,.case-turn) #main .undoDemo:enabled{animation:undo-in .2s ease-out both}
+ @keyframes undo-in{from{opacity:.55;translate:4px 0}to{opacity:1;translate:0 0}}
+ html:not(.no-motion,[data-quick]) dialog[open] .lb-stage{animation:frame-in .21s cubic-bezier(.2,.7,.2,1)}
+ @keyframes frame-in{from{scale:.97;opacity:.6}to{scale:1;opacity:1}}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ html:not(.no-motion) #work .projects:not(.list) .art::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle 180px at var(--spot-x,50%) var(--spot-y,50%),#ffffff2b,transparent);
+  opacity:0;transition:opacity .2s;
+ }
+ html:not(.no-motion) #work .projects:not(.list) .project:hover .art::after{opacity:1}
+}

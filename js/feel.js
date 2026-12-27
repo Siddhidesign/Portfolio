@@ -190,4 +190,82 @@
   };
   if(sorter.getBoundingClientRect().top>innerHeight*.65){mix();looking.observe(sorter)}
  }
+ /* Between two studies, reveal the next page along the edge of its cover colour.
+    Keep the shared image transition when entering from a grid. */
+ if(art){
+  addEventListener('pagereveal',event=>{
+   const transition=event.viewTransition;
+   const origin=window.navigation?.activation?.from?.url;
+   if(!transition||!origin||calm())return;
+   const from=new URL(origin);
+   if(from.origin!==location.origin||from.pathname===location.pathname||
+      !/\/work\/(jaihind|findme|kroger|rewards|ir2go|ev|omkar|research-lens)\.html$/.test(from.pathname))return;
+   root.style.setProperty('--turn-ink',getComputedStyle(art).backgroundColor);
+   root.classList.add('case-turn');
+   transition.finished.finally(()=>{
+    root.classList.remove('case-turn');
+    root.style.removeProperty('--turn-ink');
+   });
+  });
+ }
+
+ /* The highlight follows the pointer only on devices with a mouse. */
+ const fine=matchMedia('(hover:hover) and (pointer:fine)');
+ covers.forEach(card=>{
+  const surface=card.querySelector('.art');
+  let frame;
+  card.addEventListener('pointermove',event=>{
+   if(!fine.matches||still()||frame||event.pointerType!=='mouse'||card.closest('.list'))return;
+   frame=requestAnimationFrame(()=>{
+    frame=0;
+    const box=surface.getBoundingClientRect();
+    surface.style.setProperty('--spot-x',(event.clientX-box.left)+'px');
+    surface.style.setProperty('--spot-y',(event.clientY-box.top)+'px');
+   });
+  },{passive:true});
+ });
+
+ /* Give new content a direction without interfering with pan, zoom or repeated taps. */
+ const viewer=document.querySelector('dialog#lb');
+ if(viewer)document.addEventListener('DOMContentLoaded',()=>{
+  const count=viewer.querySelector('.lb-count'),stage=viewer.querySelector('.lb-stage');
+  if(count&&stage){
+   let last=0,move;
+   new MutationObserver(()=>{
+    const i=parseInt(count.textContent,10);
+    const total=Number(count.textContent.split(' ').pop());
+    const delta=i-last;
+    const dir=Math.abs(delta)>1&&Math.abs(delta)===total-1?-Math.sign(delta):Math.sign(delta);
+    move?.cancel();
+    if(last&&delta&&viewer.open&&!still()){
+     move=stage.animate([{translate:dir*26+'px 0',opacity:.62},{translate:'0 0',opacity:1}],
+      {duration:195,easing:'cubic-bezier(.2,.8,.25,1)'});
+    }
+    last=i;
+   }).observe(count,{childList:true});
+   viewer.addEventListener('close',()=>{last=0;move?.cancel()});
+  }
+ });
+
+ /* Keep quick filter changes and Undo responsive. Announce the restored selection. */
+ document.addEventListener('click',event=>{
+  if(event.target.closest('.filters,.view,.wk-filter')&&still()){
+   document.querySelectorAll('.projects>.project,.projects>.voices,.mgrid>.mcell,.mgrid>.mcard').forEach(tile=>{
+    tile.getAnimations().filter(a=>a.constructor.name==='Animation').forEach(a=>a.cancel());
+   });
+  }
+  const undo=event.target.closest('.undoDemo');
+  if(!undo)return;
+  let note=document.querySelector('.restore-status');
+  if(!note){
+   note=document.createElement('span');
+   note.className='restore-status';
+   note.setAttribute('role','status');
+   undo.after(note);
+  }
+  note.textContent='';
+  requestAnimationFrame(()=>{note.textContent='Comparison restored.'});
+  const result=document.querySelector('#barTable,#net');
+  if(!still()&&result)result.animate([{opacity:.52,translate:'0 4px'},{opacity:1,translate:'0 0'}],{duration:220,easing:'ease-out'});
+ });
 })();
