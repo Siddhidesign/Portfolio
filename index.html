@@ -727,7 +727,23 @@ body:has(dialog[open]) #pointer{display:none}
 #work .filters button{transition:background-color .2s,color .2s}
 #moreProjects{display:flex;margin:36px auto 0;gap:13px;align-items:center;background:var(--fg);color:var(--bg);padding:15px 25px;border-radius:40px;font-weight:650;font-size:16px}
 #moreProjects:hover{color:#ffad79}
-#moreProjects svg{width:18px}
+#moreProjects{width:fit-content;text-decoration:none}
+#moreProjects svg{width:20px;height:20px;transition:transform .2s}
+#moreProjects:is(:hover,:focus-visible) svg{transform:translateX(4px)}
+#work .projects:not(.list)[data-layout="1"] .project{grid-column:4 / span 6}
+#work .projects .lemon .art{background:radial-gradient(ellipse at 78% 22%,#68ad91,#20684e 66%,#103e30)}
+#work .projects .lemon .art img{left:auto;top:17%;height:auto;width:79%;rotate:-5deg;border-radius:1.5cqw}
+#work .projects .blue .art{background:radial-gradient(ellipse at 80% 20%,#aac2cd,#65818e 50%,#253c4b)}
+#work .projects .wine .art{background:radial-gradient(ellipse at 75% 24%,#7396aa,#345875 48%,#172b40)}
+#work .projects .wine .art:before{display:none}
+#work .projects .sky .art{background:radial-gradient(ellipse at 80% 22%,#a3ace3,#6370af 54%,#283267)}
+#work .projects:not(.list) .lemon .art img{max-height:69%;object-fit:contain}
+@media(min-width:741px){
+ #work .projects:not(.list) .sky .art img{width:70%;top:14%}
+ #work .projects:not(.list)[data-layout="1"]{grid-template-columns:repeat(12,minmax(0,1fr))}
+}
+@media(max-width:740px){#work .projects:not(.list) .lemon .art img{top:22%;width:88%}}
+
 #work .projects .project:focus-visible{outline-offset:3px}
 #work .projects .project:focus-visible .goCase{background:#ff944a}
 #work .projects .voices button{width:44px;height:44px}
@@ -839,7 +855,7 @@ try{var n=performance.getEntriesByType('navigation')[0];if(sessionStorage.getIte
 <section class="shell section work" id="work">
  <div class="sectionHead"><h2>Selected <em>work</em></h2>
  </div>
-<div class="barrow"><div class="filters" role="group" aria-label="Filter by skill"><button data-group="highlights" aria-pressed="true">Highlights</button><button data-group="research" aria-pressed="false">UX research</button><button data-group="systems" aria-pressed="false">Design systems</button><button data-group="ai" aria-pressed="false">AI &amp; trust</button><button data-group="commerce" aria-pressed="false">B2B &amp; commerce</button><button data-group="all" aria-pressed="false">All 8</button></div><div class="view" role="group" aria-label="Project display"><button aria-label="Grid view" title="Grid view" aria-pressed="true"><svg><use href="#grid"/></svg></button><button aria-label="List view" title="List view" aria-pressed="false"><svg><use href="#list"/></svg></button></div></div>
+<div class="barrow"><div class="filters" role="group" aria-label="Filter by skill"><button data-group="highlights" aria-pressed="true">Featured</button><button data-group="research" aria-pressed="false">UX research</button><button data-group="systems" aria-pressed="false">Design systems</button><button data-group="ai" aria-pressed="false">AI &amp; trust</button><button data-group="commerce" aria-pressed="false">B2B &amp; commerce</button></div><div class="view" role="group" aria-label="Project display"><button aria-label="Grid view" title="Grid view" aria-pressed="true"><svg><use href="#grid"/></svg></button><button aria-label="List view" title="List view" aria-pressed="false"><svg><use href="#list"/></svg></button></div></div>
  <div class="visuallyhidden" id="result" role="status"></div>
 <div class="projects" data-layout="highlights" id="project-grid">
 <a class="project wine" style="--cols:7;--rows:22" data-groups="highlights systems commerce" href="./work/jaihind.html"  data-n="1" aria-labelledby="title0 subtitle0" aria-describedby="proof0">
@@ -848,20 +864,20 @@ try{var n=performance.getEntriesByType('navigation')[0];if(sessionStorage.getIte
  <div class="summary"><div><h4 id="subtitle0">Tracking orders from quote to payment</h4><span class="evidence" id="proof0">Used by 80+ people across 10 stores. Shaped by 22+ interviews</span><p>I interviewed 22+ people with my team to map the order process, then designed how staff recover when an order goes off track. 80+ people use the CRM across 10 stores.</p></div>
  <span class="goCase" aria-hidden="true"><svg class="up"><use href="#arrow"/></svg></span></div>
  </a>
-<a class="project orange" style="--cols:5;--rows:13" data-groups="highlights systems research" href="./work/findme.html"  data-n="2" aria-labelledby="title3 subtitle3" aria-describedby="proof3">
- <div class="art wide" aria-hidden="true"><img src="assets/folio-2026/findme-6015169d.jpg" alt=""></div>
- <div class="idplate"><h3 id="title3">FindMe</h3><span>Internship<br>Career platform</span></div>
- <div class="summary"><div><h4 id="subtitle3">One layout put the wrong work first</h4><span class="evidence" id="proof3">800 portfolios since launch. Students open with projects, doctors with publications</span><p>Students wanted projects first. Doctors wanted publications. I designed templates that turn the same sign-up form into a page that opens with what matters most for each profile.</p></div>
+<a class="project lemon" style="--cols:5;--rows:13" data-groups="highlights ai" href="./work/rewards.html" data-n="2" aria-labelledby="title7 subtitle7" aria-describedby="proof7">
+ <div class="art wide" aria-hidden="true"><img src="assets/rewards-v2/site-home.webp" width="1650" height="1140" style="height:auto" alt=""></div>
+ <div class="idplate"><h3 id="title7">Rewards</h3><span>Live website<br>Consumer finance</span></div>
+ <div class="summary"><div><h4 id="subtitle7">What will I actually pay?</h4><span class="evidence" id="proof7">Separates the checkout price from future rewards. Not tested with users</span><p>I separated the price due at checkout from rewards a shopper might earn later. It’s a live website that I designed and built. I haven’t tested it with users.</p></div>
  <span class="goCase" aria-hidden="true"><svg class="up"><use href="#arrow"/></svg></span></div>
  </a>
 <aside class="voices" style="--cols:5;--rows:9" aria-label="Testimonials"><div class="mono">Testimonials</div>
 <figure><blockquote>“Siddhi designs with empathy. She took the time to understand our employees and how they work, and designed around them. She has a great understanding of users.”</blockquote><figcaption>Priyanka Jain <span>· Manager, JaiHind-India</span></figcaption></figure>
 <figure hidden><blockquote>“Siddhi brought a rare mix of curiosity and rigor to our team. She dug into the research, listened carefully to users, and turned messy problems into clear, thoughtful design decisions.”</blockquote><figcaption>Shabaan Hossain <span>· Founder, FindMe</span></figcaption></figure>
 <div class="arrows"><button aria-label="Previous testimonial"><svg class="left"><use href="#arrow"/></svg></button><span class="mono" aria-live="polite">01 / 02</span><button aria-label="Next testimonial"><svg><use href="#arrow"/></svg></button></div></aside>
-<a class="project lemon" style="--cols:5;--rows:14" data-groups="highlights ai" href="./work/rewards.html" data-n="3" aria-labelledby="title7 subtitle7" aria-describedby="proof7">
- <div class="art wide" aria-hidden="true"><img src="assets/rewards-v2/site-home.webp" width="1650" height="1140" style="height:auto" alt=""></div>
- <div class="idplate"><h3 id="title7">Rewards</h3><span>Live website<br>Consumer finance</span></div>
- <div class="summary"><div><h4 id="subtitle7">What will I actually pay?</h4><span class="evidence" id="proof7">Separates the checkout price from future rewards. Not tested with users</span><p>I separated the price due at checkout from rewards a shopper might earn later. It’s a live website that I designed and built. I haven’t tested it with users.</p></div>
+<a class="project blue" style="--cols:5;--rows:14" data-groups="highlights research" href="./work/ir2go.html"  data-n="3" aria-labelledby="title1 subtitle1" aria-describedby="proof1">
+ <div class="art pair" aria-hidden="true"><img src="assets/folio-2026/guest-e1746291.webp" alt=""><img src="assets/folio-2026/tax-e94fcfd1.webp" alt=""></div>
+ <div class="idplate"><h3 id="title1">IRS2Go</h3><span>Prototype<br>Public services</span></div>
+ <div class="summary"><div><h4 id="subtitle1">Checking a refund without signing in</h4><span class="evidence" id="proof1">Usability score rose from 31 to 78 in testing</span><p>I moved guest access above sign-in. In testing, our team’s prototype scored 78 out of 100 for usability, up from 31 for the original app.</p></div>
  <span class="goCase" aria-hidden="true"><svg class="up"><use href="#arrow"/></svg></span></div>
  </a>
 <a class="project sky" style="--cols:7;--rows:14" data-groups="highlights ai commerce" href="./work/kroger.html"  data-n="4" aria-labelledby="title4 subtitle4" aria-describedby="proof4">
@@ -870,33 +886,9 @@ try{var n=performance.getEntriesByType('navigation')[0];if(sessionStorage.getIte
  <div class="summary"><div><h4 id="subtitle4">When a label contradicts the AI</h4><span class="evidence" id="proof4">Flags conflicting ingredients before changing the cart. Not tested with users</span><p>I redesigned how Kroger’s assistant handles conflicting ingredient data, compares products, and asks before changing the cart. This is a concept, and I haven’t tested it with users.</p></div>
  <span class="goCase" aria-hidden="true"><svg class="up"><use href="#arrow"/></svg></span></div>
  </a>
-<a class="project blue" style="--cols:5;--rows:16" data-groups="research" data-video="assets/reels/irs2go-walkthrough.mp4" href="./work/ir2go.html"  data-n="5" hidden aria-labelledby="title1 subtitle1" aria-describedby="proof1">
- <div class="art pair" aria-hidden="true"><img src="assets/folio-2026/guest-e1746291.webp" alt=""><img src="assets/folio-2026/tax-e94fcfd1.webp" alt=""></div>
- <div class="idplate"><h3 id="title1">IRS2Go</h3><span>Prototype<br>Public services</span></div>
- <div class="summary"><div><h4 id="subtitle1">Checking a refund without signing in</h4><span class="evidence" id="proof1">Usability score rose from 31 to 78 in testing</span><p>I moved guest access above sign-in. In testing, our team’s prototype scored 78 out of 100 for usability, up from 31 for the original app.</p></div>
- <span class="goCase" aria-hidden="true"><svg class="up"><use href="#arrow"/></svg></span></div>
- </a>
-<a class="project forest" style="--cols:7;--rows:16" data-groups="research" href="./work/ev.html"  data-n="6" hidden aria-labelledby="title2 subtitle2" aria-describedby="proof2">
- <div class="art solo" aria-hidden="true"><img src="assets/folio-2026/station-9803600b.webp" alt=""><img src="assets/folio-2026/ev-56f91043.jpg" alt=""></div>
- <div class="idplate"><h3 id="title2">EV charging</h3><span>Prototype<br>Mobility</span></div>
- <div class="summary"><div><h4 id="subtitle2">Choosing a charging stop after dark</h4><span class="evidence" id="proof2">10 drivers tested the prototype · 16,767 reviews analyzed</span><p>I designed a station preview with nearby amenities. Our team tested the prototype with 10 drivers, and I analyzed 16,767 station reviews.</p></div>
- <span class="goCase" aria-hidden="true"><svg class="up"><use href="#arrow"/></svg></span></div>
- </a>
-<a class="project lilac" style="--cols:7;--rows:14" data-groups="ai research" href="./work/research-lens.html" data-n="7" hidden aria-labelledby="title5 subtitle5" aria-describedby="proof5">
- <div class="art wide" aria-hidden="true"><img src="assets/folio-2026/lens-9906d72c.jpg" alt=""></div>
- <div class="idplate"><h3 id="title5">Research Lens</h3><span>In progress<br>Research tools</span></div>
- <div class="summary"><div><h4 id="subtitle5">Three comments or three people?</h4><span class="evidence" id="proof5">Five tools trace findings back to participants</span><p>I built five tools that count distinct participants and link interview excerpts to their sources so a researcher can verify each pattern.</p></div>
- <span class="goCase" aria-hidden="true"><svg class="up"><use href="#arrow"/></svg></span></div>
- </a>
-<a class="project sage" style="--cols:5;--rows:14" data-groups="commerce" href="./work/omkar.html" data-n="8" hidden aria-labelledby="title8 subtitle8" aria-describedby="proof8">
- <div class="art wide" aria-hidden="true"><img src="assets/folio-2026/omkar-a4c8f545.jpg" alt=""></div>
- <div class="idplate"><h3 id="title8">Omkar Labels</h3><span>Shipped<br>B2B websites</span></div>
- <div class="summary"><div><h4 id="subtitle8">Helping buyers request a quote</h4><span class="evidence" id="proof8">Sales reported 30–40% more orders after launch</span><p>I organized the site around four product lines and designed the quote request form with the sales team.</p></div>
- <span class="goCase" aria-hidden="true"><svg class="up"><use href="#arrow"/></svg></span></div>
- </a>
 </div>
-<noscript><style>.barrow,#moreProjects{display:none!important}</style><a href="work.html">See all 8 projects →</a></noscript>
-<button id="moreProjects" aria-controls="project-grid">See all 8 projects <svg aria-hidden="true" class="down"><use href="#arrow"/></svg></button>
+<noscript><style>.barrow{display:none!important}</style></noscript>
+<a id="moreProjects" href="more-projects.html">More projects <svg aria-hidden="true"><use href="#arrow"/></svg></a>
 </section>
 <section id="experience" aria-labelledby="careerTitle">
 <div class="careerStage">
@@ -982,14 +974,10 @@ $('#copy').onclick=async()=>{
 };
 const tiles=all('.project'),filters=all('.filters button'),grid=$('.projects'),voices=$('.voices');
 const sizes={
- 8:[[7,22],[5,13],[5,9],[5,14],[7,14],[5,16],[7,16],[7,14],[5,14]],
  highlights:[[7,22],[5,13],[5,9],[5,14],[7,14]],
- commerce:[[7,22],[5,11],[5,11]],
- 3:[[5,14],[7,14],[12,13]],
- 4:[[7,16],[5,16],[5,14],[7,14]],
+ 1:[[7,16]],
  2:[[6,14],[6,14]]
 };
-const more=$('#moreProjects');
 const token=new URLSearchParams(location.search).get('restore');
 let saved=history.state?.folio;
 if(token){
@@ -1009,11 +997,11 @@ const paintGroup=(chosen,list,animate=true)=>{
  filters.forEach(n=>n.setAttribute('aria-pressed',n===chosen));
  pages.forEach((b,i)=>b.setAttribute('aria-pressed',Boolean(i)===list));
  grid.classList.toggle('list',list);
- const count=tiles.filter(t=>{t.hidden=key!=='all'&&!t.dataset.groups.split(' ').includes(key);return !t.hidden}).length;
- voices.hidden=key!=="all"&&key!=="highlights";
+ const count=tiles.filter(t=>{t.hidden=!t.dataset.groups.split(' ').includes(key);return !t.hidden}).length;
+ voices.hidden=key!=="highlights";
  const layout=sizes[key]?key:count;
  grid.dataset.layout=layout;
- more.hidden=key==='all';
+
  const order=items.filter(n=>!n.hidden);
  order.forEach((item,i)=>{
   const [cols,rows]=sizes[layout][i];
@@ -1031,15 +1019,10 @@ const paintGroup=(chosen,list,animate=true)=>{
      {duration:365,delay:Math.min(i*24,95),easing:'cubic-bezier(.2,.78,.24,1)',fill:'backwards'});
   });
  }
- $('#result').textContent=count+' projects shown. '+chosen.textContent+', '+(list?'list':'grid')+' view.';
+ $('#result').textContent=count+(count===1?' project shown. ':' projects shown. ')+chosen.textContent+', '+(list?'list':'grid')+' view.';
 };
 filters.forEach(b=>b.onclick=()=>{if(b!==activeFilter())paintGroup(b,grid.classList.contains('list'))});
 pages.forEach((b,i)=>b.onclick=()=>{if(b.getAttribute('aria-pressed')!=='true')paintGroup(activeFilter(),i===1)});
-more.onclick=()=>{
- const next=tiles.find(el=>el.hidden);
- paintGroup(filters.at(-1),grid.classList.contains('list'));
- next.focus({preventScroll:true});next.scrollIntoView({block:'center'});
-};
 const filterByName=key=>filters.find(b=>b.dataset.group===key)||filters[0];
 paintGroup(filterByName(saved?.group||new URLSearchParams(location.search).get('filter')),saved?.list===true,false);
 const studies=all('main a[href^="./work/"]');
