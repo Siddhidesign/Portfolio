@@ -6,6 +6,113 @@ Tags: [Certain] checked directly, [Likely] strong evidence, [Guessing] judgment 
 
 ---
 
+## 2026-12-28 (week 8)
+
+### The uncomfortable truth first
+
+JaiHind, her strongest case, has told three different stories in public in ten days, and the newest one has a number she will be asked to defend. On 12-21 the case said "22+ staff, two stores" and "We didn't measure before and after." [Certain] Today it says "80+ people across 10 stores" and "~30% more bulk orders completed per week after launch, according to store records", confirmed by one sales employee. [Certain] (`388f0e2`, `f4ef7b4`.) Her own log says she confirmed 80+ and 10 stores, which I accept. [Certain that the log says so] The 30% has no baseline, no time window and no count of orders. [Certain] Meanwhile `site-src/src/data.ts` is still public and says she interviewed "80+ of about 200 employees" herself, while the case says "I interviewed 22+ people with my team". [Certain] A hiring manager who asks "30% of what, over which weeks?" in an interview will decide on the answer, not the page. [Likely]
+
+Second truth: 26 commits landed on `main` this week, and the home page was restructured four times (`62bf6c0`, `1564df8`, `7e2018a`, `80d627d`). [Certain] None of that work was a user test. Four AI projects, and Rewards is now a live public website, yet no page shows a single person using her AI design. [Certain] The 2027-01-11 deadline for item C is two weeks away.
+
+What got better, and it is real: the project cards now show their evidence line at all times on laptop and phone. [Certain] JaiHind names who led ("Two senior designers led the product direction") and shows two disagreements and how they ended (the credit check and the paper book). [Certain] IRS2Go says "Six people tried each version" for the payment-summary test. [Certain] The 40% and 27% numbers are gone from the public repo (`3b5d712`). [Certain] Kroger says "Independent concept" at the top. [Certain] Home now lists four featured projects, with the other four on `more-projects.html`, which is the right amount for a two-minute skim. [Likely]
+
+### What changed since last review (2026-12-21)
+
+26 commits on `main` (12-21 to 12-27). All checked live pages match `main` byte for byte. [Certain]
+
+- Home: evidence lines visible, "B2B & commerce" filter, four featured cards plus a separate More projects page (`c124da3`, `7e2018a`, `80d627d`).
+- JaiHind: results first, 80+ people across 10 stores, ~30% more weekly bulk orders, ~2 min lookups, two disagreements, new palette and timelines (`ee856d0`, `388f0e2`, `f4ef7b4`, `0358209`, `f812827`, `b3afe86`).
+- All eight cases rebuilt on one shared template; titles now say what changed (`3c8045e`, `123b714`, `0358209`). Kroger and Rewards pages shrank from about 560 and 460 changed lines to compact stories, but kept the conflict, guardrail and limits sections. [Certain]
+- Rewards: ends with the live site (rewards-ai-seven.vercel.app) and its limits (`d72537a`, `287f67c`).
+- Retracted 40% and 27% numbers removed from drafts; unused app bundle deleted (`3b5d712`).
+
+### Status of earlier suggestions
+
+| # | Suggestion (first raised) | Status | Evidence |
+|---|---|---|---|
+| I | Evidence always visible on home cards; JaiHind line matches the case; pause home redesigns (12-21) | Partly done | Evidence lines visible at 1440 and 390 px. JaiHind card now says "with my team". Not done: first card still starts at 1,217 px on a 900 px laptop screen and 1,033 px on an 844 px phone, and home was restructured four more times. See item 3 |
+| J | JaiHind "Decisions that were mine"; IRS2Go tester count (12-21) | Partly done | JaiHind: "One decision I made", two disagreements, senior designers named (`0358209`). IRS2Go: "Six people" for the summary test, but the 31.3 to 78.25 SUS line still has no participant count |
+| C | Test one AI concept with 5 people (11-30) | Still open, 6th review. Deadline 2027-01-11 stands | Kroger: "I haven't tested the concept with shoppers." Rewards: "I haven't tested it with users." See item 2 |
+| H | UM-Dearborn case with an AI-checking block (12-14) | Still open, 3rd review, ESCALATED | Home now says "Each semester, I shared five recommendations", which settles the applied-or-shared question. Still no case page. See item 4 |
+| E | Remove retracted numbers from the public repo (11-30) | Partly done, 6th review | 40% and 27% gone (`3b5d712`). `site-src/src/data.ts` and `cases_content.py` still say "80+ of them interviewed by me" and "One order portal for 200 employees". Folded into item 1 |
+| K | Kroger "not affiliated" beside the role; fix or delete `research.html` (12-21) | Partly done | Kroger: "Independent concept" at the top (`3c8045e`). `research.html` still says 15 tools and 5 tools, and Rewards "8 of 8 pain points". It and `about.html` are now orphans: only they link to each other, and both link the 404 `resume.pdf` |
+| x2 | Rewards: number of friends interviewed | Still open | "talked with friends who use rewards cards", no count |
+| x5 | `work.html` heading order (12-14) | Done | 0 axe violations on `work.html` |
+| x4 | Prune remote branches | Still open | 107 remote branches (was 99) |
+| s-ms | Say "M.S." on home (12-21) | Still open | Home: "I studied Human-Centered Design and Engineering" |
+| s-rl | Research Lens "In progress" (12-21) | Done | More projects card: "AI research tools · In progress" |
+| s-kc | Kroger menu contrast (12-21) | Done | 0 axe violations on `work/kroger.html` |
+
+### Site check (2026-12-28)
+
+- First 5 seconds: "Hi, I'm Siddhi / Product designer & UX researcher" and the one-line value statement are clear at both widths. [Certain] The large scrapbook photo fills the rest of the first screen; no project, number or employer is visible until a scroll. [Certain] (Screenshots at 1440x900 and 390x844.)
+- Accessibility (axe-core 4.x, WCAG 2 A/AA, 2.1, 2.2 AA and best practice, reduced motion, 15 pages at 2 widths): 11 pages have 0 violations. Home has 1 serious issue on 6 elements: the four project cards, the photo link and a timeline button use an accessible name that does not contain their visible text (`label-content-name-mismatch`), which breaks voice control ("click JaiHind CRM"). `story.html` has the same. `more-projects.html` and the Kroger demo have content outside landmarks. [Certain]
+- Small text: 13 to 18 text elements per case page render below 12 px on a phone. [Certain] Not checked one by one.
+- Weight: home 1.96 MB (was 2.55 MB), JaiHind 1.25 MB, EV 1.53 MB, `story.html` 2.45 MB and 15.6 s to network idle locally (orphan page). [Certain] Real phone speed not measured.
+- Mobile: no sideways scroll at 390 px on any featured page. JaiHind is about 11,500 px tall on a phone (was about 24,900). [Certain]
+- Links: `resume.pdf` is 404, requested only by the orphan pages `about.html` and `research.html`. Home's "About" goes to a section on the same page. [Certain]
+- Case depth: all eight cases now share problem, research, decisions, walkthrough and results/limits sections. [Certain]
+
+### Top improvements, ranked by impact on getting interviews
+
+**1. Lock one set of JaiHind facts, give the 30% a baseline, and delete `site-src/`. (Small. Needs her.)**
+What: add the before and after behind "~30% more bulk orders per week", for example "about X a week in the three months before launch, about Y after", with the months named. If the records cannot give that, say "Sales reported more completed bulk orders after launch" and drop the percentage. Then delete `site-src/` (and `story.html`, `research.html`, `about.html`, `site/` if unused) so the only public JaiHind numbers are the ones in the case. Check that the resume and LinkedIn use exactly 22+ interviewed, 80+ users, 10 stores.
+Why: a current coach's guide lists impact claims "with no number or baseline" as a top reason portfolios get no interviews ([Estele Kim, UX Estele, 9 Dec 2026](https://uxestele.com/pages/blog-ux-portfolio-zero-interviews)). [Certain that it says so] The repo still publicly contradicts the case. [Certain] Removing the folder is a five-minute job that has been open six weeks.
+Ask her: What were weekly bulk orders before and after, over which months? Did the sales employee read the records or estimate? Is `site-src/` used by anything?
+
+**2. Run the 5-person test, now on the live Rewards site. (Medium. Needs her.) 6th review. Deadline 2027-01-11 unchanged.**
+What: Rewards is public, so no prototype is needed. Ask five people who use a rewards card to find the headphones and answer two questions: "What will your card be charged today?" and "What might come back later, and what do you have to do to get it?" Record who answered each correctly and where they hesitated. Publish the result with the misses and one change. If Kroger is easier to recruit for, use the brunch task from last week instead. Either works; one is required.
+Why: a 10 Dec 2026 AI product designer posting asks for "user research and usability testing, including how users react with intelligent features" and an "Articulated AI practice ... across research, ideation, prototyping and QA" ([8am, posted 10 Dec 2026](https://jobfound.org/job/8am-is-hiring-for-product-designer-ai-focus-united-states-remote-usa-10-december-2026)). [Certain that it says so] Every AI page she has says it is untested. [Certain] Five people show problems, not proof, so report counts, not percentages. [Certain]
+If it is not done by 2027-01-11, I will drop it and recommend moving Rewards and Kroger to More projects so the featured four lead with tested work.
+Ask her: Can you name five people this week who pay with a rewards card?
+
+**3. Put one proof line on the first screen. (Small. She approves wording.)**
+What: under "I use research to simplify complex tasks...", add one line such as "Most recently: a bulk-order CRM used by 80+ people across 10 stores at JaiHind-India. M.S., Human-Centered Design and Engineering." Shrink the scrapbook so the top of the JaiHind card shows at 1440x900. Then stop restructuring home until items 1 and 2 are done.
+Why: the same guide says role, specialty and strongest work belong "above the fold" ([UX Estele](https://uxestele.com/pages/blog-ux-portfolio-zero-interviews)). [Certain that it says so] Today the first screen proves nothing; the first proof is 1,217 px down on a laptop. [Certain] Four home restructures in one week cost time that item 2 needs. [Likely]
+
+**4. Publish the UM-Dearborn research as a one-screen case. (Medium. Needs her.) 3rd review, escalated.**
+What: one page with one real example of her AI checking: what UM-GPT grouped, what the raw student quotes showed, what she changed, and the five recommendations she shared. Link it from the UM-Dearborn timeline item, which currently has no case.
+Why: home and About both claim "I check each theme against the raw quotes", but no page shows one check. [Certain] That is the AI-practice evidence the 8am posting asks for. [Likely] It is also her most recent role. [Certain]
+If this is not started by 2027-01-25, I will drop it and suggest adding one worked check to the Research Lens page instead.
+Ask her: Name one theme UM-GPT got wrong or blurred. What are you allowed to publish from the course feedback?
+
+### Smaller fixes (when touching these files)
+
+- Home cards: make each card's accessible name start with its visible title (remove the `aria-labelledby` override or include the visible text), so voice control works. Same for the photo link. [Certain]
+- IRS2Go: say how many people gave the 31.3 and 78.25 SUS scores, and whether they were the same people. [Certain that it is missing]
+- Rewards: say how many friends you talked to. [Certain]
+- Phones: raise case-page labels below 12 px. [Certain]
+- `more-projects.html`: wrap content in `<main>`. [Certain]
+- Prune merged remote branches (107). [Certain]
+- The weekly task text still says the site is built by `site-src/v5/build.py`. It is hand-written HTML now; update the task when `site-src/` is deleted.
+
+### Trends that apply to her
+
+1. **AI roles now ask designers to describe their AI practice and test intelligent features.** 8am's remote "Product Designer - AI" posting (10 Dec 2026, $131K to $150K, 3 to 6 years) wants "how you use AI tools across research, ideation, prototyping and QA", testing of "how users react with intelligent features", and B2B experience. [Certain] It is above her level, but it shows what AI-product teams screen for. [Likely] For her: items 2 and 4 are exactly these two asks. [8am posting](https://jobfound.org/job/8am-is-hiring-for-product-designer-ai-focus-united-states-remote-usa-10-december-2026)
+2. **Polished, generic writing is being filtered out.** The same 9 Dec guide warns that portfolios with "smooth sentences, big claims, and no specifics" get grouped together and cut, and recommends using AI to critique a portfolio rather than write it. [Certain that it says so] For her: her footer says the site was built with an AI coding assistant, and many commits are AI-authored. That is fine and honest. The defence is specifics only she has: the baseline in item 1, the quotes in item 4, the test notes in item 2. [Likely] [UX Estele](https://uxestele.com/pages/blog-ux-portfolio-zero-interviews)
+
+Search note: two current sources read in full plus last week's postings. A small sample, not a market survey. [Certain]
+
+### Status tracker
+
+| # | Suggestion | First raised | Status |
+|---|---|---|---|
+| L | One set of JaiHind facts; baseline for 30%; delete `site-src/` and orphan pages | 2026-12-28 | Open (new); item 1; absorbs E and the `research.html` part of K |
+| C | Test one AI concept with 5 people (Rewards live site or Kroger) | 2026-11-30 | Open, 6th review; drop on 2027-01-11 if not run; item 2 |
+| I | Proof on first screen; evidence on cards; pause home redesigns | 2026-12-21 | Partly done (card evidence visible); item 3 |
+| H | UM-Dearborn case with an AI-checking block | 2026-12-14 | Open, 3rd review, escalated; drop on 2027-01-25 if not started; item 4 |
+| J | JaiHind decisions; IRS2Go tester count | 2026-12-21 | Partly done (JaiHind done; IRS2Go SUS count open) |
+| E | Remove retracted numbers from public repo | 2026-11-30 | Partly done (`3b5d712`); rest moved to L |
+| K | Kroger not affiliated; fix or delete `research.html` | 2026-12-21 | Kroger done (`3c8045e`); `research.html` moved to L |
+| x2 | Rewards friends count | 2026-12-07 | Open |
+| x5 | `work.html` heading order | 2026-12-14 | Done |
+| s-ms | "M.S." on home | 2026-12-21 | Open; folded into item 3 |
+| s-rl, s-kc | Research Lens label; Kroger menu contrast | 2026-12-21 | Done |
+| G | One target on the first screen | 2026-12-07 | Dropped 12-21 (her choice) |
+| s-fc, s-cfpb, 2+4, 1, F, x1, A, B, s1 | Earlier items | | Closed, see week 7 |
+
+---
+
 ## 2026-12-21 (week 7)
 
 ### The uncomfortable truth first
